@@ -72,22 +72,22 @@ function fileUrl(id: string, suffix = ''): string {
   return `${BACKEND}/api/files/${id}/${suffix}`
 }
 
-/** One page of the grid, newest first as the backend orders them. */
+/**
+ * One page of the grid, as the backend orders them.
+ *
+ * The backend pages by `limit`/`offset` and answers `{ count, results }` (it
+ * ignores `page`). Past the end it answers an empty `results`, not a 404: an
+ * old link, or the last file of the last page deleted. That shows the last
+ * page there is instead.
+ */
 export async function listMediaFiles(page: number): Promise<MediaPage> {
   const current = Math.max(1, Math.floor(page) || 1)
-  const params = new URLSearchParams({
-    page: String(current),
-    page_size: String(MEDIA_PAGE_SIZE),
-    // For a backend paginated by limit/offset instead; each style ignores the other's.
-    limit: String(MEDIA_PAGE_SIZE),
-    offset: String((current - 1) * MEDIA_PAGE_SIZE),
-  })
+  const params = new URLSearchParams({ limit: String(MEDIA_PAGE_SIZE), offset: String((current - 1) * MEDIA_PAGE_SIZE) })
   const res = await fetch(`${BACKEND}/api/files/?${params}`, { headers: authHeaders(), cache: 'no-store' })
-  // DRF answers a page past the end (an old link, or the last file of the last
-  // page deleted) with 404 "Invalid page.": show the first page instead.
-  if (res.status === 404 && current > 1) return listMediaFiles(1)
   if (!res.ok) throw await failure(res, 'list the files')
-  return normalizeMediaList(await res.json(), current, BACKEND)
+  const data = normalizeMediaList(await res.json(), current, BACKEND)
+  if (data.files.length === 0 && current > 1 && data.pages < current) return listMediaFiles(data.pages)
+  return data
 }
 
 /** One file, or null if the backend has none by that id. */

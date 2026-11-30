@@ -29,6 +29,36 @@ describe('one file', () => {
     })
   })
 
+  it('reads the backend’s real record (2026-11-30): the CDN url, not the keyed download_url', () => {
+    const real = {
+      id: '29aac2ae-5324-4976-a507-cc88bb5cde6f',
+      name: 'claude-test-delete-me.webp',
+      kind: 'image',
+      content_type: 'image/webp',
+      size: 38014,
+      width: 1200,
+      height: 675,
+      converted: true,
+      original: { name: 'claude-test-delete-me.webp', content_type: 'image/webp', size: 39304 },
+      created_at: '2026-11-30T08:07:27.886468Z',
+      public: true,
+      url: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/claude-test-delete-me-01d7fbdc6337.webp',
+      download_url: 'https://be-admin.onsitestorage.com/api/files/29aac2ae-5324-4976-a507-cc88bb5cde6f/download/',
+    }
+    assert.deepEqual(normalizeMediaFile(real, 'https://be-admin.onsitestorage.com'), {
+      id: real.id,
+      name: real.name,
+      url: real.url,
+      size: 38014,
+      contentType: 'image/webp',
+      createdAt: real.created_at,
+      width: 1200,
+      height: 675,
+    })
+    const page = normalizeMediaList({ count: 1, results: [real] }, 1, 'https://be-admin.onsitestorage.com')
+    assert.deepEqual([page.total, page.pages, page.files.length], [1, 1, 1])
+  })
+
   it('prefers the declared name, type and date, and unwraps { data }', () => {
     const file = normalizeMediaFile(
       { data: { id: id(2), url: 'https://cdn.example.com/x/abc', original_name: 'Yard Photo.JPG', content_type: 'image/jpeg', file_size: '512', created_at: '2026-11-30T08:00:00Z' } },

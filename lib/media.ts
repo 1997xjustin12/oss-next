@@ -6,11 +6,12 @@ import type { MediaFile, MediaPage } from '@/types/media';
  * Pure helpers, no I/O (services/media.service.ts does the calls), so the
  * parsing is unit tested.
  *
- * Written before a file API key was available to see a real response, so the
- * parsing accepts the usual Django REST shapes rather than one exact schema:
- * a bare array or a paginated `{ count, next, results }`, and the common field
- * names for each property. Once a real response has been seen, this is the one
- * place to tighten.
+ * What the backend sends (seen 2026-11-30): a list is `{ count, results }`,
+ * paged by `limit`/`offset`. A file is `{ id (UUID), name, kind,
+ * content_type, size, width, height, created_at, public, url (the CDN copy),
+ * download_url (behind the key), sha256, original, ... }`. The parsing also
+ * takes a few other common Django REST shapes and field names, so a small
+ * change on the backend does not empty the grid.
  */
 
 /** Files per page in the Media grid. */
@@ -144,8 +145,8 @@ export function normalizeMediaFile(raw: unknown, base: string): MediaFile | null
 /**
  * One page of the grid from a list response.
  *
- * The service asks for `page` and `page_size` (and `limit`/`offset`, for a
- * backend paginated that way). What comes back decides how it is read:
+ * The service asks for one page by `limit`/`offset`. What comes back decides
+ * how it is read:
  *
  * - A bare array, or a `results` list holding the whole `count`, is the whole
  *   collection: the page is cut from it here.
