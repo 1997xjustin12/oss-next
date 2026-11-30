@@ -2,9 +2,11 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
-import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Images, Upload } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Images, Search, Upload } from 'lucide-react';
 import { ADMIN_ROUTES } from '@/config/admin';
-import { MEDIA_MAX_UPLOAD_BYTES, MEDIA_PAGE_SIZE, formatBytes } from '@/lib/media';
+import { MEDIA_MAX_UPLOAD_BYTES, MEDIA_PAGE_SIZE, formatBytes, isMediaId } from '@/lib/media';
+import { pdpMediaUsage } from '@/lib/pdpMedia';
+import { readPdpMediaRecord } from '@/services/pdpMedia.service';
 import { MediaError, isMediaConfigured, listMediaFiles } from '@/services/media.service';
 import { MediaTile } from './_components/MediaTile';
 
@@ -20,7 +22,7 @@ import { MediaTile } from './_components/MediaTile';
 
 export const metadata: Metadata = { title: 'Media', robots: { index: false, follow: false } };
 
-type Search = { page?: string; confirm?: string; done?: string; count?: string; error?: string };
+type Search = { page?: string; q?: string; confirm?: string; done?: string; count?: string; error?: string };
 type Props = { searchParams: Promise<Search> };
 
 const CARD = 'rounded-lg border border-theme-border bg-theme-bg p-4 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900';
@@ -58,10 +60,13 @@ async function MediaAdmin({ searchParams }: Props) {
   }
 
   const requested = Math.max(1, Math.floor(Number(search.page)) || 1);
+  const q = (search.q ?? '').trim().slice(0, 100);
   let data;
   let loadError: string | null = null;
+  // The delete step names where the file is used, so a file still on a product page is not deleted unawares.
+  const usage = isMediaId(search.confirm) ? pdpMediaUsage((await readPdpMediaRecord()).record, search.confirm).map((u) => `${u.label}: ${u.slot}`) : [];
   try {
-    data = await listMediaFiles(requested);
+    data = await listMediaFiles(requested, { query: q });
   } catch (err) {
     console.error('[admin/media] list failed:', err);
     loadError = err instanceof MediaError ? err.message : 'The files could not be loaded. Try again in a minute.';
@@ -69,6 +74,7 @@ async function MediaAdmin({ searchParams }: Props) {
 
   const pageHref = (page: number, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams(extra);
+    if (q) params.set('q', q);
     if (page > 1) params.set('page', String(page));
     const query = params.toString();
     return query ? `${ADMIN_ROUTES.MEDIA}?${query}` : ADMIN_ROUTES.MEDIA;
@@ -129,11 +135,33 @@ async function MediaAdmin({ searchParams }: Props) {
         </p>
       </section>
 
+      <form method="get" action={ADMIN_ROUTES.MEDIA} role="search" className="mt-6 flex gap-2">
+        <label className="min-w-0 flex-1">
+          <span className="sr-only">Search by file name</span>
+          <input
+            type="search"
+            name="q"
+            defaultValue={q}
+            placeholder="Search by file name"
+            className="w-full rounded-md border border-theme-border bg-white px-3 py-2 text-sm text-theme-dark focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/30 focus:outline-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-white"
+          />
+        </label>
+        <button type="submit" className="inline-flex items-center gap-1.5 rounded-md border border-theme-border px-3 py-2 text-sm font-semibold text-theme-dark hover:bg-theme-subtle dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800">
+          <Search className="h-4 w-4" aria-hidden />
+          Search
+        </button>
+        {q && (
+          <Link href={ADMIN_ROUTES.MEDIA} className="inline-flex items-center rounded-md px-2 text-sm font-semibold text-theme-mid hover:underline dark:text-neutral-300">
+            Clear
+          </Link>
+        )}
+      </form>
+
       {data && (
-        <section className="mt-6" aria-labelledby="media-files">
+        <section className="mt-4" aria-labelledby="media-files">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="media-files" className="text-sm font-extrabold tracking-tight text-theme-dark dark:text-neutral-100">
-              Files <span className="font-normal text-theme-muted">({data.total})</span>
+              {q ? <>Files named like “{q}”</> : 'Files'} <span className="font-normal text-theme-muted">({data.total})</span>
             </h2>
             {data.files.length > 0 && (
               <p className="text-xs text-theme-muted tabular-nums dark:text-neutral-500">
@@ -148,6 +176,8 @@ async function MediaAdmin({ searchParams }: Props) {
                 <>
                   Nothing on this page. <Link href={pageHref(1)} className="font-semibold text-theme-primary underline">Back to the first page</Link>
                 </>
+              ) : q ? (
+                `No files named like “${q}”.`
               ) : (
                 'No files yet. Upload one above.'
               )}
@@ -163,6 +193,7 @@ async function MediaAdmin({ searchParams }: Props) {
                     confirmHref={pageHref(data.page, { confirm: file.id })}
                     cancelHref={pageHref(data.page)}
                     eager={index < 5}
+                    inUse={search.confirm === file.id ? usage : []}
                   />
                 </li>
               ))}

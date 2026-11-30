@@ -1,4 +1,4 @@
-import type { MediaFile, MediaPage } from '@/types/media';
+import type { MediaFile, MediaPage, MediaRef } from '@/types/media';
 
 /**
  * Admin → Media: reading the backend's file store (/api/files).
@@ -134,6 +134,8 @@ export function normalizeMediaFile(raw: unknown, base: string): MediaFile | null
     id,
     name,
     url,
+    // Only an explicit `public: false` is private; older or other shapes without the flag are taken as public.
+    public: raw.public !== false,
     size: firstNumber(raw, ['size', 'file_size', 'bytes', 'size_bytes']),
     contentType: declaredType?.includes('/') ? declaredType.toLowerCase() : guessContentType(name.includes('.') ? name : fromUrl),
     createdAt: firstString(raw, ['created_at', 'uploaded_at', 'created', 'date_created', 'timestamp']),
@@ -182,6 +184,11 @@ export function normalizeMediaList(raw: unknown, page: number, base: string): Me
     pages: Math.max(1, Math.ceil(total / MEDIA_PAGE_SIZE)),
     total,
   };
+}
+
+/** What a picker keeps of a file (types/media.ts, MediaRef). */
+export function toMediaRef(file: MediaFile): MediaRef {
+  return { id: file.id, name: file.name, url: file.url, contentType: file.contentType, width: file.width, height: file.height };
 }
 
 /** The file name to save a download under: no path, no quotes or control characters. */

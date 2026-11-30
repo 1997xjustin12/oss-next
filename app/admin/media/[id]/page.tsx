@@ -6,7 +6,9 @@ import { connection } from 'next/server';
 import { AlertTriangle, ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import { ADMIN_ROUTES } from '@/config/admin';
 import { formatBytes, isImage } from '@/lib/media';
+import { pdpMediaUsage } from '@/lib/pdpMedia';
 import { MediaError, getMediaFile, isMediaConfigured } from '@/services/media.service';
+import { readPdpMediaRecord } from '@/services/pdpMedia.service';
 import { MediaActions } from '../_components/MediaActions';
 
 /**
@@ -51,6 +53,8 @@ async function MediaFileView({ params, searchParams }: Props) {
   if (!file) return <Notice>There is no file with this id. It may have been deleted.</Notice>;
 
   const here = ADMIN_ROUTES.MEDIA_FILE(file.id);
+  const confirming = search.confirm === file.id;
+  const inUse = confirming ? pdpMediaUsage((await readPdpMediaRecord()).record, file.id).map((u) => `${u.label}: ${u.slot}`) : [];
   const video = file.contentType.startsWith('video/');
 
   return (
@@ -69,7 +73,7 @@ async function MediaFileView({ params, searchParams }: Props) {
         ) : video ? (
           <video src={file.url} controls preload="metadata" className="max-h-[70vh] max-w-full" />
         ) : (
-          <a href={file.url} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-sm font-semibold text-theme-mid hover:text-theme-dark dark:text-neutral-400 dark:hover:text-neutral-100">
+          <a href={file.public ? file.url : ADMIN_ROUTES.MEDIA_DOWNLOAD(file.id)} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-sm font-semibold text-theme-mid hover:text-theme-dark dark:text-neutral-400 dark:hover:text-neutral-100">
             <FileText className="h-14 w-14" aria-hidden />
             <span className="inline-flex items-center gap-1">
               Open the file <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -97,9 +101,13 @@ async function MediaFileView({ params, searchParams }: Props) {
             )}
             <dt className="text-theme-muted dark:text-neutral-500">URL</dt>
             <dd className="min-w-0">
+              {!file.public ? (
+                <span className="text-theme-dark dark:text-neutral-200">Private: the backend serves it only to this admin (Download). It cannot be linked from the site.</span>
+              ) : (
               <a href={file.url} target="_blank" rel="noopener noreferrer" className="font-mono text-xs break-all text-theme-primary underline dark:text-red-300">
                 {file.url}
               </a>
+              )}
             </dd>
           </dl>
         </div>
@@ -107,7 +115,8 @@ async function MediaFileView({ params, searchParams }: Props) {
           <MediaActions
             file={file}
             page={1}
-            confirming={search.confirm === file.id}
+            confirming={confirming}
+            inUse={inUse}
             confirmHref={`${here}?confirm=${file.id}`}
             cancelHref={here}
             showExpand={false}

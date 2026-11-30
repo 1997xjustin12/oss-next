@@ -15,6 +15,8 @@ import { JsonLd } from '@/components/shared/JsonLd'
 import { ROUTES } from '@/config/routes'
 import { ProductDetail } from './_components/ProductDetail'
 import { isProductPanelV2 } from '@/lib/productPanel'
+import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import { PdpSkeleton } from './_components/PdpSkeleton'
 import type { ProductHit } from '@/types/product'
 
@@ -75,7 +77,8 @@ function generatedDescription(product: ProductHit, location: string): string {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const result = await getProductByHandle(slug)
+  // In parallel: both are cached reads, and neither waits on the other.
+  const [result, pdpMedia] = await Promise.all([getProductByHandle(slug), getPdpMediaOverrides()])
   /**
    * `notFound()` here, not only in the body below.
    *
@@ -114,7 +117,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: seoTitle ?? product.title,
       description: productSeoDescription(product) ?? ([grade, size, location].filter(Boolean).join(' · ') || description),
       type: 'website',
-      images: ogImages(product),
+      images: ogImages(product, pdpMedia),
     },
   }
 }
@@ -143,11 +146,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * Site-relative paths are fine — `metadataBase` in app/layout.tsx resolves them.
  */
-function ogImages(product: ProductHit): NonNullable<NonNullable<Metadata['openGraph']>['images']> {
+function ogImages(product: ProductHit, pdpMedia: PdpMediaOverrides): NonNullable<NonNullable<Metadata['openGraph']>['images']> {
   // Guarded: the spec resolvers fall back to Used / AS IS / 20ft for a product
   // with no container fields, so an accessory would otherwise resolve to the
   // `used_20s_asis` stem and share a shipping-container walkaround.
-  const poster = isContainerHit(product) ? getContainerVideo(product)?.poster : null
+  const poster = isContainerHit(product) ? getContainerVideo(product, pdpMedia)?.poster : null
   if (poster) return [{ url: poster }]
 
   const first = product.images?.[0]?.src
@@ -164,7 +167,7 @@ function ogImages(product: ProductHit): NonNullable<NonNullable<Metadata['openGr
  * treats FAQ markup with no visible counterpart as a policy violation, so that
  * isn't just tidiness.
  */
-function buildJsonLd(product: ProductHit, slug: string, now: Date) {
+function buildJsonLd(product: ProductHit, slug: string, now: Date, pdpMedia: PdpMediaOverrides) {
   const location = getCustomFieldValue(product, 'location')
   const realLocation = location && location !== DEFAULT_LOCATION ? location : undefined
   const description = buildProductDescription(product, realLocation ?? '')
@@ -174,7 +177,7 @@ function buildJsonLd(product: ProductHit, slug: string, now: Date) {
 
   return graph([
     ...siteNodes(),
-    productNode(product, slug, description, now),
+    productNode(product, slug, description, now, pdpMedia),
     breadcrumbNode([
       { name: 'Home', path: ROUTES.HOME },
       { name: 'Shipping Containers', path: ROUTES.PLP },
@@ -201,13 +204,13 @@ async function ProductContent({ params }: Props) {
   const { slug } = await params
   // In parallel: the switch is a cached Redis read, and nothing about the
   // product depends on it, so it must not add its latency to the product's.
-  const [result, panelV2, today] = await Promise.all([getProductByHandle(slug), isProductPanelV2(), getToday()])
+  const [result, panelV2, today, pdpMedia] = await Promise.all([getProductByHandle(slug), isProductPanelV2(), getToday(), getPdpMediaOverrides()])
   if (!result) notFound()
   const { product, related_products } = result
 
   return (
     <>
-      <JsonLd data={buildJsonLd(product, slug, new Date(today))} />
+      <JsonLd data={buildJsonLd(product, slug, new Date(today), pdpMedia)} />
       {/* No separate no-JS copy of the specs and FAQ any more. Both are in the
           server HTML already: the tab section renders every panel (hiding the
           inactive ones) and the FAQ keeps collapsed answers in the DOM. The old

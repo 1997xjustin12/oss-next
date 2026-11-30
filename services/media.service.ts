@@ -1,5 +1,5 @@
 import { MEDIA_PAGE_SIZE, isMediaId, normalizeMediaFile, normalizeMediaList } from '@/lib/media'
-import type { MediaFile, MediaPage } from '@/types/media'
+import type { MediaFile, MediaKind, MediaPage } from '@/types/media'
 
 /**
  * The backend's file store (/api/files), for Admin → Media.
@@ -80,14 +80,60 @@ function fileUrl(id: string, suffix = ''): string {
  * old link, or the last file of the last page deleted. That shows the last
  * page there is instead.
  */
-export async function listMediaFiles(page: number): Promise<MediaPage> {
+export async function listMediaFiles(page: number, filter: MediaFilter = {}): Promise<MediaPage> {
   const current = Math.max(1, Math.floor(page) || 1)
+  const query = filter.query?.trim().toLowerCase() ?? ''
+  if (query) return searchMediaFiles(current, query, filter.kind)
+
   const params = new URLSearchParams({ limit: String(MEDIA_PAGE_SIZE), offset: String((current - 1) * MEDIA_PAGE_SIZE) })
+  if (filter.kind) params.set('kind', filter.kind)
   const res = await fetch(`${BACKEND}/api/files/?${params}`, { headers: authHeaders(), cache: 'no-store' })
   if (!res.ok) throw await failure(res, 'list the files')
   const data = normalizeMediaList(await res.json(), current, BACKEND)
-  if (data.files.length === 0 && current > 1 && data.pages < current) return listMediaFiles(data.pages)
+  if (data.files.length === 0 && current > 1 && data.pages < current) return listMediaFiles(data.pages, filter)
   return data
+}
+
+export type MediaFilter = {
+  /** Part of a file name, any case. */
+  query?: string
+  /** The backend's own filter: images, or documents (PDFs). */
+  kind?: MediaKind
+}
+
+/** Most files a name search reads (100 a request). Past that the search says so rather than guessing. */
+const SEARCH_SCAN_LIMIT = 2_000
+const SEARCH_BATCH = 100
+
+/**
+ * A name search. The backend has none (2026-11-30: `search`, `q`, `name` are
+ * all ignored), so this reads the list in batches and matches names here,
+ * then pages the matches 25 at a time. `search` is sent anyway: once the
+ * backend supports it, fewer files come back and the matching here still holds.
+ */
+async function searchMediaFiles(page: number, query: string, kind?: MediaKind): Promise<MediaPage> {
+  const matches: MediaFile[] = []
+  for (let offset = 0; offset < SEARCH_SCAN_LIMIT; offset += SEARCH_BATCH) {
+    const params = new URLSearchParams({ limit: String(SEARCH_BATCH), offset: String(offset), search: query })
+    if (kind) params.set('kind', kind)
+    const res = await fetch(`${BACKEND}/api/files/?${params}`, { headers: authHeaders(), cache: 'no-store' })
+    if (!res.ok) throw await failure(res, 'search the files')
+    const body: unknown = await res.json()
+    const batch = normalizeMediaList(body, 1, BACKEND)
+    const results = (body as { results?: unknown[] } | null)?.results
+    // The whole collection came back at once (no paging), or this was the last batch.
+    const rawCount = Array.isArray(results) ? results.length : batch.total
+    for (const file of Array.isArray(results) ? results.map((r) => normalizeMediaFile(r, BACKEND)) : batch.files) {
+      if (file && file.name.toLowerCase().includes(query)) matches.push(file)
+    }
+    if (rawCount < SEARCH_BATCH || offset + rawCount >= batch.total) break
+  }
+  return normalizeMediaList(matches.map(toRaw), page, BACKEND)
+}
+
+/** A normalized file back in the backend's shape, so the paging in normalizeMediaList applies to search results too. */
+function toRaw(file: MediaFile) {
+  return { id: file.id, name: file.name, url: file.url, public: file.public, size: file.size, content_type: file.contentType, created_at: file.createdAt, width: file.width, height: file.height }
 }
 
 /** One file, or null if the backend has none by that id. */

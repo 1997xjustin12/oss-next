@@ -29,49 +29,49 @@ const container = (paymentType: string, term: string, overrides: Record<string, 
 
 describe('toQuoteProduct', () => {
   it('reads a purchase as a plain price', () => {
-    const quote = toQuoteProduct(container('buy', '[]', { sale_price: 1699 }))
+    const quote = toQuoteProduct(container('buy', '[]', { sale_price: 1699 }), {})
     assert.equal(quote.unitPrice, 1699)
     assert.equal(quote.priceSuffix, '')
     assert.equal(quote.label, 'Container')
   })
 
   it('reads a rental as a monthly payment, with its term', () => {
-    const quote = toQuoteProduct(container('rental', "['12']"))
+    const quote = toQuoteProduct(container('rental', "['12']"), {})
     assert.equal(quote.unitPrice, 95)
     assert.equal(quote.priceSuffix, '/mo')
     assert.equal(quote.label, 'Container (rental, 12 months)')
   })
 
   it('reads rent-to-own as a monthly payment, with its term', () => {
-    const quote = toQuoteProduct(container('rto', "['48']", { sale_price: 77.23 }))
+    const quote = toQuoteProduct(container('rto', "['48']", { sale_price: 77.23 }), {})
     assert.equal(quote.unitPrice, 77.23)
     assert.equal(quote.priceSuffix, '/mo')
     assert.equal(quote.label, 'Container (rent-to-own, 48 months)')
   })
 
   it('leaves the term out when the listing has none', () => {
-    assert.equal(toQuoteProduct(container('rto', '[]')).label, 'Container (rent-to-own)')
+    assert.equal(toQuoteProduct(container('rto', '[]'), {}).label, 'Container (rent-to-own)')
   })
 
   it('calls an accessory an accessory, and never gives it a container photo', () => {
-    const quote = toQuoteProduct(product('buy', '[]', { sale_price: 15598.7 }))
+    const quote = toQuoteProduct(product('buy', '[]', { sale_price: 15598.7 }), {})
     assert.equal(quote.label, 'Accessory')
     assert.equal(quote.image, 'https://cdn.example/photo.webp')
     assert.equal(quote.priceSuffix, '')
   })
 
   it('prefers the clean title, and falls back to the raw one', () => {
-    assert.equal(toQuoteProduct(product('buy', '[]')).title, 'Used WWT 20ft Shipping Container')
-    assert.equal(toQuoteProduct(product('buy', '[]', { desc_title: '' })).title, 'Raw title || with two names')
+    assert.equal(toQuoteProduct(product('buy', '[]'), {}).title, 'Used WWT 20ft Shipping Container')
+    assert.equal(toQuoteProduct(product('buy', '[]', { desc_title: '' }), {}).title, 'Raw title || with two names')
   })
 
   it('uses the listing photo for a product with no curated set, and null when it has none', () => {
-    assert.equal(toQuoteProduct(product('buy', '[]')).image, 'https://cdn.example/photo.webp')
-    assert.equal(toQuoteProduct(product('buy', '[]', { images: [] })).image, null)
+    assert.equal(toQuoteProduct(product('buy', '[]'), {}).image, 'https://cdn.example/photo.webp')
+    assert.equal(toQuoteProduct(product('buy', '[]', { images: [] }), {}).image, null)
   })
 
   it('treats a missing or zero price as unpriced', () => {
-    assert.equal(toQuoteProduct(product('buy', '[]', { sale_price: 0 })).unitPrice, 0)
-    assert.equal(toQuoteProduct(product('buy', '[]', { sale_price: undefined })).unitPrice, 0)
+    assert.equal(toQuoteProduct(product('buy', '[]', { sale_price: 0 }), {}).unitPrice, 0)
+    assert.equal(toQuoteProduct(product('buy', '[]', { sale_price: undefined }), {}).unitPrice, 0)
   })
 })

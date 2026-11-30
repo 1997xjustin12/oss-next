@@ -19,6 +19,7 @@ import { videoSizeKey } from "@/lib/productVideos";
 import { videosForSize } from "@/config/productVideos";
 import { getContainerVideo } from "@/lib/containerVideo";
 import { getContainerImages } from "@/lib/containerImages";
+import { usePdpMedia } from "@/context/PdpMediaContext";
 import { YouTubeEmbed } from "@/components/product/YouTubeEmbed";
 import { InfoCard } from "@/components/ui/InfoCard";
 
@@ -111,7 +112,8 @@ export function ProductVariantShell({
   // Resolved from the active product, so a variant or depot change swaps it
   // with the photographs rather than leaving a 40ft walkaround above a 20ft
   // container. Null for the products with no film, which is most of them.
-  const containerVideo = getContainerVideo(activeProduct);
+  const pdpMedia = usePdpMedia();
+  const containerVideo = getContainerVideo(activeProduct, pdpMedia);
   /**
    * Curated photographs when this spec has them, the product's own otherwise.
    *
@@ -120,7 +122,7 @@ export function ProductVariantShell({
    * Resolved from `activeProduct`, so changing size, condition or grade swaps
    * the set with everything else on the page.
    */
-  const curatedImages = getContainerImages(activeProduct);
+  const curatedImages = getContainerImages(activeProduct, pdpMedia);
   const allImages =
     curatedImages.length > 0
       ? curatedImages

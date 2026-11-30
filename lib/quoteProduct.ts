@@ -1,5 +1,6 @@
 import { getContainerImages } from '@/lib/containerImages'
 import { getCustomFieldValue, isContainerHit } from '@/lib/pricing'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ProductHit } from '@/types/product'
 
 /** The product details a delivery quote shows, read from the catalogue. */
@@ -22,7 +23,7 @@ export type QuoteProduct = {
  * the product page too, so the quote names the same container the visitor was
  * just looking at. `payment_term` is stored as a text list such as `['12']`.
  */
-export function toQuoteProduct(product: ProductHit): QuoteProduct {
+export function toQuoteProduct(product: ProductHit, pdpMedia: PdpMediaOverrides): QuoteProduct {
   const paymentType = getCustomFieldValue(product, 'payment_type').toLowerCase()
   const monthly = paymentType === 'rental' || paymentType === 'rto'
   const term = getCustomFieldValue(product, 'payment_term').match(/\d+/)?.[0]
@@ -39,7 +40,7 @@ export function toQuoteProduct(product: ProductHit): QuoteProduct {
 
   // Guarded because the spec lookup falls back to a container's specs for a
   // product carrying none, which would give an accessory a container's photo.
-  const curated = isContainer ? getContainerImages(product) : []
+  const curated = isContainer ? getContainerImages(product, pdpMedia) : []
   const price = Number(product.sale_price)
 
   return {

@@ -1,6 +1,7 @@
 import { ADMIN_ROUTES } from '@/config/admin'
 import { hasAdminAccess } from '@/lib/adminGuard'
 import { MEDIA_MAX_UPLOAD_BYTES, formatBytes } from '@/lib/media'
+import { isSameOriginRequest } from '@/lib/sameOrigin'
 import { MediaError, uploadMediaFile } from '@/services/media.service'
 
 /**
@@ -27,20 +28,9 @@ function backToGrid(message: Record<string, string>): Response {
   })
 }
 
-function sameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin')
-  if (!origin) return true // Same-origin form posts from older browsers omit it; the cookie is the guard there.
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
-  try {
-    return new URL(origin).host === host
-  } catch {
-    return false
-  }
-}
-
 export async function POST(request: Request) {
   if (!(await hasAdminAccess())) return notFound()
-  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 })
+  if (!isSameOriginRequest(request)) return new Response('Forbidden', { status: 403 })
 
   // Checked before reading the body: past the proxy's buffer the body arrives cut off.
   const declared = Number(request.headers.get('content-length') ?? 0)

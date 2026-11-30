@@ -14,17 +14,19 @@ type Props = {
   cancelHref: string;
   /** The first row loads at once; the rest as they scroll in. */
   eager: boolean;
+  /** Where the file is used, for the delete step. */
+  inUse?: string[];
 };
 
 /**
  * One file in the Media grid: a square preview (the image itself, or a file
  * icon), its name and size, and its actions.
  *
- * The preview is `unoptimized`: the backend's file host is not in
- * images.remotePatterns, and admin thumbnails are not worth an optimized copy
- * (each one is billed and kept for 31 days).
+ * The preview is `unoptimized`: admin thumbnails are not worth an optimized
+ * copy (each is made once and kept for 31 days), and a file the backend serves
+ * from a host outside images.remotePatterns still shows.
  */
-export function MediaTile({ file, page, confirming, confirmHref, cancelHref, eager }: Props) {
+export function MediaTile({ file, page, confirming, confirmHref, cancelHref, eager, inUse = [] }: Props) {
   return (
     <article
       className={[
@@ -57,9 +59,10 @@ export function MediaTile({ file, page, confirming, confirmHref, cancelHref, eag
         <p className="text-[11px] text-theme-muted tabular-nums dark:text-neutral-500">
           {formatBytes(file.size)}
           {file.width && file.height ? ` · ${file.width}×${file.height}` : ''}
+          {!file.public && <span className="ml-1.5 rounded bg-amber-100 px-1 font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-400">Private</span>}
         </p>
         <div className="mt-auto">
-          <MediaActions file={file} page={page} confirming={confirming} confirmHref={confirmHref} cancelHref={cancelHref} />
+          <MediaActions file={file} page={page} confirming={confirming} confirmHref={confirmHref} cancelHref={cancelHref} inUse={inUse} />
         </div>
       </div>
     </article>
