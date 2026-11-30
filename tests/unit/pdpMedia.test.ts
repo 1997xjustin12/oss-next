@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { SHIPPING_CONTAINER_CATEGORIES } from '@/lib/constants'
 import { getContainerImages, getContainerImagesForStem } from '@/lib/containerImages'
 import { getContainerVideo } from '@/lib/containerVideo'
+import { containerLeadImage } from '@/lib/containerLeadImage'
 import { getContainerResources } from '@/lib/data/pdpResources'
 import {
   PDP_MEDIA_STEMS,
@@ -143,6 +144,13 @@ describe('the storefront lookups', () => {
     assert.ok(getContainerImagesForStem(STEM, {}).every((src) => src.startsWith('/resources/pdp-images/')))
     assert.equal(getContainerVideo(container, only)?.poster, getContainerVideo(container, {})?.poster)
     assert.equal(getContainerVideo(container, only)?.title, 'Just a title')
+  })
+
+  it('the lead picture (the mobile add-to-cart bar) is the gallery’s first slide: the video image, else the first photo', () => {
+    assert.equal(containerLeadImage(container, overrides), `${CDN}/still.webp`)
+    assert.equal(containerLeadImage(container, { [STEM]: { gallery: [`${CDN}/a.webp`] } }), getContainerVideo(container, {})?.poster, 'the site still while the spec has a video')
+    assert.equal(containerLeadImage(container, {}), getContainerVideo(container, {})?.poster)
+    assert.equal(containerLeadImage(accessory, overrides), 'https://cdn.example/own.webp', 'an accessory keeps its own photo')
   })
 
   it('the walkaround video itself stays the site file (the file store takes no video)', () => {

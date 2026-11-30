@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useMemo, useCallback, useRef } from "react";
+import { containerLeadImage } from "@/lib/containerLeadImage";
+import { usePdpMedia } from "@/context/PdpMediaContext";
 import {
 } from "lucide-react";
 import type { ProductHit } from "@/types/product";
@@ -529,6 +531,8 @@ export function ProductInfoPanel({
 
   // The currently matched product — starts as the page product, updates on every option change
   const [activeProduct, setActiveProduct] = useState<ProductHit>(product);
+  // Admin → Container Media, for the mobile bar's picture.
+  const pdpMedia = usePdpMedia();
 
   const [selection, setSelection] = useState<Selection>(() => ({
     tab:
@@ -2043,7 +2047,8 @@ export function ProductInfoPanel({
           depot change moves both together and it cannot add a container the
           visitor was not looking at. */}
       <MobileAddToCartBar
-        image={activeProduct.images?.[0]?.src ?? null}
+        // What the gallery leads with: the video image, else the first photo.
+        image={containerLeadImage(activeProduct, pdpMedia)}
         title={activeProduct.desc_title || activeProduct.title}
         price={priceDisplay.price}
         priceSuffix={priceDisplay.suffix}
