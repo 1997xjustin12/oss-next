@@ -1,0 +1,96 @@
+// Admin → Media: reading /api/files responses. Built before a real response
+// was seen, so these pin the shapes it accepts and how it pages them.
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  MEDIA_PAGE_SIZE,
+  formatBytes,
+  isMediaId,
+  normalizeMediaFile,
+  normalizeMediaList,
+  safeDownloadName,
+} from '@/lib/media'
+
+const BASE = 'https://be.example.com'
+const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+const raw = (n: number) => ({ id: id(n), file: `/media/uploads/photo-${n}.webp`, size: 2048 })
+
+describe('one file', () => {
+  it('reads a Django FileField response, resolving a relative URL against the backend', () => {
+    assert.deepEqual(normalizeMediaFile(raw(1), BASE), {
+      id: id(1),
+      name: 'photo-1.webp',
+      url: 'https://be.example.com/media/uploads/photo-1.webp',
+      size: 2048,
+      contentType: 'image/webp',
+      createdAt: null,
+      width: null,
+      height: null,
+    })
+  })
+
+  it('prefers the declared name, type and date, and unwraps { data }', () => {
+    const file = normalizeMediaFile(
+      { data: { id: id(2), url: 'https://cdn.example.com/x/abc', original_name: 'Yard Photo.JPG', content_type: 'image/jpeg', file_size: '512', created_at: '2026-11-30T08:00:00Z' } },
+      BASE,
+    )
+    assert.equal(file?.name, 'Yard Photo.JPG')
+    assert.equal(file?.contentType, 'image/jpeg')
+    assert.equal(file?.size, 512)
+    assert.equal(file?.createdAt, '2026-11-30T08:00:00Z')
+  })
+
+  it('drops a record it could neither show nor act on', () => {
+    assert.equal(normalizeMediaFile({ id: id(3) }, BASE), null, 'no URL')
+    assert.equal(normalizeMediaFile({ url: 'https://x/y.png' }, BASE), null, 'no id')
+    assert.equal(normalizeMediaFile({ id: id(4), url: 'javascript:alert(1)' }, BASE), null, 'not http(s)')
+  })
+})
+
+describe('a page of the grid', () => {
+  const all = Array.from({ length: 60 }, (_, i) => raw(i + 1))
+
+  it('cuts 25 to a page from a whole list (bare array)', () => {
+    const page2 = normalizeMediaList(all, 2, BASE)
+    assert.equal(MEDIA_PAGE_SIZE, 25)
+    assert.equal(page2.files.length, 25)
+    assert.equal(page2.files[0].id, id(26))
+    assert.deepEqual([page2.page, page2.pages, page2.total], [2, 3, 60])
+    const last = normalizeMediaList(all, 9, BASE)
+    assert.deepEqual([last.page, last.files.length], [3, 10], 'past the end lands on the last page')
+  })
+
+  it('trusts the backend’s own page when results hold less than count', () => {
+    const page3 = normalizeMediaList({ count: 120, next: null, results: all.slice(0, 25) }, 3, BASE)
+    assert.deepEqual([page3.page, page3.pages, page3.total, page3.files.length], [3, 5, 120, 25])
+  })
+
+  it('treats results holding the whole count as the whole list', () => {
+    const page = normalizeMediaList({ count: 60, results: all }, 1, BASE)
+    assert.deepEqual([page.files.length, page.pages], [25, 3])
+  })
+
+  it('an empty or unknown body is an empty first page', () => {
+    assert.deepEqual(normalizeMediaList({}, 1, BASE), { files: [], page: 1, pages: 1, total: 0 })
+    assert.deepEqual(normalizeMediaList(null, 4, BASE), { files: [], page: 1, pages: 1, total: 0 })
+  })
+})
+
+describe('helpers', () => {
+  it('only a UUID goes into a backend URL', () => {
+    assert.ok(isMediaId(id(1)))
+    for (const bad of ['1', '../users', `${id(1)}/../x`, '', null]) assert.ok(!isMediaId(bad), String(bad))
+  })
+
+  it('formats sizes', () => {
+    assert.deepEqual(
+      [formatBytes(512), formatBytes(2048), formatBytes(1_572_864), formatBytes(9 * 1024 * 1024), formatBytes(null)],
+      ['512 B', '2 KB', '1.5 MB', '9 MB', '—'],
+    )
+  })
+
+  it('a download name has no path or quotes', () => {
+    assert.equal(safeDownloadName('../../etc/"pass"wd.png'), 'passwd.png')
+    assert.equal(safeDownloadName(''), 'file')
+  })
+})
