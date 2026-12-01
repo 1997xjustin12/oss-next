@@ -414,6 +414,8 @@ function handleOrderStatusWhileLoggedIn(request: NextRequest): NextResponse | nu
 // WordPress 404 check nor agent logging, because the navigation that follows a
 // click still comes through here. So do the high-volume, read-only browser APIs
 // listed below; cart, checkout, auth, agent, MCP and maintenance APIs keep it.
+// /api/health skips it too: it must stay cheap, and it must answer 200 during
+// maintenance, or the load balancer would pull every container off the wall.
 // Values must be literals — the matcher is read at build time.
 export const config = {
   matcher: [
@@ -425,7 +427,7 @@ export const config = {
     { source: '/admin/:path*' },
     {
       source:
-        '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|api/(?:search|shipping-containers|reviews/list|chat/availability|chat/products|geoapify|products/by-skus|products/by-ids|delivery-rates|cart-notice|live-chat)(?:/|$)|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js|pdf|mp4|webm)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|api/(?:health|search|shipping-containers|reviews/list|chat/availability|chat/products|geoapify|products/by-skus|products/by-ids|delivery-rates|cart-notice|live-chat)(?:/|$)|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js|pdf|mp4|webm)$).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

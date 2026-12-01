@@ -29,6 +29,15 @@ const client = new Client({
 const INDEX = cleanEnv(process.env.NEXT_PUBLIC_SEARCH_INDEX) || 'onsite_products_index'
 
 /**
+ * For /api/health?checks: can the product index be read? A count, not a ping,
+ * because the API key may lack the cluster privilege a ping needs. No retry,
+ * and the caller puts its own deadline on it.
+ */
+export async function pingSearchIndex(timeoutMs: number): Promise<void> {
+  await client.count({ index: INDEX }, { requestTimeout: timeoutMs, maxRetries: 0 })
+}
+
+/**
  * "This product is for sale": the one filter every storefront read uses (the
  * listings, the PDP and its related products, the sitemap, the feeds).
  *

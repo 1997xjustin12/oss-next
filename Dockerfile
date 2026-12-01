@@ -5,7 +5,8 @@
 #
 # Build (env file is mounted as a BuildKit secret — never copied into a layer):
 #   docker build --secret id=env,src=.env \
-#     --build-arg ENV_FINGERPRINT=$(sha256sum .env | cut -c1-16) -t onsitevercel/onsite-image:<store> .
+#     --build-arg ENV_FINGERPRINT=$(sha256sum .env | cut -c1-16) \
+#     --build-arg GIT_COMMIT=$(git rev-parse --short HEAD) -t onsitevercel/onsite-image:<store> .
 # Run (server-side env at runtime):
 #   docker run --env-file .env -p 3000:3000 onsitevercel/onsite-image:<store>
 #
@@ -53,6 +54,12 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 
+# The commit /api/health reports, so anyone can see which build is live. The
+# build context leaves out .git, so it has to be passed in; unset reports null.
+# Declared here, in the last stage, so a new commit only rebuilds this stage.
+ARG GIT_COMMIT=""
+ENV GIT_COMMIT=${GIT_COMMIT}
+
 RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
 
 COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
@@ -65,6 +72,6 @@ USER nextjs
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/robots.txt" >/dev/null || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT}/api/health" >/dev/null || exit 1
 
 CMD ["node", "server.js"]
