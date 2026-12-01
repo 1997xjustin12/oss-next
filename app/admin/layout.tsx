@@ -61,7 +61,10 @@ async function AdminGate({ children }: Readonly<{ children: React.ReactNode }>) 
     <div className="min-h-screen bg-theme-subtle text-theme-dark dark:bg-neutral-950 dark:text-neutral-100">
       <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
         <header className="border-b border-theme-border bg-theme-bg lg:min-h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0 dark:border-neutral-800 dark:bg-neutral-900">
-          <div className="flex flex-col gap-4 p-4 lg:sticky lg:top-0 lg:gap-6 lg:p-5">
+          {/* Sticky and capped at the window's height: the nav is taller than
+              a laptop screen, and a sticky box taller than the window never
+              shows its bottom links. */}
+          <div className="flex flex-col gap-4 p-4 lg:sticky lg:top-0 lg:max-h-screen lg:gap-6 lg:overflow-y-auto lg:p-5">
             <div>
               <p className="text-sm font-extrabold tracking-tight">Store Admin</p>
               <p className="mt-0.5 truncate text-xs text-theme-muted dark:text-neutral-500">
