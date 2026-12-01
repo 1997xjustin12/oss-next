@@ -21,6 +21,8 @@ export const ADMIN_ROUTES = {
   DELIVERED: '/admin/delivered-containers',
   QUOTE_REQUESTS: '/admin/quote-requests',
   CACHE: '/admin/cache',
+  /** What /api/health?checks reports, as a page. */
+  HEALTH: '/admin/health',
   // The backend's file store (services/media.service.ts).
   MEDIA: '/admin/media',
   MEDIA_FILE: (id: string) => `/admin/media/${id}`,
@@ -70,7 +72,7 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2' | 'Images' | 'Clapperboard';
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse';
 
 export type AdminNavItem = {
   href: string;
@@ -143,6 +145,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
       { href: ADMIN_ROUTES.HOME_AB, label: 'Homepage A/B', icon: 'Flame', hint: 'Views, clicks & heatmaps per version' },
       { href: ADMIN_ROUTES.AGENT_TRAFFIC, label: 'Agent Traffic', icon: 'Bot', hint: 'Which AI crawlers visit' },
       { href: ADMIN_ROUTES.CACHE, label: 'Cache', icon: 'DatabaseZap', hint: 'Purge cached pages' },
+      { href: ADMIN_ROUTES.HEALTH, label: 'Site Health', icon: 'HeartPulse', hint: 'Is the app, Redis & search up' },
     ],
   },
 ];

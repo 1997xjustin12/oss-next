@@ -40,6 +40,9 @@ export const ROUTES = {
   RENTAL: '/shipping-container-rental',
   /** The ChatGPT product feed (Parquet), for OpenAI's hosted-URL option. */
   FEED_CHATGPT: '/api/feeds/chatgpt.parquet',
+  /** Health check (app/api/health/route.ts). Add `?checks` for Redis and Elasticsearch. */
+  HEALTH: '/api/health',
+  HEALTH_CHECKS: '/api/health?checks',
   /** Where Zoho sends a visitor after that form (TAX_EXEMPTION_FORM.hidden.returnURL). */
   TAX_EXEMPTION_THANK_YOU: '/sales-tax-exemption-request-thank-you',
   PRODUCT: (handle: string) => `/product/${handle}`,
