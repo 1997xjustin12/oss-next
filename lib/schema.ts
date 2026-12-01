@@ -6,6 +6,7 @@ import { normaliseRating } from '@/lib/ratings'
 import { focusKeyphrase } from '@/lib/productSeo'
 import { getTareWeightLbs } from '@/lib/data/pdpShippingContainers'
 import { getContainerVideo } from '@/lib/containerVideo'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ProductHit } from '@/types/product'
 import { GOOGLE_REVIEW_STATS } from '@/config/reviews'
 import type { FaqItem } from '@/lib/data/pdpShippingContainers'
@@ -208,6 +209,8 @@ export function productNode(
   slug: string,
   description: string,
   now: Date = new Date(),
+  /** Admin → Container Media (the walkaround still). `{}` for none. */
+  pdpMedia: PdpMediaOverrides = {},
 ): SchemaNode {
   const sku = product.variants?.[0]?.sku
   const isContainer = isContainerHit(product)
@@ -240,7 +243,7 @@ export function productNode(
   // 20ft for a product carrying none of those fields, so an accessory would
   // otherwise resolve to the `used_20s_asis` stem and claim a shipping-
   // container still as its own picture.
-  const poster = isContainer ? getContainerVideo(product)?.poster : null
+  const poster = isContainer ? getContainerVideo(product, pdpMedia)?.poster : null
   const posterUrl = poster ? absoluteUrl(poster) : null
 
   // A rolling window rather than a fixed date so this never goes stale —

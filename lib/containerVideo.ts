@@ -9,6 +9,8 @@ import {
   type ContainerVideo,
 } from '@/config/containerVideos'
 import { CONTAINER_VIDEO_FILES } from './data/containerVideoManifest'
+import { isContainerHit } from '@/lib/pricing'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ProductHit } from '@/types/product'
 
 /**
@@ -39,7 +41,7 @@ function findFile(stem: string, extensions: readonly string[]): string | null {
   return null
 }
 
-export function getContainerVideo(product: ProductHit): ContainerVideo | null {
+export function getContainerVideo(product: ProductHit, overrides: PdpMediaOverrides): ContainerVideo | null {
   const size = resolveContainerVariant(product)
   const condition = resolveCondition(product)
   const grade = resolveGrade(product)
@@ -49,6 +51,10 @@ export function getContainerVideo(product: ProductHit): ContainerVideo | null {
   if (!file) return null
 
   const meta = CONTAINER_VIDEO_META[slug] ?? {}
+  // Admin → Container Media (shipping containers only) wins over the config
+  // file and the same-name still. The video file itself stays in public/:
+  // the file store does not take video (lib/pdpMedia.ts).
+  const picked = isContainerHit(product) ? (overrides[slug] ?? {}) : {}
   // A still of the same name, when one is there. The caller falls back to the
   // product's own first photograph when it is not, so there is always
   // something on screen before playback.
@@ -57,10 +63,11 @@ export function getContainerVideo(product: ProductHit): ContainerVideo | null {
   return {
     slug,
     src: `${CONTAINER_VIDEO_DIR}/${file}`,
-    poster: meta.poster ?? (posterFile ? `${CONTAINER_VIDEO_DIR}/${posterFile}` : null),
+    poster: picked.poster ?? meta.poster ?? (posterFile ? `${CONTAINER_VIDEO_DIR}/${posterFile}` : null),
     title:
+      picked.videoTitle ??
       meta.title ??
       `Video walkaround of a ${condition.toLowerCase()} ${SIZE_TERMS[size].abbr} ${gradeAbbr(grade)} shipping container`,
-    ...(meta.duration ? { duration: meta.duration } : {}),
+    ...((picked.videoDuration ?? meta.duration) ? { duration: picked.videoDuration ?? meta.duration } : {}),
   }
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Download, Maximize2, Trash2 } from 'lucide-react';
+import { Download, Lock, Maximize2, Trash2 } from 'lucide-react';
 import { deleteMediaAction } from '@/actions/media';
 import { ADMIN_ROUTES } from '@/config/admin';
 import type { MediaFile } from '@/types/media';
@@ -17,6 +17,8 @@ type Props = {
   cancelHref: string;
   /** Hidden on the expanded view itself. */
   showExpand?: boolean;
+  /** Where the file is used ("Used 20ft WWT: Gallery photos"), shown in the delete step. */
+  inUse?: string[];
 };
 
 export const ICON_BUTTON =
@@ -29,10 +31,15 @@ export const ICON_BUTTON =
  * ?confirm=<id>, which renders the Confirm button (a Server Action form) in
  * place of the icons.
  */
-export function MediaActions({ file, page, confirming, confirmHref, cancelHref, showExpand = true }: Props) {
+export function MediaActions({ file, page, confirming, confirmHref, cancelHref, showExpand = true, inUse = [] }: Props) {
   if (confirming) {
     return (
-      <form action={deleteMediaAction} className="flex items-center gap-2">
+      <form action={deleteMediaAction} className="flex flex-wrap items-center gap-2">
+        {inUse.length > 0 && (
+          <p role="alert" className="w-full rounded bg-red-50 px-2 py-1.5 text-[11px] leading-snug text-red-800 dark:bg-red-950/40 dark:text-red-300">
+            In use by Container Media: {inUse.join("; ")}. Deleting it breaks {inUse.length > 1 ? "those" : "that"} until another file is picked.
+          </p>
+        )}
         <input type="hidden" name="id" value={file.id} />
         <input type="hidden" name="page" value={page} />
         <span className="mr-auto text-xs font-semibold text-red-700 dark:text-red-400">Delete?</span>
@@ -53,7 +60,14 @@ export function MediaActions({ file, page, confirming, confirmHref, cancelHref, 
           <Maximize2 className="h-4 w-4" aria-hidden />
         </Link>
       )}
-      <CopyUrlButton url={file.url} name={file.name} className={ICON_BUTTON} />
+      {file.public ? (
+        <CopyUrlButton url={file.url} name={file.name} className={ICON_BUTTON} />
+      ) : (
+        // A private file's only URL needs the file API key: nothing a page could use.
+        <span className={`${ICON_BUTTON} cursor-not-allowed opacity-40`} title="Private file: no public URL to copy" aria-label={`${file.name} is private: no public URL`}>
+          <Lock className="h-4 w-4" aria-hidden />
+        </span>
+      )}
       {/* A file download from a Route Handler, not a page: a plain link, so the browser saves it. */}
       <a href={ADMIN_ROUTES.MEDIA_DOWNLOAD(file.id)} download className={ICON_BUTTON} aria-label={`Download ${file.name}`} title="Download">
         <Download className="h-4 w-4" aria-hidden />

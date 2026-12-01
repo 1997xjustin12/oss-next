@@ -27,6 +27,11 @@ export const ADMIN_ROUTES = {
   /** Route Handlers: the browser never holds the file API key, so both go through here. */
   MEDIA_UPLOAD: '/admin/media/upload',
   MEDIA_DOWNLOAD: (id: string) => `/admin/media/${id}/download`,
+  /** JSON for the media picker (components/admin/MediaPicker.tsx): list and upload. */
+  MEDIA_LIBRARY: '/admin/media/library',
+  // Shipping-container media per spec stem (lib/pdpMedia.ts).
+  PDP_MEDIA: '/admin/container-media',
+  PDP_MEDIA_STEM: (stem: string) => `/admin/container-media/${stem}`,
   CHAT: '/admin/chat',
   LIVE_CHAT: '/admin/live-chat',
   PRODUCT_PANEL: '/admin/product-panel',
@@ -65,7 +70,7 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2' | 'Images';
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard';
 
 export type AdminNavItem = {
   href: string;
@@ -116,6 +121,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
   {
     label: 'Shop',
     items: [
+      { href: ADMIN_ROUTES.PDP_MEDIA, label: 'Container Media', icon: 'Clapperboard', hint: 'Container photos, video images & spec sheets' },
       { href: ADMIN_ROUTES.PRODUCT_PANEL, label: 'Product Panel', icon: 'LayoutPanelTop', hint: 'Which summary rows show' },
       { href: ADMIN_ROUTES.LISTING_ORDER, label: 'Listing Order', icon: 'ListOrdered', hint: 'Default container sort' },
       { href: ADMIN_ROUTES.CART_NOTICE, label: 'Cart Notice', icon: 'BellRing', hint: 'Modal or toast on add' },

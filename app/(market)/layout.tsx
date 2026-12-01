@@ -12,6 +12,7 @@ import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { ROUTES } from "@/config/routes";
 import { storefrontAnton, storefrontRoboto } from "@/lib/fonts";
+import { PdpMediaLoader } from "./_components/PdpMediaLoader";
 
 /**
  * The storefront shell: its header, footer and chat, and everything only the
@@ -38,7 +39,10 @@ export default function MarketLayout({
           <div className={`${storefrontRoboto.variable} ${storefrontAnton.variable} flex min-h-screen flex-col font-sans`}>
             <TopBar />
             <Navbar />
-            <main className="flex-1">{children}</main>
+            {/* Admin → Container Media for the container galleries, tiles and resources. */}
+            <main className="flex-1">
+              <PdpMediaLoader>{children}</PdpMediaLoader>
+            </main>
             <Footer />
             {/* Renders nothing until it has mounted and the region check has
                 answered, so the server HTML stays free of a control that cannot work

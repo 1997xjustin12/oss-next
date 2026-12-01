@@ -12,6 +12,8 @@ import { getCustomFieldValue } from "@/lib/pricing";
 import { formatMoney } from "@/lib/formatters";
 import { BASE_URL } from "@/lib/helpers";
 import { getContainerImagesForStem } from "@/lib/containerImages";
+import { usePdpMedia } from "@/context/PdpMediaContext";
+import type { PdpMediaOverrides } from "@/types/pdpMedia";
 import { ViewAllContainersLink } from "@/components/shared/ViewAllContainersLink";
 
 type Props = {
@@ -136,16 +138,16 @@ function buildBannerUrl(item: BannerListItem, zipcode: string, location: string)
 type BannerItemProps = { item: BannerListItem };
 
 /** The first curated photo of the first stem that has any (see BannerListItem.imageStems). */
-function bannerImage(item: BannerListItem): string | null {
+function bannerImage(item: BannerListItem, overrides: PdpMediaOverrides): string | null {
   for (const stem of item.imageStems) {
-    const [first] = getContainerImagesForStem(stem);
+    const [first] = getContainerImagesForStem(stem, overrides);
     if (first) return first;
   }
   return null;
 }
 
 function BannerItem({ item }: BannerItemProps) {
-  const image = bannerImage(item);
+  const image = bannerImage(item, usePdpMedia());
   return (
     <Link
       prefetch={false}

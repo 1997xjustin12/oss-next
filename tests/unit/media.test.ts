@@ -21,6 +21,7 @@ describe('one file', () => {
       id: id(1),
       name: 'photo-1.webp',
       url: 'https://be.example.com/media/uploads/photo-1.webp',
+      public: true,
       size: 2048,
       contentType: 'image/webp',
       createdAt: null,
@@ -49,6 +50,7 @@ describe('one file', () => {
       id: real.id,
       name: real.name,
       url: real.url,
+      public: true,
       size: 38014,
       contentType: 'image/webp',
       createdAt: real.created_at,
@@ -57,6 +59,12 @@ describe('one file', () => {
     })
     const page = normalizeMediaList({ count: 1, results: [real] }, 1, 'https://be-admin.onsitestorage.com')
     assert.deepEqual([page.total, page.pages, page.files.length], [1, 1, 1])
+  })
+
+  it('a private file (the backend’s PDFs) keeps its keyed download URL and says it is private', () => {
+    const pdf = normalizeMediaFile({ id: id(9), name: 'guide.pdf', content_type: 'application/pdf', public: false, url: null, download_url: `${BASE}/api/files/${id(9)}/download/` }, BASE)
+    assert.equal(pdf?.public, false)
+    assert.equal(pdf?.url, `${BASE}/api/files/${id(9)}/download/`)
   })
 
   it('prefers the declared name, type and date, and unwraps { data }', () => {

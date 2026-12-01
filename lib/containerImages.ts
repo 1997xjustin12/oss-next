@@ -6,7 +6,9 @@ import {
   CONTAINER_IMAGE_EXTENSIONS,
   CONTAINER_IMAGE_PATTERN,
 } from '@/config/containerImages'
+import { isContainerHit } from '@/lib/pricing'
 import { CONTAINER_IMAGE_FILES } from './data/containerImageManifest'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ProductHit } from '@/types/product'
 
 /**
@@ -20,12 +22,13 @@ import type { ProductHit } from '@/types/product'
  * Empty is the ordinary answer — most specs have no curated set — so callers
  * should treat it as "use what you had", not as a failure.
  */
-export function getContainerImages(product: ProductHit): string[] {
+export function getContainerImages(product: ProductHit, overrides: PdpMediaOverrides): string[] {
   const size = resolveContainerVariant(product)
   const condition = resolveCondition(product)
   const grade = resolveGrade(product)
 
-  return getContainerImagesForStem(specFileStem(size, condition, grade))
+  // Admin → Container Media applies to shipping containers only (lib/pdpMedia.ts).
+  return getContainerImagesForStem(specFileStem(size, condition, grade), isContainerHit(product) ? overrides : {})
 }
 
 /**
@@ -33,7 +36,11 @@ export function getContainerImages(product: ProductHit): string[] {
  * empty array. For callers that name the spec themselves rather than holding a
  * product: the homepage's container list (version 3).
  */
-export function getContainerImagesForStem(stem: string): string[] {
+export function getContainerImagesForStem(stem: string, overrides: PdpMediaOverrides): string[] {
+  // Photos picked in Admin → Container Media replace the site files for this stem.
+  const picked = overrides[stem]?.gallery
+  if (picked?.length) return [...picked]
+
   const allowed = new Set<string>(CONTAINER_IMAGE_EXTENSIONS)
 
   return CONTAINER_IMAGE_FILES.map((file) => {
