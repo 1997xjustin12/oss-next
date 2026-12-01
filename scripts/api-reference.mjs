@@ -173,7 +173,8 @@ const SECTIONS = [
       ['POST', '/api/revalidate', 'Bust the cache by tag, by WordPress page ({"tags":["page:/…"]}), or everything ({"tag":"store"}); an empty body is refused. Header: x-revalidate-token.'],
       ['POST', '/api/revalidate-plp', 'Bust the listing cache only. Same header. No in-app caller — it is a webhook.'],
       ['GET/POST', '/api/maintenance', 'Read or flip the maintenance wall. Same header. No redeploy — it sets a Redis flag the proxy reads.'],
-      ['GET', '/api/search-health', 'Connectivity check: counts documents in the index and reports which keys are set, as booleans. No values. No in-app caller — it is for operators.'],
+      ['GET/HEAD', '/api/health', 'Health check for the load balancer and Docker: 200 {"status":"ok", time, uptimeSeconds, commit} with no network calls. ?checks also pings Redis and Elasticsearch (503 "degraded" when one is down; one round per container per 10 s). Not walled by maintenance. No secret.'],
+      ['GET', '/api/search-health','Connectivity check: counts documents in the index and reports which keys are set, as booleans. No values. No in-app caller — it is for operators.'],
     ],
     after: [
       'REVALIDATE_SECRET gates the first three. Nothing in the app stores a copy of it: the only sender is the maintenance-control page, which takes it from a field a human types into. Rotating it therefore breaks only external callers.',
