@@ -4,6 +4,10 @@ import { WP_REDIRECTS } from "./config/wpHiddenPages";
 const nextConfig: NextConfig = {
   cacheComponents: true,
 
+  // The Docker image (Dockerfile) sets NEXT_OUTPUT=standalone so the build
+  // emits a self-contained server.js. Vercel and local dev leave it unset.
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
+
   images: {
     // Optimized copies are kept for 31 days instead of the 4-hour default, so
     // each image is transformed (and billed) far less often. There is no purge:
