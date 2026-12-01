@@ -21,6 +21,12 @@ export const ADMIN_ROUTES = {
   DELIVERED: '/admin/delivered-containers',
   QUOTE_REQUESTS: '/admin/quote-requests',
   CACHE: '/admin/cache',
+  // The backend's file store (services/media.service.ts).
+  MEDIA: '/admin/media',
+  MEDIA_FILE: (id: string) => `/admin/media/${id}`,
+  /** Route Handlers: the browser never holds the file API key, so both go through here. */
+  MEDIA_UPLOAD: '/admin/media/upload',
+  MEDIA_DOWNLOAD: (id: string) => `/admin/media/${id}/download`,
   CHAT: '/admin/chat',
   LIVE_CHAT: '/admin/live-chat',
   PRODUCT_PANEL: '/admin/product-panel',
@@ -59,7 +65,7 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2';
+  | 'Store' | 'Building2' | 'Images';
 
 export type AdminNavItem = {
   href: string;
@@ -79,16 +85,17 @@ export type AdminNavGroup = {
 // A new section goes into the group it belongs to; a new group only when none
 // fits.
 //
-// Inside "Pages & SEO" the split between the first two is worth keeping sharp,
+// Inside "Content & SEO" the split between the first two is worth keeping sharp,
 // because "title" means something different in each: Page Configurator edits
 // what crawlers and social cards read, Content Editor edits what a visitor
 // reads on the page.
 export const ADMIN_NAV: readonly AdminNavGroup[] = [
   {
-    label: 'Pages & SEO',
+    label: 'Content & SEO',
     items: [
       { href: ADMIN_ROUTES.PAGE_CONFIGURATOR, label: 'Page Configurator', icon: 'FileCog', hint: 'Meta tags & scripts' },
       { href: ADMIN_ROUTES.CONTENT_EDITOR, label: 'Content Editor', icon: 'Type', hint: 'On-page headings' },
+      { href: ADMIN_ROUTES.MEDIA, label: 'Media', icon: 'Images', hint: 'Images & files on the backend' },
     ],
   },
   {
