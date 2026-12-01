@@ -1,5 +1,5 @@
 import { connection, type NextRequest } from 'next/server'
-import { buildCommit, summarizeChecks } from '@/lib/health'
+import { liveness, summarizeChecks } from '@/lib/health'
 import { checkDependencies } from '@/services/health.service'
 
 /**
@@ -15,15 +15,6 @@ import { checkDependencies } from '@/services/health.service'
  */
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' }
-
-function liveness() {
-  return {
-    status: 'ok' as const,
-    time: new Date().toISOString(),
-    uptimeSeconds: Math.round(process.uptime()),
-    commit: buildCommit(),
-  }
-}
 
 export async function GET(request: NextRequest) {
   // Runs per request. Without this, Cache Components could prerender the

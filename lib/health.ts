@@ -39,6 +39,27 @@ export function buildCommit(env: Record<string, string | undefined> = process.en
   return sha ? sha.slice(0, 7).toLowerCase() : null
 }
 
+/** The liveness answer: no network calls. Call after `connection()` (it reads the clock). */
+export function liveness() {
+  return {
+    status: 'ok' as const,
+    time: new Date().toISOString(),
+    uptimeSeconds: Math.round(process.uptime()),
+    commit: buildCommit(),
+  }
+}
+
+/** e.g. "45 s", "12 min", "3 h 5 min", "2 d 4 h": for the admin page. */
+export function formatUptime(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds))
+  if (s < 60) return `${s} s`
+  const min = Math.floor(s / 60)
+  if (min < 60) return `${min} min`
+  const h = Math.floor(min / 60)
+  if (h < 24) return `${h} h ${min % 60} min`
+  return `${Math.floor(h / 24)} d ${h % 24} h`
+}
+
 export function summarizeChecks(checks: Record<string, DependencyCheck>): HealthStatus {
   return Object.values(checks).every((check) => check.ok) ? 'ok' : 'degraded'
 }
