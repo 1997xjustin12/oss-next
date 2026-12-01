@@ -1,0 +1,39 @@
+# Build artifacts and deps — rebuilt inside the image
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets — the env file reaches the build only as a BuildKit secret
+.env
+.env*
+env*
+!env.example*
+*.pem
+*.7z
+*.zip
+
+# Local-only material (see .gitignore)
+docs
+local
+onsite_headless_prototype
+.vercel
+
+# Tests and tooling not needed to build
+test-results
+playwright-report
+blob-report
+playwright
+tests
+.git
+.githooks
+.github
+.vscode
+.claude
+
+# Docker files themselves
+Dockerfile
+.dockerignore
