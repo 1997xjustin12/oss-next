@@ -1,4 +1,4 @@
-// Sidenav for the admin section. One entry for now; add to this list and the
+// Sidenav for the admin section. Add a section to its group in ADMIN_NAV and the
 // nav picks it up — nothing else needs touching.
 //
 // `icon` is a key rather than a component so this stays a plain data module
@@ -21,6 +21,17 @@ export const ADMIN_ROUTES = {
   DELIVERED: '/admin/delivered-containers',
   QUOTE_REQUESTS: '/admin/quote-requests',
   CACHE: '/admin/cache',
+  // The backend's file store (services/media.service.ts).
+  MEDIA: '/admin/media',
+  MEDIA_FILE: (id: string) => `/admin/media/${id}`,
+  /** Route Handlers: the browser never holds the file API key, so both go through here. */
+  MEDIA_UPLOAD: '/admin/media/upload',
+  MEDIA_DOWNLOAD: (id: string) => `/admin/media/${id}/download`,
+  /** JSON for the media picker (components/admin/MediaPicker.tsx): list and upload. */
+  MEDIA_LIBRARY: '/admin/media/library',
+  // Shipping-container media per spec stem (lib/pdpMedia.ts).
+  PDP_MEDIA: '/admin/container-media',
+  PDP_MEDIA_STEM: (stem: string) => `/admin/container-media/${stem}`,
   CHAT: '/admin/chat',
   LIVE_CHAT: '/admin/live-chat',
   PRODUCT_PANEL: '/admin/product-panel',
@@ -56,125 +67,83 @@ export const ADMIN_ROUTES = {
   ALL_CITY_PREVIEW: (slug: string) => `/admin-preview/all-city/${slug}`,
 } as const;
 
+export type AdminNavIcon =
+  | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
+  | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard';
+
 export type AdminNavItem = {
   href: string;
   label: string;
-  icon: 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare' | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown';
+  icon: AdminNavIcon;
   /** One line in the sidenav clarifying what this edits. */
   hint: string;
 };
 
-// The split between these two is worth keeping sharp, because "title" means
-// something different in each: Page Configurator edits what crawlers and social
-// cards read, Content Editor edits what a visitor reads on the page.
-export const ADMIN_NAV: readonly AdminNavItem[] = [
+/** A heading in the sidenav and the sections under it. */
+export type AdminNavGroup = {
+  label: string;
+  items: readonly AdminNavItem[];
+};
+
+// Grouped by what an admin came to do, not by when each section was built.
+// A new section goes into the group it belongs to; a new group only when none
+// fits.
+//
+// Inside "Content & SEO" the split between the first two is worth keeping sharp,
+// because "title" means something different in each: Page Configurator edits
+// what crawlers and social cards read, Content Editor edits what a visitor
+// reads on the page.
+export const ADMIN_NAV: readonly AdminNavGroup[] = [
   {
-    href: ADMIN_ROUTES.PAGE_CONFIGURATOR,
-    label: 'Page Configurator',
-    icon: 'FileCog',
-    hint: 'Meta tags & scripts',
+    label: 'Content & SEO',
+    items: [
+      { href: ADMIN_ROUTES.PAGE_CONFIGURATOR, label: 'Page Configurator', icon: 'FileCog', hint: 'Meta tags & scripts' },
+      { href: ADMIN_ROUTES.CONTENT_EDITOR, label: 'Content Editor', icon: 'Type', hint: 'On-page headings' },
+      { href: ADMIN_ROUTES.MEDIA, label: 'Media', icon: 'Images', hint: 'Images & files on the backend' },
+    ],
   },
   {
-    href: ADMIN_ROUTES.CONTENT_EDITOR,
-    label: 'Content Editor',
-    icon: 'Type',
-    hint: 'On-page headings',
+    label: 'Location pages',
+    items: [
+      { href: ADMIN_ROUTES.GBP, label: 'GBP Pages', icon: 'Store', hint: 'Google Business pages: content, SEO, template' },
+      { href: ADMIN_ROUTES.LOCATION_PAGES, label: 'Location Pages', icon: 'MapPinned', hint: 'Where-to-buy depot pages & template' },
+      { href: ADMIN_ROUTES.ALL_CITY, label: 'All City Pages', icon: 'Building2', hint: '/all-city/ pages, depots & template' },
+    ],
   },
   {
-    href: ADMIN_ROUTES.GBP,
-    label: 'GBP Pages',
-    icon: 'MapPinned',
-    hint: 'Location pages: content, SEO, template',
+    label: 'Depots & delivery',
+    items: [
+      { href: ADMIN_ROUTES.DEPOTS, label: 'Depots', icon: 'Warehouse', hint: 'Which depots a ZIP can resolve to' },
+      { href: ADMIN_ROUTES.DELIVERED, label: 'Delivered Containers', icon: 'Truck', hint: 'Recently Delivered Containers: add, edit, hide' },
+    ],
   },
   {
-    href: ADMIN_ROUTES.LOCATION_PAGES,
-    label: 'Location Pages',
-    icon: 'MapPinned',
-    hint: 'Where-to-buy depot pages & template',
+    label: 'Shop',
+    items: [
+      { href: ADMIN_ROUTES.PDP_MEDIA, label: 'Container Media', icon: 'Clapperboard', hint: 'Container photos, video images & spec sheets' },
+      { href: ADMIN_ROUTES.PRODUCT_PANEL, label: 'Product Panel', icon: 'LayoutPanelTop', hint: 'Which summary rows show' },
+      { href: ADMIN_ROUTES.LISTING_ORDER, label: 'Listing Order', icon: 'ListOrdered', hint: 'Default container sort' },
+      { href: ADMIN_ROUTES.CART_NOTICE, label: 'Cart Notice', icon: 'BellRing', hint: 'Modal or toast on add' },
+      { href: ADMIN_ROUTES.CHECKOUT, label: 'Checkout', icon: 'ShoppingBag', hint: 'Payment page after ordering, per domain' },
+      { href: ADMIN_ROUTES.PRODUCT_FEEDS, label: 'Product Feeds', icon: 'FileDown', hint: 'Catalog file for ChatGPT shopping' },
+    ],
   },
   {
-    href: ADMIN_ROUTES.ALL_CITY,
-    label: 'All City Pages',
-    icon: 'MapPinned',
-    hint: '/all-city/ pages, depots & template',
+    label: 'Leads & chat',
+    items: [
+      { href: ADMIN_ROUTES.QUOTE_REQUESTS, label: 'Quote Requests', icon: 'Inbox', hint: 'Leads submitted by agents' },
+      { href: ADMIN_ROUTES.CHAT, label: 'AI Assistant', icon: 'MessagesSquare', hint: 'Where the chat is offered' },
+      { href: ADMIN_ROUTES.LIVE_CHAT, label: 'Live Chat', icon: 'Headset', hint: 'Pages without the Zoho chat' },
+    ],
   },
   {
-    href: ADMIN_ROUTES.DEPOTS,
-    label: 'Depots',
-    icon: 'Warehouse',
-    hint: 'Which depots a ZIP can resolve to',
-  },
-  {
-    href: ADMIN_ROUTES.DELIVERED,
-    label: 'Delivered Containers',
-    icon: 'Truck',
-    hint: 'Recently Delivered Containers: add, edit, hide',
-  },
-  {
-    href: ADMIN_ROUTES.HOME_AB,
-    label: 'Homepage A/B',
-    icon: 'Flame',
-    hint: 'Views, clicks & heatmaps per version',
-  },
-  {
-    href: ADMIN_ROUTES.AGENT_TRAFFIC,
-    label: 'Agent Traffic',
-    icon: 'Bot',
-    hint: 'Which AI crawlers visit',
-  },
-  {
-    href: ADMIN_ROUTES.QUOTE_REQUESTS,
-    label: 'Quote Requests',
-    icon: 'Inbox',
-    hint: 'Leads submitted by agents',
-  },
-  {
-    href: ADMIN_ROUTES.CACHE,
-    label: 'Cache',
-    icon: 'DatabaseZap',
-    hint: 'Purge cached pages',
-  },
-  {
-    href: ADMIN_ROUTES.CHAT,
-    label: 'AI Assistant',
-    icon: 'MessagesSquare',
-    hint: 'Where the chat is offered',
-  },
-  {
-    href: ADMIN_ROUTES.LIVE_CHAT,
-    label: 'Live Chat',
-    icon: 'Headset',
-    hint: 'Pages without the Zoho chat',
-  },
-  {
-    href: ADMIN_ROUTES.PRODUCT_PANEL,
-    label: 'Product Panel',
-    icon: 'LayoutPanelTop',
-    hint: 'Which summary rows show',
-  },
-  {
-    href: ADMIN_ROUTES.CART_NOTICE,
-    label: 'Cart Notice',
-    icon: 'BellRing',
-    hint: 'Modal or toast on add',
-  },
-  {
-    href: ADMIN_ROUTES.LISTING_ORDER,
-    label: 'Listing Order',
-    icon: 'ListOrdered',
-    hint: 'Default container sort',
-  },
-  {
-    href: ADMIN_ROUTES.PRODUCT_FEEDS,
-    label: 'Product Feeds',
-    icon: 'FileDown',
-    hint: 'Catalog file for ChatGPT shopping',
-  },
-  {
-    href: ADMIN_ROUTES.CHECKOUT,
-    label: 'Checkout',
-    icon: 'ShoppingBag',
-    hint: 'Payment page after ordering, per domain',
+    label: 'Insights & tools',
+    items: [
+      { href: ADMIN_ROUTES.HOME_AB, label: 'Homepage A/B', icon: 'Flame', hint: 'Views, clicks & heatmaps per version' },
+      { href: ADMIN_ROUTES.AGENT_TRAFFIC, label: 'Agent Traffic', icon: 'Bot', hint: 'Which AI crawlers visit' },
+      { href: ADMIN_ROUTES.CACHE, label: 'Cache', icon: 'DatabaseZap', hint: 'Purge cached pages' },
+    ],
   },
 ];
 

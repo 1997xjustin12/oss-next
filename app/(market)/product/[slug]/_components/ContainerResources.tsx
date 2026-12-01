@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowUpRight, FileText, Image as ImageIcon } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { getContainerResources } from "@/lib/data/pdpResources";
+import { usePdpMedia } from "@/context/PdpMediaContext";
 import type { ContainerResource } from "@/lib/data/pdpShippingContainers";
 import type { ProductHit } from "@/types/product";
 
@@ -30,7 +31,7 @@ const LINK_CLASS =
   "flex h-full w-full items-center justify-between gap-2 rounded-[5px] bg-[#BD112A] p-[10px] text-left text-[13px] font-semibold leading-tight text-white transition-colors hover:bg-[#A50F24] focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary focus-visible:ring-offset-2";
 
 export function ContainerResources({ product }: { product: ProductHit }) {
-  const resources = getContainerResources(product);
+  const resources = getContainerResources(product, usePdpMedia());
   const [openImage, setOpenImage] = useState<ContainerResource | null>(null);
 
   // The heading belongs to this component, not the page: a product whose

@@ -22,6 +22,7 @@ export const CACHE_TAGS = {
   DEPOTS:     'depots',   // Depot (store) list and records from the backend (services/depot.service.ts)
   QUOTES:     'quotes',   // Admin list of quote requests (leads)
   DELIVERED:  'delivered', // Recently Delivered Containers: archive, delivered orders and admin edits
+  PDP_MEDIA:  'pdp-media', // Shipping-container media overrides per spec stem (Admin → Container Media)
 } as const;
 
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];

@@ -26,6 +26,7 @@ import { CONTACT_NUMBER } from '@/lib/helpers'
 import { displayRating, normaliseRating } from '@/lib/ratings'
 import { GOOGLE_REVIEWS_URL } from '@/config/reviews'
 import { getContainerImages } from '@/lib/containerImages'
+import { usePdpMedia } from '@/context/PdpMediaContext'
 import { isContainerHit } from '@/lib/pricing'
 import type { CustomField, HitData } from './hitData'
 import type { Accessory, BadgeTone } from '@/types/product'
@@ -453,7 +454,8 @@ function ProductHit({ hit }: { hit: HitData }) {
    * reached this card would otherwise resolve to the `used_20s_asis` stem and
    * wear a shipping container's photograph.
    */
-  const curated  = isContainerHit(hit) ? getContainerImages(hit) : []
+  const pdpMedia = usePdpMedia()
+  const curated  = isContainerHit(hit) ? getContainerImages(hit, pdpMedia) : []
   const img      = curated.length ? { src: curated[0], alt: hit.title } : hit.images?.[0]
   const variant  = hit.variants?.[0]
   const price    = hit.sale_price ?? 0

@@ -13,6 +13,8 @@ import {
 } from '@/lib/containerSpecTerms'
 import { PDP_RESOURCE_FILES } from './pdpResourceManifest'
 import type { ContainerResource } from './pdpShippingContainers'
+import { isContainerHit } from '@/lib/pricing'
+import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ProductHit } from '@/types/product'
 
 /**
@@ -66,32 +68,25 @@ function resource(
   return file ? { label, url: `${DIR}/${file}`, type } : null
 }
 
-export function getContainerResources(product: ProductHit): ContainerResource[] {
+export function getContainerResources(product: ProductHit, overrides: PdpMediaOverrides): ContainerResource[] {
   const size = resolveContainerVariant(product)
   const condition = resolveCondition(product)
   const grade = resolveGrade(product)
 
   const specStem = specFileStem(size, condition, grade)
+  // Admin → Container Media, per slot (shipping containers only): a picked
+  // file wins over the one in public/resources/pdp/.
+  const picked = isContainerHit(product) ? (overrides[specStem] ?? {}) : {}
+  const or = (url: string | undefined, label: string, type: 'pdf' | 'img', fallback: ContainerResource | null) =>
+    url ? { label, url, type } : fallback
+  const dimensionsLabel = `${SIZE_TERMS[size].label} Container Dimensions`
+  const expectLabel = `What to Expect to ${condition} ${grade} Containers`
+  const guideLabel = `Complete Guide for ${condition} ${SIZE_TERMS[size].abbr} ${gradeAbbr(grade)} Containers`
 
   return [
-    resource(
-      `${sizeSlug(size)}_dimension`,
-      ['pdf'],
-      `${SIZE_TERMS[size].label} Container Dimensions`,
-      'pdf',
-    ),
-    resource(
-      specStem,
-      ['webp', 'png', 'jpg', 'jpeg'],
-      `What to Expect to ${condition} ${grade} Containers`,
-      'img',
-    ),
-    resource(
-      specStem,
-      ['pdf'],
-      `Complete Guide for ${condition} ${SIZE_TERMS[size].abbr} ${gradeAbbr(grade)} Containers`,
-      'pdf',
-    ),
+    or(picked.dimensionsPdf, dimensionsLabel, 'pdf', resource(`${sizeSlug(size)}_dimension`, ['pdf'], dimensionsLabel, 'pdf')),
+    or(picked.expectImage, expectLabel, 'img', resource(specStem, ['webp', 'png', 'jpg', 'jpeg'], expectLabel, 'img')),
+    or(picked.guidePdf, guideLabel, 'pdf', resource(specStem, ['pdf'], guideLabel, 'pdf')),
     // A missing file means a hidden button, never a link to a 404. Most of the
     // 15 combinations have no file yet, so this is the common case, not the
     // edge one.

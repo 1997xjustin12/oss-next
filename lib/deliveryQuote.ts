@@ -5,6 +5,7 @@ import { getDeliveryRates } from '@/services/delivery.service'
 import { cheapestDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import { toQuoteProduct } from '@/lib/quoteProduct'
+import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 // Shapes live in types/ so the client-side summary panel can import them
 // without pulling in this module's `'use cache'` directive.
 import type { DeliveryQuoteContext, QuoteLine } from '@/types/deliveryQuote'
@@ -99,8 +100,8 @@ export async function resolveDeliveryQuote(
   const zip = params.zip?.trim() || null
   const quantity = readQuantity(params.qty)
 
-  const found = handle ? await getProductByHandle(handle) : null
-  const product = found?.product ? toQuoteProduct(found.product) : null
+  const [found, pdpMedia] = await Promise.all([handle ? getProductByHandle(handle) : null, getPdpMediaOverrides()])
+  const product = found?.product ? toQuoteProduct(found.product, pdpMedia) : null
 
   const unitPrice = product?.unitPrice ?? 0
   const hasPrice = unitPrice > 0
