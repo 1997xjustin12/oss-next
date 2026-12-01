@@ -1,7 +1,16 @@
 // GET /api/health: the pieces that decide what it reports.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildCommit, summarizeChecks, timedCheck } from '@/lib/health'
+import { buildCommit, formatUptime, summarizeChecks, timedCheck } from '@/lib/health'
+
+describe('uptime, as the admin page shows it', () => {
+  it('reads at a glance', () => {
+    assert.deepEqual(
+      [formatUptime(45), formatUptime(720), formatUptime(3 * 3600 + 5 * 60), formatUptime(2 * 86400 + 4 * 3600 + 59), formatUptime(-3)],
+      ['45 s', '12 min', '3 h 5 min', '2 d 4 h', '0 s'],
+    )
+  })
+})
 
 describe('the commit it reports', () => {
   it('prefers the Docker build arg, then Coolify, then Vercel, shortened', () => {
