@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type SortOption = { value: string; label: string }
 
@@ -40,7 +41,7 @@ export function SortBar({
     if (value === 'default') params.delete('sort')
     else params.set('sort', value)
     params.delete('page')
-    router.push(`/sale-shipping-containers?${params}`)
+    router.push(withTrailingSlash(`/sale-shipping-containers?${params}`))
   }
 
   return (

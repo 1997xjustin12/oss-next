@@ -7,6 +7,7 @@ import { useZipLookup } from '@/hooks/useGeoapify'
 import type { GeoapifyResult } from '@/hooks/useGeoapify'
 import { findEquivalentContainer, getCustomFieldValue, isGenericDisplayHit } from '@/lib/pricing'
 import type { ProductHit, FormattedContainerHit } from '@/types/product'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 /**
  * What happens when the visitor picks a ZIP served by a different depot.
@@ -130,7 +131,7 @@ export function DeliveryZipCheck({ product, onZipChange, locationChange }: Props
       if (!res.ok) return
       const json = (await res.json()) as { data?: FormattedContainerHit[] }
       const match = findEquivalentContainer(json.data ?? [], product)
-      if (match?.handle) router.push(`/product/${String(match.handle)}`)
+      if (match?.handle) router.push(withTrailingSlash(`/product/${String(match.handle)}`))
       // No equivalent stocked at that depot — do nothing, stay on this page.
     } catch {
       // Network hiccup — same as no match, stay put rather than error out.

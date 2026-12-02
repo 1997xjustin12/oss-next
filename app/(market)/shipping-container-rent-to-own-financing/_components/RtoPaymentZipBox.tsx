@@ -5,6 +5,7 @@ import { ROUTES } from '@/config/routes'
 import { RTO_CONFIGURATOR } from '@/lib/data/rentToOwnContent'
 import { ConfiguratorZipBox } from './ConfiguratorZipBox'
 import type { GeoapifyResult } from '@/hooks/useGeoapify'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type Props = { label: string }
 
@@ -22,7 +23,7 @@ export function RtoPaymentZipBox({ label }: Props) {
       zipcode: result.postcode,
       ptype: RTO_CONFIGURATOR.paymentType,
     })
-    router.push(`${ROUTES.PLP}?${params}`)
+    router.push(withTrailingSlash(`${ROUTES.PLP}?${params}`))
   }
 
   return <ConfiguratorZipBox submitLabel={label} onLocated={showListing} />
