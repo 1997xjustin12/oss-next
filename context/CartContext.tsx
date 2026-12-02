@@ -176,6 +176,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Bumped by clearCart, so a saved-cart load that started before a clear
   // cannot put the cleared items back when it lands.
   const clearVersionRef = useRef(0)
+  const hadItemsRef = useRef(false)
 
   const wasAuthenticatedRef = useRef(isAuthenticated)
   const beaconSentRef = useRef(false)
@@ -251,11 +252,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Depends on cart.items (not the whole cart) so this doesn't re-fire from
   // its own SET_SERVER_META/SET_ABANDONED/RESET_SERVER_CART dispatches below,
   // none of which produce a new items array reference.
+  // `hadItemsRef`: whether this session's cart has had lines since it was last
+  // synced empty, so an emptied cart closes the saved one and a cart that
+  // merely starts empty does not (see syncCartToBackend).
+  useEffect(() => {
+    if (cart.items.length > 0) hadItemsRef.current = true
+  }, [cart.items])
+
   useEffect(() => {
     if (!isAuthenticated || !token || !user) return
 
     const handle = setTimeout(() => {
-      syncCartToBackend(cartRef.current, token, user, dispatch)
+      const emptied = cartRef.current.items.length === 0 && hadItemsRef.current
+      if (emptied) hadItemsRef.current = false
+      syncCartToBackend(cartRef.current, token, user, dispatch, { emptied })
     }, SYNC_DEBOUNCE_MS)
 
     return () => clearTimeout(handle)
