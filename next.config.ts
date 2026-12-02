@@ -79,6 +79,24 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
         ],
       },
+      /**
+       * Keep staging and preview copies out of search.
+       *
+       * The Docker server answers staging.onsitestorage.com with the same
+       * container as the live site (nginx sends every HTTPS hostname there),
+       * and Google Search Console was reading it. Every response on those
+       * hostnames says noindex: pages, images and files alike, while the live
+       * hostname is untouched (the pattern is matched against the whole Host).
+       *
+       * Header, not a robots.txt Disallow: Google has to be able to fetch a
+       * page to see its noindex and drop it; a Disallow would leave the
+       * copies it already has in the index.
+       */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(staging\\.onsitestorage\\.com|.+\\.vercel\\.app)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/resources/pdp-videos/:file*",
         headers: [
