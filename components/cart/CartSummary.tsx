@@ -11,7 +11,7 @@ import { formatMoney } from '@/lib/formatters'
 import { useCartDeliveryEstimate } from '@/hooks/useCartDeliveryEstimate'
 import {
   DEFAULT_SHIPPING_METHOD,
-  cheapestQuotedMethod,
+  defaultQuotedMethod,
   deliveryPriceLabel,
   isDeliveryBilledLater,
   selectedShippingOption,
@@ -44,11 +44,12 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
   // the backend gave none.
   const estimate = useCartDeliveryEstimate(cart.items)
   const charged = shipping > 0
-  // The cheapest method that delivers — the same one the product page quotes
-  // and checkout now pre-selects, so the figure does not change between pages.
+  // Tilt bed when priced, else the cheapest method that delivers — the same one
+  // the product page quotes and checkout pre-selects, so the figure does not
+  // change between pages (defaultQuotedMethod).
   const quoted =
     !charged && quote && !quote.accessories_only && isDeliveryBilledLater(quote)
-      ? (cheapestQuotedMethod(quote) ?? selectedShippingOption(quote, DEFAULT_SHIPPING_METHOD))
+      ? (defaultQuotedMethod(quote) ?? selectedShippingOption(quote, DEFAULT_SHIPPING_METHOD))
       : null
   const fallbackAmount = !charged && !quote && !refusal ? estimate.amount : null
   const estimateAmount = quoted ? quoted.cost : fallbackAmount

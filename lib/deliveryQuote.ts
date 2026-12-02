@@ -2,7 +2,7 @@ import { cacheLife } from 'next/cache'
 import { getProductByHandle } from '@/services/search.service'
 import { cachedGeoapifyAutocomplete } from '@/services/geoapify.service'
 import { getDeliveryRates } from '@/services/delivery.service'
-import { cheapestDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
+import { defaultDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import { toQuoteProduct } from '@/lib/quoteProduct'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
@@ -149,15 +149,16 @@ export async function resolveDeliveryQuote(
     }
 
     if (result.ok && hasQuotedDelivery(result.rates)) {
-      const cheapest = cheapestDeliveryOption(result.rates)
+      // Tilt bed when priced, else the cheapest, as on the product page and in the cart.
+      const shown = defaultDeliveryOption(result.rates)
       // `rate` is null whenever there is no quotable number — no depot on the
       // route, or a price over the ceiling upstream will not publish. Prefer
       // upstream's own formatting so this page and the PDP read the same.
-      if (cheapest?.rate != null) {
+      if (shown?.rate != null) {
         // The backend priced this quantity (trucks from total length: two 20ft
         // ride one truck), so its rate is the whole order's, as on the product
         // page and in the cart.
-        const deliveryTotal = cheapest.rate
+        const deliveryTotal = shown.rate
         deliveryCharge = formatMoney(deliveryTotal)
         deliveryPending = false
         lines.push({ label: 'Estimated Delivery', value: deliveryCharge })

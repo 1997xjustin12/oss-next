@@ -47,6 +47,25 @@ export function cheapestDeliveryOption(rates: DeliveryRates): DeliveryRateOption
   return quotedDeliveryOptions(rates).find((o) => !isPickup(o)) ?? null
 }
 
+/**
+ * The delivery method every page shows by default: tilt bed whenever it has a
+ * quotable rate, else the cheapest method that has one (decided 2026-12-02).
+ *
+ * It used to be the cheapest outright, which was tilt bed while tilt bed was
+ * cheaper. Once the admins' rates made flat bed cheaper at some depots, pages
+ * switched to flat bed, which needs the customer to have lifting equipment on
+ * site. Tilt bed sets the container on the ground, so it leads; flat bed is
+ * only shown when tilt bed has no published rate (withheld as "call for a
+ * quote", say). Checkout still offers every method.
+ */
+export function defaultDeliveryOption(rates: DeliveryRates): DeliveryRateOption | null {
+  const quoted = quotedDeliveryOptions(rates).filter((o) => !isPickup(o))
+  return quoted.find((o) => o.key === PREFERRED_DELIVERY_METHOD) ?? quoted[0] ?? null
+}
+
+/** The method pages lead with when it has a rate (the backend's id). */
+export const PREFERRED_DELIVERY_METHOD = 'tilt_bed'
+
 /** The most containers one delivery quote is asked for (the product page's own limit). */
 export const DELIVERY_MAX_QUANTITY = 99
 
@@ -118,16 +137,15 @@ export function planDeliveryRate(option: {
 
 /**
  * The delivery method the product page shows: a purchase's quotable rate, else
- * the cheapest rate for a rental or rent-to-own line.
- *
- * For display only. Pricing an order uses `cheapestDeliveryOption`.
+ * the rate for a rental or rent-to-own line. Tilt bed first either way, then
+ * the cheapest (defaultDeliveryOption).
  */
 export function displayedDeliveryOption(rates: DeliveryRates): DeliveryRateOption | null {
-  const quoted = cheapestDeliveryOption(rates)
+  const quoted = defaultDeliveryOption(rates)
   if (quoted) return quoted
 
   const planRates = rates.options
     .flatMap((o) => (!isPickup(o) && o.plan_rate !== null ? [{ ...o, rate: o.plan_rate }] : []))
     .sort((a, b) => a.rate - b.rate)
-  return planRates[0] ?? null
+  return planRates.find((o) => o.key === PREFERRED_DELIVERY_METHOD) ?? planRates[0] ?? null
 }

@@ -2,7 +2,7 @@
 
 import { useDeliveryRates } from '@/hooks/useDeliveryRates'
 import { useStoredZip } from '@/hooks/useStoredZip'
-import { cheapestDeliveryOption } from '@/lib/delivery'
+import { defaultDeliveryOption } from '@/lib/delivery'
 import { getCustomFieldValue, isGenericDisplayHit } from '@/lib/pricing'
 import type { CartItem } from '@/types/cart'
 
@@ -42,7 +42,7 @@ export function useCartDeliveryEstimate(items: CartItem[]): Estimate {
   // Asked for the line's quantity: the backend prices the whole line's
   // delivery (two 20ft ride one truck), so its rate is not multiplied.
   const { rates, loading } = useDeliveryRates({ slug, zipcode: postcode, quantity: only?.quantity, enabled: eligible })
-  const option = rates ? cheapestDeliveryOption(rates) : null
+  const option = rates ? defaultDeliveryOption(rates) : null
 
   const amount = only && option?.rate != null ? option.rate : null
 
