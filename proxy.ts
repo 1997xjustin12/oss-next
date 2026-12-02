@@ -10,6 +10,30 @@ import { recordAgentHit } from '@/lib/agentLog'
 import { isNativePath } from '@/config/routes'
 import { ORDER_STATUS_DEMO_ID } from '@/lib/data/orderStatusDemo'
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
+import { needsTrailingSlash, withoutTrailingSlash } from '@/lib/trailingSlash'
+
+// ── Trailing slashes ────────────────────────────────────────────────────────
+// Public pages end in `/` (lib/trailingSlash.ts): a page loaded without it gets
+// a 308 to the same address with it, query string kept. Only a page load: a
+// GET or HEAD for a document. The router's own data requests (a click inside
+// the site fetches the next page's RSC payload) and Server Action POSTs are
+// left alone, since redirecting them would turn a click into a full reload.
+// The API, the admin, Next internals and files are never redirected.
+function isRouterRequest(request: NextRequest): boolean {
+  return (
+    request.headers.has('rsc') ||
+    request.headers.has('next-router-state-tree') ||
+    request.headers.has('next-action') ||
+    request.nextUrl.searchParams.has('_rsc')
+  )
+}
+
+function handleTrailingSlash(request: NextRequest): NextResponse | null {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null
+  const { pathname, search } = request.nextUrl
+  if (!needsTrailingSlash(pathname) || isRouterRequest(request)) return null
+  return NextResponse.redirect(new URL(`${pathname}/${search}`, request.url), 308)
+}
 
 // ── Maintenance wall ────────────────────────────────────────────────────────
 // When the wall is up, every request is served the /maintenance page with a
@@ -200,12 +224,15 @@ function handleMaintenance(request: NextRequest): NextResponse | null {
   const hasBypass = BYPASS_TOKEN && request.cookies.get(BYPASS_COOKIE)?.value === BYPASS_TOKEN
   if (hasBypass) return null // let it through untouched
 
+  // Compared without a trailing slash: pages are served at `/maintenance-control/`.
+  const path = withoutTrailingSlash(pathname)
+
   // Avoid rewriting the maintenance page onto itself (would loop).
-  if (pathname === MAINTENANCE_PATH) return null
+  if (path === MAINTENANCE_PATH) return null
 
   // The toggle route and its browser control page must never be walled —
   // otherwise turning the wall ON locks you out of turning it back OFF.
-  if (pathname === '/api/maintenance' || pathname === '/maintenance-control') return null
+  if (path === '/api/maintenance' || path === '/maintenance-control') return null
 
   // API clients expect JSON, not an HTML page — answer them with a 503 JSON
   // body rather than rewriting the route to the maintenance markup.
@@ -276,6 +303,21 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
   // The prebuilt home variants exist only behind the rewrite of `/`.
   if (isHomeVariantPath(request.nextUrl.pathname)) return notFoundRewrite(request)
+
+  // An old city URL goes straight to its /all-city/ page (already slashed),
+  // not first to its own slashed form and then on: one hop, not two.
+  if (needsTrailingSlash(request.nextUrl.pathname)) {
+    const toAllCityFirst = await handleAllCityOldUrl(request)
+    if (toAllCityFirst) {
+      await logAgent(request, 301)
+      return toAllCityFirst
+    }
+  }
+
+  // Before everything else that answers a page, so each page has one address
+  // (maintenance included: the wall then shows at the slashed address).
+  const toSlashed = handleTrailingSlash(request)
+  if (toSlashed) return toSlashed
 
   if (await isMaintenanceMode()) {
     const maintenance = handleMaintenance(request)
@@ -391,7 +433,7 @@ async function handleAllCityOldUrl(request: NextRequest): Promise<NextResponse |
 function handleOrderStatusWhileLoggedIn(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl
   if (!pathname.startsWith(`${ROUTES.ORDER_STATUS}/`)) return null
-  if (pathname === `${ROUTES.ORDER_STATUS}/${ORDER_STATUS_DEMO_ID}`) return null
+  if (withoutTrailingSlash(pathname) === `${ROUTES.ORDER_STATUS}/${ORDER_STATUS_DEMO_ID}`) return null
   if (request.cookies.get('isLoggedIn')?.value !== 'true') return null
 
   const response = NextResponse.redirect(new URL(ROUTES.ACCOUNT.ORDERS, request.url))

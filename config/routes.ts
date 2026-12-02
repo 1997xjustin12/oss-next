@@ -6,6 +6,7 @@
 // would misrepresent who's responsible for keeping them correct.
 
 import { LOCATION_PAGE_SLUGS } from '@/lib/data/locationPageSlugs'
+import { withoutTrailingSlash } from '@/lib/trailingSlash'
 import { WP_BLOG_LIST_PAGE_COUNT } from '@/lib/data/wpBlogListPageCount'
 
 export const ROUTES = {
@@ -45,7 +46,11 @@ export const ROUTES = {
   HEALTH_CHECKS: '/api/health?checks',
   /** Where Zoho sends a visitor after that form (TAX_EXEMPTION_FORM.hidden.returnURL). */
   TAX_EXEMPTION_THANK_YOU: '/sales-tax-exemption-request-thank-you',
-  PRODUCT: (handle: string) => `/product/${handle}`,
+  // The four builders below return the public form, with its trailing slash
+  // (lib/trailingSlash.ts), so links need no redirect. Plain constants stay
+  // without one: code compares and prefixes them; the proxy adds the slash on
+  // a page load.
+  PRODUCT: (handle: string) => `/product/${handle}/`,
   BLOGS: '/blogs',
   /**
    * WordPress's blog listing, native since 2026-11-16: page 1 is the converted
@@ -53,9 +58,9 @@ export const ROUTES = {
    * posts from lib/data/wpBlogListArchive.ts. Page 1 has no number.
    */
   WP_BLOG_LIST: '/shipping-containers-blogs',
-  WP_BLOG_LIST_PAGE: (page: number) => (page <= 1 ? '/shipping-containers-blogs' : `/shipping-containers-blogs/${page}`),
+  WP_BLOG_LIST_PAGE: (page: number) => (page <= 1 ? '/shipping-containers-blogs/' : `/shipping-containers-blogs/${page}/`),
   AGENTS: '/agents',
-  BLOG: (slug: string) => `/blogs/${slug}`,
+  BLOG: (slug: string) => `/blogs/${slug}/`,
   CART: '/cart',
   CHECKOUT: '/checkout',
   /**
@@ -65,7 +70,7 @@ export const ROUTES = {
    */
   WHERE_TO_BUY: '/where-to-buy-shipping-containers',
   /** WordPress's "Cities" pages (8,541), native at the same paths (docs/reference/all-city-pages.md). */
-  ALL_CITY: (slug: string) => `/all-city/${slug}`,
+  ALL_CITY: (slug: string) => `/all-city/${slug}/`,
   /** The index of those pages, by state (native; WordPress had none and sent it to the homepage). */
   ALL_CITY_INDEX: '/all-city',
   WISHLIST: '/wishlist',
@@ -238,7 +243,8 @@ const NATIVE_EXACT_PATHS: readonly string[] = [
   ...LOCATION_PAGE_SLUGS.map((slug) => `${ROUTES.WHERE_TO_BUY}/${slug}`),
   // The blog listing and its numbered pages, by exact path, so a number past
   // the end (or anything else under it) keeps the proxy's real 404.
-  ...Array.from({ length: WP_BLOG_LIST_PAGE_COUNT }, (_, i) => ROUTES.WP_BLOG_LIST_PAGE(i + 1)),
+  // Without their slash: isNativePath compares a path with its slash removed.
+  ...Array.from({ length: WP_BLOG_LIST_PAGE_COUNT }, (_, i) => withoutTrailingSlash(ROUTES.WP_BLOG_LIST_PAGE(i + 1))),
 ]
 
 export function isNativePath(path: string): boolean {
