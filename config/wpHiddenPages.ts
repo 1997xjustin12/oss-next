@@ -109,6 +109,36 @@ export const WP_NOINDEX_PATHS: readonly string[] = [
 ]
 
 /**
+ * `noindex, follow`: pages WordPress's robots.txt meant to keep out of search
+ * (decided 2026-12-02). Its rules sat under `User-agent: Googlebot-Image`, so
+ * they only ever hid images; these pages were indexable all along. They stay
+ * reachable for visitors and the ads and Craigslist posts that link to them.
+ * Noindex rather than a robots.txt Disallow: Google has to fetch a page to see
+ * that it should drop it.
+ */
+export const WP_ROBOTS_HIDDEN_PATHS: readonly string[] = [
+  '/atlanta',
+  '/city-page-bowie-md',
+  '/city-page-hamilton-oh',
+  '/craigslist-atlanta',
+  '/craigslist-los-angeles',
+  '/dallas',
+  '/detroit',
+  '/el-paso',
+  '/homepage-v2',
+  '/houston',
+  '/los-angeles',
+  '/miami',
+  '/oakland',
+  '/product-gallery-with-zipcode',
+  '/salt-lake',
+  '/shipping-container-rental-chicago',
+  '/shipping-container-rental-houston',
+  '/shipping-container-rental-los-angeles',
+  '/shipping-container-shop',
+]
+
+/**
  * Old URLs WordPress 301s, redirected the same way here, so links and rankings
  * that point at them keep working after the move. Applied in next.config.ts
  * `redirects()`; every destination checked to answer 200 here.
