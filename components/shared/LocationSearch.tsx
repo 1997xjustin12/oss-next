@@ -6,6 +6,7 @@ import { CircleArrowRight, Loader2, LocateFixed, MapPin } from 'lucide-react'
 import { useZipLookup } from '@/hooks/useGeoapify'
 import type { GeoapifyResult } from '@/hooks/useGeoapify'
 import { ROUTES } from '@/config/routes'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 /**
  * The depot finder: a ZIP, its suggestions, and the listing for whichever one
@@ -85,7 +86,7 @@ export function LocationSearch({ ptype = 'buy', tone = 'onDark', submitLabel, pl
 
   function goToListing(postcode: string, depot: string) {
     const params = new URLSearchParams({ zipcode: postcode, location: depot, ptype })
-    router.push(`${ROUTES.PLP}?${params}`)
+    router.push(withTrailingSlash(`${ROUTES.PLP}?${params}`))
   }
 
   function handleSelect(result: GeoapifyResult) {

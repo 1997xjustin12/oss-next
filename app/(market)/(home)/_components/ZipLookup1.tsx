@@ -15,6 +15,7 @@ import { getContainerImagesForStem } from "@/lib/containerImages";
 import { usePdpMedia } from "@/context/PdpMediaContext";
 import type { PdpMediaOverrides } from "@/types/pdpMedia";
 import { ViewAllContainersLink } from "@/components/shared/ViewAllContainersLink";
+import { withTrailingSlash } from '@/lib/trailingSlash';
 
 type Props = {
   initialZip?: string;
@@ -245,7 +246,7 @@ export function ZipLookup1({
 
   function navigate(zipcode: string, loc: string) {
     const params = new URLSearchParams({ zipcode, location: loc, ptype });
-    router.push(`/sale-shipping-containers?${params}`);
+    router.push(withTrailingSlash(`/sale-shipping-containers?${params}`));
   }
 
   // homeVersion 1/2 keep the original behavior: selecting a suggestion

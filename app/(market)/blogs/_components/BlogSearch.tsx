@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
 import { ROUTES } from '@/config/routes'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 // Navigates to /blogs?search=… on submit (page resets to 1 by omission). Kept a
 // client leaf so the rest of the list page stays a Server Component.
@@ -14,7 +15,7 @@ export function BlogSearch({ initial = '' }: { initial?: string }) {
   function submit(e: React.FormEvent) {
     e.preventDefault()
     const q = value.trim()
-    router.push(q ? `${ROUTES.BLOGS}?search=${encodeURIComponent(q)}` : ROUTES.BLOGS)
+    router.push(withTrailingSlash(q ? `${ROUTES.BLOGS}?search=${encodeURIComponent(q)}` : ROUTES.BLOGS))
   }
 
   return (

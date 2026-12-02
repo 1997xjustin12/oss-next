@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, Navigation, Loader2, MapPin } from 'lucide-react'
 import { useZipLookup } from '@/hooks/useGeoapify'
 import type { GeoapifyResult } from '@/hooks/useGeoapify'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type Props = {
   initialZip?: string
@@ -51,7 +52,7 @@ export function ZipLookup({ initialZip = '', location, ptype = 'buy' }: Props) {
 
   function navigate(zipcode: string, loc: string) {
     const params = new URLSearchParams({ zipcode, location: loc, ptype })
-    router.push(`/sale-shipping-containers?${params}`)
+    router.push(withTrailingSlash(`/sale-shipping-containers?${params}`))
   }
 
   function handleSelect(result: GeoapifyResult) {

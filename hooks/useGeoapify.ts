@@ -467,7 +467,13 @@ export function useZipLookup({ initialZip = '', ...options }: UseZipLookupOption
       setValueState(next)
       setEdited(true)
     },
-    showResult: (result: GeoapifyResult) => setValueState(result.formatted),
+    // Shown, not typed: a picked place's label is not a new query. Left as
+    // "edited", the box looked up its own label ("Dallas, TX 75201") again
+    // after every pick, a wasted Geoapify call (2026-12-02).
+    showResult: (result: GeoapifyResult) => {
+      setValueState(result.formatted)
+      setEdited(false)
+    },
     edited,
     locating,
     resolveValue,

@@ -16,6 +16,7 @@ import {
   type QuoteRequestField,
   type QuoteRequestValues,
 } from '@/lib/zohoQuoteRequest'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 const CONTROL =
   'w-full rounded-md border bg-white px-4 text-base text-theme-dark outline-none transition-colors focus:ring-2 dark:bg-neutral-950 dark:text-white dark:scheme-dark ' +
@@ -108,7 +109,7 @@ export function ZohoQuoteRequestForm() {
     if (widgetRef.current !== null) grecaptcha?.reset(widgetRef.current)
     if (result.ok) {
       identifySalesIqVisitor(values.firstName.trim(), values.lastName.trim(), values.email.trim())
-      router.push(ZOHO_QUOTE_REQUEST.thankYouPath)
+      router.push(withTrailingSlash(ZOHO_QUOTE_REQUEST.thankYouPath))
       return
     }
     setSending(false)

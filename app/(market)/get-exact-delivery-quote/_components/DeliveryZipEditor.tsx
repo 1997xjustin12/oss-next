@@ -8,6 +8,7 @@ import { Modal } from '@/components/ui/Modal'
 import { ROUTES } from '@/config/routes'
 import { useGeoapify } from '@/hooks/useGeoapify'
 import type { GeoapifyResult } from '@/hooks/useGeoapify'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 /**
  * The summary's Edit control, and the ZIP picker behind it.
@@ -102,12 +103,12 @@ export function DeliveryZipEditor({ handle, zip, quantity }: Props) {
       return
     }
 
-    router.push(
+    router.push(withTrailingSlash(
       ROUTES.DELIVERY_QUOTE_FOR({
         handle: handle ?? undefined,
         zip: result.postcode,
         qty: quantity,
-      }),
+      })),
     )
     setOpen(false)
   }

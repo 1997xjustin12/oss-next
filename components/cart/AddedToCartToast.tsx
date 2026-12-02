@@ -9,6 +9,7 @@ import { checkoutDestination } from '@/lib/checkoutRoute'
 import { ROUTES } from '@/config/routes'
 import { formatMoney } from '@/lib/formatters'
 import type { CartItem } from '@/types/cart'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 /**
  * The quiet confirmation that something reached the cart.
@@ -109,7 +110,7 @@ export function AddedToCartToast({
                 const destination = checkoutDestination(isAuthenticated, items)
                 if (destination !== ROUTES.CHECKOUT) {
                   event.preventDefault()
-                  router.push(destination)
+                  router.push(withTrailingSlash(destination))
                 }
                 onClose()
               }}
