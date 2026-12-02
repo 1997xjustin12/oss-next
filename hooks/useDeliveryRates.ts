@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { deliveryQuantity } from '@/lib/delivery'
 import { isAbandonedRequest } from '@/lib/pageUnloading'
 import type { DeliveryRates, DeliveryRatesErrorReason } from '@/types/delivery'
 
@@ -30,6 +31,12 @@ type Params = {
    * the two-letter state code the legacy WordPress page sends.
    */
   state?: string
+  /**
+   * How many containers, 1 when unset. The backend prices the whole order's
+   * delivery (two 20ft ride one truck), so this is asked, not multiplied.
+   * Debounced with the ZIP, so clicking from 1 to 5 asks once.
+   */
+  quantity?: number
   /** Set false to hold off entirely, e.g. for a generic display listing. */
   enabled?: boolean
 }
@@ -57,14 +64,15 @@ const UNAVAILABLE: DeliveryError = {
   message: 'Delivery rates are unavailable right now. Please call for the best rate.',
 }
 
-export function useDeliveryRates({ slug, zipcode, state, enabled = true }: Params): Result {
+export function useDeliveryRates({ slug, zipcode, state, quantity, enabled = true }: Params): Result {
   const [settled, setSettled] = useState<Settled | null>(null)
 
   const trimmedZip = zipcode.trim()
   const trimmedState = state?.trim() ?? ''
+  const qty = deliveryQuantity(quantity)
   const active = enabled && !!slug && !!trimmedZip
   // Empty while inactive, so nothing can match it and no stale result shows.
-  const key = active ? `${slug}|${trimmedZip}|${trimmedState}` : ''
+  const key = active ? `${slug}|${trimmedZip}|${trimmedState}|${qty}` : ''
 
   useEffect(() => {
     if (!active) return
@@ -75,6 +83,7 @@ export function useDeliveryRates({ slug, zipcode, state, enabled = true }: Param
     // deserves a request, and upstream takes ~3s cold.
     const timer = setTimeout(() => {
       const params = new URLSearchParams({ zipcode: trimmedZip, slug: slug as string })
+      if (qty > 1) params.set('quantity', String(qty))
       if (trimmedState) params.set('state', trimmedState)
 
       fetch(`/api/delivery-rates?${params.toString()}`, { signal: controller.signal })
@@ -103,7 +112,7 @@ export function useDeliveryRates({ slug, zipcode, state, enabled = true }: Param
       clearTimeout(timer)
       controller.abort()
     }
-  }, [active, key, slug, trimmedZip, trimmedState])
+  }, [active, key, slug, trimmedZip, trimmedState, qty])
 
   if (!active) return { rates: null, loading: false, error: null }
 

@@ -31,7 +31,7 @@ import { formatMoney } from "@/lib/formatters";
 import { useDeliveryRates } from "@/hooks/useDeliveryRates";
 import { useStoredZip } from "@/hooks/useStoredZip";
 import { notifyVisitorZipChange } from "@/lib/visitorZip";
-import { displayedDeliveryOption } from "@/lib/delivery";
+import { deliveryRowLabel, displayedDeliveryOption } from "@/lib/delivery";
 
 // ─── option layer types ───────────────────────────────────────────────────────
 
@@ -1049,6 +1049,7 @@ export function ProductInfoPanel({
         ? activeProduct.handle
         : undefined,
     zipcode,
+    quantity,
     enabled: !isGenericDisplay,
   });
 
@@ -1068,14 +1069,13 @@ export function ProductInfoPanel({
   const depotName = deliveryRates?.depot.stores[0] ?? "";
 
   /**
-   * Delivery for the whole order.
+   * Delivery for the whole order, as the backend priced it for this quantity.
    *
-   * Multiplied by quantity because a tilt bed carries one container: upstream
-   * quotes for a single unit (its `quantity` is always 1 from here) and derives
-   * trucks from total length, so two containers is two trips. An approximation,
-   * but a closer one than charging a single delivery for an order of five.
+   * Not one container's rate times the quantity: the backend works out trucks
+   * from the total length, so two 20ft containers ride one truck. Multiplying
+   * showed $900 where the backend, and so the cart, said $450 (2026-12-02).
    */
-  const deliveryTotal = (deliveryOption?.rate ?? 0) * quantity;
+  const deliveryTotal = deliveryOption?.rate ?? 0;
 
   /**
    * The part of delivery that belongs in a quote's total — purchases only.
@@ -1267,7 +1267,9 @@ export function ProductInfoPanel({
       // Names the method once it is known — "Tilt Bed Delivery" is the
       // difference between a number the customer can check and one they have
       // to take on trust.
-      label: deliveryOption ? `Delivery · ${deliveryOption.label}` : "Delivery",
+      label: deliveryOption
+        ? `${deliveryRowLabel(selection.tab)} · ${deliveryOption.label}`
+        : deliveryRowLabel(selection.tab),
       value: isGenericDisplay
         ? "Varies by depot"
         : deliveryLoading
@@ -1749,7 +1751,7 @@ export function ProductInfoPanel({
               placeholder is what this row used to do. */}
           <li className="flex items-baseline justify-between gap-6 py-2.5">
             <span className="shrink-0 text-theme-muted">
-              Delivery
+              {deliveryRowLabel(selection.tab)}
               {deliveryOption && (
                 <span className="ml-1.5 text-[11px] text-theme-muted">
                   ({deliveryOption.label})
