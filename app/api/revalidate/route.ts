@@ -12,6 +12,8 @@ import { CACHE_TAGS } from '@/config/cache';
  *   x-revalidate-token: <REVALIDATE_SECRET env var>
  *
  * Body:
+ *   { "tag": "pricing" }                        — delivery rates and order totals, at once
+ *                                                 (the backend, after a rate or price change)
  *   { "tag": "products" }                       — bust one domain tag
  *   { "tags": ["page:/shipping-container-faqs", "page:/why-onsite-storage"] }
  *                                               — refresh just those WordPress pages
@@ -57,7 +59,22 @@ export async function POST(request: NextRequest) {
   }
 
   const tags = [...new Set(requested as string[])];
-  // 'max': the stale page is served once more while it rebuilds in the background.
-  for (const tag of tags) revalidateTag(tag, 'max');
+  for (const tag of tags) revalidateTag(tag, expiryFor(tag));
   return NextResponse.json({ revalidated: true, tags });
+}
+
+/**
+ * How a tag is refreshed.
+ *
+ * Content ('max'): the stale page is served once more while it rebuilds in the
+ * background, so nobody waits.
+ *
+ * Prices and delivery rates (`pricing`): gone at once (`{ expire: 0 }`), so
+ * the next visitor waits for a fresh quote instead of being shown the old rate
+ * one more time. The backend sends this after changing a rate; a figure it has
+ * just replaced is not worth showing. Only this tag: an immediate full purge
+ * (`store`) would make every page on the site wait to rebuild.
+ */
+function expiryFor(tag: string): 'max' | { expire: number } {
+  return tag === CACHE_TAGS.PRICING ? { expire: 0 } : 'max';
 }
