@@ -8,6 +8,7 @@ import { useZohoQuoteForm } from '@/hooks/useZohoQuoteForm'
 import { completeZip } from '@/lib/shippingQuote'
 import { ZOHO_HONEYPOT } from '@/lib/zohoQuoteForm'
 import { QUOTE_FORM_ID, QUOTE_SENDING_EVENT } from './quoteFormId'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 /**
  * Step 3's form: the Zoho "Save Quote Form" (lib/zohoQuoteForm.ts), the same
@@ -65,7 +66,7 @@ export function DeliveryQuoteForm({ quotedZip, children }: Props) {
     const submitted = await form.handleSubmit(event)
     if (!submitted) return
     setLeaving(true)
-    router.push(ROUTES.CHECKOUT)
+    router.push(withTrailingSlash(ROUTES.CHECKOUT))
   }
 
   const zip = form.values.zip.trim()

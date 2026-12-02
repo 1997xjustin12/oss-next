@@ -17,6 +17,7 @@ import {
   selectedShippingOption,
 } from '@/lib/shippingQuote'
 import type { ShippingQuote } from '@/types/order'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type Props = {
   /** Real total_shipping from /api/orders/get-total — undefined/0 until checkout knows a ZIP. */
@@ -70,7 +71,7 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
     if (destination === ROUTES.CHECKOUT) return
 
     event.preventDefault()
-    router.push(destination)
+    router.push(withTrailingSlash(destination))
   }
 
   return (

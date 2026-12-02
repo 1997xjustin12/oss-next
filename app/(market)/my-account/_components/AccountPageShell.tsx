@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useHydrated } from '@/hooks/useHydrated'
 import { ROUTES } from '@/config/routes'
 import { AccountLayout } from './AccountLayout'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type Props = {
   title: string
@@ -21,7 +22,7 @@ export function AccountPageShell({ title, children }: Props) {
   const mounted = useHydrated()
 
   useEffect(() => {
-    if (mounted && !isAuthenticated) router.replace(ROUTES.ACCOUNT.ROOT)
+    if (mounted && !isAuthenticated) router.replace(withTrailingSlash(ROUTES.ACCOUNT.ROOT))
   }, [mounted, isAuthenticated, router])
 
   if (!mounted || !isAuthenticated) return null
