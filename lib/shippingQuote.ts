@@ -130,6 +130,19 @@ export function cheapestQuotedMethod(quote: ShippingQuote | undefined): Shipping
 }
 
 /**
+ * The method the cart quotes and checkout pre-selects: tilt bed whenever the
+ * backend prices it, else the cheapest that delivers (decided 2026-12-02, the
+ * same rule as the product page's defaultDeliveryOption in lib/delivery.ts).
+ * The customer can still choose another method at checkout.
+ */
+export function defaultQuotedMethod(quote: ShippingQuote | undefined): ShippingOption | null {
+  const delivering = availableShippingOptions(quote).filter(
+    (option) => option.id !== 'pickup' && option.id !== 'additional' && option.cost > 0,
+  )
+  return delivering.find((option) => option.id === DEFAULT_SHIPPING_METHOD) ?? cheapestQuotedMethod(quote)
+}
+
+/**
  * The option a method id resolves to: the one asked for when it is available,
  * else the backend's own pick, else the first available one.
  */
