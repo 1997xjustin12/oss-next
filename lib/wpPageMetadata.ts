@@ -1,4 +1,4 @@
-import { WP_NOINDEX_PATHS } from '@/config/wpHiddenPages'
+import { WP_NOINDEX_PATHS, WP_ROBOTS_HIDDEN_PATHS } from '@/config/wpHiddenPages'
 import { fetchWpPage } from '@/services/wp-pages.service'
 import type { Metadata } from 'next'
 
@@ -21,6 +21,8 @@ export async function wordPressPageMetadata(slug: string[]): Promise<Metadata> {
     alternates: page.canonical_url ? { canonical: page.canonical_url } : undefined,
     // Kept out of search on WordPress; the backend doesn't carry that yet.
     ...(WP_NOINDEX_PATHS.includes(`/${slug.join('/')}`) ? { robots: { index: false, follow: false } } : {}),
+    // Meant to be hidden by WordPress's robots.txt; their links still count.
+    ...(WP_ROBOTS_HIDDEN_PATHS.includes(`/${slug.join('/')}`) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: page.og_title || page.seo_title || page.title,
       description: page.og_description || page.seo_description || undefined,
