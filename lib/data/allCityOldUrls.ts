@@ -71,4 +71,9 @@ export const ALL_CITY_OLD_URLS_DEFAULT: readonly AllCityOldUrl[] = [
   { from: '/storage-units-des-plaines', to: 'storage-units-des-plaines' }, // Des Plaines, IL
   { from: '/storage-units-springfield-oh', to: 'storage-units-springfield-oh' }, // Springfield, OH
   { from: '/storage-upper-marlboro-md', to: 'storage-upper-marlboro-md' }, // Baltimore – Upper Marlboro
+  // 2026-12-02: old addresses in WordPress's robots.txt that answered 404 here
+  // while an /all-city/ page of exactly the same name exists. Six more of that
+  // kind are 301'd to the homepage by Cloudflare before they reach this app.
+  { from: '/storage-in-mission-kansas', to: 'storage-in-mission-kansas' }, // Kansas City – Mission
+  { from: '/storage-units-pompano-beach-fl', to: 'storage-units-pompano-beach-fl' }, // Miami – Pompano Beach
 ]

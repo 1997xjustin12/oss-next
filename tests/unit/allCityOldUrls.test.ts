@@ -62,7 +62,7 @@ describe('the default list', () => {
     const { rows, errors } = checkAllCityOldUrls(ALL_CITY_OLD_URLS_DEFAULT)
     assert.deepEqual(errors, [])
     assert.equal(rows.length, ALL_CITY_OLD_URLS_DEFAULT.length)
-    assert.equal(rows.length, 58)
+    assert.equal(rows.length, 60)
     for (const row of rows) {
       const page = getSeedPage(row.to)
       assert.ok(page && !page.hidden && !page.redirectTo, `${row.from} → ${row.to}`)

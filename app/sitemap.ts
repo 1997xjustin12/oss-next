@@ -5,7 +5,7 @@ import { getAllBlogSlugs } from '@/services/blog.service'
 import { GBP_ROUTE_SEGMENTS, ROUTES, isNativePath } from '@/config/routes'
 import { LOCATION_PAGE_SLUGS } from '@/lib/data/locationPageSlugs'
 import { requireGbpPage } from '@/lib/gbp'
-import { WP_NOINDEX_PATHS, WP_REDIRECTS } from '@/config/wpHiddenPages'
+import { WP_NOINDEX_PATHS, WP_REDIRECTS, WP_ROBOTS_HIDDEN_PATHS } from '@/config/wpHiddenPages'
 
 const origin = BASE_URL.replace(/\/$/, '')
 
@@ -80,8 +80,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  // Pages WordPress keeps out of search (noindex, or redirected elsewhere).
-  const hidden = new Set([...WP_NOINDEX_PATHS, ...WP_REDIRECTS.map(({ source }) => source)])
+  // Pages kept out of search (noindex, or redirected elsewhere).
+  const hidden = new Set([...WP_NOINDEX_PATHS, ...WP_ROBOTS_HIDDEN_PATHS, ...WP_REDIRECTS.map(({ source }) => source)])
 
   const pageRoutes: MetadataRoute.Sitemap = pages
     .filter(({ path }) => path && !isNativePath(path) && !hidden.has(path.replace(/\/+$/, '')))
