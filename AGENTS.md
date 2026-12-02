@@ -226,6 +226,7 @@ These rules apply to **every query and every file** — do not wait to be asked.
 ### 10. Navigation
 - `<Link>` from `next/link` for all internal routes.
 - Route path strings live in `config/routes.ts` as typed constants — never hard-code paths inline.
+- **Public page URLs end in `/`** (`lib/trailingSlash.ts`, since 2026-12-02). `proxy.ts` 308s a page load without it; `/api/`, `/admin/`, Next internals and files are never redirected. Canonicals get the slash from Next (`trailingSlash: true`); build absolute URLs with `absoluteUrl()` (adds it) and links with the `ROUTES` builders (`PRODUCT()`, `BLOG()`, `ALL_CITY()`… return it). Plain `ROUTES` constants have no slash because code compares and prefixes them; a link to one costs a redirect, so prefer `withTrailingSlash(ROUTES.X)` in new `href`s.
 
 ### 11. Suspense
 - Every async component that streams at request time must be wrapped in `<Suspense fallback={<Skeleton />}>`.

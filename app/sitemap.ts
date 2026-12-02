@@ -6,6 +6,7 @@ import { GBP_ROUTE_SEGMENTS, ROUTES, isNativePath } from '@/config/routes'
 import { LOCATION_PAGE_SLUGS } from '@/lib/data/locationPageSlugs'
 import { requireGbpPage } from '@/lib/gbp'
 import { WP_NOINDEX_PATHS, WP_REDIRECTS, WP_ROBOTS_HIDDEN_PATHS } from '@/config/wpHiddenPages'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 
 const origin = BASE_URL.replace(/\/$/, '')
 
@@ -99,5 +100,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }))
 
-  return [...staticRoutes, ...productRoutes, ...pageRoutes, ...blogRoutes]
+  // Every address in its public form, trailing slash included (lib/trailingSlash.ts),
+  // so Google is never handed one that redirects.
+  return [...staticRoutes, ...productRoutes, ...pageRoutes, ...blogRoutes].map((entry) => ({
+    ...entry,
+    url: publicUrl(entry.url),
+  }))
+}
+
+/** `https://…/faqs` → `https://…/faqs/`; the homepage, files and query strings handled. */
+function publicUrl(url: string): string {
+  if (!url.startsWith(origin)) return url
+  return `${origin}${withTrailingSlash(url.slice(origin.length) || '/')}`
 }

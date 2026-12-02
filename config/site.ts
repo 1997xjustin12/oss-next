@@ -12,6 +12,8 @@
 // silently fragments the entity graph across environments, and a BreadcrumbList
 // pointing at localhost is worse than emitting none at all.
 
+import { withTrailingSlash } from '@/lib/trailingSlash';
+
 /**
  * An env value as an https origin, whether it was set as a bare domain
  * (`onsitestorage.com`) or a whole URL (`http://onsitestorage.com/`).
@@ -40,10 +42,15 @@ export const SITE_URL: string =
   toOrigin(process.env.NEXT_PUBLIC_STORE_DOMAIN) ||
   'https://onsitestorage.com';
 
-/** Resolve a site-relative path to an absolute, crawler-safe URL. */
+/**
+ * Resolve a site-relative path to an absolute, crawler-safe URL, in its public
+ * form: a page gets its trailing slash (`/faqs` → `…/faqs/`), while files and
+ * the API keep theirs (lib/trailingSlash.ts). To append to the result (`.md`),
+ * build from SITE_URL instead.
+ */
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
-  return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  return `${SITE_URL}${withTrailingSlash(path.startsWith('/') ? path : `/${path}`)}`;
 }
 
 export const SITE = {

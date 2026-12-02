@@ -1,4 +1,5 @@
-import { SITE, absoluteUrl } from '@/config/site'
+import { SITE, SITE_URL, absoluteUrl } from '@/config/site'
+import { withoutTrailingSlash } from '@/lib/trailingSlash'
 import { ROUTES } from '@/config/routes'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { getCustomFieldValue, getPriceBasis, isContainerHit } from '@/lib/pricing'
@@ -131,7 +132,8 @@ export function toAgentProduct(product: ProductHit, now: Date = new Date()): Age
     handle: product.handle,
     title: product.title,
     url: absoluteUrl(ROUTES.PRODUCT(product.handle)),
-    markdownUrl: `${absoluteUrl(ROUTES.PRODUCT(product.handle))}.md`,
+    // From SITE_URL: absoluteUrl's trailing slash would make it `/product/x/.md`.
+    markdownUrl: `${SITE_URL}${withoutTrailingSlash(ROUTES.PRODUCT(product.handle))}.md`,
     ...(product.variants?.[0]?.sku ? { sku: product.variants[0].sku } : {}),
     price: {
       amount,

@@ -3,7 +3,7 @@ import { CACHE_TAGS, OUTAGE_CACHE_LIFE } from '@/config/cache'
 import { DEPOTS, depotPagePath } from '@/lib/locations'
 import { NATIVE_PAGES } from '@/config/pages'
 import { ROUTES } from '@/config/routes'
-import { SITE, absoluteUrl } from '@/config/site'
+import { SITE, SITE_URL, absoluteUrl } from '@/config/site'
 import { htmlToMarkdown, htmlToPlainText } from '@/lib/markdown'
 import { resolveAgentSummary } from '@/lib/seo'
 import { fetchPageSitemap } from '@/services/sitemap.service'
@@ -222,7 +222,7 @@ function machineReadableSection(): string {
     '',
     '> Prices: rental and rent-to-own products are priced PER MONTH. Every price in the API carries a `basis` field and a plain-English `description` — quote the description, never the bare number.',
     '',
-    `> Every page also has a Markdown representation: append \`.md\` to any URL, or send \`Accept: text/markdown\`. Example: ${absoluteUrl('/privacy-policy')}.md`,
+    `> Every page also has a Markdown representation: append \`.md\` to any URL, or send \`Accept: text/markdown\`. Example: ${SITE_URL}/privacy-policy.md`,
   ].join('\n')
 }
 
