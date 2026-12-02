@@ -162,51 +162,82 @@ export async function rebuildRestoredItems(items: CartItem[]): Promise<CartItem[
 
 // ── Core create/update/close sync ────────────────────────────────────────────
 
-async function createServerCart(cart: Cart, token: string, user: User, dispatch: SyncDispatch): Promise<void> {
+async function createServerCart(cart: Cart, token: string, user: User, dispatch: SyncDispatch): Promise<boolean> {
   const res = await fetch('/api/cart/create', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ ...userProfileToCart(user), items: cartItemsToLineItems(cart.items) }),
   })
   const data = await res.json().catch(() => null)
-  if (!res.ok) return
+  if (!res.ok) return false
 
   dispatch({
     type: 'SET_SERVER_META',
     payload: { cartId: data?.cart_id, referenceNumber: data?.reference_number },
   })
+  return true
+}
+
+/** Replace the saved cart's lines. True when the backend had a cart to update. */
+async function updateServerCart(cart: Cart, token: string, dispatch: SyncDispatch): Promise<boolean> {
+  const res = await fetch('/api/cart/update', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ items: cartItemsToLineItems(cart.items) }),
+  })
+  if (!res.ok) return false
+  // `{ message, cart: { cart_id, … } }`: learn the id when the browser had lost it.
+  const data = (await res.json().catch(() => null)) as { cart?: { cart_id?: unknown } } | null
+  const cartId = data?.cart?.cart_id
+  if (!cart.cartId && typeof cartId === 'string') dispatch({ type: 'SET_SERVER_META', payload: { cartId } })
+  return true
 }
 
 // Bearer token alone identifies "the" active cart server-side — no cart_id
 // needs to travel in the update/close request bodies (confirmed against the
 // reference app's own frontend call sites, not from reading Django source).
-export async function syncCartToBackend(cart: Cart, token: string, user: User, dispatch: SyncDispatch): Promise<void> {
+//
+// So the browser's copy of the cart_id is never a precondition (2026-12-02).
+// It can be missing while the backend still holds a saved cart: a create that
+// failed, a reset on sign-out, an id never learned. Requiring it meant an
+// emptied cart never closed the saved one, and edits never reached it, so the
+// next page load merged the old lines straight back ("the same 4 containers
+// from Atlanta keep returning"). Now: emptying always closes; edits update the
+// saved cart, and create one only when there is none.
+//
+// `emptied`: the cart had lines in this session and now has none (removed, or
+// cleared after an order). Only then is an empty cart a reason to close: a page
+// that merely starts empty (a new device, before the saved cart has loaded)
+// must not close the saved cart it is about to restore.
+export async function syncCartToBackend(
+  cart: Cart,
+  token: string,
+  user: User,
+  dispatch: SyncDispatch,
+  { emptied = false }: { emptied?: boolean } = {},
+): Promise<void> {
   try {
     if (cart.items.length === 0) {
-      if (cart.cartId) {
-        await fetch('/api/cart/close', { method: 'POST', headers: { Authorization: `Bearer ${token}` } })
-        dispatch({ type: 'RESET_SERVER_CART' })
-      }
+      if (!emptied && !cart.cartId) return
+      // No saved cart to close is an answer too (the backend says so with a 4xx); either way it is gone.
+      await fetch('/api/cart/close', { method: 'POST', headers: { Authorization: `Bearer ${token}` } })
+      if (cart.cartId || cart.referenceNumber || cart.isAbandoned) dispatch({ type: 'RESET_SERVER_CART' })
       return
     }
 
     if (cart.isAbandoned) {
       // Resuming a previously abandoned cart — drop the old cart_id and
       // create fresh rather than reviving/updating the flagged one, same as
-      // the reference app's resetAbandonedCart.
+      // the reference app's resetAbandonedCart. If the backend will not open
+      // a second cart, the lines still go onto the one it holds.
       dispatch({ type: 'RESET_SERVER_CART' })
-      await createServerCart(cart, token, user, dispatch)
+      if (!(await createServerCart(cart, token, user, dispatch))) await updateServerCart(cart, token, dispatch)
       return
     }
 
-    if (!cart.cartId) {
+    // The saved cart first: create only when the backend has none to update.
+    if (!(await updateServerCart(cart, token, dispatch)) && !cart.cartId) {
       await createServerCart(cart, token, user, dispatch)
-    } else {
-      await fetch('/api/cart/update', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ items: cartItemsToLineItems(cart.items) }),
-      })
     }
   } catch {
     // Best-effort — the local cart already reflects the user's intent
