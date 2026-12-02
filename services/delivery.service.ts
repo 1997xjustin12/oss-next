@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import { CACHE_TAGS } from '@/config/cache'
 import { SITE } from '@/config/site'
-import { planDeliveryRate } from '@/lib/delivery'
+import { deliveryQuantity, normalizeDeliveryQuery, planDeliveryRate } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import { ShippingRefusedError } from '@/lib/shippingQuote'
 import { getOrderTotal } from '@/services/order.service'
@@ -43,9 +43,9 @@ import type {
  * ## What this costs
  *
  * Each uncached quote makes the backend call Google Distance Matrix, which is
- * billed. A depot-to-ZIP distance does not change, so the answer is cached for
- * hours (below) and the same product/ZIP pair is asked once for every visitor
- * rather than once per page view.
+ * billed. So the answer is cached (getDeliveryRates, below) and the same
+ * product/ZIP/quantity question is asked once for every visitor rather than
+ * once per page view.
  */
 
 export type DeliveryRatesQuery = {
@@ -53,6 +53,12 @@ export type DeliveryRatesQuery = {
   zipcode: string
   /** Product slug — the ES handle. Required; the backend prices real products. */
   slug?: string
+  /**
+   * How many of the product, 1 when unset. Sent to the backend as it is: the
+   * delivery for several containers is not one container's times the count
+   * (see deliveryQuantity in lib/delivery.ts).
+   */
+  quantity?: number
   /**
    * WP post id. Accepted for backwards compatibility with the old endpoint and
    * ignored: the backend prices a catalogue line, which is found by handle.
@@ -224,7 +230,7 @@ export async function fetchDeliveryRates(
   const item = {
     ...(product as unknown as Record<string, unknown>),
     product_id: lineProductId(product),
-    quantity: 1,
+    quantity: deliveryQuantity(query.quantity),
   } as unknown as CartLineItem
 
   try {
@@ -271,8 +277,21 @@ export async function fetchDeliveryRates(
 }
 
 /**
- * A delivery quote, cached for an hour and shared by every visitor asking about
- * the same product and ZIP.
+ * How long one quote is reused. A safety net: the backend is asked to send
+ * POST /api/revalidate {"tag":"pricing"} when it changes rates or prices, which
+ * drops every quote at once. Until it does, a changed rate shows within this
+ * window. Raise it back to an hour once that notice is live: each miss can cost
+ * the backend a paid Google lookup.
+ */
+const DELIVERY_RATES_TTL_SECONDS = 15 * 60
+
+/**
+ * A delivery quote, cached for 15 minutes and shared by every visitor asking
+ * about the same product, ZIP and quantity.
+ *
+ * Tagged `pricing` with the cart and checkout totals (getCachedOrderTotal), so
+ * one purge, from Admin → Cache or the backend's notice, clears every delivery
+ * figure on the site.
  *
  * `unstable_cache` rather than `use cache` — the documented exception in
  * AGENTS.md, for the same reason as getCachedOrderTotal: its key is the
@@ -282,9 +301,9 @@ export async function fetchDeliveryRates(
  * from Google after every release.
  *
  * A transient outage (`unavailable`) is never cached: it is thrown out of the
- * cache, so the next visitor re-asks instead of seeing "call us" for an hour. A
- * refusal is not a fault — "658 miles, limit 250" is true until the address
- * changes — so it keeps the full hour and costs no repeat lookups.
+ * cache, so the next visitor re-asks instead of seeing "call us" for the whole
+ * window. A refusal is not a fault — "658 miles, limit 250" is true until the
+ * address changes — so it is cached like a rate and costs no repeat lookups.
  */
 export async function getDeliveryRates(query: DeliveryRatesQuery, ip: string | null): Promise<DeliveryRatesResult> {
   try {
@@ -294,9 +313,10 @@ export async function getDeliveryRates(query: DeliveryRatesQuery, ip: string | n
         if (!result.ok && result.reason === 'unavailable') throw new UncachedResult(result)
         return result
       },
-      ['delivery-rates-v2'],
-      { revalidate: 60 * 60, tags: [CACHE_TAGS.ALL, CACHE_TAGS.PRODUCTS] },
-    )(normalizeQuery(query))
+      // v3: the quantity joined the key (2026-12-02); older entries were for one container.
+      ['delivery-rates-v3'],
+      { revalidate: DELIVERY_RATES_TTL_SECONDS, tags: [CACHE_TAGS.ALL, CACHE_TAGS.PRICING] },
+    )(normalizeDeliveryQuery(query))
   } catch (err) {
     if (err instanceof UncachedResult) return err.result
     throw err
@@ -305,19 +325,11 @@ export async function getDeliveryRates(query: DeliveryRatesQuery, ip: string | n
 
 /** Carries a result out of the cache without caching it — a throw is never cached. */
 class UncachedResult extends Error {
-  constructor(readonly result: DeliveryRatesResult) {
+  // A plain field, not a constructor parameter property, so the unit tests
+  // (Node's type stripping) can load this module.
+  readonly result: DeliveryRatesResult
+  constructor(result: DeliveryRatesResult) {
     super('uncached delivery result')
-  }
-}
-
-/**
- * The question as the cache key: only what the quote depends on. `itemId` and
- * `state` are accepted and ignored upstream (see DeliveryRatesQuery), so
- * keeping them would only split one shared answer into several.
- */
-function normalizeQuery(query: DeliveryRatesQuery): DeliveryRatesQuery {
-  return {
-    zipcode: query.zipcode?.trim().toUpperCase() ?? '',
-    ...(query.slug?.trim() ? { slug: query.slug.trim() } : {}),
+    this.result = result
   }
 }

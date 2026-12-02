@@ -133,7 +133,7 @@ export async function resolveDeliveryQuote(
     // Both calls only need the ZIP, so they go together — the label must not
     // wait on a delivery lookup that can take seconds or time out entirely.
     const [result, geoLabel] = await Promise.all([
-      getDeliveryRates({ zipcode: zip, ...(handle ? { slug: handle } : {}) }, ip),
+      getDeliveryRates({ zipcode: zip, quantity, ...(handle ? { slug: handle } : {}) }, ip),
       resolveZipLabel(zip),
     ])
 
@@ -154,11 +154,10 @@ export async function resolveDeliveryQuote(
       // route, or a price over the ceiling upstream will not publish. Prefer
       // upstream's own formatting so this page and the PDP read the same.
       if (cheapest?.rate != null) {
-        // Multiplied by quantity, as the product page does: one truck carries
-        // one container, so upstream's single-unit rate is not the charge for
-        // an order of three. Without this the same order was quoted $450 here
-        // and $900 on the product page.
-        const deliveryTotal = cheapest.rate * quantity
+        // The backend priced this quantity (trucks from total length: two 20ft
+        // ride one truck), so its rate is the whole order's, as on the product
+        // page and in the cart.
+        const deliveryTotal = cheapest.rate
         deliveryCharge = formatMoney(deliveryTotal)
         deliveryPending = false
         lines.push({ label: 'Estimated Delivery', value: deliveryCharge })

@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { visitorIp } from '@/lib/backendAuth'
+import { deliveryQuantity } from '@/lib/delivery'
 import { getDeliveryRates, fetchDeliveryRates } from '@/services/delivery.service'
 
 // GET /api/delivery-rates?zipcode=95814&slug=<product-slug>
-//                        [&item_id=<int>] [&state=<label>] [&refresh=1]
+//                        [&quantity=<1-99>] [&item_id=<int>] [&state=<label>] [&refresh=1]
 //
 // Client-side wrapper around the delivery-rate service, for the PDP's ZIP and
 // option controls. Proxied rather than called directly from the browser so the
@@ -26,7 +27,11 @@ export async function GET(req: NextRequest) {
     )
   }
 
-  const query = { zipcode, slug, itemId, state }
+  // The whole order's delivery, from the backend (it works out trucks from the
+  // total length). Clamped to 1–99; anything else asks for one.
+  const quantity = deliveryQuantity(params.get('quantity'))
+
+  const query = { zipcode, slug, quantity, itemId, state }
   // `refresh` means "recalculate", so it has to skip our cache as well as
   // WordPress's transient — reading it back through getDeliveryRates would
   // serve the very entry the caller asked us to bypass.

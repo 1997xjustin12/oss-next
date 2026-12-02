@@ -39,11 +39,12 @@ export function useCartDeliveryEstimate(items: CartItem[]): Estimate {
   const eligible =
     !!hit && getCustomFieldValue(hit, 'payment_type') === 'buy' && !isGenericDisplayHit(hit)
 
-  const { rates, loading } = useDeliveryRates({ slug, zipcode: postcode, enabled: eligible })
+  // Asked for the line's quantity: the backend prices the whole line's
+  // delivery (two 20ft ride one truck), so its rate is not multiplied.
+  const { rates, loading } = useDeliveryRates({ slug, zipcode: postcode, quantity: only?.quantity, enabled: eligible })
   const option = rates ? cheapestDeliveryOption(rates) : null
 
-  const amount =
-    only && option?.rate != null ? Math.round(option.rate * only.quantity * 100) / 100 : null
+  const amount = only && option?.rate != null ? option.rate : null
 
   return { amount, loading: eligible && loading, zip: postcode }
 }

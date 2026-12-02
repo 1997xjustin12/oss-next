@@ -47,6 +47,54 @@ export function cheapestDeliveryOption(rates: DeliveryRates): DeliveryRateOption
   return quotedDeliveryOptions(rates).find((o) => !isPickup(o)) ?? null
 }
 
+/** The most containers one delivery quote is asked for (the product page's own limit). */
+export const DELIVERY_MAX_QUANTITY = 99
+
+/**
+ * The quantity a delivery quote is asked for: a whole number from 1 to
+ * DELIVERY_MAX_QUANTITY, 1 for anything else (it often comes from a URL).
+ *
+ * The backend is asked for the real quantity rather than one container times
+ * the quantity: it works out trucks from the total length, so two 20ft
+ * containers ride one truck ($450 at Atlanta 30303, 2026-12-02), where
+ * multiplying showed $900 and disagreed with the cart.
+ */
+export function deliveryQuantity(raw: unknown): number {
+  const n = typeof raw === 'number' ? raw : Number.parseInt(String(raw ?? ''), 10)
+  if (!Number.isFinite(n) || n < 1) return 1
+  return Math.min(Math.floor(n), DELIVERY_MAX_QUANTITY)
+}
+
+/**
+ * A delivery question as the cache key (services/delivery.service.ts): only
+ * what the quote depends on. The slug and ZIP, and the quantity, which changes
+ * the trucks and so the price. A WordPress item id or state label is accepted
+ * upstream and ignored, so keeping it would only split one shared answer.
+ */
+export function normalizeDeliveryQuery(query: { zipcode?: string; slug?: string; quantity?: number }): {
+  zipcode: string
+  slug?: string
+  quantity: number
+} {
+  return {
+    zipcode: query.zipcode?.trim().toUpperCase() ?? '',
+    ...(query.slug?.trim() ? { slug: query.slug.trim() } : {}),
+    quantity: deliveryQuantity(query.quantity),
+  }
+}
+
+/**
+ * The delivery row's name on the product page.
+ *
+ * A rental's figure is two trips, out and back: the backend prices it with 2
+ * trucks ($900 where buying is $450, Atlanta 30303, 2026-12-02), so it is
+ * named for both. Buy and rent-to-own are one trip, an estimate until the
+ * address is confirmed.
+ */
+export function deliveryRowLabel(tab: 'buy' | 'rent' | 'rto'): string {
+  return tab === 'rent' ? 'Delivery and Pickup' : 'Estimated Delivery'
+}
+
 /** The backend's reason for a method it prices but does not offer on these lines. */
 const RENTAL_OR_RENT_TO_OWN = 'rto_rental'
 
