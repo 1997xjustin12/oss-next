@@ -285,6 +285,7 @@ export async function getProducts() {
 | `CACHE_TAGS.PAGES` | `'pages'` | Converted WordPress pages (Django pages API) |
 | `CACHE_TAGS.SEO` | `'seo'` | Per-page SEO overrides from the admin Page Configurator |
 | `CACHE_TAGS.PDP_MEDIA` | `'pdp-media'` | Shipping-container photos, video images and spec sheets set in Admin → Container Media |
+| `CACHE_TAGS.PRICING` | `'pricing'` | Every delivery figure (product page, quote page) and cart/checkout totals; the backend sends it to `/api/revalidate` when rates or prices change |
 | `CACHE_TAGS.ORDERS` | `'orders'` | Order data |
 | `CACHE_TAGS.USERS` | `'users'` | User/session data |
 

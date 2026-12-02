@@ -16,7 +16,7 @@ export const CACHE_TAGS = {
   USERS:      'users',
   REVIEWS:    'reviews',
   SETTINGS:   'settings', // Runtime switches flipped from the admin screens
-  PRICING:    'pricing',  // Order totals (delivery quotes) for cart and checkout
+  PRICING:    'pricing',  // Delivery quotes (product page, quote page) and cart/checkout totals; the backend busts it when rates change
   AGENT_TRAFFIC: 'agent-traffic', // Admin crawler / MCP traffic report
   HOME_AB:    'home-ab',  // Admin homepage A/B report (lib/homeAbStore.ts)
   DEPOTS:     'depots',   // Depot (store) list and records from the backend (services/depot.service.ts)
@@ -120,10 +120,10 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
   },
   {
     tag: CACHE_TAGS.PRICING,
-    label: 'Order Totals',
+    label: 'Delivery Rates & Order Totals',
     description:
-      'Delivery quotes and totals shown in the cart and checkout. Purge after changing prices or delivery rates. Place Order always re-prices fresh.',
-    lifetime: '20 minutes',
+      'Every delivery figure: the product page, the quote page, the cart and checkout. Purge after changing prices or delivery rates on the backend (it can also do this itself). Place Order always re-prices fresh.',
+    lifetime: '15 minutes (delivery rates), 20 minutes (order totals)',
   },
   {
     tag: CACHE_TAGS.AGENT_TRAFFIC,
