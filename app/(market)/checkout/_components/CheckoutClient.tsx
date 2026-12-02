@@ -32,7 +32,7 @@ import {
   availableShippingOptions,
   callForQuoteOptions,
   callForQuoteReason,
-  cheapestQuotedMethod,
+  defaultQuotedMethod,
   completeZip,
   deliveryPriceLabel,
   isDeliveryBilledLater,
@@ -509,8 +509,8 @@ export function CheckoutClient() {
     refusal: string | null;
   } | null>(null);
   // The delivery method the customer picked, or null while they have not —
-  // in which case the cheapest quotable one is pre-selected below, matching
-  // what the product page and cart showed them.
+  // in which case tilt bed (else the cheapest quotable one) is pre-selected
+  // below, matching what the product page and cart showed them.
   const [shippingMethod, setShippingMethod] = useState<string | null>(null);
 
   /**
@@ -692,10 +692,10 @@ export function CheckoutClient() {
   // prices every method, so switching reads that reply instead of asking again.
   const addressQuote = quoteResult?.addressKey === addressKey ? quoteResult.total?.shipping : undefined;
   const methodPriced = hasContainer && addressQuote?.charge_mode === 'charge_at_checkout';
-  // Nothing chosen yet: the cheapest method that delivers, which is what the
-  // product page and cart already quoted. Falls back to the default only
+  // Nothing chosen yet: tilt bed when priced, else the cheapest method that
+  // delivers, which is what the product page and cart already quoted. Falls back to the default only
   // before the first quote arrives, where the method changes no total anyway.
-  const activeMethod = shippingMethod ?? cheapestQuotedMethod(addressQuote)?.id ?? DEFAULT_SHIPPING_METHOD;
+  const activeMethod = shippingMethod ?? defaultQuotedMethod(addressQuote)?.id ?? DEFAULT_SHIPPING_METHOD;
   const requestMethod = hasContainer ? (methodPriced ? activeMethod : DEFAULT_SHIPPING_METHOD) : undefined;
   const quoteKey = `${addressKey}|${requestMethod ?? ''}`;
 
