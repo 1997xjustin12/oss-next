@@ -38,7 +38,7 @@ export function StateCityDirectory({ states }: { states: AllCityStateSummary[] }
                   {s.name}
                 </h3>
                 <p className="shrink-0 text-xs font-semibold text-neutral-500 sm:text-sm dark:text-neutral-400">
-                  {NUMBER.format(s.count)} cities
+                  {NUMBER.format(s.count)} {s.count === 1 ? 'city' : 'cities'}
                 </p>
               </header>
               {s.popular.length > 0 ? (

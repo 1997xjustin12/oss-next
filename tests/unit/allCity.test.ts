@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 
 const { ALL_CITY_FLAGS, allSeedPages, decodeRow, getSeedPage, seedSlugs } = await import('@/lib/allCitySeed')
 const { accentCityInHeading, allCityDepotParts, allCityVars, buildAllCityLists, isListable, resolveAllCitySections, templatePlainText, withoutPage } = await import('@/lib/allCityPage')
+const { WP_REDIRECTS } = await import('@/config/wpHiddenPages')
 const { ALL_CITY_DEPOTS } = await import('@/lib/data/allCityDepots')
 const { ALL_CITY_TEMPLATE_DEFAULT } = await import('@/lib/data/allCityTemplate')
 const { LOCATION_PAGE_SLUGS } = await import('@/lib/data/locationPageSlugs')
@@ -42,8 +43,8 @@ describe('the seed', () => {
   const pages = allSeedPages()
 
   it('has every WordPress page that has a template, once', () => {
-    // 8,541 posts, less the two with no tags (no template on WordPress).
-    assert.equal(pages.length, 8539)
+    // 8,541 posts, less the two with no tags (no template on WordPress), plus Williston, ND.
+    assert.equal(pages.length, 8540)
     assert.equal(new Set(seedSlugs()).size, pages.length)
   })
 
@@ -77,6 +78,12 @@ describe('the seed', () => {
     assert.equal(getSeedPage('abbeville-storage-unit')!.h1, 'Abbeville Storage Unit')
     assert.equal(getSeedPage('abbott-shipping-containers')!.seo.title, 'Abbott Shipping Containers | Best Prices & Fast Delivery')
     assert.equal(getSeedPage('acme-storage-container')!.depotKey, 'detroit-mi')
+  })
+
+  it('has the added Williston page in North Dakota, where its old URL redirects', () => {
+    const page = getSeedPage('storage-units-in-williston-nd')!
+    assert.deepEqual([page.city, page.state, page.depotKey], ['Williston', 'ND', 'minneapolis-mn'])
+    assert.equal(WP_REDIRECTS.find((r) => r.source === '/williston-storage-units')?.destination, `/all-city/${page.slug}`)
   })
 })
 
