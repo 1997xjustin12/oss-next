@@ -33,14 +33,11 @@ const SECTIONS: AllCitySections = {
       { value: '3–7 Days', label: 'Typical delivery after checkout' },
       { value: '{depotCount}', label: 'Ships from {depot}' },
     ],
-    // Hidden (2026-11-23) until the team has a Zoho form for it; Admin → Template → Hero → Free-quote card turns it back on.
+    // Its Zoho form has no field for buy, rent or rent-to-own, so the card does not ask (2026-12-03).
     quote: {
-      show: false,
+      show: true,
       heading: 'Get your free quote',
       subheading: 'Same day reply. The quote is the final price.',
-      buyLabel: 'Buy',
-      rentLabel: 'Rent',
-      rtoLabel: 'Rent-to-own',
       zipLabel: 'Delivery Zip',
       sizeLabel: 'Size',
       contactLabel: 'Phone or email',
