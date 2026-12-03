@@ -28,15 +28,20 @@ const ERROR = 'mt-1.5 text-sm font-semibold text-theme-primary dark:text-red-400
 /** Fields that share a row from `sm` up; the others take the full width. */
 const HALF: readonly QuoteRequestField[] = ['firstName', 'lastName', 'email', 'phone', 'city', 'state', 'zip', 'size', 'condition', 'timing']
 
+type Props = {
+  /** Id of a heading on the page that already names the form; otherwise it shows its own. */
+  labelledBy?: string
+}
+
 /**
- * The FAQ page's "Shipping Container Quote Requests" form, native: the same
+ * The "Shipping Container Quote Requests" form of the quote and FAQ pages, native: the same
  * fields and the same Zoho CRM form as WordPress, sent through
  * /api/zoho-quote-request (server to server), then on to the thank-you page as
  * WordPress's `returnURL` did. Checked here and again on the server.
  *
  * reCAPTCHA loads only when the form nears the viewport or a field is focused.
  */
-export function ZohoQuoteRequestForm() {
+export function ZohoQuoteRequestForm({ labelledBy }: Props) {
   const id = useId()
   const router = useRouter()
   const formRef = useRef<HTMLFormElement>(null)
@@ -120,8 +125,8 @@ export function ZohoQuoteRequestForm() {
   const fieldId = (key: string) => `${id}-${key}`
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} onFocus={mountCaptcha} noValidate aria-describedby={`${id}-notice`}>
-      <h2 className="text-xl font-extrabold text-theme-dark sm:text-2xl dark:text-white">{ZOHO_QUOTE_REQUEST.title}</h2>
+    <form ref={formRef} onSubmit={onSubmit} onFocus={mountCaptcha} noValidate aria-labelledby={labelledBy ?? `${id}-title`} aria-describedby={`${id}-notice`}>
+      {!labelledBy && <h2 id={`${id}-title`} className="text-xl font-extrabold text-theme-dark sm:text-2xl dark:text-white">{ZOHO_QUOTE_REQUEST.title}</h2>}
       <p className="mt-1 text-sm text-theme-mid dark:text-neutral-400">
         Fields marked <span className="font-bold text-theme-primary dark:text-red-400">*</span> are required.
       </p>
