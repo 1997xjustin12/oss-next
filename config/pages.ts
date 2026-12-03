@@ -50,6 +50,8 @@ export const NATIVE_PAGES: readonly NativePage[] = [
   { id: 'container-office', path: ROUTES.CONTAINER_OFFICE, label: 'Shipping Container Offices (article)', group: 'Storefront', indexable: true },
   { id: 'container-restaurant', path: ROUTES.CONTAINER_RESTAURANT, label: 'Shipping Container Restaurants (article)', group: 'Storefront', indexable: true },
   { id: 'faqs', path: ROUTES.FAQS, label: 'Shipping Container FAQs', group: 'Storefront', indexable: true },
+  { id: 'quote-request', path: ROUTES.QUOTE_REQUEST, label: 'Shipping Container Quote Requests', group: 'Storefront', indexable: true },
+  { id: 'thank-you', path: ROUTES.THANK_YOU, label: 'Quote Request — Thank You', group: 'Storefront', indexable: false },
   { id: 'for-sale', path: ROUTES.FOR_SALE, label: 'Shipping Containers for Sale', group: 'Storefront', indexable: true },
   { id: 'rental', path: ROUTES.RENTAL, label: 'Shipping Container Rental', group: 'Storefront', indexable: true },
   { id: 'tax-exemption', path: ROUTES.TAX_EXEMPTION, label: 'Sales Tax Exemption Request', group: 'Storefront', indexable: true },
