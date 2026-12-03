@@ -31,15 +31,11 @@ export type AllCityBreadcrumbsText = {
 /** One figure under the hero ("$1,250" / "Used containers, starting price in …"). */
 export type AllCityHeroStat = { value: string; label: string }
 
-/** The hero's free-quote card. Its sending is not wired yet (a later step). */
+/** The hero's free-quote card: the Zoho form in lib/data/zohoCityQuoteForm.ts. */
 export type AllCityQuoteCardText = {
-  /** Off by default (2026-11-23): hidden until a Zoho form is connected to it. */
   show: boolean
   heading: string
   subheading: string
-  buyLabel: string
-  rentLabel: string
-  rtoLabel: string
   zipLabel: string
   sizeLabel: string
   contactLabel: string
