@@ -63,6 +63,9 @@ export function defaultDeliveryOption(rates: DeliveryRates): DeliveryRateOption 
   return quoted.find((o) => o.key === PREFERRED_DELIVERY_METHOD) ?? quoted[0] ?? null
 }
 
+/** Shown in place of a delivery price when one was asked for and none came back. */
+export const CALL_FOR_RATES = 'Call for Rates'
+
 /** The method pages lead with when it has a rate (the backend's id). */
 export const PREFERRED_DELIVERY_METHOD = 'tilt_bed'
 

@@ -45,7 +45,7 @@ import { formatMoney } from "@/lib/formatters";
 import { useDeliveryRates } from "@/hooks/useDeliveryRates";
 import { useStoredZip } from "@/hooks/useStoredZip";
 import { notifyVisitorZipChange } from "@/lib/visitorZip";
-import { deliveryRowLabel, displayedDeliveryOption } from "@/lib/delivery";
+import { CALL_FOR_RATES, deliveryRowLabel, displayedDeliveryOption } from "@/lib/delivery";
 
 // ─── option layer types ───────────────────────────────────────────────────────
 
@@ -1284,7 +1284,7 @@ export function ProductInfoPanelV2({
           : deliveryOption
             ? `${formatMoney(deliveryTotal)}${selection.tab === "buy" ? "" : " (one-time)"}`
             : zipcode
-              ? `Call ${CONTACT_NUMBER} for rate`
+              ? CALL_FOR_RATES
               : "Enter a ZIP code for a rate",
       // The quote modal makes the phone line a call link.
       href: deliveryOption || deliveryLoading || isGenericDisplay || !zipcode ? undefined : CONTACT_TEL,

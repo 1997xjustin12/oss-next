@@ -2,7 +2,7 @@ import { cacheLife } from 'next/cache'
 import { getProductByHandle } from '@/services/search.service'
 import { cachedGeoapifyAutocomplete } from '@/services/geoapify.service'
 import { getDeliveryRates } from '@/services/delivery.service'
-import { defaultDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
+import { CALL_FOR_RATES, defaultDeliveryOption, displayedDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import { toQuoteProduct } from '@/lib/quoteProduct'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
@@ -177,7 +177,10 @@ export async function resolveDeliveryQuote(
         }
       }
     } else {
-      deliveryCharge = 'Quoted after we confirm your address'
+      // A rental or rent-to-own has a one-time rate on the product page that this
+      // quote leaves out, so it is not told there is no rate.
+      const hasPlanRate = result.ok && displayedDeliveryOption(result.rates) !== null
+      deliveryCharge = hasPlanRate ? 'Quoted after we confirm your address' : CALL_FOR_RATES
       lines.push({ label: 'Delivery', value: deliveryCharge, muted: true })
     }
   }

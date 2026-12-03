@@ -9,6 +9,8 @@ import type { CartItem } from '@/types/cart'
 type Estimate = {
   /** Estimated delivery for the cart, or null when none can be given. */
   amount: number | null
+  /** True when the backend answered and had no price to give. */
+  callForRates: boolean
   /** True while the estimate is being fetched. */
   loading: boolean
   /** The ZIP the estimate is for. */
@@ -46,5 +48,7 @@ export function useCartDeliveryEstimate(items: CartItem[]): Estimate {
 
   const amount = only && option?.rate != null ? option.rate : null
 
-  return { amount, loading: eligible && loading, zip: postcode }
+  const callForRates = eligible && !loading && rates !== null && amount === null
+
+  return { amount, callForRates, loading: eligible && loading, zip: postcode }
 }
