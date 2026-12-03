@@ -22,6 +22,7 @@ import { SITE } from '@/config/site';
 import { useZipPlace } from '@/hooks/useZipPlace';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/hooks/useAuth';
+import { usePriceRefresh } from '@/hooks/usePriceRefresh';
 import { cartItemsToLineItems } from '@/lib/cart';
 import { getGuestLead, streetLineFromAddress } from '@/lib/guestCapture';
 import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery';
@@ -49,7 +50,6 @@ import type { GetOrderTotalPayload, OrderTotal, PlaceOrderRequest, PlaceOrderRes
 // the real tax rate is computed server-side off the shipping address and can
 // differ meaningfully from this flat estimate (confirmed live: 10.5% for a
 // 90210/US test, not 8.875%).
-const TAX_RATE = 0.08875;
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
 /* ── Helpers ── */
@@ -448,6 +448,7 @@ function PaymentTakenNoOrder({ transactionId, detail }: { transactionId?: string
 export function CheckoutClient() {
   const { cart, removeItem, updateQty, clearCart } = useCart();
   const { items, totalPrice: clientSubtotal } = cart;
+  const priceRefresh = usePriceRefresh();
   const hasContainer = items.some((item) => item.isContainer);
   const { token: authToken, user: authUser } = useAuth();
   // Signed in: priced as this customer (the backend counts Bearer calls per
@@ -753,7 +754,7 @@ export function CheckoutClient() {
       clearTimeout(handle);
       controller.abort();
     };
-  }, [items, hasContainer, pricedZip, shippingCountryCode, pricedAddress, requestMethod, addressKey, quoteKey]);
+  }, [items, hasContainer, pricedZip, shippingCountryCode, pricedAddress, requestMethod, addressKey, quoteKey, priceRefresh]);
 
   // The last total received, for display while a newer one is on its way. It
   // is never charged from: Place Order waits for the current address below.
@@ -762,9 +763,10 @@ export function CheckoutClient() {
   const quoteForAddress = quoteResult?.addressKey === addressKey;
 
   const subtotal = liveTotal?.sub_total ?? clientSubtotal;
-  const tax = liveTotal?.total_tax ?? clientSubtotal * TAX_RATE;
+  // Never a guess: a fixed 8.875% used to stand in here until the answer came.
+  const tax = liveTotal?.total_tax ?? null;
   const shippingCost = liveTotal?.total_shipping ?? 0;
-  const total = liveTotal?.total_price ?? subtotal + tax + shippingCost;
+  const total = liveTotal?.total_price ?? null;
 
   // Delivery for container carts, from the backend's quote for THIS address
   // only. In `estimate_only` mode (live today) the price is shown but billed
@@ -843,6 +845,11 @@ export function CheckoutClient() {
     // on a half-typed one.
     if (hasContainer && !pricedZip) {
       setSubmitError('Please enter a complete ZIP or postal code so we can price delivery.');
+      return;
+    }
+    // Only an amount the backend worked out can be agreed to.
+    if (total === null) {
+      setSubmitError('We could not calculate your order total. Please refresh the page and try again.');
       return;
     }
     // No card gate: nothing is collected here. Payment happens on the
@@ -1290,7 +1297,7 @@ export function CheckoutClient() {
               </div>
               <div className="flex justify-between">
                 <span className="font-semibold text-theme-mid dark:text-neutral-400">Sales Tax</span>
-                <span className="font-bold text-theme-dark dark:text-neutral-100">{formatMoney(tax)}</span>
+                <span className="font-bold text-theme-dark dark:text-neutral-100">{tax !== null ? formatMoney(tax) : quoteChecking ? 'Calculating…' : '—'}</span>
               </div>
               {shippingCost > 0 && (
                 <div className="flex justify-between">
@@ -1326,7 +1333,7 @@ export function CheckoutClient() {
               <div className="flex justify-between border-t border-theme-border pt-3 dark:border-neutral-700">
                 <span className="text-base font-extrabold text-theme-dark dark:text-neutral-100">Total</span>
                 <span className="text-lg font-extrabold text-theme-dark dark:text-neutral-100">
-                  {formatMoney(total)}
+                  {total !== null ? formatMoney(total) : quoteChecking ? 'Calculating…' : '—'}
                 </span>
               </div>
             </div>

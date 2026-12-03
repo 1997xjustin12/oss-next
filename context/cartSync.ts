@@ -160,6 +160,28 @@ export async function rebuildRestoredItems(items: CartItem[]): Promise<CartItem[
   return rebuilt
 }
 
+/** Today's catalogue price for each line, by line id. Empty when it cannot be read. */
+export async function fetchLinePrices(items: CartItem[]): Promise<Record<string, number>> {
+  const lines = cartItemsToLineItems(items) as unknown as { objectID?: string; product_id: number | string }[]
+  const idOf = new Map<string, string>()
+  items.filter((item) => item.rawHit).forEach((item, i) => idOf.set(String(lines[i].product_id), item.id))
+  if (idOf.size === 0) return {}
+  try {
+    const res = await fetch(`/api/products/by-ids?ids=${encodeURIComponent([...idOf.keys()].join(','))}`)
+    if (!res.ok) return {}
+    const { products = [] } = (await res.json()) as { products?: ProductHit[] }
+    const prices: Record<string, number> = {}
+    for (const product of products) {
+      const lineId = idOf.get(String((product as unknown as { product_id?: unknown }).product_id))
+      const price = Number(product.sale_price)
+      if (lineId && Number.isFinite(price) && price > 0) prices[lineId] = price
+    }
+    return prices
+  } catch {
+    return {}
+  }
+}
+
 // ── Core create/update/close sync ────────────────────────────────────────────
 
 async function createServerCart(cart: Cart, token: string, user: User, dispatch: SyncDispatch): Promise<boolean> {

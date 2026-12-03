@@ -1,25 +1,39 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from '@/hooks/useAuth'
+import { usePriceRefresh } from '@/hooks/usePriceRefresh'
 import { cartItemsToLineItems } from '@/lib/cart'
 import { deliveryDisplay } from '@/lib/delivery'
 import { deliveryQuestion } from '@/lib/deliveryQuestion'
+import { orderAmounts } from '@/lib/orderAmounts'
+import type { OrderAmounts } from '@/lib/orderAmounts'
 import type { DeliveryDisplay } from '@/lib/delivery'
 import type { CartItem } from '@/types/cart'
 import type { OrderTotal } from '@/types/order'
 
 type CartDelivery = {
   delivery: DeliveryDisplay | null
+  /** The whole cart's subtotal, tax and total. */
+  amounts: OrderAmounts | null
+  /** Monthly lines: a one-time delivery charge does not join the total. */
+  monthly: boolean
   /** The backend's reason it can't deliver to this ZIP. */
   refusal: string | null
   loading: boolean
 }
 
-type Settled = { key: string; delivery: DeliveryDisplay | null; refusal: string | null }
+type Settled = { key: string } & Omit<CartDelivery, 'loading'>
 
-/** Delivery for a whole cart to one ZIP: the cart and checkout's own question and answer. */
+/** Delivery and amounts for a whole cart to one ZIP: the cart and checkout's own question and answer. */
 export function useCartDelivery(items: CartItem[], zip: string): CartDelivery {
   const [settled, setSettled] = useState<Settled | null>(null)
+  const refresh = usePriceRefresh()
+  const { token } = useAuth()
+  const tokenRef = useRef(token)
+  useEffect(() => {
+    tokenRef.current = token
+  }, [token])
   // As text, so a re-render with the same cart asks nothing again.
   const key = useMemo(() => {
     const question = items.some((item) => item.isContainer) ? deliveryQuestion(cartItemsToLineItems(items), zip) : null
@@ -31,7 +45,10 @@ export function useCartDelivery(items: CartItem[], zip: string): CartDelivery {
     const controller = new AbortController()
     fetch('/api/orders/get-total', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(tokenRef.current ? { Authorization: `Bearer ${tokenRef.current}` } : {}),
+      },
       body: key,
       signal: controller.signal,
     })
@@ -40,15 +57,23 @@ export function useCartDelivery(items: CartItem[], zip: string): CartDelivery {
         setSettled({
           key,
           delivery: res.ok ? deliveryDisplay(body?.shipping) : null,
+          amounts: res.ok ? orderAmounts(body) : null,
+          monthly: !!(body?.shipping?.is_rental || body?.shipping?.is_rto),
           refusal: body?.code === 'undeliverable' ? (body.error ?? null) : null,
         })
       })
       .catch(() => {
-        if (!controller.signal.aborted) setSettled({ key, delivery: null, refusal: null })
+        if (!controller.signal.aborted) setSettled({ key, delivery: null, amounts: null, monthly: false, refusal: null })
       })
     return () => controller.abort()
-  }, [key])
+  }, [key, refresh])
 
   const current = key && settled?.key === key ? settled : null
-  return { delivery: current?.delivery ?? null, refusal: current?.refusal ?? null, loading: !!key && !current }
+  return {
+    delivery: current?.delivery ?? null,
+    amounts: current?.amounts ?? null,
+    monthly: current?.monthly ?? false,
+    refusal: current?.refusal ?? null,
+    loading: !!key && !current,
+  }
 }

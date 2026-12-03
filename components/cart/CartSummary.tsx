@@ -13,14 +13,15 @@ import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery'
 import {
   isDeliveryBilledLater,
 } from '@/lib/shippingQuote'
+import type { OrderAmounts } from '@/lib/orderAmounts'
 import type { ShippingQuote } from '@/types/order'
 import { withTrailingSlash } from '@/lib/trailingSlash'
 
 type Props = {
   /** Real total_shipping from /api/orders/get-total — undefined/0 until checkout knows a ZIP. */
   shipping?: number
-  /** Real total_tax from /api/orders/get-total — undefined/0 until checkout knows a ZIP. */
-  tax?: number
+  /** The backend's subtotal, tax and total for this cart; null until it answers. */
+  amounts?: OrderAmounts | null
   /** True while a get-total request is in flight. */
   loading?: boolean
   /** The backend's delivery quote for the stored ZIP, when it gave one. */
@@ -30,7 +31,7 @@ type Props = {
 }
 
 
-export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, refusal = null }: Props) {
+export function CartSummary({ shipping = 0, amounts = null, loading = false, quote, refusal = null }: Props) {
   const { cart, clearCart } = useCart()
   const { isAuthenticated } = useAuth()
   const router = useRouter()
@@ -48,7 +49,10 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
   const callForRates = !charged && !refusal && (quote ? display?.kind === 'call' : estimate.callForRates)
   const fallbackAmount = !charged && !quote && !refusal ? estimate.amount : null
   const estimateAmount = quoted ? quoted.amount : fallbackAmount
-  const total = Math.max(0, cart.totalPrice + (charged ? shipping : 0) + tax)
+  // The cart's own sum only stands in until the backend has answered.
+  const tax = amounts?.tax ?? 0
+  const subtotal = amounts?.subTotal ?? cart.totalPrice
+  const total = amounts?.total ?? cart.totalPrice
 
   /**
    * Checkout, or the delivery-quote form first.
@@ -81,7 +85,7 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
           <span className="text-theme-muted">
             Subtotal ({cart.totalItems} item{cart.totalItems !== 1 ? 's' : ''})
           </span>
-          <span className="font-semibold">{formatMoney(cart.totalPrice)}</span>
+          <span className="font-semibold">{formatMoney(subtotal)}</span>
         </div>
         <div className="flex justify-between gap-3">
           <span className="text-theme-muted">

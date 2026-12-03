@@ -42,6 +42,7 @@ import type { LocationChangeStrategy } from "./DeliveryZipCheck";
 import { CONTACT_NUMBER } from "@/lib/helpers";
 import { HoverPrefetchLink as Link } from "@/components/shared/HoverPrefetchLink";
 import { formatMoney } from "@/lib/formatters";
+import { cents } from "@/lib/orderAmounts";
 import { useDeliveryRates } from "@/hooks/useDeliveryRates";
 import { useStoredZip } from "@/hooks/useStoredZip";
 import { notifyVisitorZipChange } from "@/lib/visitorZip";
@@ -1091,46 +1092,21 @@ export function ProductInfoPanelV2({
   const deliveryInQuote = selection.tab === "buy" ? deliveryTotal : 0;
 
   /**
-   * Sales tax on the goods, for purchases.
-   *
-   * The visitor gives a ZIP to price delivery, and the reply that comes back
-   * prices tax for the same destination — so the page already holds everything
-   * needed to say what tax will be, and deferring it to checkout was leaving an
-   * answer unread rather than not having one.
-   *
-   * Purchases only, on the same reasoning as delivery above: rent and
-   * rent-to-own quote a *monthly* payment, while the rate upstream was worked
-   * out against the container's full price. Applying it to a monthly figure
-   * would put a number on screen that no invoice will match, so those tabs keep
-   * saying where it gets worked out.
-   *
-   * Rounded to whole cents here for the same reason the subtotal is: so the
-   * figure added into the total is the figure printed on the line.
+   * The backend's amounts for this product, quantity and ZIP: the same reply the
+   * cart and checkout show. Null before a ZIP is known or while one is on its
+   * way; until then the catalogue price stands in.
    */
-  const taxTotal =
-    selection.tab === "buy" && deliveryRates?.tax_rate
-      ? Math.round(activeProduct.sale_price * quantity * deliveryRates.tax_rate * 100) / 100
-      : null;
+  const amounts = deliveryRates?.amounts ?? null;
+  const subtotalAmount = amounts?.subTotal ?? cents(activeProduct.sale_price * quantity);
+
+  /** Sales tax as the backend worked it out, or null when it quotes none. */
+  const taxTotal = amounts && amounts.tax > 0 ? amounts.tax : null;
 
   /**
-   * Subtotal: unit price × quantity.
-   *
-   * Delivery is billed after the order (the backend runs `estimate_only`,
-   * decided 2026-09-15), so it sits beside this figure rather than in it — the
-   * way the cart and checkout show it, so all three agree on what is charged.
-   *
-   * Rounded in whole cents rather than multiplied straight: 232.14 × 3 is
-   * 696.4200000000001 in binary floating point, and formatMoney would round it
-   * to two decimals anyway — doing it here keeps the number that reaches the
-   * cart and the number on screen identical.
-   *
-   * Keeps priceDisplay's suffix, so three rentals read as "$696.42/mo" rather
-   * than looking like a one-off total.
+   * The container's subtotal. Delivery is billed after the order, so it sits
+   * beside this figure rather than in it, as in the cart and checkout.
    */
-  const subtotal = useMemo(
-    () => formatMoney(Math.round(activeProduct.sale_price * quantity * 100) / 100),
-    [activeProduct.sale_price, quantity],
-  );
+  const subtotal = formatMoney(subtotalAmount);
 
   /**
    * A quote's "Estimated total": the subtotal, plus delivery and tax for a
@@ -1141,15 +1117,12 @@ export function ProductInfoPanelV2({
    * 2026-09-23, when the backend began returning a rate — until then the total
    * was the only honest thing it could be, which was subtotal plus delivery.
    */
-  const quoteTotal = useMemo(
-    () =>
-      formatMoney(
-        Math.round(
-          (activeProduct.sale_price * quantity + deliveryInQuote + (taxTotal ?? 0)) * 100,
-        ) / 100,
-      ),
-    [activeProduct.sale_price, quantity, deliveryInQuote, taxTotal],
+  // Purchases only: a rental or rent-to-own total is a monthly payment, which
+  // a one-time charge does not belong in.
+  const quoteTotal = formatMoney(
+    selection.tab === "buy" ? cents((amounts?.total ?? subtotalAmount) + deliveryInQuote) : subtotalAmount,
   );
+  const unitPrice = formatMoney(amounts ? cents(amounts.subTotal / quantity) : activeProduct.sale_price);
 
   /**
    * The visible Add to cart action.
@@ -1248,7 +1221,7 @@ export function ProductInfoPanelV2({
 
     lines.push({
       label: "Unit Price",
-      value: `${priceDisplay.price}${priceDisplay.suffix ?? ""}`,
+      value: `${unitPrice}${priceDisplay.suffix ?? ""}`,
     });
     lines.push({ label: "Quantity", value: String(quantity) });
 
@@ -1310,6 +1283,7 @@ export function ProductInfoPanelV2({
     activeProduct,
     isGenericDisplay,
     priceDisplay,
+    unitPrice,
     quantity,
     deliveryOption,
     deliveryLoading,
@@ -1370,7 +1344,7 @@ export function ProductInfoPanelV2({
     const wasAdded = addContainerToCart({
       id: activeProduct.objectID,
       name: activeProduct.title,
-      price: activeProduct.sale_price,
+      price: amounts ? cents(amounts.subTotal / quantity) : activeProduct.sale_price,
       quantity,
       sku: activeProduct.variants?.[0]?.sku,
       size:
@@ -1719,7 +1693,7 @@ export function ProductInfoPanelV2({
                 a monthly payment there, and a bare amount reads as the price of
                 the container. */}
             <span className="text-right font-medium text-theme-dark">
-              {priceDisplay.price}
+              {unitPrice}
               {priceDisplay.suffix}
             </span>
           </li>

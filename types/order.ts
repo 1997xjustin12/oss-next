@@ -196,6 +196,7 @@ export interface ShippingQuote {
   accessories_only: boolean
   /** A rental is priced for two trips: delivery and pickup. */
   is_rental?: boolean
+  is_rto?: boolean
   trucks_needed: number
   distance_miles: number | null
   depot: { id: number; title: string; address: string } | null

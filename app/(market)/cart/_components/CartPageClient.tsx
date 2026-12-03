@@ -5,10 +5,12 @@ import { HoverPrefetchLink as Link } from '@/components/shared/HoverPrefetchLink
 import { ShoppingCart, RefreshCw, Truck } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useCart } from '@/hooks/useCart'
+import { usePriceRefresh } from '@/hooks/usePriceRefresh'
 import { useStoredZip } from '@/hooks/useStoredZip'
 import { DEFAULT_SHIPPING_METHOD, completeZip } from '@/lib/shippingQuote'
 import { cartItemsToLineItems } from '@/lib/cart'
 import { applyEnrichParams } from '@/lib/linkEnrich'
+import { orderAmounts } from '@/lib/orderAmounts'
 import { readVisitorZip } from '@/lib/visitorZip'
 import { ROUTES } from '@/config/routes'
 import { CartItemRow } from '@/components/cart/CartItemRow'
@@ -42,6 +44,7 @@ export function CartPageClient() {
   // to land last and put its tax and delivery back onto a cart that no longer
   // had those items — an empty cart showing a Total of $179.13.
   const requestSeq = useRef(0)
+  const refresh = usePriceRefresh()
   const { postcode, resolved: zipResolved } = useStoredZip()
 
   // A total priced for a different cart (an item removed, a quantity changed,
@@ -141,7 +144,7 @@ export function CartPageClient() {
       fetchTotals(cart.items, postcode)
     }, 600)
     return () => clearTimeout(handle)
-  }, [mounted, zipResolved, postcode, cart.items, cart.totalPrice])
+  }, [mounted, zipResolved, postcode, cart.items, cart.totalPrice, refresh])
 
   return (
     <section className="px-[5%] py-8 sm:py-10">
@@ -198,7 +201,7 @@ export function CartPageClient() {
         ) : (
           <CartSummary
             shipping={liveTotal?.total_shipping}
-            tax={liveTotal?.total_tax}
+            amounts={orderAmounts(liveTotal)}
             quote={liveTotal?.shipping}
             refusal={refusal}
             loading={totalsLoading || awaitingTotal}
