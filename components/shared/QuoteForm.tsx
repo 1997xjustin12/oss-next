@@ -1,15 +1,11 @@
 "use client";
 
 import { ArrowRight, Check, Lock } from "lucide-react";
+import { QUOTE_INPUT_CLS, QUOTE_LABEL_CLS, QUOTE_SUBMIT_CLS } from "@/components/shared/quoteFormClasses";
 import { HOME_HEADING_DEFAULTS } from "@/config/homeContent";
 import { ZohoPricingForm, type ZohoPricingFormClasses } from "@/components/shared/ZohoPricingForm";
 import { QUOTE_FORM_BODY, QUOTE_FORM_POINTS } from "@/lib/data/quoteForm";
 
-
-const INPUT_CLS =
-  "w-full border-[1.5px] border-theme-border rounded-[4px] px-3 py-[10px] text-[14px] text-theme-dark dark:text-white outline-none focus:border-theme-primary bg-white dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 transition-colors";
-const LABEL_CLS =
-  "text-[12px] font-bold text-theme-dark-2 dark:text-gray-300 uppercase tracking-[.04em]";
 
 /** Half width beside its neighbour from `sm` up; the rest take the row. */
 const HALF_WIDTH = new Set(["First Name", "Last Name", "CONTACTCF7", "CONTACTCF23"]);
@@ -18,16 +14,15 @@ const HALF_WIDTH = new Set(["First Name", "Last Name", "CONTACTCF7", "CONTACTCF2
 const HOME_CLASSES: ZohoPricingFormClasses = {
   form: "grid grid-cols-1 sm:grid-cols-2 gap-[11px]",
   fieldWrap: (name) => `flex flex-col gap-1 ${HALF_WIDTH.has(name) ? "" : "sm:col-span-2"}`,
-  label: LABEL_CLS,
+  label: QUOTE_LABEL_CLS,
   required: "text-theme-primary",
-  field: INPUT_CLS,
+  field: QUOTE_INPUT_CLS,
   captchaWrap: "flex flex-col gap-1 sm:col-span-2",
-  captchaInput: `${INPUT_CLS} max-w-[180px]`,
+  captchaInput: `${QUOTE_INPUT_CLS} max-w-[180px]`,
   captchaImage: "h-[44px] w-auto rounded-[4px] border border-theme-border bg-white",
   reload: "inline-flex items-center gap-1 text-[13px] font-bold text-theme-primary hover:underline dark:text-red-400",
   actions: "sm:col-span-2 mt-[2px]",
-  submit:
-    "w-full bg-theme-primary text-white py-[13px] rounded-[5px] text-[16px] font-extrabold uppercase tracking-[.04em] transition-colors hover:bg-theme-primary-dark disabled:opacity-70",
+  submit: QUOTE_SUBMIT_CLS,
 };
 
 /**

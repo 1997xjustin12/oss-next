@@ -17,6 +17,8 @@ export const ROUTES = {
   ACCESSORY_PRODUCTS: '/shipping-container-accessory-products',
   /** The rent-to-own page, native since 2026-10-27 (was a WordPress page). */
   RENT_TO_OWN: '/shipping-container-rent-to-own-financing',
+  /** The rent-to-own application form (new 2026-12-03). */
+  RTO_APPLICATION: '/rent-to-own-application',
   /** The sales tax exemption request, native since 2026-11-05 (was a WordPress page). */
   TAX_EXEMPTION: '/sales-tax-exemption-request',
   /** The refrigerated container page, native since 2026-11-06 (was a WordPress page). */
@@ -180,6 +182,7 @@ export const NATIVE_ROUTE_SEGMENTS = [
   // Migrated from WordPress; nothing of WordPress's lives beneath them.
   'shipping-container-accessory-products',
   'shipping-container-rent-to-own-financing',
+  'rent-to-own-application',
   'sales-tax-exemption-request',
   'sales-tax-exemption-request-thank-you',
   'shipping-container-quote',
