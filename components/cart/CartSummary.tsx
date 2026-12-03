@@ -9,8 +9,10 @@ import { checkoutDestination } from '@/lib/checkoutRoute'
 import { ROUTES } from '@/config/routes'
 import { formatMoney } from '@/lib/formatters'
 import { useCartDeliveryEstimate } from '@/hooks/useCartDeliveryEstimate'
+import { CALL_FOR_RATES } from '@/lib/delivery'
 import {
   DEFAULT_SHIPPING_METHOD,
+  callForQuoteOptions,
   defaultQuotedMethod,
   deliveryPriceLabel,
   isDeliveryBilledLater,
@@ -47,8 +49,17 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
   // Tilt bed when priced, else the cheapest method that delivers — the same one
   // the product page quotes and checkout pre-selects, so the figure does not
   // change between pages (defaultQuotedMethod).
+  const estimable = !charged && quote && !quote.accessories_only && isDeliveryBilledLater(quote)
+  // No method that delivers has a price: without this the estimate fell through
+  // to pickup and read "Free".
+  const callForRates =
+    !charged &&
+    !refusal &&
+    (quote
+      ? !!estimable && !defaultQuotedMethod(quote) && callForQuoteOptions(quote).length > 0
+      : estimate.callForRates)
   const quoted =
-    !charged && quote && !quote.accessories_only && isDeliveryBilledLater(quote)
+    estimable && !callForRates
       ? (defaultQuotedMethod(quote) ?? selectedShippingOption(quote, DEFAULT_SHIPPING_METHOD))
       : null
   const fallbackAmount = !charged && !quote && !refusal ? estimate.amount : null
@@ -94,12 +105,22 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
               ? `Est. delivery (${quoted.plain_label})`
               : fallbackAmount !== null
                 ? `Est. delivery to ${estimate.zip}`
-                : 'Delivery fee'}
+                : callForRates
+                  ? 'Est. delivery'
+                  : 'Delivery fee'}
           </span>
           {loading || (!charged && !quote && !refusal && estimate.loading) ? (
             <span className="font-semibold text-theme-muted italic">Calculating…</span>
           ) : charged ? (
             <span className="font-semibold">{formatMoney(shipping)}</span>
+          ) : callForRates ? (
+            <a
+              href="tel:8889779085"
+              aria-label={`${CALL_FOR_RATES}: (888) 977-9085`}
+              className="font-semibold text-theme-primary underline"
+            >
+              {CALL_FOR_RATES}
+            </a>
           ) : quoted ? (
             <span className="font-semibold">{deliveryPriceLabel(quoted)}</span>
           ) : fallbackAmount !== null ? (
