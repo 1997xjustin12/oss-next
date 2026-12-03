@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { CityQuoteForm } from '@/components/allCity/CityQuoteForm'
 import { GoogleReviewsBadge } from '@/components/shared/GoogleReviewsBadge'
 import { TemplateRichText } from '@/components/shared/TemplateRichText'
 import type { AllCityHeroText, AllCityQuoteCardText } from '@/types/allCity'
@@ -16,9 +17,8 @@ const ACCENT = 'text-amber-300'
  * The /all-city/ hero (the 2026-11-18 design): the Google rating, the red
  * label, the page's h1 (its own SEO heading, the city part in amber), a line
  * on buying, renting and delivery, the free-quote card, and the figures
- * underneath. A Server Component: the quote card's tabs are radio buttons
- * styled with CSS, so nothing here needs script. The card is off by default
- * (`quote.show`); without it the text takes the full width.
+ * underneath. A Server Component; only the card's form needs script. Without
+ * the card (`quote.show`) the text takes the full width.
  */
 export function CityHero({ text, background }: Props) {
   return (
@@ -71,80 +71,13 @@ export function CityHero({ text, background }: Props) {
   )
 }
 
-const FIELD =
-  'mt-1 block h-11 w-full rounded-sm border border-neutral-400 bg-white px-3 text-base text-neutral-900 focus:border-[#0f3a59] focus:ring-2 focus:ring-[#0f3a59]/30 focus:outline-none dark:border-neutral-600 dark:bg-neutral-950 dark:text-white dark:focus:border-sky-400 dark:focus:ring-sky-400/30'
-const LABEL = 'block text-sm font-semibold text-neutral-800 dark:text-neutral-200'
-const TAB =
-  'flex min-h-11 cursor-pointer items-center justify-center rounded-sm bg-neutral-100 px-2 text-center text-sm font-semibold text-[#0f3a59] transition-colors hover:bg-neutral-200 has-[:checked]:bg-[#0f3a59] has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#0f3a59] sm:text-base dark:bg-neutral-800 dark:text-sky-200 dark:hover:bg-neutral-700 dark:has-[:checked]:bg-sky-700 dark:has-[:checked]:text-white'
-
-/** The sizes a visitor can ask about; "Not sure yet" leaves it to the sales team. */
-const SIZES = ['20ft Standard', '40ft Standard', '40ft High Cube', 'Not sure yet'] as const
-
-/**
- * "Get your free quote". The fields are laid out as designed; sending is a
- * later step, so the button does nothing yet and the form has no action
- * (a submit now would put the visitor's phone or email in the page's URL).
- */
+/** "Get your free quote": the card; its form is the only client code here. */
 function QuoteCard({ text }: { text: AllCityQuoteCardText }) {
-  const tabs = [
-    { value: 'buy', label: text.buyLabel },
-    { value: 'rental', label: text.rentLabel },
-    { value: 'rto', label: text.rtoLabel },
-  ]
   return (
     <div className="rounded-lg bg-white p-5 text-neutral-900 shadow-xl sm:p-6 dark:bg-neutral-900 dark:text-white dark:ring-1 dark:ring-white/10">
       <h2 className="text-2xl font-bold">{text.heading}</h2>
       <p className="mt-1 text-[15px] text-neutral-700 dark:text-neutral-300">{text.subheading}</p>
-
-      <form className="mt-4" aria-label={text.heading}>
-        <fieldset>
-          <legend className="sr-only">Buy, rent or rent-to-own</legend>
-          <div className="grid grid-cols-3 gap-2">
-            {tabs.map((tab, i) => (
-              <label key={tab.value} className={TAB}>
-                <input type="radio" name="ptype" value={tab.value} defaultChecked={i === 0} className="sr-only" />
-                {tab.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-          <div>
-            <label htmlFor="city-quote-zip" className={LABEL}>
-              {text.zipLabel}
-            </label>
-            <input id="city-quote-zip" name="zip" inputMode="numeric" autoComplete="postal-code" maxLength={10} className={FIELD} />
-          </div>
-          <div>
-            <label htmlFor="city-quote-size" className={LABEL}>
-              {text.sizeLabel}
-            </label>
-            <select id="city-quote-size" name="size" defaultValue="" className={FIELD}>
-              <option value="" disabled>
-                Choose
-              </option>
-              {SIZES.map((size) => (
-                <option key={size}>{size}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <label htmlFor="city-quote-contact" className={`${LABEL} mt-3`}>
-          {text.contactLabel}
-        </label>
-        <input id="city-quote-contact" name="contact" autoComplete="email" className={FIELD} />
-
-        {/* type="button": not wired yet (see above). */}
-        <button
-          type="button"
-          className="mt-4 block min-h-11 w-full rounded-sm bg-theme-primary px-4 text-base font-bold text-white transition-colors hover:bg-theme-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-primary"
-        >
-          {text.button}
-        </button>
-        {text.note.trim() && <p className="mt-2 text-center text-xs text-neutral-600 dark:text-neutral-400">{text.note}</p>}
-      </form>
+      <CityQuoteForm text={text} />
     </div>
   )
 }
