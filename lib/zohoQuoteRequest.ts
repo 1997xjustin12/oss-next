@@ -10,6 +10,7 @@
  */
 
 import { ROUTES } from '@/config/routes'
+import { ZOHO_FORM_HONEYPOT, emptyZohoValues, pickZohoValues, validateZohoValues, zohoFieldsBody, type ZohoField } from '@/lib/zohoWebFields'
 
 export const ZOHO_QUOTE_REQUEST = {
   title: 'Shipping Container Quote Requests',
@@ -34,18 +35,7 @@ export const ZOHO_QUOTE_REQUEST = {
 } as const
 
 /** Our own honeypot field: never shown to a person, never sent to Zoho. */
-export const QUOTE_REQUEST_HONEYPOT = 'website'
-
-type Field = {
-  /** Zoho's field name. */
-  name: string
-  label: string
-  required: boolean
-  maxLength?: number
-  kind?: 'text' | 'email' | 'tel' | 'select' | 'textarea'
-  options?: readonly string[]
-  autoComplete?: string
-}
+export const QUOTE_REQUEST_HONEYPOT = ZOHO_FORM_HONEYPOT
 
 /** The fields, in WordPress's order, by our key. */
 export const QUOTE_REQUEST_FIELDS = {
@@ -67,26 +57,17 @@ export const QUOTE_REQUEST_FIELDS = {
   condition: { name: 'CONTACTCF22', label: 'Container Condition', required: true, kind: 'select', options: ['New one-trip', 'Used', 'As-is'] },
   timing: { name: 'CONTACTCF24', label: 'Delivery Timing', required: true, kind: 'select', options: ['Next Available Date', 'Within two weeks', 'Just Shopping Around'] },
   notes: { name: 'Description', label: 'Additional Info', required: false, maxLength: 2000, kind: 'textarea' },
-} as const satisfies Record<string, Field>
+} as const satisfies Record<string, ZohoField>
 
 export type QuoteRequestField = keyof typeof QUOTE_REQUEST_FIELDS
 export type QuoteRequestValues = Record<QuoteRequestField, string>
 export type QuoteRequestErrors = Partial<Record<QuoteRequestField | 'privacy', string>>
 
-export const EMPTY_QUOTE_REQUEST: QuoteRequestValues = Object.fromEntries(
-  Object.keys(QUOTE_REQUEST_FIELDS).map((key) => [key, '']),
-) as QuoteRequestValues
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+export const EMPTY_QUOTE_REQUEST: QuoteRequestValues = emptyZohoValues(QUOTE_REQUEST_FIELDS)
 
 /** Only our fields, only strings: anything else in a request body is dropped. */
 export function pickQuoteRequest(input: unknown): QuoteRequestValues {
-  const source = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
-  const values = { ...EMPTY_QUOTE_REQUEST }
-  for (const key of Object.keys(QUOTE_REQUEST_FIELDS) as QuoteRequestField[]) {
-    if (typeof source[key] === 'string') values[key] = source[key]
-  }
-  return values
+  return pickZohoValues(QUOTE_REQUEST_FIELDS, input)
 }
 
 /**
@@ -94,29 +75,14 @@ export function pickQuoteRequest(input: unknown): QuoteRequestValues {
  * the browser (inline) and on the server (the authority). Empty when valid.
  */
 export function validateQuoteRequest(values: QuoteRequestValues, privacyAccepted: boolean): QuoteRequestErrors {
-  const errors: QuoteRequestErrors = {}
-  for (const key of Object.keys(QUOTE_REQUEST_FIELDS) as QuoteRequestField[]) {
-    const field: Field = QUOTE_REQUEST_FIELDS[key]
-    const value = values[key].trim()
-    if (field.required && !value) {
-      errors[key] = field.kind === 'select' ? `Choose a ${field.label.toLowerCase()}.` : `Enter your ${field.label.toLowerCase()}.`
-    } else if (field.kind === 'select' && value && !field.options?.includes(value)) {
-      errors[key] = `Choose a ${field.label.toLowerCase()}.`
-    }
-  }
-  if (!errors.email && !EMAIL.test(values.email.trim())) errors.email = 'Enter a valid email address.'
+  const errors: QuoteRequestErrors = validateZohoValues(QUOTE_REQUEST_FIELDS, values)
   if (!privacyAccepted) errors.privacy = 'Please accept the Privacy Policy and Terms of Service.'
   return errors
 }
 
 /** The body Zoho's form posts: the hidden values, each field under Zoho's name cut to its length, and the captcha. */
 export function zohoQuoteRequestBody(values: QuoteRequestValues, captchaToken: string): URLSearchParams {
-  const body = new URLSearchParams({ ...ZOHO_QUOTE_REQUEST.hidden })
-  for (const key of Object.keys(QUOTE_REQUEST_FIELDS) as QuoteRequestField[]) {
-    const field: Field = QUOTE_REQUEST_FIELDS[key]
-    const value = values[key].trim()
-    body.set(field.name, field.maxLength ? value.slice(0, field.maxLength) : value)
-  }
+  const body = zohoFieldsBody(ZOHO_QUOTE_REQUEST.hidden, QUOTE_REQUEST_FIELDS, values)
   // WordPress's form sends its privacy checkbox as `privacyTool`.
   body.set('privacyTool', 'on')
   body.set('g-recaptcha-response', captchaToken)

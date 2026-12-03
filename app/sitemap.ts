@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}${ROUTES.CONTAINER_RESTAURANT}`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${origin}${ROUTES.FAQS}`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${origin}${ROUTES.QUOTE_REQUEST}`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${origin}${ROUTES.RTO_AGREEMENT}`, changeFrequency: 'monthly', priority: 0.5 },
     // The two main landing pages: as high as the listing itself.
     { url: `${origin}${ROUTES.FOR_SALE}`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}${ROUTES.RENTAL}`, changeFrequency: 'weekly', priority: 0.9 },

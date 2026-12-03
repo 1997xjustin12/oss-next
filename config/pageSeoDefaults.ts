@@ -114,6 +114,40 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     openGraph: { type: 'article', images: ['https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2022/01/27100828/onsite-container-banner-size.png'] },
   },
 
+  // noindex, and not in the sitemap, until its Zoho form is connected; then drop
+  // `robots`, set `indexable` in config/pages.ts and add it to app/sitemap.ts.
+  [ROUTES.RTO_APPLICATION]: {
+    title: 'Rent-To-Own Container Application',
+    description:
+      'Apply to rent-to-own a shipping container. Choose your size, condition and a 12, 24, 36 or 48-month term, and get a same-day, no-obligation quote.',
+    focusKeyphrase: 'rent-to-own container application',
+    keywords: ['rent to own shipping container', 'rent to own storage container', 'shipping container payment plan'],
+    canonical: ROUTES.RTO_APPLICATION,
+    robots: { index: false, follow: true },
+    openGraph: { type: 'website', images: ['/images/og-containers.jpg'] },
+  },
+
+  // From WordPress, word for word. Its description is the tax exemption page's,
+  // pasted there by mistake (reported to the content owner). Neither page had a
+  // social image, a focus keyphrase in its HTML or meta keywords.
+  [ROUTES.RTO_AGREEMENT]: {
+    title: 'Rent to Own Agreement',
+    description:
+      'Unlock tax-exempt savings on our website! Complete the sales tax exemption form, upload your certificate, and our team will swiftly assess your application. Approved? Start tax-exempt purchases linked to your provided email. Save money effortlessly with us!',
+    canonical: ROUTES.RTO_AGREEMENT,
+    openGraph: { type: 'article', images: ['/images/og-containers.jpg'] },
+  },
+
+  // A confirmation page: noindex, unlike WordPress's copy.
+  [ROUTES.RTO_ACCEPT]: {
+    title: 'Rent-to-Own Accept',
+    description:
+      'Thank You for signing the Rent to Own Agreement Form! We have received your request. On-Site and the MCR support team will contact you to complete the application process and provide you the available delivery dates. If you have any questions or need further assistance, please contact our support team at info@onsitestorage.com Thank you for...',
+    canonical: ROUTES.RTO_ACCEPT,
+    robots: { index: false, follow: true },
+    openGraph: { type: 'article', images: ['/images/og-containers.jpg'] },
+  },
+
   // The live page's description and WordPress's title, kept whole ("-Get" is
   // WordPress's own). Neither page had a focus keyphrase in its HTML, meta
   // keywords or a social image, so the last is the site's containers one.
