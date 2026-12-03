@@ -24,6 +24,8 @@ import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/hooks/useAuth';
 import { cartItemsToLineItems } from '@/lib/cart';
 import { getGuestLead, streetLineFromAddress } from '@/lib/guestCapture';
+import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery';
+import { countryForZip } from '@/lib/deliveryQuestion';
 import { readVisitorZip } from '@/lib/visitorZip';
 import { ROUTES } from '@/config/routes'
 import { formatMoney } from '@/lib/formatters';
@@ -32,11 +34,9 @@ import {
   availableShippingOptions,
   callForQuoteOptions,
   callForQuoteReason,
-  defaultQuotedMethod,
   completeZip,
   deliveryPriceLabel,
   isDeliveryBilledLater,
-  selectedShippingOption,
 } from '@/lib/shippingQuote';
 // import { BraintreeDropIn } from './BraintreeDropIn';   // card form — see note at the Payment section
 import { getRecaptchaToken, preloadRecaptcha } from '@/lib/recaptchaClient';
@@ -550,6 +550,10 @@ export function CheckoutClient() {
     // ZIP or a "City, ST 00000" label rather than filling the field with
     // something that looks right and is not.
     const leadZip = (lead?.zip ?? '').trim();
+    // The newest ZIP, the one the product page and cart priced: every ZIP box
+    // and the quote form save it. The saved street, city and state only apply
+    // when they belong to it, or checkout would mix two places.
+    const leadApplies = !postcode || !leadZip || sameZip(leadZip, postcode);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setShipping((prev) => ({
       ...prev,
@@ -557,16 +561,15 @@ export function CheckoutClient() {
       lastName: prev.lastName || rest.join(' '),
       email: prev.email || lead?.email || '',
       phone: prev.phone || lead?.phone || '',
-      address1: prev.address1 || lead?.address1 || streetLineFromAddress(lead?.address ?? ''),
-      address2: prev.address2 || lead?.address2 || '',
-      city: prev.city || lead?.city || '',
-      state: prev.state || lead?.state || '',
-      country:
-        lead?.country === 'CA' ? 'Canada (CA)' : lead?.country === 'US' ? 'United States (US)' : prev.country,
-      // The ZIP the visitor typed into the quote form is the delivery address;
-      // the stored visitor ZIP is wherever they last priced from, which is the
-      // same place far more often than not, but the address wins when they differ.
-      zip: prev.zip || leadZip || postcode,
+      address1:
+        prev.address1 || (leadApplies ? lead?.address1 || streetLineFromAddress(lead?.address ?? '') : ''),
+      address2: prev.address2 || (leadApplies ? lead?.address2 || '' : ''),
+      city: prev.city || (leadApplies ? lead?.city || '' : ''),
+      state: prev.state || (leadApplies ? lead?.state || '' : ''),
+      country: !leadApplies
+        ? countryForZip(postcode) === 'CA' ? 'Canada (CA)' : 'United States (US)'
+        : lead?.country === 'CA' ? 'Canada (CA)' : lead?.country === 'US' ? 'United States (US)' : prev.country,
+      zip: prev.zip || postcode || leadZip,
     }));
 
     // City, state and country are no longer fetched here: AddressFields watches
@@ -692,10 +695,11 @@ export function CheckoutClient() {
   // prices every method, so switching reads that reply instead of asking again.
   const addressQuote = quoteResult?.addressKey === addressKey ? quoteResult.total?.shipping : undefined;
   const methodPriced = hasContainer && addressQuote?.charge_mode === 'charge_at_checkout';
-  // Nothing chosen yet: tilt bed when priced, else the cheapest method that
-  // delivers, which is what the product page and cart already quoted. Falls back to the default only
-  // before the first quote arrives, where the method changes no total anyway.
-  const activeMethod = shippingMethod ?? defaultQuotedMethod(addressQuote)?.id ?? DEFAULT_SHIPPING_METHOD;
+  // Nothing chosen yet: the method the product page and cart showed. The default
+  // stands in before the first quote arrives, where it changes no total anyway.
+  const addressDelivery = deliveryDisplay(addressQuote);
+  const activeMethod =
+    shippingMethod ?? (addressDelivery?.kind === 'price' ? addressDelivery.method : DEFAULT_SHIPPING_METHOD);
   const requestMethod = hasContainer ? (methodPriced ? activeMethod : DEFAULT_SHIPPING_METHOD) : undefined;
   const quoteKey = `${addressKey}|${requestMethod ?? ''}`;
 
@@ -767,8 +771,16 @@ export function CheckoutClient() {
   // after the order, and is not part of `total` — which is what is charged.
   const quote = quoteForAddress ? liveTotal?.shipping : undefined;
   const deliveryRefusal = quoteForAddress ? (quoteResult?.refusal ?? null) : null;
+  const delivery = hasContainer ? deliveryDisplay(quote) : null;
+  const quotedMethod = delivery?.kind === 'price' ? delivery.method : null;
   const deliveryOptions = hasContainer && quote && !quote.accessories_only ? availableShippingOptions(quote) : [];
-  const deliveryOption = deliveryOptions.length ? selectedShippingOption(quote, activeMethod) : null;
+  // Only what the customer picked or the pages quoted, never "whatever is left":
+  // with every delivery withheld, what was left was pickup, so a delivery order
+  // quietly became a collection reading "Free" (fixed 2026-12-03).
+  const deliveryOption =
+    deliveryOptions.find((option) => option.id === activeMethod) ??
+    deliveryOptions.find((option) => option.id === quotedMethod) ??
+    null;
   // Methods the backend can run but will not price online. Listed under the
   // selectable ones with a number to ring, rather than dropped — see
   // callForQuoteOptions.
@@ -1286,15 +1298,25 @@ export function CheckoutClient() {
                   <span className="font-bold text-theme-dark dark:text-neutral-100">{formatMoney(shippingCost)}</span>
                 </div>
               )}
-              {shippingCost <= 0 && deliveryBilledLater && deliveryOption && (
+              {shippingCost <= 0 && deliveryBilledLater && !deliveryBlocked && (deliveryOption || delivery) && (
                 <div>
                   <div className="flex justify-between">
-                    <span className="font-semibold text-theme-mid dark:text-neutral-400">Est. Delivery</span>
+                    <span className="font-semibold text-theme-mid dark:text-neutral-400">
+                      {delivery && quote?.is_rental ? delivery.rowLabel : 'Est. Delivery'}
+                    </span>
                     <span className="font-bold text-theme-dark dark:text-neutral-100">
-                      {deliveryPriceLabel(deliveryOption)}
+                      {deliveryOption ? (
+                        deliveryPriceLabel(deliveryOption)
+                      ) : delivery?.kind === 'price' ? (
+                        formatMoney(delivery.amount)
+                      ) : (
+                        <a href={`tel:${SITE.telephone}`} className="text-theme-primary underline">
+                          {CALL_FOR_RATES}
+                        </a>
+                      )}
                     </span>
                   </div>
-                  {deliveryOption.cost > 0 && (
+                  {(deliveryOption ? deliveryOption.cost > 0 : delivery?.kind === 'price') && (
                     <p className="mt-0.5 text-xs text-theme-muted dark:text-neutral-500">
                       Billed after your order — not included in the total charged today.
                     </p>

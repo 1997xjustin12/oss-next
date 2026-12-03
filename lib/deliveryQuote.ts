@@ -2,7 +2,7 @@ import { cacheLife } from 'next/cache'
 import { getProductByHandle } from '@/services/search.service'
 import { cachedGeoapifyAutocomplete } from '@/services/geoapify.service'
 import { getDeliveryRates } from '@/services/delivery.service'
-import { CALL_FOR_RATES, defaultDeliveryOption, displayedDeliveryOption, hasQuotedDelivery } from '@/lib/delivery'
+import { CALL_FOR_RATES, deliveryRowLabel, displayedDeliveryOption } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import { toQuoteProduct } from '@/lib/quoteProduct'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
@@ -105,10 +105,11 @@ export async function resolveDeliveryQuote(
 
   const unitPrice = product?.unitPrice ?? 0
   const hasPrice = unitPrice > 0
-  // Rental and rent-to-own quote a monthly payment. They never carry a quoted
-  // delivery or tax below, so this suffix stays true of the total as well.
+  // Rental and rent-to-own quote a monthly payment. Their delivery is one-time
+  // and stays out of the total below, so this suffix stays true of it.
   const suffix = product?.priceSuffix ?? ''
 
+  const rowLabel = deliveryRowLabel(product?.isRental ? 'rent' : 'buy')
   const lines: QuoteLine[] = []
   let runningTotal = hasPrice ? unitPrice * quantity : 0
   let deliveryLabel: string | null = zip
@@ -148,28 +149,20 @@ export async function resolveDeliveryQuote(
       deliveryLabel = [place, zip].filter(Boolean).join(' ') || label || zip
     }
 
-    if (result.ok && hasQuotedDelivery(result.rates)) {
-      // Tilt bed when priced, else the cheapest, as on the product page and in the cart.
-      const shown = defaultDeliveryOption(result.rates)
-      // `rate` is null whenever there is no quotable number — no depot on the
-      // route, or a price over the ceiling upstream will not publish. Prefer
-      // upstream's own formatting so this page and the PDP read the same.
-      if (shown?.rate != null) {
-        // The backend priced this quantity (trucks from total length: two 20ft
-        // ride one truck), so its rate is the whole order's, as on the product
-        // page and in the cart.
-        const deliveryTotal = shown.rate
-        deliveryCharge = formatMoney(deliveryTotal)
-        deliveryPending = false
-        lines.push({ label: 'Estimated Delivery', value: deliveryCharge })
-        runningTotal += deliveryTotal
-      }
+    // The product page's own choice, rentals and rent-to-own included.
+    const shown = result.ok ? displayedDeliveryOption(result.rates) : null
+    if (result.ok && shown?.rate != null) {
+      deliveryCharge = formatMoney(shown.rate)
+      deliveryPending = false
+      lines.push({ label: rowLabel, value: suffix ? `${deliveryCharge} one-time` : deliveryCharge })
+      // One charge, so it never joins a monthly total.
+      if (!suffix) runningTotal += shown.rate
 
       // Tax comes back with the same reply that priced delivery, as a rate
       // against the goods sub-total — see DeliveryRates.tax_rate. Applied to
       // the container price only: delivery is billed after the order, so it is
       // not part of what the backend taxed.
-      if (result.rates.tax_rate && hasPrice) {
+      if (result.rates.tax_rate && hasPrice && !suffix) {
         const taxable = Math.round(unitPrice * quantity * result.rates.tax_rate * 100) / 100
         if (taxable > 0) {
           salesTax = formatMoney(taxable)
@@ -177,11 +170,8 @@ export async function resolveDeliveryQuote(
         }
       }
     } else {
-      // A rental or rent-to-own has a one-time rate on the product page that this
-      // quote leaves out, so it is not told there is no rate.
-      const hasPlanRate = result.ok && displayedDeliveryOption(result.rates) !== null
-      deliveryCharge = hasPlanRate ? 'Quoted after we confirm your address' : CALL_FOR_RATES
-      lines.push({ label: 'Delivery', value: deliveryCharge, muted: true })
+      deliveryCharge = CALL_FOR_RATES
+      lines.push({ label: rowLabel, value: deliveryCharge, muted: true })
     }
   }
 
@@ -194,6 +184,7 @@ export async function resolveDeliveryQuote(
     quantity,
     subtotal: hasPrice ? `${formatMoney(unitPrice * quantity)}${suffix}` : null,
     deliveryLabel,
+    deliveryRowLabel: rowLabel,
     deliveryCharge,
     deliveryPending,
     salesTax,

@@ -1,4 +1,6 @@
+import { formatMoney } from '@/lib/formatters'
 import type { DeliveryRates, DeliveryRateOption } from '@/types/delivery'
+import type { ShippingOption, ShippingQuote } from '@/types/order'
 
 /**
  * Collecting it yourself is not a delivery price.
@@ -29,21 +31,21 @@ function isPickup(option: DeliveryRateOption): boolean {
  * favour of a phone call. Pick-up is excluded here — it is always $0 and always
  * available, so counting it would make every response look quotable.
  */
-export function hasQuotedDelivery(rates: DeliveryRates): boolean {
+export function hasQuotedDelivery(rates: Pick<DeliveryRates, 'options'>): boolean {
   return rates.options.some(
     (o) => !isPickup(o) && o.available && !o.call_for_rate && o.rate !== null,
   )
 }
 
 /** The delivery options worth rendering as prices, cheapest first. */
-export function quotedDeliveryOptions(rates: DeliveryRates): DeliveryRateOption[] {
+export function quotedDeliveryOptions(rates: Pick<DeliveryRates, 'options'>): DeliveryRateOption[] {
   return rates.options
     .filter((o) => o.available && !o.call_for_rate && o.rate !== null)
     .sort((a, b) => (a.rate ?? 0) - (b.rate ?? 0))
 }
 
 /** The cheapest quotable delivery method, or null when the customer must call. */
-export function cheapestDeliveryOption(rates: DeliveryRates): DeliveryRateOption | null {
+export function cheapestDeliveryOption(rates: Pick<DeliveryRates, 'options'>): DeliveryRateOption | null {
   return quotedDeliveryOptions(rates).find((o) => !isPickup(o)) ?? null
 }
 
@@ -58,7 +60,7 @@ export function cheapestDeliveryOption(rates: DeliveryRates): DeliveryRateOption
  * only shown when tilt bed has no published rate (withheld as "call for a
  * quote", say). Checkout still offers every method.
  */
-export function defaultDeliveryOption(rates: DeliveryRates): DeliveryRateOption | null {
+export function defaultDeliveryOption(rates: Pick<DeliveryRates, 'options'>): DeliveryRateOption | null {
   const quoted = quotedDeliveryOptions(rates).filter((o) => !isPickup(o))
   return quoted.find((o) => o.key === PREFERRED_DELIVERY_METHOD) ?? quoted[0] ?? null
 }
@@ -85,24 +87,6 @@ export function deliveryQuantity(raw: unknown): number {
   const n = typeof raw === 'number' ? raw : Number.parseInt(String(raw ?? ''), 10)
   if (!Number.isFinite(n) || n < 1) return 1
   return Math.min(Math.floor(n), DELIVERY_MAX_QUANTITY)
-}
-
-/**
- * A delivery question as the cache key (services/delivery.service.ts): only
- * what the quote depends on. The slug and ZIP, and the quantity, which changes
- * the trucks and so the price. A WordPress item id or state label is accepted
- * upstream and ignored, so keeping it would only split one shared answer.
- */
-export function normalizeDeliveryQuery(query: { zipcode?: string; slug?: string; quantity?: number }): {
-  zipcode: string
-  slug?: string
-  quantity: number
-} {
-  return {
-    zipcode: query.zipcode?.trim().toUpperCase() ?? '',
-    ...(query.slug?.trim() ? { slug: query.slug.trim() } : {}),
-    quantity: deliveryQuantity(query.quantity),
-  }
 }
 
 /**
@@ -143,7 +127,7 @@ export function planDeliveryRate(option: {
  * the rate for a rental or rent-to-own line. Tilt bed first either way, then
  * the cheapest (defaultDeliveryOption).
  */
-export function displayedDeliveryOption(rates: DeliveryRates): DeliveryRateOption | null {
+export function displayedDeliveryOption(rates: Pick<DeliveryRates, 'options'>): DeliveryRateOption | null {
   const quoted = defaultDeliveryOption(rates)
   if (quoted) return quoted
 
@@ -151,4 +135,77 @@ export function displayedDeliveryOption(rates: DeliveryRates): DeliveryRateOptio
     .flatMap((o) => (!isPickup(o) && o.plan_rate !== null ? [{ ...o, rate: o.plan_rate }] : []))
     .sort((a, b) => a.rate - b.rate)
   return planRates.find((o) => o.key === PREFERRED_DELIVERY_METHOD) ?? planRates[0] ?? null
+}
+
+/**
+ * "Shipping is Additional" is a $0 placeholder meaning the rate is quoted after
+ * the order. Left in the list it would sort to the front as the cheapest option
+ * and the page would announce free delivery.
+ */
+const NOT_A_DELIVERY_PRICE = new Set(['additional', 'free_shipping'])
+
+/** Per-method rate card, when the depot publishes one. */
+function rateCard(quote: ShippingQuote, id: string): { perMile: number | null; min: number | null } {
+  const depot = quote.depot as unknown as Record<string, unknown> | undefined
+  const num = (value: unknown) => {
+    const n = Number(value)
+    return Number.isFinite(n) ? n : null
+  }
+  if (id === 'tilt_bed') {
+    return { perMile: num(depot?.tilt_bed_rate_per_mile), min: num(depot?.tilt_bed_min_rate) }
+  }
+  if (id === 'flat_bed') {
+    return { perMile: num(depot?.flat_bed_rate_per_mile), min: num(depot?.flat_bed_min_rate) }
+  }
+  return { perMile: null, min: null }
+}
+
+function toOption(quote: ShippingQuote, option: ShippingOption): DeliveryRateOption {
+  // A withheld rate keeps its price to itself. The backend still sends the
+  // figure it declined to publish (it hides anything over $1,000 in favour of a
+  // phone call), and printing it would undo that decision.
+  const withheld = !option.available || option.hidden_reason === 'call_for_quote'
+  const rate = withheld ? null : option.cost
+  const card = rateCard(quote, option.id)
+
+  return {
+    key: option.id,
+    label: option.plain_label || option.label,
+    rate,
+    rate_formatted: rate === null ? '' : formatMoney(rate),
+    available: option.available,
+    call_for_rate: withheld,
+    rate_per_mile: card.perMile,
+    min_rate: card.min,
+    // Not when the backend refuses the route: a figure it worked out for an
+    // address it will not deliver to is not a rate.
+    plan_rate: quote.can_deliver === false ? null : planDeliveryRate(option),
+  }
+}
+
+/** A backend quote's methods, as every page reads them. */
+export function toDeliveryOptions(quote: ShippingQuote): DeliveryRateOption[] {
+  return (quote.options ?? [])
+    .filter((option) => !NOT_A_DELIVERY_PRICE.has(option.id))
+    .map((option) => toOption(quote, option))
+}
+
+/** What a page shows for delivery: a price, or "Call for Rates". */
+export type DeliveryDisplay =
+  | { kind: 'price'; amount: number; method: string; methodLabel: string; rowLabel: string }
+  | { kind: 'call'; rowLabel: string }
+
+/**
+ * What the cart, checkout and quote page show for a backend quote: the product
+ * page's own choice (displayedDeliveryOption), so the four cannot differ. Null
+ * when there is no delivery to show (no quote, or accessories only). Never
+ * pickup: that is the customer's to choose, not a price for delivery.
+ */
+export function deliveryDisplay(quote: ShippingQuote | undefined): DeliveryDisplay | null {
+  if (!quote || quote.accessories_only) return null
+  const rowLabel = deliveryRowLabel(quote.is_rental ? 'rent' : 'buy')
+  const shown = displayedDeliveryOption({ options: toDeliveryOptions(quote) })
+  return shown?.rate != null
+    ? { kind: 'price', amount: shown.rate, method: shown.key, methodLabel: shown.label, rowLabel }
+    : { kind: 'call', rowLabel }
 }

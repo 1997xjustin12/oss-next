@@ -9,6 +9,7 @@ import { completeZip } from '@/lib/shippingQuote'
 import { ZOHO_HONEYPOT } from '@/lib/zohoQuoteForm'
 import { QUOTE_FORM_ID, QUOTE_SENDING_EVENT } from './quoteFormId'
 import { withTrailingSlash } from '@/lib/trailingSlash'
+import { readVisitorZip, saveVisitorZip } from '@/lib/visitorZip'
 
 /**
  * Step 3's form: the Zoho "Save Quote Form" (lib/zohoQuoteForm.ts), the same
@@ -65,6 +66,14 @@ export function DeliveryQuoteForm({ quotedZip, children }: Props) {
     }
     const submitted = await form.handleSubmit(event)
     if (!submitted) return
+    // The ZIP typed here is where the order is going, so it becomes the site's
+    // ZIP: checkout then prices the same place. The depot stays: the container
+    // in the cart still ships from it.
+    const typed = completeZip(form.values.zip, undefined)
+    const visitor = readVisitorZip()
+    if (typed && typed !== completeZip(visitor.postcode, undefined)) {
+      saveVisitorZip({ postcode: typed, label: typed, depot: visitor.depot })
+    }
     setLeaving(true)
     router.push(withTrailingSlash(ROUTES.CHECKOUT))
   }

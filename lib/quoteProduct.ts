@@ -11,6 +11,8 @@ export type QuoteProduct = {
   unitPrice: number
   /** `/mo` when `unitPrice` is monthly, so it cannot be read as the container's price. */
   priceSuffix: string
+  /** A rental: delivered, and picked up again at the end. */
+  isRental: boolean
   /** The container's line on the quote. */
   label: string
 }
@@ -47,6 +49,7 @@ export function toQuoteProduct(product: ProductHit, pdpMedia: PdpMediaOverrides)
     title: String(product.desc_title || product.title || ''),
     image: curated[0] ?? product.images?.[0]?.src ?? null,
     unitPrice: price > 0 ? price : 0,
+    isRental: paymentType === 'rental',
     priceSuffix: monthly ? '/mo' : '',
     label,
   }
