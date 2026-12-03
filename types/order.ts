@@ -194,6 +194,8 @@ export interface ShippingOption {
 /** The `shipping` object in a get-total reply. Only the fields the storefront reads. */
 export interface ShippingQuote {
   accessories_only: boolean
+  /** A rental is priced for two trips: delivery and pickup. */
+  is_rental?: boolean
   trucks_needed: number
   distance_miles: number | null
   depot: { id: number; title: string; address: string } | null

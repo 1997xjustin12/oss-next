@@ -9,14 +9,9 @@ import { checkoutDestination } from '@/lib/checkoutRoute'
 import { ROUTES } from '@/config/routes'
 import { formatMoney } from '@/lib/formatters'
 import { useCartDeliveryEstimate } from '@/hooks/useCartDeliveryEstimate'
-import { CALL_FOR_RATES } from '@/lib/delivery'
+import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery'
 import {
-  DEFAULT_SHIPPING_METHOD,
-  callForQuoteOptions,
-  defaultQuotedMethod,
-  deliveryPriceLabel,
   isDeliveryBilledLater,
-  selectedShippingOption,
 } from '@/lib/shippingQuote'
 import type { ShippingQuote } from '@/types/order'
 import { withTrailingSlash } from '@/lib/trailingSlash'
@@ -46,24 +41,13 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
   // the backend gave none.
   const estimate = useCartDeliveryEstimate(cart.items)
   const charged = shipping > 0
-  // Tilt bed when priced, else the cheapest method that delivers — the same one
-  // the product page quotes and checkout pre-selects, so the figure does not
-  // change between pages (defaultQuotedMethod).
-  const estimable = !charged && quote && !quote.accessories_only && isDeliveryBilledLater(quote)
-  // No method that delivers has a price: without this the estimate fell through
-  // to pickup and read "Free".
-  const callForRates =
-    !charged &&
-    !refusal &&
-    (quote
-      ? !!estimable && !defaultQuotedMethod(quote) && callForQuoteOptions(quote).length > 0
-      : estimate.callForRates)
-  const quoted =
-    estimable && !callForRates
-      ? (defaultQuotedMethod(quote) ?? selectedShippingOption(quote, DEFAULT_SHIPPING_METHOD))
-      : null
+  // The product page's own choice (deliveryDisplay), so the figure does not
+  // change between pages. Never pickup, which used to read "Free" here.
+  const display = !charged && isDeliveryBilledLater(quote) ? deliveryDisplay(quote) : null
+  const quoted = display?.kind === 'price' ? display : null
+  const callForRates = !charged && !refusal && (quote ? display?.kind === 'call' : estimate.callForRates)
   const fallbackAmount = !charged && !quote && !refusal ? estimate.amount : null
-  const estimateAmount = quoted ? quoted.cost : fallbackAmount
+  const estimateAmount = quoted ? quoted.amount : fallbackAmount
   const total = Math.max(0, cart.totalPrice + (charged ? shipping : 0) + tax)
 
   /**
@@ -102,7 +86,7 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
         <div className="flex justify-between gap-3">
           <span className="text-theme-muted">
             {quoted
-              ? `Est. delivery (${quoted.plain_label})`
+              ? `${quote?.is_rental ? quoted.rowLabel : 'Est. delivery'} (${quoted.methodLabel})`
               : fallbackAmount !== null
                 ? `Est. delivery to ${estimate.zip}`
                 : callForRates
@@ -122,7 +106,7 @@ export function CartSummary({ shipping = 0, tax = 0, loading = false, quote, ref
               {CALL_FOR_RATES}
             </a>
           ) : quoted ? (
-            <span className="font-semibold">{deliveryPriceLabel(quoted)}</span>
+            <span className="font-semibold">{formatMoney(quoted.amount)}</span>
           ) : fallbackAmount !== null ? (
             <span className="font-semibold">{formatMoney(fallbackAmount)}</span>
           ) : refusal ? (

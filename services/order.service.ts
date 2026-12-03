@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { unstable_cache } from 'next/cache'
 import { CACHE_TAGS } from '@/config/cache'
+import { deliveryQuestion, pricingLines } from '@/lib/deliveryQuestion'
 import type {
   CheckoutPayload,
   GetOrderTotalPayload,
@@ -111,7 +112,7 @@ export type CachedOrderTotal = { status: 200; body: OrderTotal } | { status: 400
 export type PricingVisitor = { token?: string; ip: string | null }
 
 /**
- * `getOrderTotal`, cached for 20 minutes and shared by every guest asking the
+ * `getOrderTotal`, cached for 15 minutes and shared by every guest asking the
  * same question.
  *
  * Each backend pricing call can cost a paid Google Distance Matrix lookup, and
@@ -161,9 +162,53 @@ export async function getCachedOrderTotal(
         throw err
       }
     },
-    ['order-total', audience],
-    { revalidate: 20 * 60, tags: [CACHE_TAGS.ALL, CACHE_TAGS.PRICING] },
-  )(payload)
+    // v2: lines reduced to id and quantity (2026-12-03), so every page's question is one entry.
+    ['order-total-v2', audience],
+    { revalidate: PRICING_TTL_SECONDS, tags: [CACHE_TAGS.ALL, CACHE_TAGS.PRICING] },
+  )({ ...payload, items: pricingLines(payload.items) })
+}
+
+/**
+ * How long one price is reused, by every page. A safety net: the backend drops
+ * them all at once by sending POST /api/revalidate {"tag":"pricing"}.
+ */
+const PRICING_TTL_SECONDS = 15 * 60
+
+/**
+ * What delivery costs for these lines to this ZIP: the one answer the product
+ * page, quote page, cart and checkout all show. Always asked as a guest, so it
+ * is one entry for everybody and holds nothing of a customer's account.
+ * Null without a whole ZIP. Throws when the backend cannot answer (not cached).
+ */
+export async function getSharedDelivery(
+  items: readonly unknown[],
+  zip: string | undefined,
+  ip: string | null,
+): Promise<CachedOrderTotal | null> {
+  const question = deliveryQuestion(items, zip)
+  return question ? getCachedOrderTotal(question, { ip }) : null
+}
+
+/**
+ * An order's totals, carrying the shared delivery quote.
+ *
+ * Checkout prices tax from the full address and a signed-in customer has their
+ * own totals, but the delivery shown must be the one shown everywhere else. Only
+ * while delivery is billed later: once the backend charges it at checkout, the
+ * quote has to be the one inside the total. A refusal for the full address stands.
+ */
+export async function getOrderTotalWithSharedDelivery(
+  payload: GetOrderTotalPayload,
+  visitor: PricingVisitor,
+  ip: string | null,
+): Promise<CachedOrderTotal> {
+  const reply = await getCachedOrderTotal(payload, visitor)
+  if (reply.status !== 200) return reply
+  const own = reply.body.shipping
+  if (!own || own.accessories_only || !own.can_deliver || own.charge_mode !== 'estimate_only') return reply
+  const shared = await getSharedDelivery(payload.items, payload.shipping_zip_code, ip).catch(() => null)
+  if (shared?.status !== 200 || !shared.body.shipping) return reply
+  return { status: 200, body: { ...reply.body, shipping: shared.body.shipping } }
 }
 
 // No pagination — confirmed via docs/reference/ORDER_HISTORY_ANSWER.md that the reference

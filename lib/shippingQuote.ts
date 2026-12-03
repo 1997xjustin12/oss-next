@@ -111,52 +111,6 @@ export function availableShippingOptions(quote: ShippingQuote | undefined): Ship
 }
 
 /**
- * The cheapest method that actually delivers the container.
- *
- * Pickup is $0 because the customer collects it, and "Shipping is Additional"
- * is $0 because it is quoted later — neither is a delivery price, and counting
- * them would make every order look free to deliver. Rates differ by method
- * (tilt bed $6/mile from a $450 minimum, flat bed $3.50/mile from $650), so
- * the cheapest one changes with distance: tilt nearby, flat once the miles add
- * up. The product page has always shown the cheapest; this is how checkout
- * agrees with it instead of always pre-selecting tilt bed.
- */
-export function cheapestQuotedMethod(quote: ShippingQuote | undefined): ShippingOption | null {
-  return (
-    availableShippingOptions(quote)
-      .filter((option) => option.id !== 'pickup' && option.id !== 'additional' && option.cost > 0)
-      .sort((a, b) => a.cost - b.cost)[0] ?? null
-  )
-}
-
-/**
- * The method the cart quotes and checkout pre-selects: tilt bed whenever the
- * backend prices it, else the cheapest that delivers (decided 2026-12-02, the
- * same rule as the product page's defaultDeliveryOption in lib/delivery.ts).
- * The customer can still choose another method at checkout.
- */
-export function defaultQuotedMethod(quote: ShippingQuote | undefined): ShippingOption | null {
-  const delivering = availableShippingOptions(quote).filter(
-    (option) => option.id !== 'pickup' && option.id !== 'additional' && option.cost > 0,
-  )
-  return delivering.find((option) => option.id === DEFAULT_SHIPPING_METHOD) ?? cheapestQuotedMethod(quote)
-}
-
-/**
- * The option a method id resolves to: the one asked for when it is available,
- * else the backend's own pick, else the first available one.
- */
-export function selectedShippingOption(quote: ShippingQuote | undefined, methodId: string): ShippingOption | null {
-  const options = availableShippingOptions(quote)
-  return (
-    options.find((option) => option.id === methodId) ??
-    options.find((option) => option.id === quote?.selected_method) ??
-    options[0] ??
-    null
-  )
-}
-
-/**
  * Whether delivery is quoted but billed after the order, rather than charged by
  * card at checkout. The backend runs `estimate_only` today; anything other than
  * an explicit `charge_at_checkout` is treated the same way, so a delivery price

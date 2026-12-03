@@ -5,9 +5,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { defaultDeliveryOption, displayedDeliveryOption } from '@/lib/delivery'
-import { defaultQuotedMethod } from '@/lib/shippingQuote'
 import type { DeliveryRateOption, DeliveryRates } from '@/types/delivery'
-import type { ShippingOption, ShippingQuote } from '@/types/order'
 
 const opt = (key: string, rate: number | null, extra: Partial<DeliveryRateOption> = {}): DeliveryRateOption => ({
   key,
@@ -45,24 +43,5 @@ describe('product page, quote page, cart estimate (defaultDeliveryOption)', () =
     )
     assert.equal(shown?.key, 'tilt_bed')
     assert.equal(shown?.rate, 900)
-  })
-})
-
-const ship = (id: string, cost: number, available = true): ShippingOption =>
-  ({ id, label: id, cost, available, trucks: 1 }) as unknown as ShippingOption
-const quote = (options: ShippingOption[]) => ({ options }) as unknown as ShippingQuote
-
-describe('cart and checkout (defaultQuotedMethod)', () => {
-  it('pre-select tilt bed even when flat bed is cheaper', () => {
-    assert.equal(defaultQuotedMethod(quote([ship('tilt_bed', 1120), ship('flat_bed', 800), ship('pickup', 0)]))?.id, 'tilt_bed')
-  })
-
-  it('pre-select the cheapest that delivers when tilt bed is not offered', () => {
-    const q = quote([ship('tilt_bed', 1120, false), ship('flat_bed', 800), ship('pickup', 0), ship('additional', 0)])
-    assert.equal(defaultQuotedMethod(q)?.id, 'flat_bed')
-  })
-
-  it('nothing to pre-select when nothing delivers', () => {
-    assert.equal(defaultQuotedMethod(quote([ship('pickup', 0), ship('additional', 0)])), null)
   })
 })

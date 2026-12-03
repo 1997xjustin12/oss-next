@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import { Container, Lock } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
+import { useCartDelivery } from '@/hooks/useCartDelivery'
+import { CALL_FOR_RATES } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
 import type { DeliveryQuoteContext } from '@/types/deliveryQuote'
 import { DeliveryZipEditor } from './DeliveryZipEditor'
@@ -44,6 +46,24 @@ const PAYMENT_METHODS: { src: string; alt: string }[] = []
 export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
   const { cart } = useCart()
   const fromCart = cart.items.length > 0
+  // A cart is priced whole, as the cart and checkout price it; the URL's one
+  // container used to stand in for it, which a mixed cart has none of.
+  const cartDelivery = useCartDelivery(cart.items, quote.zip ?? '')
+  const pending = fromCart ? cartDelivery.delivery?.kind !== 'price' : quote.deliveryPending
+  const rowLabel = (fromCart ? cartDelivery.delivery?.rowLabel : quote.deliveryRowLabel) ?? 'Estimated Delivery'
+  const charge = !fromCart
+    ? quote.deliveryCharge
+    : !quote.zip
+      ? null
+      : cartDelivery.loading
+        ? 'Calculating…'
+        : cartDelivery.refusal
+          ? cartDelivery.refusal
+          : cartDelivery.delivery?.kind === 'price'
+            ? formatMoney(cartDelivery.delivery.amount)
+            : cartDelivery.delivery
+              ? CALL_FOR_RATES
+              : 'Calculated at checkout'
 
   const lines = fromCart
     ? cart.items.map((item) => ({
@@ -157,16 +177,16 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
 
           <div className="mt-4 flex items-start justify-between gap-4 border-t border-theme-border pt-4 text-sm dark:border-neutral-800">
             <span className="shrink-0 font-semibold text-theme-mid dark:text-neutral-300">
-              Delivery charge
+              {rowLabel}
             </span>
             <span
               className={
-                quote.deliveryPending
+                pending
                   ? 'text-right text-xs leading-relaxed text-theme-muted'
                   : 'text-right font-semibold tabular-nums text-theme-dark dark:text-white'
               }
             >
-              {quote.deliveryCharge ?? 'Add a ZIP code to see this'}
+              {charge ?? 'Add a ZIP code to see this'}
             </span>
           </div>
 

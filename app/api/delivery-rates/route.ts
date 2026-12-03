@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { visitorIp } from '@/lib/backendAuth'
 import { deliveryQuantity } from '@/lib/delivery'
-import { getDeliveryRates, fetchDeliveryRates } from '@/services/delivery.service'
+import { getDeliveryRates } from '@/services/delivery.service'
 
 // GET /api/delivery-rates?zipcode=95814&slug=<product-slug>
 //                        [&quantity=<1-99>] [&item_id=<int>] [&state=<label>] [&refresh=1]
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
   // serve the very entry the caller asked us to bypass.
   // The visitor, so the backend counts the quote against them (lib/backendAuth).
   const ip = await visitorIp()
-  const result = refresh ? await fetchDeliveryRates(query, ip) : await getDeliveryRates(query, ip)
+  const result = await getDeliveryRates(query, ip, { fresh: refresh })
 
   if (!result.ok) {
     // 'unavailable' is ours (the backend is down); the rest describe what was
