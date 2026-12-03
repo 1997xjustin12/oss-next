@@ -1,17 +1,13 @@
-import { unstable_cache } from 'next/cache'
-import { CACHE_TAGS } from '@/config/cache'
 import { SITE } from '@/config/site'
-import { deliveryQuantity, normalizeDeliveryQuery, planDeliveryRate } from '@/lib/delivery'
-import { formatMoney } from '@/lib/formatters'
+import { deliveryQuantity, toDeliveryOptions } from '@/lib/delivery'
+import { countryForZip, deliveryQuestion } from '@/lib/deliveryQuestion'
 import { ShippingRefusedError } from '@/lib/shippingQuote'
-import { getOrderTotal } from '@/services/order.service'
+import { getOrderTotal, getSharedDelivery } from '@/services/order.service'
 import { getProductByHandle } from '@/services/search.service'
-import type { CartLineItem } from '@/types/cart'
 import type { ProductHit } from '@/types/product'
-import type { ShippingOption, ShippingQuote } from '@/types/order'
+import type { OrderTotal, ShippingQuote } from '@/types/order'
 import type {
   DeliveryRates,
-  DeliveryRateOption,
   DeliveryRatesResult,
 } from '@/types/delivery'
 
@@ -43,9 +39,8 @@ import type {
  * ## What this costs
  *
  * Each uncached quote makes the backend call Google Distance Matrix, which is
- * billed. So the answer is cached (getDeliveryRates, below) and the same
- * product/ZIP/quantity question is asked once for every visitor rather than
- * once per page view.
+ * billed. So the answer is saved once for every page and visitor
+ * (getSharedDelivery in services/order.service.ts).
  */
 
 export type DeliveryRatesQuery = {
@@ -71,11 +66,6 @@ export type DeliveryRatesQuery = {
   state?: string
 }
 
-/** Canadian postal codes start with a letter; US ZIPs do not. */
-function countryForZip(zipcode: string): string {
-  return /^[A-Za-z]/.test(zipcode.trim()) ? 'CA' : 'US'
-}
-
 /**
  * The id the backend expects for a cart line.
  *
@@ -92,52 +82,6 @@ function lineProductId(hit: ProductHit): number | string {
   return String(raw.objectID ?? '')
 }
 
-/**
- * "Shipping is Additional" is a $0 placeholder meaning the rate is quoted after
- * the order. Left in the list it would sort to the front as the cheapest option
- * and the page would announce free delivery.
- */
-const NOT_A_DELIVERY_PRICE = new Set(['additional', 'free_shipping'])
-
-/** Per-method rate card, when the depot publishes one. */
-function rateCard(quote: ShippingQuote, id: string): { perMile: number | null; min: number | null } {
-  const depot = quote.depot as unknown as Record<string, unknown> | undefined
-  const num = (value: unknown) => {
-    const n = Number(value)
-    return Number.isFinite(n) ? n : null
-  }
-  if (id === 'tilt_bed') {
-    return { perMile: num(depot?.tilt_bed_rate_per_mile), min: num(depot?.tilt_bed_min_rate) }
-  }
-  if (id === 'flat_bed') {
-    return { perMile: num(depot?.flat_bed_rate_per_mile), min: num(depot?.flat_bed_min_rate) }
-  }
-  return { perMile: null, min: null }
-}
-
-function toOption(quote: ShippingQuote, option: ShippingOption): DeliveryRateOption {
-  // A withheld rate keeps its price to itself. The backend still sends the
-  // figure it declined to publish (it hides anything over $1,000 in favour of a
-  // phone call), and printing it would undo that decision.
-  const withheld = !option.available || option.hidden_reason === 'call_for_quote'
-  const rate = withheld ? null : option.cost
-  const card = rateCard(quote, option.id)
-
-  return {
-    key: option.id,
-    label: option.plain_label || option.label,
-    rate,
-    rate_formatted: rate === null ? '' : formatMoney(rate),
-    available: option.available,
-    call_for_rate: withheld,
-    rate_per_mile: card.perMile,
-    min_rate: card.min,
-    // Not when the backend refuses the route: a figure it worked out for an
-    // address it will not deliver to is not a rate.
-    plan_rate: quote.can_deliver === false ? null : planDeliveryRate(option),
-  }
-}
-
 function toDeliveryRates(
   quote: ShippingQuote,
   product: ProductHit,
@@ -145,9 +89,7 @@ function toDeliveryRates(
   zipcode: string,
   taxRate: number | null,
 ): DeliveryRates {
-  const options = (quote.options ?? [])
-    .filter((option) => !NOT_A_DELIVERY_PRICE.has(option.id))
-    .map((option) => toOption(quote, option))
+  const options = toDeliveryOptions(quote)
 
   const depotTitle = quote.depot?.title ?? ''
   const trucks = Math.max(0, ...(quote.options ?? []).map((o) => Number(o.trucks) || 0))
@@ -193,19 +135,30 @@ function toDeliveryRates(
   }
 }
 
+const INCOMPLETE_ZIP: DeliveryRatesResult = {
+  ok: false,
+  reason: 'unresolved-zipcode',
+  message: 'Enter a complete ZIP or postal code.',
+}
+
+/** A refusal is an answer, not a fault: it stays true until the address changes. */
+function refused(code: string, message: string): DeliveryRatesResult {
+  return { ok: false, reason: code === 'no_address' ? 'unresolved-zipcode' : 'undeliverable', message }
+}
+
 const FALLBACK_MESSAGE =
   'Delivery rates are unavailable right now. Please call for the best trucking rates.'
 
 /**
- * A fresh quote, bypassing our cache.
+ * A quote for one product, from the price every page shares (getSharedDelivery).
  *
- * The old signature took `{ refresh }` to bust WordPress's own transient as
- * well. There is no upstream cache any more, so "refresh" now means exactly
- * "call this instead of getDeliveryRates".
+ * `fresh` skips the saved price and asks the backend: the route's `refresh=1`,
+ * for checking a price by hand. No page uses it, so no page can differ by it.
  */
-export async function fetchDeliveryRates(
+export async function getDeliveryRates(
   query: DeliveryRatesQuery,
   ip: string | null,
+  { fresh = false }: { fresh?: boolean } = {},
 ): Promise<DeliveryRatesResult> {
   const zipcode = query.zipcode?.trim()
   if (!zipcode) {
@@ -227,23 +180,22 @@ export async function fetchDeliveryRates(
   }
 
   const product = found.product
-  const item = {
-    ...(product as unknown as Record<string, unknown>),
-    product_id: lineProductId(product),
-    quantity: deliveryQuantity(query.quantity),
-  } as unknown as CartLineItem
+  const items = [{ product_id: lineProductId(product), quantity: deliveryQuantity(query.quantity) }]
 
   try {
     // The visitor's address, passed down from the request, so the backend counts
-    // this quote against them — see getDeliveryRates and lib/backendAuth.ts.
-    const total = await getOrderTotal(
-      {
-        items: [item],
-        shipping_zip_code: zipcode,
-        shipping_country: countryForZip(zipcode),
-      },
-      { ip },
-    )
+    // this quote against them (lib/backendAuth.ts).
+    let total: OrderTotal
+    if (fresh) {
+      const question = deliveryQuestion(items, zipcode)
+      if (!question) return INCOMPLETE_ZIP
+      total = await getOrderTotal(question, { ip })
+    } else {
+      const shared = await getSharedDelivery(items, zipcode, ip)
+      if (!shared) return INCOMPLETE_ZIP
+      if (shared.status === 400) return refused(shared.body.code, shared.body.error)
+      total = shared.body
+    }
 
     if (!total.shipping) {
       return { ok: false, reason: 'unavailable', message: FALLBACK_MESSAGE }
@@ -265,71 +217,9 @@ export async function fetchDeliveryRates(
     // they are written for the customer and stay true until the address
     // changes, so they travel with their own message.
     if (err instanceof ShippingRefusedError) {
-      return {
-        ok: false,
-        reason: err.code === 'no_address' ? 'unresolved-zipcode' : 'undeliverable',
-        message: err.message,
-      }
+      return refused(err.code, err.message)
     }
     console.error('[delivery.service] quote failed:', err)
     return { ok: false, reason: 'unavailable', message: FALLBACK_MESSAGE }
-  }
-}
-
-/**
- * How long one quote is reused. A safety net: the backend is asked to send
- * POST /api/revalidate {"tag":"pricing"} when it changes rates or prices, which
- * drops every quote at once. Until it does, a changed rate shows within this
- * window. Raise it back to an hour once that notice is live: each miss can cost
- * the backend a paid Google lookup.
- */
-const DELIVERY_RATES_TTL_SECONDS = 15 * 60
-
-/**
- * A delivery quote, cached for 15 minutes and shared by every visitor asking
- * about the same product, ZIP and quantity.
- *
- * Tagged `pricing` with the cart and checkout totals (getCachedOrderTotal), so
- * one purge, from Admin → Cache or the backend's notice, clears every delivery
- * figure on the site.
- *
- * `unstable_cache` rather than `use cache` — the documented exception in
- * AGENTS.md, for the same reason as getCachedOrderTotal: its key is the
- * question alone, while `ip` rides in the closure, so one answer is shared and
- * a miss still calls the backend as the visitor who asked (the backend's
- * rate-limit checklist). It also survives deploys, so a quote is not re-bought
- * from Google after every release.
- *
- * A transient outage (`unavailable`) is never cached: it is thrown out of the
- * cache, so the next visitor re-asks instead of seeing "call us" for the whole
- * window. A refusal is not a fault — "658 miles, limit 250" is true until the
- * address changes — so it is cached like a rate and costs no repeat lookups.
- */
-export async function getDeliveryRates(query: DeliveryRatesQuery, ip: string | null): Promise<DeliveryRatesResult> {
-  try {
-    return await unstable_cache(
-      async (question: DeliveryRatesQuery): Promise<DeliveryRatesResult> => {
-        const result = await fetchDeliveryRates(question, ip)
-        if (!result.ok && result.reason === 'unavailable') throw new UncachedResult(result)
-        return result
-      },
-      // v3: the quantity joined the key (2026-12-02); older entries were for one container.
-      ['delivery-rates-v3'],
-      { revalidate: DELIVERY_RATES_TTL_SECONDS, tags: [CACHE_TAGS.ALL, CACHE_TAGS.PRICING] },
-    )(normalizeDeliveryQuery(query))
-  } catch (err) {
-    if (err instanceof UncachedResult) return err.result
-    throw err
-  }
-}
-
-/** Carries a result out of the cache without caching it — a throw is never cached. */
-class UncachedResult extends Error {
-  // A plain field, not a constructor parameter property, so the unit tests
-  // (Node's type stripping) can load this module.
-  readonly result: DeliveryRatesResult
-  constructor(result: DeliveryRatesResult) {
-    super('uncached delivery result')
-    this.result = result
   }
 }

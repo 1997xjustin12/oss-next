@@ -1,34 +1,21 @@
 // Delivery rates (2026-12-02): the backend is asked for the real quantity
-// rather than one container times the count, quotes are cached under the
-// `pricing` tag for 15 minutes, and a rental's figure is named for its two
+// rather than one container times the count, and a rental's figure is named for its two
 // trips. Backend answers below are the real ones for Atlanta 30303 that day.
 import { describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 
-type CacheCall = { keyParts: string[]; options: { revalidate?: number; tags?: string[] }; args: unknown[] }
-const cacheCalls: CacheCall[] = []
-mock.module('next/cache', {
-  namedExports: {
-    cacheLife: () => {},
-    cacheTag: () => {},
-    unstable_cache:
-      (fn: (...a: unknown[]) => unknown, keyParts: string[], options: CacheCall['options']) =>
-      (...args: unknown[]) => {
-        cacheCalls.push({ keyParts, options, args })
-        return fn(...args)
-      },
-  },
-})
+mock.module('next/cache', { namedExports: { cacheLife: () => {}, cacheTag: () => {} } })
 
 // What the backend prices, by quantity: one tilt bed takes up to two 20ft.
 const asked: number[] = []
 mock.module('@/services/order.service', {
   namedExports: {
-    getOrderTotal: async (payload: { items: { quantity: number }[] }) => {
-      const quantity = payload.items[0].quantity
+    getOrderTotal: async () => assert.fail('a page must read the shared price'),
+    getSharedDelivery: async (items: { quantity: number }[]) => {
+      const quantity = items[0].quantity
       asked.push(quantity)
       const trucks = Math.ceil(quantity / 2)
-      return {
+      return { status: 200, body: {
         sub_total: 1699 * quantity,
         total_tax: 0,
         shipping: {
@@ -40,7 +27,7 @@ mock.module('@/services/order.service', {
             { id: 'pickup', label: 'Pickup', cost: 0, trucks: 0, available: true },
           ],
         },
-      }
+      } }
     },
   },
 })
@@ -52,7 +39,7 @@ mock.module('@/services/search.service', {
 mock.module('@/services/geoapify.service', { namedExports: { cachedGeoapifyAutocomplete: async () => [] } })
 mock.module('@/services/pdpMedia.service', { namedExports: { getPdpMediaOverrides: async () => ({}) } })
 
-const { deliveryQuantity, deliveryRowLabel, normalizeDeliveryQuery } = await import('@/lib/delivery')
+const { deliveryQuantity, deliveryRowLabel } = await import('@/lib/delivery')
 const { getDeliveryRates } = await import('@/services/delivery.service')
 const { resolveDeliveryQuote } = await import('@/lib/deliveryQuote')
 
@@ -63,11 +50,6 @@ describe('the quantity a quote is asked for', () => {
       [2, 3, 2, 99, 1, 1, 1],
     )
   })
-
-  it('is part of the cache key, with the ZIP and slug; nothing else is', () => {
-    assert.deepEqual(normalizeDeliveryQuery({ zipcode: ' m5v 2t6 ', slug: ' used-20 ', quantity: 2 }), { zipcode: 'M5V 2T6', slug: 'used-20', quantity: 2 })
-    assert.deepEqual(normalizeDeliveryQuery({ zipcode: '30303', slug: 'x', itemId: 7, state: 'GA' } as never), { zipcode: '30303', slug: 'x', quantity: 1 })
-  })
 })
 
 describe('getDeliveryRates', () => {
@@ -77,17 +59,6 @@ describe('getDeliveryRates', () => {
     assert.ok(result.ok)
     assert.deepEqual(asked, [2])
     assert.equal(result.rates.options.find((o) => o.key === 'tilt_bed')?.rate, 450)
-  })
-
-  it('is cached 15 minutes under `pricing` (with the cart totals), keyed by the quantity', async () => {
-    cacheCalls.length = 0
-    await getDeliveryRates({ zipcode: '30303', slug: 'used-20-atlanta', quantity: 3 }, null)
-    const [call] = cacheCalls
-    assert.deepEqual(call.keyParts, ['delivery-rates-v3'])
-    assert.equal(call.options.revalidate, 15 * 60)
-    assert.ok(call.options.tags?.includes('pricing'))
-    assert.ok(!call.options.tags?.includes('products'), 'a product purge no longer decides delivery rates')
-    assert.deepEqual(call.args, [{ zipcode: '30303', slug: 'used-20-atlanta', quantity: 3 }])
   })
 })
 

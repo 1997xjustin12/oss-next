@@ -45,6 +45,8 @@ export type DeliveryQuoteContext = {
    * destination reads the same wherever it was set.
    */
   deliveryLabel: string | null
+  /** What the delivery row is called: a rental's price is for two trips. */
+  deliveryRowLabel: string
   /** Formatted charge, or a note when nothing can be quoted yet. */
   deliveryCharge: string | null
   /** True when `deliveryCharge` is a note rather than a figure. */
