@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { HoverPrefetchLink as Link } from '@/components/shared/HoverPrefetchLink'
+import { ZOHO_FIELD_ERROR as ERROR, ZohoFormFields } from '@/components/shared/ZohoFormFields'
 import { grecaptchaV2, loadRecaptchaV2 } from '@/lib/recaptchaV2'
 import { identifySalesIqVisitor } from '@/lib/salesIqVisitor'
 import {
@@ -18,15 +19,8 @@ import {
 } from '@/lib/zohoQuoteRequest'
 import { withTrailingSlash } from '@/lib/trailingSlash'
 
-const CONTROL =
-  'w-full rounded-md border bg-white px-4 text-base text-theme-dark outline-none transition-colors focus:ring-2 dark:bg-neutral-950 dark:text-white dark:scheme-dark ' +
-  'aria-[invalid=true]:border-theme-primary dark:aria-[invalid=true]:border-red-400'
-const OK_BORDER = 'border-neutral-300 focus:border-theme-primary focus:ring-theme-primary/15 dark:border-neutral-700 dark:focus:border-red-400 dark:focus:ring-red-400/20'
-const LABEL = 'mb-1.5 block text-sm font-semibold text-theme-dark dark:text-neutral-200'
-const ERROR = 'mt-1.5 text-sm font-semibold text-theme-primary dark:text-red-400'
-
-/** Fields that share a row from `sm` up; the others take the full width. */
-const HALF: readonly QuoteRequestField[] = ['firstName', 'lastName', 'email', 'phone', 'city', 'state', 'zip', 'size', 'condition', 'timing']
+/** Fields that take the whole row; the others share one from `sm` up. */
+const WIDE: readonly QuoteRequestField[] = ['street', 'notes']
 
 type Props = {
   /** Id of a heading on the page that already names the form; otherwise it shows its own. */
@@ -137,50 +131,7 @@ export function ZohoQuoteRequestForm({ labelledBy }: Props) {
         <input id={fieldId(QUOTE_REQUEST_HONEYPOT)} name={QUOTE_REQUEST_HONEYPOT} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        {(Object.keys(QUOTE_REQUEST_FIELDS) as QuoteRequestField[]).map((key) => {
-          const field = QUOTE_REQUEST_FIELDS[key]
-          const kind = 'kind' in field ? field.kind : 'text'
-          const error = errors[key]
-          const describedBy = [error ? `${fieldId(key)}-error` : '', key === 'phone' ? `${id}-sms` : ''].filter(Boolean).join(' ') || undefined
-          const common = {
-            id: fieldId(key),
-            'data-field': key,
-            value: values[key],
-            required: field.required,
-            'aria-invalid': error ? true : undefined,
-            'aria-describedby': describedBy,
-          }
-          return (
-            <div key={key} className={HALF.includes(key) ? undefined : 'sm:col-span-2'}>
-              <label htmlFor={fieldId(key)} className={LABEL}>
-                {field.label}
-                {field.required && <span className="text-theme-primary dark:text-red-400"> *</span>}
-              </label>
-              {kind === 'select' && 'options' in field ? (
-                <select {...common} onChange={(e) => set(key, e.target.value)} className={`h-12 ${CONTROL} ${OK_BORDER}`}>
-                  <option value="">Select an option</option>
-                  {field.options.map((option) => (
-                    <option key={option} value={option}>{option}</option>
-                  ))}
-                </select>
-              ) : kind === 'textarea' ? (
-                <textarea {...common} rows={4} maxLength={'maxLength' in field ? field.maxLength : undefined} onChange={(e) => set(key, e.target.value)} className={`py-3 ${CONTROL} ${OK_BORDER}`} />
-              ) : (
-                <input
-                  {...common}
-                  type={kind}
-                  maxLength={'maxLength' in field ? field.maxLength : undefined}
-                  autoComplete={'autoComplete' in field ? field.autoComplete : undefined}
-                  onChange={(e) => set(key, e.target.value)}
-                  className={`h-12 ${CONTROL} ${OK_BORDER}`}
-                />
-              )}
-              {error && <p id={`${fieldId(key)}-error`} className={ERROR}>{error}</p>}
-            </div>
-          )
-        })}
-      </div>
+      <ZohoFormFields id={id} fields={QUOTE_REQUEST_FIELDS} values={values} errors={errors} onChange={set} wide={WIDE} describedBy={{ phone: `${id}-sms` }} />
 
       <p id={`${id}-sms`} className="mt-6 text-xs leading-relaxed text-theme-mid dark:text-neutral-400">{ZOHO_QUOTE_REQUEST.smsConsent}</p>
 

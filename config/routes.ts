@@ -19,6 +19,9 @@ export const ROUTES = {
   RENT_TO_OWN: '/shipping-container-rent-to-own-financing',
   /** The rent-to-own application form (new 2026-12-03). */
   RTO_APPLICATION: '/rent-to-own-application',
+  /** The rent-to-own agreement form and the page it goes to, native since 2026-12-03 (were WordPress pages). */
+  RTO_AGREEMENT: '/rent-to-own-agreement',
+  RTO_ACCEPT: '/rent-to-own-accept',
   /** The sales tax exemption request, native since 2026-11-05 (was a WordPress page). */
   TAX_EXEMPTION: '/sales-tax-exemption-request',
   /** The refrigerated container page, native since 2026-11-06 (was a WordPress page). */
@@ -183,6 +186,8 @@ export const NATIVE_ROUTE_SEGMENTS = [
   'shipping-container-accessory-products',
   'shipping-container-rent-to-own-financing',
   'rent-to-own-application',
+  'rent-to-own-agreement',
+  'rent-to-own-accept',
   'sales-tax-exemption-request',
   'sales-tax-exemption-request-thank-you',
   'shipping-container-quote',

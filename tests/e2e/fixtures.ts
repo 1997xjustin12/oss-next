@@ -20,6 +20,7 @@ const BLOCKED_ROUTES = [
   '**/api/checkout/place-order**', // the charge and the order — never reached, this is a backstop
   '**/api/subscribers/subscribe**', // newsletter sign-up
   '**/api/zoho-quote-request**', // the FAQ page's quote request, a Zoho CRM lead
+  '**/api/zoho-rto-agreement**', // the rent-to-own agreement, a Zoho CRM lead
   '**/api/auth/register**', // creating accounts
 ]
 
