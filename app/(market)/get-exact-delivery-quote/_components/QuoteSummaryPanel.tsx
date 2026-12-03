@@ -5,6 +5,7 @@ import { Container, Lock } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 import { useCartDelivery } from '@/hooks/useCartDelivery'
 import { CALL_FOR_RATES } from '@/lib/delivery'
+import { cents } from '@/lib/orderAmounts'
 import { formatMoney } from '@/lib/formatters'
 import type { DeliveryQuoteContext } from '@/types/deliveryQuote'
 import { DeliveryZipEditor } from './DeliveryZipEditor'
@@ -83,7 +84,17 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
         },
       ]
 
-  const subtotal = fromCart ? formatMoney(cart.totalPrice) : quote.subtotal
+  // The backend's amounts; the cart's own sum only stands in until they arrive.
+  const { amounts } = cartDelivery
+  const subtotal = fromCart ? formatMoney(amounts?.subTotal ?? cart.totalPrice) : quote.subtotal
+  const salesTax = fromCart ? (amounts && amounts.tax > 0 ? formatMoney(amounts.tax) : null) : quote.salesTax
+  const total = !fromCart
+    ? quote.deliveryPending
+      ? null
+      : quote.total
+    : amounts && !cartDelivery.monthly && cartDelivery.delivery?.kind === 'price'
+      ? formatMoney(cents(amounts.total + cartDelivery.delivery.amount))
+      : null
 
   return (
     <aside className="lg:sticky lg:top-6 lg:self-start">
@@ -192,27 +203,23 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
 
           {/* Left out rather than shown as $0.00 when the backend quotes no tax
               for the destination — see DeliveryQuoteContext.salesTax. */}
-          {!fromCart && quote.salesTax && (
+          {salesTax && (
             <div className="mt-4 flex items-start justify-between gap-4 border-t border-theme-border pt-4 text-sm dark:border-neutral-800">
               <span className="shrink-0 font-semibold text-theme-mid dark:text-neutral-300">
                 Sales Tax
               </span>
               <span className="text-right font-semibold tabular-nums text-theme-dark dark:text-white">
-                {quote.salesTax}
+                {salesTax}
               </span>
             </div>
           )}
 
-          {/* Deliberately no combined total for a multi-item cart. Delivery for
-              several containers is not the sum of their separate rates — it
-              depends on how many trucks and how much total length — so adding
-              one line's quote to the order value would produce a confident
-              number that is wrong. */}
-          {!fromCart && quote.total && !quote.deliveryPending && (
+          {/* Only with a delivery price in it, and never for monthly lines. */}
+          {total && (
             <div className="mt-4 flex items-end justify-between gap-4 border-t border-theme-border pt-4 dark:border-neutral-800">
               <span className="text-lg font-bold text-theme-dark dark:text-white">Total</span>
               <span className="text-2xl font-bold leading-none tabular-nums tracking-tight text-theme-primary">
-                {quote.total}
+                {total}
               </span>
             </div>
           )}

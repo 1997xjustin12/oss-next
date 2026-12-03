@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePriceRefresh } from '@/hooks/usePriceRefresh'
 import { deliveryQuantity } from '@/lib/delivery'
 import { isAbandonedRequest } from '@/lib/pageUnloading'
 import type { DeliveryRates, DeliveryRatesErrorReason } from '@/types/delivery'
@@ -66,6 +67,7 @@ const UNAVAILABLE: DeliveryError = {
 
 export function useDeliveryRates({ slug, zipcode, state, quantity, enabled = true }: Params): Result {
   const [settled, setSettled] = useState<Settled | null>(null)
+  const refresh = usePriceRefresh()
 
   const trimmedZip = zipcode.trim()
   const trimmedState = state?.trim() ?? ''
@@ -112,7 +114,7 @@ export function useDeliveryRates({ slug, zipcode, state, quantity, enabled = tru
       clearTimeout(timer)
       controller.abort()
     }
-  }, [active, key, slug, trimmedZip, trimmedState, qty])
+  }, [active, key, slug, trimmedZip, trimmedState, qty, refresh])
 
   if (!active) return { rates: null, loading: false, error: null }
 

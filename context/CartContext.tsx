@@ -8,7 +8,8 @@ import { CartLocationConflictHost } from '@/components/cart/CartLocationConflict
 import { CartMergeNoticeHost } from '@/components/cart/CartMergeNoticeHost'
 import { useAuth } from '@/hooks/useAuth'
 import { isCartTimedOut } from '@/lib/cartAbandonment'
-import { notifyAbandonedCart, parseServerCart, rebuildRestoredItems, sendAbandonedCartBeacon, syncCartToBackend } from './cartSync'
+import { usePriceRefresh } from '@/hooks/usePriceRefresh'
+import { fetchLinePrices, notifyAbandonedCart, parseServerCart, rebuildRestoredItems, sendAbandonedCartBeacon, syncCartToBackend } from './cartSync'
 import { announceCartMergeRemovals, mergeGuestCartIntoSaved } from '@/lib/cart'
 import type { Cart, CartItem } from '@/types/cart'
 
@@ -127,6 +128,13 @@ function reducer(state: Cart, action: Action): Cart {
       }
     case 'RESTORE_CART':
       return action.payload
+    case 'REFRESH_PRICES': {
+      const changed = state.items.some((i) => (action.payload[i.id] ?? i.price) !== i.price)
+      if (!changed) return state
+      const items = state.items.map((i) => ({ ...i, price: action.payload[i.id] ?? i.price }))
+      // updatedAt stays: the visitor did nothing.
+      return { ...state, items, ...totals(items) }
+    }
     case 'SET_SERVER_META':
       return { ...state, ...action.payload }
     case 'SET_ABANDONED':
@@ -191,6 +199,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const stored = loadCart()
     if (stored.items.length > 0) dispatch({ type: 'RESTORE_CART', payload: stored })
   }, [])
+
+  // ── take today's prices ──
+  // A line keeps the price it was added at, for as long as this browser keeps
+  // the cart. The backend charges today's, so the line must show it too.
+  const lineIds = cart.items.map((i) => i.id).join(',')
+  const priceRefresh = usePriceRefresh()
+  useEffect(() => {
+    if (!lineIds) return
+    let cancelled = false
+    fetchLinePrices(cartRef.current.items).then((prices) => {
+      if (!cancelled && Object.keys(prices).length) dispatch({ type: 'REFRESH_PRICES', payload: prices })
+    })
+    return () => { cancelled = true }
+  }, [lineIds, priceRefresh])
 
   // ── persist to localStorage ──
   useEffect(() => {

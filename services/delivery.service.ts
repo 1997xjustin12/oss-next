@@ -1,6 +1,7 @@
 import { SITE } from '@/config/site'
 import { deliveryQuantity, toDeliveryOptions } from '@/lib/delivery'
 import { countryForZip, deliveryQuestion } from '@/lib/deliveryQuestion'
+import { orderAmounts } from '@/lib/orderAmounts'
 import { ShippingRefusedError } from '@/lib/shippingQuote'
 import { getOrderTotal, getSharedDelivery } from '@/services/order.service'
 import { getProductByHandle } from '@/services/search.service'
@@ -87,7 +88,7 @@ function toDeliveryRates(
   product: ProductHit,
   slug: string,
   zipcode: string,
-  taxRate: number | null,
+  amounts: DeliveryRates['amounts'],
 ): DeliveryRates {
   const options = toDeliveryOptions(quote)
 
@@ -126,7 +127,7 @@ function toDeliveryRates(
     is_rent_to_own: false,
     handling_fee: 0,
     relocation_fee: 0,
-    tax_rate: taxRate,
+    amounts,
     options,
     call_for_rate: !options.some((o) => o.key !== 'pickup' && !o.call_for_rate && o.rate !== null),
     phone: SITE.telephoneDisplay,
@@ -201,17 +202,7 @@ export async function getDeliveryRates(
       return { ok: false, reason: 'unavailable', message: FALLBACK_MESSAGE }
     }
 
-    // The same reply that priced delivery also prices tax for this
-    // destination. Kept as a rate against the sub-total it was worked out
-    // from, so the page can apply it to the quantity on screen.
-    const taxable = Number(total.sub_total)
-    const taxed = Number(total.total_tax)
-    const taxRate =
-      Number.isFinite(taxable) && Number.isFinite(taxed) && taxable > 0 && taxed > 0
-        ? taxed / taxable
-        : null
-
-    return { ok: true, rates: toDeliveryRates(total.shipping, product, slug, zipcode, taxRate) }
+    return { ok: true, rates: toDeliveryRates(total.shipping, product, slug, zipcode, orderAmounts(total)) }
   } catch (err) {
     // "Too far to deliver" and "we need an address" are answers, not faults:
     // they are written for the customer and stay true until the address

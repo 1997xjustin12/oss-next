@@ -25,12 +25,15 @@ type Option = { id: string; cost: number; available: boolean; hidden_reason: str
 const opt = (id: string, cost: number, hidden = ''): Option => ({ id, cost, available: !hidden, hidden_reason: hidden, label: id, plain_label: id, trucks: 1 })
 const EXTRAS = [opt('pickup', 0), opt('additional', 0)]
 let reply: { options: Option[]; is_rental?: boolean; charge_mode?: string } = { options: [] }
+let money = { sub: 1000, tax: 0 }
+let catalogue: unknown[] = []
 const sent: Record<string, unknown>[] = []
-globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+globalThis.fetch = (async (url: string, init?: RequestInit) => {
+  if (String(url).startsWith('/api/products/by-ids')) return new Response(JSON.stringify({ products: catalogue }))
   const body = JSON.parse(String(init?.body))
   sent.push(body)
   return new Response(JSON.stringify({
-    sub_total: 1000, total_tax: 0, total_shipping: 0, total_price: 1000,
+    sub_total: money.sub, total_tax: money.tax, total_shipping: 0, total_price: money.sub + money.tax,
     shipping: { can_deliver: true, accessories_only: false, charge_mode: 'estimate_only', distance_miles: 9, depot: { title: 'Newark' }, ...reply },
   }))
 }) as typeof fetch
@@ -46,6 +49,8 @@ mock.module('@/services/pdpMedia.service', { namedExports: { getPdpMediaOverride
 
 const { deliveryDisplay, displayedDeliveryOption } = await import('@/lib/delivery')
 const { deliveryQuestion, pricingLines } = await import('@/lib/deliveryQuestion')
+const { orderAmounts } = await import('@/lib/orderAmounts')
+const { fetchLinePrices } = await import('@/context/cartSync')
 const { getDeliveryRates } = await import('@/services/delivery.service')
 const { getOrderTotalWithSharedDelivery } = await import('@/services/order.service')
 const { resolveDeliveryQuote } = await import('@/lib/deliveryQuote')
@@ -55,6 +60,7 @@ beforeEach(() => {
   calls.length = 0
   sent.length = 0
   hit = product('buy')
+  money = { sub: 1000, tax: 0 }
 })
 
 const text = (amount: number | null | undefined) => (amount == null ? 'Call for Rates' : `$${amount.toFixed(2)}`)
@@ -107,6 +113,36 @@ describe('one order, one delivery price on every page', () => {
     assert.equal(quote.deliveryRowLabel, 'Delivery and Pickup')
     assert.equal(quote.total, '$1,000.00/mo', 'a one-time charge never joins a monthly total')
     assert.equal(deliveryDisplay({ accessories_only: false, can_deliver: true, ...reply } as never)?.rowLabel, 'Delivery and Pickup')
+  })
+})
+
+describe('order amounts come from the backend', () => {
+  it('subtotal, tax and total match on every page, whatever price a page remembers', async () => {
+    // The catalogue says $1,000 each; the backend has just moved to $1,325.
+    money = { sub: 2650, tax: 175.56 }
+    reply = { options: [opt('tilt_bed', 820), ...EXTRAS] }
+    const rates = await getDeliveryRates({ zipcode: '07002', slug: 'box', quantity: 2 }, null)
+    assert.ok(rates.ok)
+    const want = { subTotal: 2650, tax: 175.56, total: 2825.56 }
+    assert.deepEqual(rates.rates.amounts, want, 'product page')
+    const cart = await getOrderTotalWithSharedDelivery({ items: [{ ...line(2), sale_price: 1, price: 1 }] as never, shipping_zip_code: '07002', shipping_country: 'US', shipping_method: 'tilt_bed' }, { ip: null }, null)
+    assert.deepEqual(orderAmounts(cart.body as never), want, 'cart and checkout')
+    const quote = await resolveDeliveryQuote({ handle: 'box', zip: '07002', qty: '2' }, null)
+    assert.deepEqual([quote.subtotal, quote.salesTax, quote.deliveryCharge, quote.total], ['$2,650.00', '$175.56', '$820.00', '$3,645.56'], 'quote page')
+    assert.equal(quote.lines[0].value, '$2,650.00')
+  })
+
+  it('an answer with a part missing is no answer, not a zero', () => {
+    assert.equal(orderAmounts({ sub_total: 10, total_tax: 1 }), null)
+    assert.equal(orderAmounts(null), null)
+  })
+
+  it('a saved cart line takes today’s price, and keeps its own when it cannot be read', async () => {
+    const items = [{ id: 'a', name: 'x', price: 1, quantity: 1, rawHit: { product_id: 7, objectID: '7' } }, { id: 'old', name: 'y', price: 2, quantity: 1 }] as never
+    catalogue = [{ product_id: 7, sale_price: 1325 }]
+    assert.deepEqual(await fetchLinePrices(items), { a: 1325 })
+    catalogue = [{ product_id: 7, sale_price: 0 }]
+    assert.deepEqual(await fetchLinePrices(items), {})
   })
 })
 

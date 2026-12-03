@@ -4,6 +4,7 @@ import { cachedGeoapifyAutocomplete } from '@/services/geoapify.service'
 import { getDeliveryRates } from '@/services/delivery.service'
 import { CALL_FOR_RATES, deliveryRowLabel, displayedDeliveryOption } from '@/lib/delivery'
 import { formatMoney } from '@/lib/formatters'
+import { cents } from '@/lib/orderAmounts'
 import { toQuoteProduct } from '@/lib/quoteProduct'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 // Shapes live in types/ so the client-side summary panel can import them
@@ -111,20 +112,12 @@ export async function resolveDeliveryQuote(
 
   const rowLabel = deliveryRowLabel(product?.isRental ? 'rent' : 'buy')
   const lines: QuoteLine[] = []
-  let runningTotal = hasPrice ? unitPrice * quantity : 0
+  let goods = hasPrice ? cents(unitPrice * quantity) : 0
+  let runningTotal = goods
   let deliveryLabel: string | null = zip
   let deliveryCharge: string | null = null
   let deliveryPending = true
   let salesTax: string | null = null
-
-  if (hasPrice) {
-    const base = product?.label ?? 'Item'
-    lines.push({
-      label: quantity > 1 ? `${base} x ${quantity}` : base,
-      value: `${formatMoney(unitPrice * quantity)}${suffix}`,
-      image: product?.image ?? null,
-    })
-  }
 
   // Delivery is the number this whole page exists to pin down, so it is worth
   // asking for even when we only have a ZIP and no product — but a miss here is
@@ -149,6 +142,14 @@ export async function resolveDeliveryQuote(
       deliveryLabel = [place, zip].filter(Boolean).join(' ') || label || zip
     }
 
+    // The backend's amounts for this quantity, as the cart and checkout show.
+    const amounts = result.ok ? result.rates.amounts : null
+    if (amounts) {
+      goods = amounts.subTotal
+      runningTotal = suffix ? goods : amounts.total
+      if (amounts.tax > 0) salesTax = formatMoney(amounts.tax)
+    }
+
     // The product page's own choice, rentals and rent-to-own included.
     const shown = result.ok ? displayedDeliveryOption(result.rates) : null
     if (result.ok && shown?.rate != null) {
@@ -156,33 +157,30 @@ export async function resolveDeliveryQuote(
       deliveryPending = false
       lines.push({ label: rowLabel, value: suffix ? `${deliveryCharge} one-time` : deliveryCharge })
       // One charge, so it never joins a monthly total.
-      if (!suffix) runningTotal += shown.rate
-
-      // Tax comes back with the same reply that priced delivery, as a rate
-      // against the goods sub-total — see DeliveryRates.tax_rate. Applied to
-      // the container price only: delivery is billed after the order, so it is
-      // not part of what the backend taxed.
-      if (result.rates.tax_rate && hasPrice && !suffix) {
-        const taxable = Math.round(unitPrice * quantity * result.rates.tax_rate * 100) / 100
-        if (taxable > 0) {
-          salesTax = formatMoney(taxable)
-          runningTotal += taxable
-        }
-      }
+      if (!suffix) runningTotal = cents(runningTotal + shown.rate)
     } else {
       deliveryCharge = CALL_FOR_RATES
       lines.push({ label: rowLabel, value: deliveryCharge, muted: true })
     }
   }
 
+  if (goods > 0) {
+    const base = product?.label ?? 'Item'
+    lines.unshift({
+      label: quantity > 1 ? `${base} x ${quantity}` : base,
+      value: `${formatMoney(goods)}${suffix}`,
+      image: product?.image ?? null,
+    })
+  }
+
   return {
     handle,
     productTitle: product?.title || FALLBACK_TITLE,
     productImage: product?.image ?? null,
-    priceLabel: hasPrice ? `${formatMoney(unitPrice)}${suffix}` : null,
+    priceLabel: goods > 0 ? `${formatMoney(cents(goods / quantity))}${suffix}` : null,
     zip,
     quantity,
-    subtotal: hasPrice ? `${formatMoney(unitPrice * quantity)}${suffix}` : null,
+    subtotal: goods > 0 ? `${formatMoney(goods)}${suffix}` : null,
     deliveryLabel,
     deliveryRowLabel: rowLabel,
     deliveryCharge,
