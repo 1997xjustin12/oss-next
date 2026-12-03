@@ -1,5 +1,5 @@
 /**
- * The "Shipping Container Quote Requests" form from the WordPress FAQ page: a
+ * The "Shipping Container Quote Requests" form from the WordPress FAQ and quote pages: a
  * Zoho CRM web-to-contact form with its own form keys (not the homepage's
  * pricing form or the product page's Save Quote form), so a request lands in
  * the same CRM form and fields as before.
@@ -8,6 +8,8 @@
  * are Zoho's. They are public (in the WordPress page's HTML). Shared by the
  * browser form (validation, options) and the server route (the post body).
  */
+
+import { ROUTES } from '@/config/routes'
 
 export const ZOHO_QUOTE_REQUEST = {
   title: 'Shipping Container Quote Requests',
@@ -24,7 +26,7 @@ export const ZOHO_QUOTE_REQUEST = {
     LDTuvid: '',
   },
   /** Where WordPress's `returnURL` sent the visitor. */
-  thankYouPath: '/thank-you',
+  thankYouPath: ROUTES.THANK_YOU,
   /** Google reCAPTCHA v2, which Zoho checks (the same key as the newsletter form). */
   recaptchaSiteKey: '6Lda2_chAAAAAHcDQfLME3EAFPRxWLvaWFl62TaG',
   smsConsent:

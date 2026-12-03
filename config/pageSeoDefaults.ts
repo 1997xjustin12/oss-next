@@ -114,6 +114,30 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     openGraph: { type: 'article', images: ['https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2022/01/27100828/onsite-container-banner-size.png'] },
   },
 
+  // The live page's description and WordPress's title, kept whole ("-Get" is
+  // WordPress's own). Neither page had a focus keyphrase in its HTML, meta
+  // keywords or a social image, so the last is the site's containers one.
+  [ROUTES.QUOTE_REQUEST]: {
+    title: 'Buying A Container? | Shipping Container Quote -Get A Quote Now!',
+    absoluteTitle: true,
+    description:
+      'Get a free shipping container quote from the experts at Onsite Storage. Fill out this quick form and get your quote in minutes!',
+    canonical: ROUTES.QUOTE_REQUEST,
+    openGraph: { type: 'article', images: ['/images/og-containers.jpg'] },
+  },
+
+  // Only meaningful straight after the form, so unlike WordPress's copy it stays
+  // out of search results, as the other post-action pages here do.
+  [ROUTES.THANK_YOU]: {
+    title: 'On-Site Storage Solutions | Thank you for your interest!',
+    absoluteTitle: true,
+    description:
+      'Thank you for inquiring about our on-site storage solutions. We will get back to you, but in the meantime, please call (888) 977-9085.',
+    canonical: ROUTES.THANK_YOU,
+    robots: { index: false, follow: true },
+    openGraph: { type: 'article', images: ['/images/og-containers.jpg'] },
+  },
+
   // The next three: carried over from WordPress, whose titles have no site
   // ending (absoluteTitle). og:image is the same file from the CDN.
   [ROUTES.REFURBISHED_CONTAINERS]: {

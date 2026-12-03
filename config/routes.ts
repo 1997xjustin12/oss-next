@@ -36,6 +36,10 @@ export const ROUTES = {
   CONTAINER_RESTAURANT: '/shipping-container-restaurant',
   /** The FAQ page, native since 2026-11-06 (was a WordPress page). */
   FAQS: '/shipping-container-faqs',
+  /** The quote request form, native since 2026-12-03 (was a WordPress page). */
+  QUOTE_REQUEST: '/shipping-container-quote',
+  /** Where the quote request form goes after it is sent (was WordPress's). */
+  THANK_YOU: '/thank-you',
   /** The buy and rental landing pages, native since 2026-11-06 (were WordPress pages). */
   FOR_SALE: '/shipping-containers-for-sale',
   RENTAL: '/shipping-container-rental',
@@ -178,6 +182,8 @@ export const NATIVE_ROUTE_SEGMENTS = [
   'shipping-container-rent-to-own-financing',
   'sales-tax-exemption-request',
   'sales-tax-exemption-request-thank-you',
+  'shipping-container-quote',
+  'thank-you',
   'reefer-refrigerated-container',
   'types-of-shipping-containers',
   'shipping-container-conditions',
