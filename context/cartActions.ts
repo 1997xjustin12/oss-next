@@ -21,6 +21,8 @@ export type Action =
   | { type: 'UPDATE_QTY';   id: string; qty: number; guest?: boolean }
   | { type: 'CLEAR_CART' }
   | { type: 'RESTORE_CART'; payload: Cart }
+  /** Today's catalogue price by line id. Not a change by the visitor. */
+  | { type: 'REFRESH_PRICES'; payload: Record<string, number> }
   | { type: 'SET_SERVER_META'; payload: { cartId?: string; referenceNumber?: string } }
   | { type: 'SET_ABANDONED'; payload: string | null }
   | { type: 'RESET_SERVER_CART' }

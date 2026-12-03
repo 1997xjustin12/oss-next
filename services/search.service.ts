@@ -772,7 +772,8 @@ export async function getProductsByIds(productIds: (string | number)[]): Promise
 
   const result = await searchProductsByIds(productIds)
   if (result === LOOKUP_FAILED) cacheLife(OUTAGE_CACHE_LIFE)
-  else cacheLife('hours')
+  // Minutes: the cart takes its line prices from here (fetchLinePrices).
+  else cacheLife('minutes')
   return result === LOOKUP_FAILED ? [] : result
 }
 
