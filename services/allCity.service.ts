@@ -242,12 +242,15 @@ export async function getAllCityDirectory(): Promise<AllCityStateSummary[]> {
     ALL_CITY_STATE_NAMES[a].localeCompare(ALL_CITY_STATE_NAMES[b]),
   )
   const lists = await Promise.all(states.map((state) => getStateLists(state)))
-  return states.map((state, i) => ({
-    state,
-    name: ALL_CITY_STATE_NAMES[state],
-    count: new Set([...lists[i].popular, ...lists[i].viewAll].map((link) => link.slug)).size,
-    popular: lists[i].popular,
-  }))
+  return states
+    .map((state, i) => ({
+      state,
+      name: ALL_CITY_STATE_NAMES[state],
+      count: new Set([...lists[i].popular, ...lists[i].viewAll].map((link) => link.slug)).size,
+      popular: lists[i].popular,
+    }))
+    // A state with a depot but no city page (Minnesota) has nothing to list.
+    .filter((summary) => summary.count > 0)
 }
 
 // ─── Admin: drafts and publishing (uncached, admin-only callers) ─────────────

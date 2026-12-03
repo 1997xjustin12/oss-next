@@ -10,7 +10,7 @@ import type { DepotFeaturedKey } from '@/services/search.service'
  */
 
 /** Two-letter code of a state with city pages. */
-export type AllCityState = 'CO' | 'FL' | 'GA' | 'IL' | 'IN' | 'KS' | 'MD' | 'MI' | 'NC' | 'OH' | 'SC' | 'TX'
+export type AllCityState = 'CO' | 'FL' | 'GA' | 'IL' | 'IN' | 'KS' | 'MD' | 'MI' | 'MN' | 'NC' | 'ND' | 'OH' | 'SC' | 'TX'
 
 /**
  * Which of WordPress's two designs a page came from.

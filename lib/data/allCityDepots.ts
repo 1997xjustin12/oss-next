@@ -2,7 +2,7 @@ import { CDN } from './containerLandingContent'
 import type { AllCityDepot } from '@/types/allCity'
 
 /**
- * The depots the /all-city/ pages hang off (22), keyed as the seed names them
+ * The depots the /all-city/ pages hang off (23), keyed as the seed names them
  * (WordPress's tag, normalised: `city-page-md` and `location-baltimore-md` are
  * both `baltimore-md`, `indianapolis-id` is `indianapolis-in`).
  *
@@ -124,6 +124,13 @@ const DEPOTS: Readonly<Record<string, Omit<AllCityDepot, 'key'>>> = {
     locationSlug: 'miami-fl',
     state: 'FL',
     banner: banner('2022/05/27100337/Miami-Banner-1024x455.jpg'),
+  },
+  // Not one of WordPress's: added 2026-12-03 for the North Dakota pages.
+  'minneapolis-mn': {
+    depot: 'Minneapolis, MN',
+    locationSlug: 'minneapolis-mn',
+    state: 'MN',
+    banner: banner('2022/05/27100337/Minneapolis-Banner-1024x455.jpg'),
   },
   'raleigh-nc': {
     depot: 'Raleigh, NC',

@@ -1,5 +1,6 @@
 // The attribute is what Node's test runner requires for JSON; the bundler accepts it too.
 import SEED from '@/lib/data/allCityPages.json' with { type: 'json' }
+import { ALL_CITY_ADDED_ROWS } from '@/lib/data/allCityAddedPages'
 import { ALL_CITY_DEPOTS } from '@/lib/data/allCityDepots'
 import type { AllCityPage, AllCityState } from '@/types/allCity'
 
@@ -42,7 +43,9 @@ export type AllCitySeed = {
   rows: AllCityRow[]
 }
 
-const DATA = SEED as unknown as AllCitySeed
+const IMPORTED = SEED as unknown as AllCitySeed
+/** WordPress's pages, then the ones added since. */
+const DATA: AllCitySeed = { ...IMPORTED, rows: [...IMPORTED.rows, ...ALL_CITY_ADDED_ROWS] }
 
 export const ALL_CITY_SEED_TAKEN_AT = DATA.takenAt
 
