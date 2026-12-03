@@ -34,7 +34,7 @@ const cache = (name) => path.join(cacheDir, name)
 const DEPOT_KEYS = new Set([
   'atlanta-ga', 'baltimore-md', 'charleston-sc', 'charlotte-nc', 'chicago-il', 'cincinnati-oh', 'cleveland-oh', 'columbus-oh',
   'dallas-tx', 'denver-co', 'detroit-mi', 'el-paso-tx', 'houston-tx', 'indianapolis-in', 'jacksonville-fl', 'kansas-city-ks',
-  'laredo-tx', 'miami-fl', 'raleigh-nc', 'san-antonio-tx', 'tampa-fl', 'wilmington-nc',
+  'laredo-tx', 'miami-fl', 'minneapolis-mn', 'raleigh-nc', 'san-antonio-tx', 'tampa-fl', 'wilmington-nc',
 ])
 const DEPOT_STATE = Object.fromEntries([...DEPOT_KEYS].map((key) => [key, key.slice(-2).toUpperCase()]))
 

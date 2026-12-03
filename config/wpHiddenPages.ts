@@ -163,6 +163,8 @@ export const WP_REDIRECTS: readonly { source: string; destination: string }[] = 
   { source: '/where-to-buy-container-seamless-solutions', destination: '/where-to-buy-a-container' },
   { source: '/where-to-buy-shipping-containers/indianapolis-id', destination: '/where-to-buy-shipping-containers/indianapolis-in' },
   { source: '/where-to-find-shipping-containers-for-sale-in-winnipeg', destination: '/shipping-containers-for-sale-in-winnipeg' },
+  // Now a city page (2026-12-03). Williston, North Dakota; the other Williston pages are other states.
+  { source: '/williston-storage-units', destination: '/all-city/storage-units-in-williston-nd' },
   // Old URLs WordPress 301s whose page the backend doesn't have (404 here
   // without these), found through WordPress's sitemaps on 2026-10-29. Its
   // /checkout -> /cart (empty cart) and /onsite-wholesale-inventory -> /my-account
