@@ -37,6 +37,8 @@ export const NATIVE_PAGES: readonly NativePage[] = [
   { id: 'agents', path: ROUTES.AGENTS, label: 'AI Agent Policy', group: 'Storefront', indexable: true },
   { id: 'where-to-buy', path: ROUTES.WHERE_TO_BUY, label: 'Where to Buy / Locations', group: 'Storefront', indexable: true },
   { id: 'accessory-products', path: ROUTES.ACCESSORY_PRODUCTS, label: 'Container Accessories', group: 'Storefront', indexable: true },
+  // Not indexable while its form sends nothing (config/pageSeoDefaults.ts).
+  { id: 'rto-application', path: ROUTES.RTO_APPLICATION, label: 'Rent-To-Own Application', group: 'Storefront', indexable: false },
   { id: 'rent-to-own', path: ROUTES.RENT_TO_OWN, label: 'Rent-To-Own Financing', group: 'Storefront', indexable: true },
   { id: 'reefer', path: ROUTES.REEFER, label: 'Reefer Refrigerated Containers', group: 'Storefront', indexable: true },
   { id: 'container-types', path: ROUTES.CONTAINER_TYPES, label: 'Types of Shipping Containers', group: 'Storefront', indexable: true },
