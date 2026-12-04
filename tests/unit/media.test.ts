@@ -4,6 +4,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   MEDIA_PAGE_SIZE,
+  cleanImageLink,
   formatBytes,
   imageFormatOf,
   isMediaId,
@@ -150,5 +151,18 @@ describe('imageFormatOf: which settings get the image picker', () => {
     assert.equal(imageFormatOf(null), null)
     assert.equal(imageFormatOf([]), null)
     assert.equal(imageFormatOf(3), null)
+  })
+})
+
+describe('cleanImageLink: what an image setting may save', () => {
+  it('keeps site paths and http(s) links, trimmed', () => {
+    assert.equal(cleanImageLink(' /images/logo/oss-logo.webp '), '/images/logo/oss-logo.webp')
+    assert.equal(cleanImageLink('https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/a.webp'), 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/a.webp')
+  })
+
+  it('drops anything else', () => {
+    for (const bad of ['', '#about', 'javascript:alert(1)', '//evil.example/a.png', 'images/a.webp', '/images/a b.webp', 'https://x.com/a b.png', 42, null]) {
+      assert.equal(cleanImageLink(bad), undefined, String(bad))
+    }
   })
 })

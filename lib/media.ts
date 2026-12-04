@@ -206,6 +206,22 @@ export function safeDownloadName(name: string): string {
  */
 export type ImageFormat = 'url' | 'image' | 'og';
 
+/**
+ * An image link an admin may save: a site path (`/images/…`) or an http(s)
+ * link. Anything else (`javascript:`, `//host`, spaces) is dropped.
+ */
+export function cleanImageLink(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const link = value.trim();
+  if (/^\/(?!\/)\S+$/.test(link)) return link;
+  try {
+    const url = new URL(link);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && !/\s/.test(link) ? link : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** How this value stores its image, or null when it is not an image value. A string counts only where a field says it is an image. */
 export function imageFormatOf(value: unknown): ImageFormat | null {
   if (typeof value === 'string') return 'url';
