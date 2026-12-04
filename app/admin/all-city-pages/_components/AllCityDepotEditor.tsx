@@ -22,7 +22,7 @@ type Props = {
 
 /** One depot: what every page on it shows of it (its name for the prices and cards, its location page, the banner). */
 export function AllCityDepotEditor({ label, pageCount, stateOptions, locationOptions, previewPages, previewHref, ...props }: Props) {
-  const BANNER_HELP = 'A CDN link (onsite-cdn.sfo3.cdn.digitaloceanspaces.com) and its size in pixels.'
+  const BANNER_HELP = 'Pick it from Media. Its size fills in by itself.'
   const hints: FieldHints = {
     key: { kind: 'readonly', label: 'Key', help: 'How the pages refer to this depot. Fixed.' },
     depot: { label: 'Depot (catalogue name)', help: 'As the catalogue writes it (“Houston, TX”): the hero’s price and the container cards are this depot’s listings.' },

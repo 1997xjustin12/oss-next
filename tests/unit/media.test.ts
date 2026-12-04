@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import {
   MEDIA_PAGE_SIZE,
   formatBytes,
+  imageFormatOf,
   isMediaId,
   normalizeMediaFile,
   normalizeMediaList,
@@ -130,5 +131,24 @@ describe('helpers', () => {
   it('a download name has no path or quotes', () => {
     assert.equal(safeDownloadName('../../etc/"pass"wd.png'), 'passwd.png')
     assert.equal(safeDownloadName(''), 'file')
+  })
+})
+
+describe('imageFormatOf: which settings get the image picker', () => {
+  it('knows the three ways a setting stores an image', () => {
+    assert.equal(imageFormatOf('/images/a.webp'), 'url')
+    assert.equal(imageFormatOf({ src: '/a.webp', alt: 'A', width: 1, height: 1 }), 'image')
+    // Depot banners have no alt text.
+    assert.equal(imageFormatOf({ src: 'https://x/a.jpg', width: 1024, height: 455 }), 'image')
+    assert.equal(imageFormatOf({ url: 'https://x/og.jpg', width: 1200, height: 630 }), 'og')
+  })
+
+  it('leaves other objects to the normal form', () => {
+    assert.equal(imageFormatOf({ src: '', code: '', strategy: 'lazyOnload' }), null) // a script
+    assert.equal(imageFormatOf({ title: '', url: '', image: '' }), null) // a blog card
+    assert.equal(imageFormatOf({ label: 'Home', href: '/' }), null)
+    assert.equal(imageFormatOf(null), null)
+    assert.equal(imageFormatOf([]), null)
+    assert.equal(imageFormatOf(3), null)
   })
 })

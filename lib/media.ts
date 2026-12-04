@@ -197,3 +197,22 @@ export function safeDownloadName(name: string): string {
   const clean = base.replace(/[\u0000-\u001f\u007f"]/g, '').trim();
   return clean || 'file';
 }
+
+/**
+ * The three ways an admin setting stores an image:
+ * - `url`: just the link, as text.
+ * - `image`: `{ src, alt?, width?, height? }`.
+ * - `og`: a sharing image, `{ url, width?, height? }`.
+ */
+export type ImageFormat = 'url' | 'image' | 'og';
+
+/** How this value stores its image, or null when it is not an image value. A string counts only where a field says it is an image. */
+export function imageFormatOf(value: unknown): ImageFormat | null {
+  if (typeof value === 'string') return 'url';
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const keys = Object.keys(value);
+  const record = value as Record<string, unknown>;
+  if (typeof record.src === 'string' && keys.every((k) => ['src', 'alt', 'width', 'height'].includes(k))) return 'image';
+  if (typeof record.url === 'string' && keys.every((k) => ['url', 'width', 'height'].includes(k))) return 'og';
+  return null;
+}
