@@ -10,7 +10,7 @@ import type { LocationSectionId, LocationTemplate } from '@/types/locationPage'
 export const PLACEHOLDER_HELP =
   'Placeholders: {city} · {region} (GA) · {regionName} (Georgia) · {cityRegion} (the page’s full name, Atlanta, GA) · {phone} (a call link) · {lowestRent} (the depot’s cheapest rental). [[double brackets]] mark the red part; [label](/path) is a link. A blank line starts a new paragraph.'
 
-const IMAGE_HELP = 'An image URL on the CDN, its alt text (empty for a decorative one) and its size in pixels.'
+const IMAGE_HELP = 'Pick it from Media, then write its alt text (empty only for decoration).'
 
 type Props = {
   initialValue: LocationTemplate
@@ -48,7 +48,7 @@ export function LocationTemplateEditor({ initialValue, published, previewHref, l
     'text.newsletter.body': { multiline: true },
     'text.buy.citiesHeading': { label: 'Cities heading', help: 'Shown over the city list when set (Los Angeles: "Areas We Also Serve Nearby").' },
     media: { label: 'Images and video' },
-    'media.heroBackground': { label: 'Hero photo URL' },
+    'media.heroBackground': { label: 'Hero photo', kind: 'image' },
     'media.satisfactionSeal': { help: IMAGE_HELP },
     'media.purchaseImage': { help: IMAGE_HELP },
     'media.rentalImage': { help: IMAGE_HELP },

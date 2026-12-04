@@ -2,12 +2,19 @@
 
 import { useId, useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
+import { HELP, INPUT, LABEL } from './adminFieldClasses'
+import { imageFormatOf } from '@/lib/media'
+import { ImageField } from './ImageField'
+
+export { HELP, INPUT, LABEL }
 
 /**
  * A form for any admin record (GBP pages, location pages), built from the shape of its value: strings are
  * inputs (or textareas), numbers number inputs, booleans checkboxes, lists get
  * add / remove / move, objects become fieldsets, and an image object
- * (`{ src, alt, width, height }`) shows a thumbnail. Hints, keyed by path with
+ * (`{ src, alt?, width?, height? }`) gets the Media picker (ImageField). A link
+ * stored as text, or a sharing image `{ url, width?, height? }`, gets it with
+ * `kind: 'image'`. Hints, keyed by path with
  * `*` for list indexes (`blogCards.*.excerpt`), give fields a label, help
  * text, a long-text box, a colour picker, a select, or a raw-JSON box.
  *
@@ -18,7 +25,8 @@ export type FieldHint = {
   label?: string
   help?: string
   multiline?: boolean
-  kind?: 'color' | 'select' | 'json' | 'hidden' | 'readonly'
+  /** `image`: the Media picker, for a link stored as text or a sharing image `{ url }`. Image objects `{ src }` get it without a hint. */
+  kind?: 'color' | 'select' | 'json' | 'hidden' | 'readonly' | 'image'
   options?: readonly { value: string; label: string }[]
   /** For a list: the item "Add" appends. Defaults to a blank copy of the first item. */
   newItem?: unknown
@@ -33,10 +41,6 @@ export type FieldHint = {
 }
 export type FieldHints = Record<string, FieldHint>
 
-export const INPUT =
-  'w-full rounded-md border border-theme-border bg-theme-bg px-3 py-2 text-sm text-theme-dark placeholder:text-theme-muted/70 focus:border-theme-primary focus:ring-1 focus:ring-theme-primary focus:outline-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100'
-export const LABEL = 'block text-sm font-semibold text-theme-dark dark:text-neutral-200'
-export const HELP = 'mt-1 text-xs text-theme-muted dark:text-neutral-500'
 const ICON_BTN =
   'inline-flex h-8 w-8 items-center justify-center rounded-md border border-theme-border text-theme-mid hover:bg-theme-subtle disabled:opacity-30 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800'
 
@@ -58,10 +62,6 @@ export function blankLike(value: unknown): unknown {
   if (typeof value === 'number') return 0
   if (typeof value === 'boolean') return false
   return ''
-}
-
-function isImage(value: unknown): value is { src: string; alt: string } {
-  return !!value && typeof value === 'object' && 'src' in value && 'alt' in value
 }
 
 type Props = {
@@ -97,6 +97,12 @@ export function ValueEditor({ value, onChange, hints = {}, path = [], label }: P
         </button>
       </div>
     )
+  }
+
+  // An image: picked from Media, saved in the shape the setting already uses.
+  const format = imageFormatOf(value)
+  if (format && (format === 'image' || hint.kind === 'image')) {
+    return <ImageField value={value} onChange={onChange} label={title} help={hint.help} onRemove={hint.nullable ? () => onChange(null) : undefined} />
   }
 
   if (Array.isArray(value)) {
@@ -160,11 +166,6 @@ export function ValueEditor({ value, onChange, hints = {}, path = [], label }: P
     const entries = Object.entries(value as Record<string, unknown>)
     const body = (
       <div className={`grid gap-3 ${entries.length > 2 ? 'sm:grid-cols-2' : ''}`}>
-        {isImage(value) && value.src && (
-          // A thumbnail of the image being edited; an admin preview, not page content.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={value.src} alt="" className="h-20 w-auto rounded border border-theme-border bg-white object-contain sm:col-span-2 dark:border-neutral-700" />
-        )}
         {entries.map(([key, child]) => {
           const childHint = hints[hintKey([...path, key])] ?? {}
           const wide = Array.isArray(child) || (child && typeof child === 'object') || childHint.multiline || childHint.kind === 'json'

@@ -16,7 +16,7 @@ const HINTS: FieldHints = {
   'page.seo.description': { multiline: true },
   'page.seo.canonical': { help: 'The canonical URL. A trailing slash is dropped on the page (the slashed URL redirects); the structured data id keeps it as typed.' },
   'page.seo.ogType': { label: 'og:type', kind: 'select', options: [{ value: 'article', label: 'article' }, { value: 'website', label: 'website' }] },
-  'page.seo.ogImage': { label: 'Sharing image (og:image)', nullable: true, newItem: { url: '', width: 1200, height: 630 } },
+  'page.seo.ogImage': { label: 'Sharing image (og:image)', kind: 'image', nullable: true, newItem: { url: '', width: 1200, height: 630 } },
   'page.seo.noindex': {
     label: 'Keep out of search (noindex)',
     help: 'Ticked: noindex, follow. The sitemap follows the code seed, so indexing this page for good is a code change too.',

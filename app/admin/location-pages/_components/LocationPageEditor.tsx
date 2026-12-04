@@ -104,6 +104,7 @@ export function LocationPageEditor({ label, initialValue, templateText, template
       help: 'What the page uses until the Page Configurator overrides it (that screen edits title, description, image and scripts for this page).',
     },
     'seo.description': { multiline: true },
+    'seo.ogImage': { label: 'Sharing image', kind: 'image' },
   }
 
   return (
