@@ -46,7 +46,7 @@ export const REFURB_WHAT = {
     { label: 'Full Refurbishment', text: 'Similar to Typical Refurbishment but includes painting the interior.' },
     { label: 'Factory Refurbishment', text: 'This is a complete overhaul of the container with new interior and exterior paint, new gaskets and new container markings.' },
   ],
-  image: { src: `${CDN}/2023/08/16064053/refurbished-shipping-containers-for-sale.webp`, alt: 'Refurbished Shipping Containers For Sale', width: 501, height: 366 },
+  image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-refurbished-shipping-containers-for-sale-354945737e22.webp`, alt: 'Refurbished Shipping Containers For Sale', width: 501, height: 366 },
 } as const
 
 export const REFURB_EXAMPLES = {

@@ -98,6 +98,6 @@ export const CONTAINER_RESTAURANT_FAQS: BlogFaq[] = [
 export const CONTAINER_RESTAURANT_SEO = {
   "title": "The Trend of Shipping Container Restaurants",
   "description": "Discover the innovative concept of shipping container restaurants and how they are revolutionizing the dining industry.",
-  "ogImage": "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/08/23025302/unnamed-15.png",
+  "ogImage": "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-unnamed-15-9c98cd4e0d27.webp",
   "ogType": "article"
 }

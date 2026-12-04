@@ -28,7 +28,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "To make this dream come true, they've asked Jay Orr from ARQ Architects to create plans for a line of container modifications that will fit on what once were vacant row house foundations after their deconstruction or demolition by Baltimore City. The stability and movability these containers provide give them an edge ideal for such uses, yet with one condition they must be designed in such a way as not to draw attention to themselves being cargo boxes. After conducting extensive research, the Wilsons determined that they can convert cargo containers into homes for around $20,000 each. They want to provide families with a rent-to-own option when it comes to these container houses - not as temporary shelters but as permanent housing. To make this dream come true, they visited City Hall and spoke with officials about what would be required of them in order to start their project; happily receiving a positive response along with some helpful advice on partners that could help bridge the disparity between affordable housing needs within the city limits."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/a-sustainable-solution-1024x576_RcxAHZA.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-a-sustainable-solution-1024x576-rcxahza-690557579507.webp",
         alt: "A Sustainable Solution",
         width: 800,
         height: 450
@@ -41,7 +41,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "David Breeden, Chef de Cuisine at French Laundry commented that his greatest difficulty was altering where each dish goes for final touches before being presented to guests; previously it ran from left to right while now it needs to go right-to-left. At first, it seemed impossible to close the restaurant for more than three months; however, six and then one year felt too long. After researching alternative venues, they realized that their current building already had a dining room - all they needed was a temporary kitchen. The architects came up with an innovative idea: utilizing shipping containers! Once the source of materials was secured and someone was available to modify them, their dream became a reality."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/sustainability-and-efficiency-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-sustainability-and-efficiency-1024x576-9784bb789294.webp",
         alt: "Sustainability and Efficiency",
         width: 1024,
         height: 576
@@ -51,7 +51,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Bakersfield CA | Lowest Prices",
       description: "Shop shipping containers for sale in Bakersfield, CA, with flexible options: buy, rent, or rent-to-own. Fast 5 to 7 days delivery. Call us!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       buy: {
@@ -152,7 +152,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/marland-2.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-marland-2-6770578ade81.webp",
       alt: "Map of the Baltimore, MD area",
       width: 517,
       height: 485
@@ -164,7 +164,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "To make this dream come true, they've asked Jay Orr from ARQ Architects to create plans for a line of container modifications that will fit on what once were vacant row house foundations after their deconstruction or demolition by Baltimore City. The stability and movability these containers provide give them an edge ideal for such uses, yet with one condition they must be designed in such a way as not to draw attention to themselves being cargo boxes. After conducting extensive research, the Wilsons determined that they can convert cargo containers into homes for around $20,000 each. They want to provide families with a rent-to-own option when it comes to these container houses - not as temporary shelters but as permanent housing. To make this dream come true, they visited City Hall and spoke with officials about what would be required of them in order to start their project; happily receiving a positive response along with some helpful advice on partners that could help bridge the disparity between affordable housing needs within the city limits."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/a-sustainable-solution-1024x576_RcxAHZA.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-a-sustainable-solution-1024x576-rcxahza-690557579507.webp",
         alt: "A Sustainable Solution",
         width: 800,
         height: 450
@@ -177,7 +177,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "David Breeden, Chef de Cuisine at French Laundry commented that his greatest difficulty was altering where each dish goes for final touches before being presented to guests; previously it ran from left to right while now it needs to go right-to-left. At first, it seemed impossible to close the restaurant for more than three months; however, six and then one year felt too long. After researching alternative venues, they realized that their current building already had a dining room - all they needed was a temporary kitchen. The architects came up with an innovative idea: utilizing shipping containers! Once the source of materials was secured and someone was available to modify them, their dream became a reality."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/sustainability-and-efficiency-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-sustainability-and-efficiency-1024x576-9784bb789294.webp",
         alt: "Sustainability and Efficiency",
         width: 800,
         height: 450
@@ -187,7 +187,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Baltimore, MD 2 - OnsiteStorage",
       description: "We have the best prices on new and used shipping containers in Baltimore. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       buy: {
@@ -288,7 +288,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/calgary-6723232b23a1e.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-calgary-6723232b23a1e-d63bcf3e8800.webp",
       alt: "Map of the Calgary, AB area",
       width: 629,
       height: 558
@@ -300,7 +300,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "However, this was only the start of a nine-month-long process that proved to be just as meticulous as building any traditional restaurant from scratch! It is also worth noting that it has never been solely the two men working on this project; many people have invested time and effort into making Container Bar what it is today. You can escape the daily hustle and bustle of Calgary with a visit to Container Bar. With a laid-back vibe reminiscent of beachside bars in faraway cities like Melbourne or Bali, you can enjoy some delicious food from Brasserie’s condensed menu, including sandwiches and salads at affordable prices. Plus, soak up the sun rays during your lunch break by lounging in our alleyway – no need for vacation days here!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-bar-calgary-1024x682.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-bar-calgary-1024x682-a740568a9d72.webp",
         alt: "Shipping Container Bar Calgary",
         width: 800,
         height: 532
@@ -313,7 +313,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "For Chad Saunders, the owner of a residential property, creating value in his yard without compromising its use was always on his mind. To fulfill this vision, he turned shipping containers and constructed an entire laneway house from three separate units that were completely fabricated on-site. He wanted tenants to be able to enjoy their own space while also sharing access to his family’s backyard; thus ensuring everyone could feel at home within the same area!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-house-rental-in-calgary-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-house-rental-in-calgary-e6d6ce5bb21b.webp",
         alt: "shipping container house rental in calgary",
         width: 800,
         height: 450
@@ -323,7 +323,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Calgary Shipping Containers | Top Quality & Best Pricing",
       description: "We have the best prices on new and used shipping containers in Calgary. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -419,7 +419,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/charleston-671b361c3e237.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-charleston-671b361c3e237-b937eccd55e9.webp",
       alt: "Map of the Charleston, SC area",
       width: 591,
       height: 588
@@ -431,7 +431,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The bar itself is a stunning feat – sembled from three shipping containers and a former auto body shop and painted in a striking reddish-orange with contrasting black roofing. You won’t find another establishment quite like this one on the peninsula! Plus, up to five food trucks make daily stops here making it the optimal spot for locals looking to try fresh locally sourced dishes. The Container Bar is truly incomparable! Nothing beats enjoying a refreshing craft beer and indulging in delicious new food offerings at The Container Bar, located at 2130 Mount Pleasant Street. Surrounded by outdoor tables with umbrellas for shade, you’ll be able to sample the diverse selection of dishes as well as bask in the sounds of talented local musicians ready to captivate guests. Don’t miss out on this unique experience!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/container-bar-charleston-sc.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-container-bar-charleston-sc-4f2c9e2db61b.webp",
         alt: "Charleston Shipping Container Restaurants",
         width: 800,
         height: 600
@@ -444,7 +444,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "After years of toil and tribulation, the couple transformed their property into a stunning abode. Not only did they landscape it, but also constructed with shipping containers an eye-catching home as well as an extensive workshop. Now these two have somewhere extraordinary that is all there’s a place to call their own. From the dazzling ornaments to the luxurious wood floor, every inch of their home is tastefully decorated. The kitchen was equipped with all the necessary tools and a large glass window that offers natural light throughout the day helping save on electricity bills! Additionally, there is a fireplace for both heating purposes and creating an inviting atmosphere, perfect for cuddling up with hot chocolate or coffee during cold winter nights."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-house-charleston-scwebpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-house-charleston-scwebp-9670b2bdc958.webp",
         alt: "shipping container house charleston sc",
         width: 800,
         height: 600
@@ -454,7 +454,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Charleston SC | Reliable & Secure",
       description: "Looking for shipping containers for sale Charleston SC? Choose from new or used containers, built strong and delivered to your site quickly.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -550,7 +550,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/charlotte-nc.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-charlotte-nc-d5e8123fbfc7.webp",
       alt: "Map of the Charlotte, NC area",
       width: 587,
       height: 586
@@ -562,7 +562,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Thus equipped with all this delicious inspiration from San Diego’s street food scene, he returned home ready to put together the perfect Baja/SoCal menu at SouthBound. Now this same mural is proudly displayed as part of the building itself. The hallmark of Southern Californian cuisine is its freshness and Mexican flavor, so SouthBound will be no exception. With ten mouthwatering tacos on the menu (plus a vegetarian option!), almost all featuring cabbage lightly drizzled with lime juice and olive oil, you’ll have plenty of delicious options to choose from! But that’s not all: in the center of our restaurant which seats up to 240 people, there will also be a self-serve salsa bar hosting six different levels of heat – ranging from mild to ‘stay away’ hot – as well as two other sauces featured directly onto the menu. And if that wasn’t enough? The drinks selection promises something for everyone; we know it will make an excellent complement to your meal!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/southbound-shipping-container-restaurant-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-southbound-shipping-container-restaurant-1-bd1cfaa2abe5.webp",
         alt: "southbound shipping container restaurant",
         width: 800,
         height: 533
@@ -575,7 +575,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "For 44-year-old D.I., a Web Technologies instructor at CPCC, the container is more than just an idea– it’s an experience. Not only has this prototype home consumed 5 years of his time and energy, but it also reflects D.I. ‘s passion for alternative forms of housing that was sparked by growing up in a New Mexico commune with limited private space. A melding of interests and ambition, the shipping container makes possible what once seemed impossible: providing safe shelter without taking away independence or privacy from its inhabitant(s)."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-house-charlotte.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-house-charlotte-7df71e94d581.webp",
         alt: "shipping container house charlotte",
         width: 655,
         height: 437
@@ -585,7 +585,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Charlotte NC | Low Prices Guaranteed",
       description: "Shipping container for sale Charlotte NC. Lowest prices, money-back guarantee, quick delivery. Get your container now. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -681,7 +681,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/chicago.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-chicago-9b7c9ae81266.webp",
       alt: "Map of the Chicago, IL area",
       width: 675,
       height: 563
@@ -693,7 +693,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "For those craving, something extra special, they serve scrumptious dishes like braised short rib mac & cheese or crawfish etouffee. At Boxville, commerce and community come together. Not only does the marketplace host local businesses, but it also has spaces for fitness classes that are free of charge as well as “Neighborhood Square” events where residents can gather to converse, listen to music, and dance. This area is a beacon for all in the surrounding neighborhood!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/boxville-chicago-1024x632.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-boxville-chicago-1024x632-18b84bc858c4.webp",
         alt: "Chicago Shipping Container Marketplace",
         width: 800,
         height: 493
@@ -706,7 +706,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "BOLD has teamed up with Sterling Bay, a prominent real estate developer in Chicago, to launch its pioneering modular training facility. The first of its kind will be set up at 1000 W. Carroll Ave., located in the bustling Fulton Market area. This collaboration marks a significant step towards providing accessible and safe workout environments, tailored to meet the demands of the current health-conscious era."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-gym-bold-chicago-1024x768.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-gym-bold-chicago-1024x7-ca90f3cacbf7.webp",
         alt: "shipping container gym bold chicago",
         width: 800,
         height: 600
@@ -716,7 +716,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Chicago | Lowest Container Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Chicago. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       products: {
@@ -820,7 +820,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/cincinnati.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-cincinnati-7c2905cd43c0.webp",
       alt: "Map of the Cincinnati, OH area",
       width: 709,
       height: 560
@@ -832,7 +832,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "However, thanks to Cheapside’s team, it has been transformed into something truly extraordinary – adorned with vibrant murals and gorgeous plants that are illuminated by neon lights! Not only are the hanging plants aesthetically pleasing, but they also create oxygen, making those evenings particularly pleasant. You’ll need that extra breath of fresh air too when you take in all the incredible art found at this locale – its famous Instagrammable bathrooms and backlit murals will leave you speechless! This is an ideal spot for artists and creative-minded individuals; with doodles adorning every table."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/mecca-shipping-container-cincinnati.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-mecca-shipping-container-cincinnati-d50d26b12b00.webp",
         alt: "mecca shipping container cincinnati",
         width: 648,
         height: 365
@@ -845,7 +845,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Everyone got an inside look at a variety of shipping container homes and the potential they have to provide affordable housing solutions. For over three decades, Habitat for Humanity of Greater Cincinnati has worked tirelessly to construct, renew or fix more than 550 homes in the area. Not only that; they have also provided their families with the necessary instruction and resources needed to better their shelter situation. To this day, they are still dedicatedly to searching for cost-efficient solutions to help even more deserving families."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-cincinnati.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-cincinnati-721115756fc3.webp",
         alt: "shipping container home cincinnati",
         width: 750,
         height: 423
@@ -855,7 +855,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Cincinnati | Buy, Rent, Rent-to-Own",
       description: "Shipping containers for sale Cincinnati. Buy, rent, or rent-to-own new and used units with fast delivery and affordable prices. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -951,7 +951,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/cleveland.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-cleveland-aac7fc3533bf.webp",
       alt: "Map of the Cleveland, OH area",
       width: 577,
       height: 588
@@ -963,7 +963,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "According to Childs, the utilization of containers as walls cut down significantly on both cost and time spent when compared to more conventional house-building methods. Despite an absence of binding agreements, local development entities have indicated to News 5 that container homes may one day be a crucial piece in repurposing land and providing more individuals the opportunity to own their dwellings. Similar to regular houses, mortgages can be obtained for these structures as well – they are subject to all customary protocols when it comes to building regulations."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/container-homes-cleveland-1024x1024.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-container-homes-cleveland-1024x1024-5f45e47a2787.webp",
         alt: "container homes cleveland",
         width: 800,
         height: 800
@@ -976,7 +976,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The City of Cleveland’s Department of Building and Housing has been working with developers on this project for several months. Developers hope to use shipping containers to help make home ownership more affordable in areas throughout Cleveland that have traditionally seen higher prices for housing. Cleveland’s WRJ Developers Inc. and Detroit, Michigan-based Three Squared Inc. have partnered to create the first mixed-income apartment complex in Ohio built with abstainers – a concept originating on E 72nd Street where modular containers are transformed into standalone homes."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/cleveland-shipping-container-house.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-cleveland-shipping-container-house-59c5524fe0f5.webp",
         alt: "Cleveland Shipping Container Homes",
         width: 800,
         height: 449
@@ -986,7 +986,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Cleveland | Top Quality & Low Prices",
       description: "Shipping container for sale Cleveland. Onsite storage has the lowest prices! For great discounts, give us a call now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1082,7 +1082,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/columbus-oh.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-columbus-oh-f2e13f39d70f.webp",
       alt: "Map of the Columbus, OH area",
       width: 591,
       height: 590
@@ -1094,7 +1094,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "They plan to open 700 of these special kitchens by 2025 to reach more people. Wendy’s is also finding fun ways to sell their famous Frosty desserts outside of their restaurants, like setting up carts at zoos. This shows Wendy’s is thinking creatively about how to meet their customers’ needs while being kind to the environment. By doing things differently, Wendy’s is leading the way in making fast food more modern and eco-friendly."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/wendys-shipping-container.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-wendys-shipping-container-ad088c83a7bd.webp",
         alt: "wendys shipping container",
         width: 800,
         height: 751
@@ -1107,7 +1107,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Columbus pair had three vessels shipped to their lot that spanned 12 acres located near South Bloomingville. One measly one, spanning 20 feet was solely utilized as a storage shed while the other two were much more extravagant – they each measured 40 feet in length, 8 feet wide, and 9 1/2 ft tall so they could turn it into an opulent cabin retreat! Throughout the spring and summer, Echols left the containers on their lot while he created a diamond pier foundation from steel posts as an alternative to solid concrete."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/rural-cabin-shipping-container.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-rural-cabin-shipping-container-eeadc7a12767.webp",
         alt: "rural cabin shipping container",
         width: 599,
         height: 299
@@ -1117,7 +1117,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Columbus Ohio | Buy or Rent Deals",
       description: "Explore new & used shipping containers for sale in Columbus, Ohio. Flexible purchase or rental options. Contact us to get a free quote!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1213,7 +1213,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/dallas-tx.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-dallas-tx-94593502378b.webp",
       alt: "Map of the Dallas, TX area",
       width: 602,
       height: 589
@@ -1225,7 +1225,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Billy Sims, a current resident of Hickory Crossing, is living proof of the transformational power CitySquare Housing can have on people’s lives. After being homeless for over a year and struggling with various issues such as mental illness, joblessness, and substance abuse, Billy was able to turn his life around thanks to the tiny home he got from the nonprofit organization. The Hickory Crossing project opened in 2016 specifically designed to help combat chronic homelessness in Dallas—a city that currently has one of the largest homeless populations in Texas."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/affordable-shipping-container-homes-dallas-1024x564.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-affordable-shipping-container-homes-dallas-33ee6ca166c8.webp",
         alt: "affordable shipping container homes dallas",
         width: 800,
         height: 440
@@ -1238,7 +1238,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Mod Pod Solutions (owned by Joe Duncan) lent a hand in transforming this Tiffany blue recycled shipping container into the charming centerpiece of their outdoor hangout. With bright furniture and picnic tables surrounding it, one can not help but feel welcomed to this unique bar! Dallas now has an ideal spot to enjoy at a reasonable cost. There are fifteen beers and cocktails on tap, from DEBC Local Legent to Revolver Blood and Honey, Honeysuckle Shandy, or Date Old Fashioned; simply put – it’s the ultimate Sunday Funday place for you having fun over local brews with some backyard games."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/the-cedars-backyard-dallas-first-shipping-container-bar.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-the-cedars-backyard-dallas-first-shipping-188c5daa2753.webp",
         alt: "The Cedars Backyard, Dallas' First Shipping Container Bar",
         width: 745,
         height: 419
@@ -1248,7 +1248,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Dallas | Lowest Prices Guarantee",
       description: "Get shipping containers for sale in Dallas, TX. Buy, rent, or rent-to-own the best deals with fast local delivery. Call us for a free quote!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1344,7 +1344,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/denver-co.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-denver-co-d978e7ba4373.webp",
       alt: "Map of the Denver, CO area",
       width: 571,
       height: 556
@@ -1356,7 +1356,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Pad, the latest hotel, and hostel to open in Silverthorne, was designed with one goal in mind: giving Summit Country travelers a more affordable option. Constructed from 18 upcycled shipping containers, this space provides private suites, traditional rooms, mini-rooms, and dorms (101 beds across 36 rooms) starting at $50 per night. Not only does it offer great value for money but guests also have access to an array of amenities such as a bar area; co-working spaces; hot tubs and a rooftop deck perfect for anyone who loves soaking up panoramic views!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/the-pad-denver-1024x575.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-the-pad-denver-1024x575-bd17e0c9c60c.webp",
         alt: "the pad denver",
         width: 800,
         height: 449
@@ -1369,7 +1369,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The eye-catching design comprises two symmetrical stacks of containers on each side with one elevated container bridging the gap between them. Inside this extraordinary home is an open living space complete with a dining room and kitchen as well as two separate bedrooms. On the second floor lies another apartment containing two additional rooms plus a master suite while Libby’s mother resides here too! With its flexible layout, ample square footage, and unique aesthetic appeal – it’s easy to see why this dwelling has become so popular!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/chaffee-park-denver-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-chaffee-park-denver-1024x683-2b18c33235d6.webp",
         alt: "chaffee park denver",
         width: 800,
         height: 533
@@ -1379,7 +1379,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Denver | Rent-to-Own Deals",
       description: "Find budget-friendly shipping containers for sale Denver. Low prices, flexible rent-to-own plans & quick delivery to your site. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1475,7 +1475,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/detroit.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-detroit-bd2f98ec03e0.webp",
       alt: "Map of the Detroit, MI area",
       width: 612,
       height: 562
@@ -1487,7 +1487,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "An additional audience of 800-1000 people can be accommodated by making room for “groundlings,” which is what audiences were called centuries ago when standing close to the stage. Vail chose Detroit as the site of his theater due to its invaluable musical and theatrical heritage, its recognition by UNESCO as a City of Design, and its elevated demand for Shakespearean performances. It is estimated that 40 percent of attendees at Stratford Festival in Ontario come from Michigan, primarily Detroit. In addition to traditional shows, audiences can expect musicals and dances; educational experiences; food trucks circling around the venue; plus community activities within The Container Globe."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-detroit-theatre.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-detroit-theatre-32a2ed0faca8.webp",
         alt: "shipping container detroit theatre",
         width: 800,
         height: 421
@@ -1500,7 +1500,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Devour favorites such as beef brisket, barbecue ribs, and smoked chicken plus sides like coleslaw and macaroni salad coupled with our tantalizing house-made sauces ranging from sweet to tangy for only $8 – $12. Jordan Hoffman, executive chef of The Fountain Detroit BBQ and Parc restaurant is convinced the 320-square-foot beach-themed spot is absolutely one-of-a-kind. This seasonally available barbeque dining area will stay open to all until October – so hurry over! Follow your nose as it’s led by the delightful aroma of barbecue, seeking out this hard-to-miss gem adorned with patio lights, orange umbrellas, and fun beach games for you to enjoy. Come take pleasure in a unique eat & play experience at Detroit’s urban beach today!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/the-fountain-detroit-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-the-fountain-detroit-1024x683-4b2424fa9685.webp",
         alt: "the fountain detroit",
         width: 800,
         height: 533
@@ -1510,7 +1510,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container Detroit | Top Quality & Best Pricing",
       description: "Shipping Container Detroit. Available for sale and rental. Call us now for the lowest pricing and quick delivery !",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1606,7 +1606,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/edmonton-67232746b62be.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-edmonton-67232746b62be-2db1ac688cec.webp",
       alt: "Map of the Edmonton, AB area",
       width: 589,
       height: 547
@@ -1618,7 +1618,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Calgary-based Ladacor, an expert in advanced modular structures and the manufacturer of hotels, seniors’ residences, condominiums, and rental apartments is constructing this hotel. To create 40 modules for each of the ten floors, they will be cut apart and then reshaped. Each module will include two rooms with a section of hallway included too! The company also finished a Days Inn in Sioux Lookout utilizing 120 extra shipping containers; traditional wood-frame construction was used for common spaces such as reception areas."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-hotel-in-edmonton.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-hotel-in-edmonton-c93a85b0e6f0.webp",
         alt: "Shipping Container Hotel in Edmonton",
         width: 550,
         height: 311
@@ -1631,7 +1631,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "As Andrew Mills strolled around the Queen Alexandra neighborhood one day, he was amazed to observe a huge crane setting a shipping container on top of 7222 106th Street’s foundation. Being President of the ECO Solar Home Tour Society which organizes tours across Edmonton highlighting energy-efficient and solar-powered homes each year – Mills is an enthusiast for these types of dwellings as they are both more eco-friendly when contrasted with regular houses while also serving as upcycling on a large scale!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-in-edmonton.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-in-edmonton-1c7877b1e1c1.webp",
         alt: "shipping container home in edmonton",
         width: 800,
         height: 600
@@ -1641,7 +1641,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers Edmonton | Top Quality & Best Pricing",
       description: "We have the best prices on new and used shipping containers in Edmonton. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1737,7 +1737,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/el-paso.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-el-paso-af6173099612.webp",
       alt: "Map of the El Paso, TX area",
       width: 587,
       height: 551
@@ -1749,7 +1749,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "At Coffee Box, they serve a wide variety of customers from both downtown workers and hotel guests alike. El Paso itself is an economic powerhouse producing a whopping $108 billion in trade annually! It’s no wonder why people need their caffeine fix – with over 4,000 containers being shipped between El Paso and Juarez every day on four bridges as well as 35,000 cars hopping across the border daily plus another 22,000 pedestrians crossing. Talk about bustling hustle-bustle!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/coffee-box-el-paso-1024x650.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-coffee-box-el-paso-1024x650-e7640310f8f5.webp",
         alt: "coffee box el paso",
         width: 800,
         height: 507
@@ -1762,7 +1762,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Cervantes noted that “we seized every opportunity we could find to make our concept even better” The bar has been utterly transformed from its original state. Stacked shipping containers have given way to grand arches and captivating lanterns, while a rooftop bar with vistas of Union Depot train station, Downtown, and Juárez provides the perfect setting for an evening out!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/hush-hush-bar.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-hush-hush-bar-68d8a230bfa9.webp",
         alt: "El Paso Shipping Container Bar",
         width: 600,
         height: 400
@@ -1772,7 +1772,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "El Paso, TX - OnsiteStorage",
       description: "4.8 Shipping Containers For Sale El Paso, TX Shipping Containers For Sale El Paso, TX 100% Satisfaction Guaranteed – Highest Customer Satisfaction -Founded in 2002 (888) 977-9085 WE HAVE CONTAINERS FOR EVERY BUDGET! Explore our top-selling shipping containers available in El Paso, TX Get competitive prices and fast delivery across the El Paso, TX area....",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1787,7 +1787,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     nearbyCities: [],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/halifax-671f92af64e8a.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-halifax-671f92af64e8a-a1df58faa8db.webp",
       alt: "Map of the Halifax / Dartmouth, NS area",
       width: 648,
       height: 558
@@ -1798,7 +1798,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers Halifax | Buy, Rent, or Rent-to-Own Best Deals",
       description: "Find the best deals on shipping containers in Halifax. Buy, rent, or rent-to-own with quick local delivery. Call us now for a free quote!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1894,7 +1894,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/houston-6720762c0cd6cwebpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-houston-6720762c0cd6cwebpbv-resized-ipadwe-08d72ca303f1.webp",
       alt: "Map of the Houston, TX area",
       width: 580,
       height: 558
@@ -1906,7 +1906,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Venture inside Segundo Coffee Lab and find yourself captivated by its unusual bohemian industrial atmosphere. Enjoy your typical coffee shop favorites, like espressos, cappuccinos, iced coffees, and teas – with a twist! Their eccentric libations are often Delta 8 or CBD-infused; some of the favorites include La Mexicana – honey vanilla latte with a cinnamon twang, Pingüino’s white & dark mocha syrup blended in oat milk, and the signature 713 Taro con Leche. For those looking for an alternative kind of high? They also serve beer &wine! Tuesday’s specials offer discounted beers from 5 pm to 9 pm – locals shouldn’t miss out on this unique experience!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/segundo-lab-houston-1024x599webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-segundo-lab-houston-1024x599webpbv-resized-e5f52563163e.webp",
         alt: "segundo lab Houston",
         width: 680,
         height: 398
@@ -1919,7 +1919,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Container homes are one-of-a-kind due to their unique construction methods. Owners can customize the structure by stacking, welding, and positioning the containers in creative ways. Much like traditional houses, these abodes offer modern amenities such as a living room, kitchenette, and climate control for cooling or heating purposes. As the pandemic continues and finances become a top priority, real estate experts project that container homes will be increasingly in demand over the next few years due to their cost-efficiency."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/container-homes-houston-1024x843webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-container-homes-houston-1024x843webpbv-res-94cb6f466f37.webp",
         alt: "Container homes houston",
         width: 680,
         height: 559
@@ -1927,19 +1927,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -1948,7 +1948,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Houston | Buy, Rent & Rent-to-Own",
       description: "Find shipping containers for sale Houston with flexible options: buy, rent, or rent to own. Durable, weatherproof units delivered fast.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -1970,7 +1970,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Custom Container Builders has joined forces with JMT Landscape Group to craft an up-close experience for Home Show attendees, providing a tangible look into the expanding building trend that is quickly becoming popular across the state. Discover the wonder of home improvement from January 20th to 29th, at the 2023 Indianapolis Home Show! With tickets costing just $15 for adults, and only $3 for children between 6-12 years old; it’s even free admission for kids 5 and under."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-indianapolis-1024x521_aBYqnwP.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-indianapolis-1024x-81f82c220d9f.webp",
         alt: "shipping containers for sale indianapolis as a shipping container home",
         width: 1024,
         height: 521
@@ -1983,7 +1983,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Construction is planned to be completed during the summer months. Twenty-foot shipping containers are being modified into suites, while an even larger 40-foot container will house “The Scene,” an event space. In addition, each suite offers access to wellness and culinary experiences as well as on-demand concierge services. Constructing custom modular buildings using reclaimed shipping containers has been in vogue for quite some time now. Not only are these containers cost-effective and sturdy, but they also boast excellent eco-friendliness. Thanks to this project, construction timelines have been drastically shortened and it is now more achievable for products to reach the market faster. At an estimated cost of around half a million dollars, this endeavor has received funding from LISC – a nonprofit that works towards aiding community development organizations in revitalizing distressed neighborhoods."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/tiny-urban-escapes-indiapolis_1xwXLZU.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-tiny-urban-escapes-indiapolis-1xwxlzu-fe86ef3cd7b1.webp",
         alt: "shipping containers for sale indianapolis as a shipping container hotel",
         width: 600,
         height: 600
@@ -1993,7 +1993,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Indianapolis | Best Local Deals",
       description: "Get the best deals on shipping containers for sale in Indianapolis. Used & new conditions, buy or rent terms. Contact us now for pricing!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     productSpecs: [
       "used_20s_asis",
@@ -2178,7 +2178,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/jacksonville-672081db1324d.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-jacksonville-672081db1324d-f9ee462dae5f.webp",
       alt: "Map of the Jacksonville, FL area",
       width: 592,
       height: 554
@@ -2190,7 +2190,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "They sit south of an already established McDonald’s eatery and BP gas station in close proximity to Ellianos Coffee near its entrance into University Boulevard–Ellianos currently runs one location in Jacksonville at 1125 Lane Ave. Adjoining this 53-unit building lies roughly 11,269 sqft of public open space available for leisure use or recreational activities. Alex Sifakis, JWB President, announced that he was searching for a grocery store to be the centerpiece of the shopping center; however, none is noted on the plans. Among those already occupying space at College Park are Dollar General, Annie’s Nails, Arlington Bait & Tackle ABT Fishing, Advance Auto Parts, and Davita Inc., as well as Legacy Ministries. In addition to these business ventures, The Wall has been constructed – an outdoor mural on the south side of this complex facing I-95 which has been adorned by local artists with “Arlington ” artwork. This property is part of Renew Arlington’s Community Redevelopment Zone where city officials hope to instill rejuvenation into their area."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-shopping-center-jacksonville-1024x502.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-shopping-center-jackson-caadaa602b0d.webp",
         alt: "shipping container shopping center jacksonville",
         width: 800,
         height: 392
@@ -2203,7 +2203,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Cathedral District comprises 36 blocks that span approximately 120 acres and includes 60 acres dedicated to parking facilities. This unique district aims to foster a sense of togetherness through the creation of a thriving community, where people from all walks of life can live, work, learn, play, and worship in harmony. With this endeavor comes an unparalleled opportunity for transformation: modernized housing options complete with shopping and entertainment experiences that will draw people into its energetic atmosphere like never before!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-apartment-jacksonville-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-apartment-jacksonville-01d9ca328410.webp",
         alt: "shipping container apartment jacksonville",
         width: 800,
         height: 450
@@ -2213,7 +2213,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Jacksonville FL | Fast Local Deals",
       description: "Shipping containers for sale Jacksonville, FL. Buy, rent, or rent-to-own new and used units with fast delivery and low prices. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -2309,7 +2309,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/kansas-67208627e1d77.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-kansas-67208627e1d77-b2def4b6db64.webp",
       alt: "Map of the Kansas City, KS area",
       width: 625,
       height: 557
@@ -2321,7 +2321,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Unlike other food halls, the Iron District offers not only kitchen and retail space in return for rent and a percentage of sales, but Adrienne Haynes from SEED Law’s entrepreneurship courses as an additional bonus. This amazing opportunity immediately appealed to many entrepreneurs with highly innovative ideas like Philip and Jonelle Jones’ Kind Food vegan restaurant featuring burgers, sandwiches, nachos, and kombuchas! The Iron District operates with strategic hours; the concept is to maximize customer engagement when businesses are most likely to attract patrons. Morning Day Cafe, a breakfast spot for hearty morning meals and coffee, opens its doors at 7 am from Monday through Friday. By 11 am all other food vendors have opened their stalls as well, closing up shop by 2 pm every day."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-food-hall-kansas-1024x682.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-food-hall-kansas-1024x6-77b9432e56f9.webp",
         alt: "shipping container food hall kansas",
         width: 800,
         height: 532
@@ -2334,7 +2334,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Brad Stroud, director of Live Well Crawford County, has been an avid supporter of bringing more fresh food production to Pittsburg. Joining their collective was a beneficial experience for me. By incorporating farms that cultivate specialty crops unique to the region, interest in this city is expected to be stirred. As a result, businesses will receive greater patronage from visitors. To ensure these new menu items please the community palate they are taking into account chefs’ input and opinions; likewise, restaurants across Pittsburgh have the chance now of offering dishes like those you can only find elsewhere in large cities!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/leafy-green-farms-llc.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-leafy-green-farms-llc-a2d20160512e.webp",
         alt: "Leafy Green Farms LLC",
         width: 800,
         height: 499
@@ -2344,7 +2344,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale in Kansas City Missouri | New & Used",
       description: "Buy shipping containers for sale in Kansas City, Missouri. Durable, weatherproof & delivered fast by a trusted nationwide supplier. Call now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -2440,7 +2440,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/laredo-67208c06eaf39.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-laredo-67208c06eaf39-3f794283f52f.webp",
       alt: "Map of the Laredo, TX area",
       width: 629,
       height: 558
@@ -2452,7 +2452,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "This 40-foot box home is jam-packed with functional living space – featuring two bedrooms, one bathroom, and a full-sized stainless steel kitchen brimming with upper and lower cabinets for storage. The walls are adorned in multi-colored cedar wood planks creating a modern look that exudes beauty. The master bedroom boasts a queen size bed while the other room contains an automated bunk bed. Moreover, this chic abode also includes an elegant bathroom boasting a stand-up shower complete with a tankless water heater plus toilet as well as sink proving that ample living space can be created within such small confines!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-bunkhouse-in-texas.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-bunkhouse-in-texas-182f740db6e1.webp",
         alt: "Shipping Container Bunkhouse in Texas",
         width: 736,
         height: 552
@@ -2465,7 +2465,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Located at the end of a secluded street surrounded by trees no neighbors are within sight or sound for up to one mile away. This idea was born when he constructed a two-story 1,400 square foot treehouse as a private home which eventually turned into rentable residences through his thriving business. The treehouse is located in North Texas. Visitors can book a stay on Airbnb for about $330 per night, for a minimum stay of two nights."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-airbnb-treehouse-in-texas.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-airbnb-treehouse-in-tex-1c5c8b6da3de.webp",
         alt: "Shipping Container Airbnb Treehouse in Texas",
         width: 720,
         height: 405
@@ -2475,7 +2475,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers in Laredo Texas | Top Quality & Best Pricing",
       description: "We have the best prices on new and used shipping containers in Laredo Texas. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -2497,7 +2497,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "To make this dream come true, they've asked Jay Orr from ARQ Architects to create plans for a line of container modifications that will fit on what once were vacant row house foundations after their deconstruction or demolition by Baltimore City. The stability and movability these containers provide give them an edge ideal for such uses, yet with one condition they must be designed in such a way as not to draw attention to themselves being cargo boxes. After conducting extensive research, the Wilsons determined that they can convert cargo containers into homes for around $20,000 each. They want to provide families with a rent-to-own option when it comes to these container houses - not as temporary shelters but as permanent housing. To make this dream come true, they visited City Hall and spoke with officials about what would be required of them in order to start their project; happily receiving a positive response along with some helpful advice on partners that could help bridge the disparity between affordable housing needs within the city limits."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/a-sustainable-solution-1024x576_RcxAHZA.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-a-sustainable-solution-1024x576-rcxahza-690557579507.webp",
         alt: "A Sustainable Solution",
         width: 1024,
         height: 576
@@ -2510,7 +2510,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "David Breeden, Chef de Cuisine at French Laundry commented that his greatest difficulty was altering where each dish goes for final touches before being presented to guests; previously it ran from left to right while now it needs to go right-to-left. At first, it seemed impossible to close the restaurant for more than three months; however, six and then one year felt too long. After researching alternative venues, they realized that their current building already had a dining room - all they needed was a temporary kitchen. The architects came up with an innovative idea: utilizing shipping containers! Once the source of materials was secured and someone was available to modify them, their dream became a reality."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/sustainability-and-efficiency-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-sustainability-and-efficiency-1024x576-9784bb789294.webp",
         alt: "Sustainability and Efficiency",
         width: 1024,
         height: 576
@@ -2520,7 +2520,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Las Vegas, NV - OnsiteStorage",
       description: "4.9 Shipping Containers For Sale Las Vegas, NV Shipping Containers For Sale Las Vegas, NV 100% Satisfaction Guaranteed – Highest Customer Satisfaction -Founded in 2002 (888) 977-9085 WE HAVE CONTAINERS FOR EVERY BUDGET! Explore our top-selling shipping containers available in Las Vegas, NV Get competitive prices and fast delivery across the Las Vegas, NV area....",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       buy: {
@@ -2622,7 +2622,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/los-angeles-67209489d03d6webpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-los-angeles-67209489d03d6webpbv-resized-ip-1f0aa562f6dc.webp",
       alt: "Map of the Los Angeles / Long Beach, CA area",
       width: 586,
       height: 560
@@ -2631,19 +2631,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     news: null,
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -2652,7 +2652,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container for Sale Los Angeles | Buy, Rent, Rent-to-Own",
       description: "Shipping container for sale in Los Angeles. Strong, weatherproof, and affordable units ready for fast local delivery. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     resources: [
       {
@@ -2662,7 +2662,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
           "This guide covers container sizes, rental tips, pros and cons, and how On-Site Storage Solutions can help you save money with fast delivery and reliable service."
         ],
         image: {
-          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/pages/sized/ca4a54c5fede1eb92c38-640w.webp",
+          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-ca4a54c5fede1eb92c38-640w-27ce438df19f.webp",
           alt: "Shipping Container for sale Los Angeles",
           width: 633,
           height: 356
@@ -2676,7 +2676,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
           "In this guide, we explore the benefits of renting versus buying, the different types of containers available, customization options, permit requirements, and tips for getting the best deals from trusted local providers."
         ],
         image: {
-          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/pages/sized/9064dcffe639708b34e7-640w.webp",
+          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-9064dcffe639708b34e7-640w-b801f923bbae.webp",
           alt: "Shipping Container Storage in Los Angeles Buy or Rent",
           width: 633,
           height: 356
@@ -2690,7 +2690,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
           "In this blog, we break down the key pros and cons of portable storage containers in Los Angeles, including cost, convenience, space, and placement considerations, to help you choose the right solution with confidence."
         ],
         image: {
-          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/pages/sized/e042e5cadb4cb6f4eeb2-640w.webp",
+          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-e042e5cadb4cb6f4eeb2-640w-d43491cef34e.webp",
           alt: "Pros and Cons of Portable Storage Containers in Los Angeles",
           width: 633,
           height: 356
@@ -2705,7 +2705,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
           "In this blog, we break down how storage containers save money, enhance security, and provide scalable solutions for growing businesses in Los Angeles."
         ],
         image: {
-          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/pages/sized/51b34a4d7e918e07f4ad-640w.webp",
+          src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-51b34a4d7e918e07f4ad-640w-8e8b6e10ae66.webp",
           alt: "How Container Storage in Los Angeles Saves Businesses Money",
           width: 633,
           height: 356
@@ -2870,7 +2870,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/louisville-67209aeb4c792.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-louisville-67209aeb4c792-9101676773a0.webp",
       alt: "Map of the Louisville, KY area",
       width: 564,
       height: 549
@@ -2882,7 +2882,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The newly-constructed homes, located at the corner of Wenzel and East Jefferson, are a minimalist’s dream come true. With 600 square feet of living space complete with full kitchens, one bathroom per unit, washers and dryers (with balconies included in upstairs units), these abodes provide everything necessary for an enjoyable downtown lifestyle. Not only that, they’re eco-friendly too! Explore your neighborhood by foot; from coffee shops to breweries to restaurants there is no shortage of adrenaline or entertainment here."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/nulu-apartment-complex.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-nulu-apartment-complex-3598313ce54e.webp",
         alt: "nulu apartment complex",
         width: 700,
         height: 467
@@ -2895,7 +2895,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Housing advocates assert that containers have become a budget-friendly, yet trendy option for low-income residents looking to build homes or buildings. This trend has not gone unnoticed in Louisville, where entrepreneurs are embracing the use of steel boxes as an economical and fashionable choice. In fact, six of these shipping containers will be cut, welded, stacked, and converted into a sophisticated boutique along with a café and visitor center this fall upon the grand opening of Butchertown’s newest brandy distillery!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/container-homes-kentucky-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-container-homes-kentucky-1024x576-cdd8e1c123d3.webp",
         alt: "container homes kentucky",
         width: 800,
         height: 450
@@ -2903,19 +2903,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -2924,7 +2924,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container for Sale Louisville KY | Buy, Rent, Rent-to-Own",
       description: "Shop shipping container for sale Louisville KY. Buy, rent, or rent-to-own quality units at unbeatable prices. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3020,7 +3020,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/memphis-67209f1e8c0b2.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-memphis-67209f1e8c0b2-e91d4e586134.webp",
       alt: "Map of the Memphis, TN area",
       width: 558,
       height: 561
@@ -3032,7 +3032,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "This park will be changed into an energetic social center filled with exceptional areas that can accommodate various activities like casual sports events or small-scale gatherings. In addition to the pavilions made of shipping containers, they are also planning on building a tree house above the playground area in the park for added fun! The shipping containers will be used as dining pavilions, creating an exciting new way to enjoy the outdoors and view the Mississippi River. They are planning on using recycled materials as much as possible throughout this construction process in order to keep sustainability a priority while still providing a remarkable experience for park-goers."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/container-park-memphis.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-container-park-memphis-af835f0e0d32.webp",
         alt: "container park memphis",
         width: 800,
         height: 449
@@ -3045,7 +3045,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "With an already established history in this area, having Park Place Recycling and Logistics located at 815 E Georgia along with his own embroidery business on 1210 Madison, Mr.Spinkeer has proven himself as a reliable member of the community ready for new challenges ahead! The city’s plan to enliven its downtown and nearby Mississippi River Parks includes the integration of shipping containers into open-air dining pavilions. By utilizing these unique spaces for recreation, gatherings, and activities by the riverbank it is anticipated that visitors will be naturally drawn back to this part of town."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/memphis-shipping-container-apartment-complex-1024x768.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-memphis-shipping-container-apartment-compl-c64a58d0b9bf.webp",
         alt: "Memphis Shipping Container Apartment Complex",
         width: 800,
         height: 600
@@ -3055,7 +3055,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Memphis | Top Quality & Low Prices",
       description: "Shipping container for sale Memphis. Lowest pricing, huge selection and quick delivery. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3151,7 +3151,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/miami-6720a5573dc37webpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-miami-6720a5573dc37webpbv-resized-ipadwebp-6de44cb9f5cb.webp",
       alt: "Map of the Miami, FL area",
       width: 597,
       height: 557
@@ -3163,7 +3163,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "At Jungle Plaza guests can enjoy an exciting outdoor setting featuring massive balloon figures placed among customized shipping containers as well as eccentric sculptures. Adding to this captivating experience is a custom Augmented Reality journey that provides an immersive adventure for all visitors of Louis Vuitton’s temporary residency. Louis Vuitton has unveiled a new collection composed of four pillars: updated looks crafted of recycled fabrics, pieces derived from the Fall-Winter 2020 line, innovative designs imagined during lockdown by their studio with second-hand textiles, and fresh ideas developed from existing concepts. With this pop-up event, patrons have the unique chance to preorder these special items before they debut in stores around the world."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-louis-vuitton-pop-up-in-miami-1024x597webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-louis-vuitton-pop-up-in-29c4355b1789.webp",
         alt: "Shipping Container Louis Vuitton Pop-Up in Miami",
         width: 680,
         height: 396
@@ -3176,7 +3176,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Smitheys found shipping containers a perfect opportunity to demonstrate their one-of-a-kind style and help reduce waste. To keep the project on budget, however, it meant that most of the labor had to be done by them. Many do not realize how much work is involved with constructing container homes – from kitchens and bathrooms, HVAC systems, and wiring for electricity or plumbing; all these essential details are still necessary! In spite of this difficulty, they were able to produce a beautiful home full of unique upcycled features!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-in-miami-1024x576webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-in-miami-1024x576w-c4be3c23e0fa.webp",
         alt: "Shipping Container Home in Miami",
         width: 680,
         height: 382
@@ -3186,7 +3186,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Miami | Top Quality & Lowest Prices",
       description: "Shipping containers for sale in Miami. Buy, rent, or rent-to-own durable new & used containers with fast delivery. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       products: {
@@ -3287,7 +3287,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/minea-6720ac040422b.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-minea-6720ac040422b-3b8349346f7a.webp",
       alt: "Map of the Minneapolis, MN area",
       width: 572,
       height: 556
@@ -3299,7 +3299,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "You can even sit within one while savoring your meal you won’t want to miss out on such an amazing opportunity! The container area provides an exclusive dining experience within the restaurant. From this private section, patrons can truly appreciate the physical structure of the container as well as observe all other features of their surroundings. When ordering or collecting food, customers are privileged to be able to enjoy containers up close just like they would at a food truck! All dishes are ordered and retrieved from concession windows that have been crafted out of repurposed shipping containers."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-decor-in-minnesota.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-decor-in-minnesota-77674ebba960.webp",
         alt: "Shipping Container Decor in Minnesota",
         width: 600,
         height: 600
@@ -3312,7 +3312,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "In fact, he and his wife Sarah actually took a graffiti class in Berlin to hone their craft! And when you take a look at the cargo containers adorning this spot near Wrigley Field in Chicago, it will be easy for you to recognize Sarah’s unique artistic style. Adding on top of that Bus Stop nearby U.S Bank Stadium and the soon-to-be-opened restaurant next up is just another example of how far they’ve come since then! The arena menu offers a variety of unique, enticing options for adults and children alike. For those with adventurous palates, there’s the “crazy” mango curry duck wings; or maybe you’d prefer to get your hands on one of these pizza-burrito hybrids called “pizza ritos”. And if that wasn’t enough, they also have an enormous foot-long egg roll, something which satisfies the particular cravings of Ingram who was always dying for more lumpia (Filipino spring rolls)."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-themed-restaurant-in-minneapolis.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-themed-restaurant-in-mi-8eb55719cec8.webp",
         alt: "Shipping Container-Themed Restaurant in Minneapolis",
         width: 800,
         height: 600
@@ -3320,19 +3320,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -3341,7 +3341,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Minneapolis | Top Quality & Low Price",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Minneapolis. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3437,7 +3437,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/mobile-6720afa4db735.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-mobile-6720afa4db735-3163abdaba7f.webp",
       alt: "Map of the Mobile, AL area",
       width: 556,
       height: 557
@@ -3449,7 +3449,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Daniel Wells, an Associate Professor of Horticulture, taught a vertical farming course and is now in charge of the operations. The containers have been outfitted with state-of-the-art climate control systems that include air conditioning and humidity regulation to provide the plants with consistent temperatures all year round. Additionally, there’s also an advanced lighting system made up of two color LEDs which delivers enough light for growth and flourishing! By regulating carbon dioxide levels, the containers built by Freight Farms enable significantly accelerated plant growth. This Boston-based company is present in 45 states and 28 countries around the world."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-farm-in-alabama-1024x680.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-farm-in-alabama-1024x68-9a137f3d1348.webp",
         alt: "Shipping Container Farm in Alabama",
         width: 800,
         height: 531
@@ -3462,7 +3462,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "It’s no wonder then that shipping container structures were chosen for their abode: they are strong, sustainable, and cost-effective building blocks! Dallas-based Cypress Equities is transforming Town Center with its creative plan to install seven shipping containers that will become bustling shops, restaurants, bars, and coffee spots! Jake Szczepanski of Cypress stated his vision for the complex to be an exciting entertainment hub. With this innovative concept, passersby will be delighted by a unique experience in Town Center."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-in-alabama.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-in-alabama-6ea9dd2f007b.webp",
         alt: "Shipping Container Home in Alabama",
         width: 800,
         height: 535
@@ -3472,7 +3472,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Mobile AL | Buy, Rent & Rent-to-Own",
       description: "Find shipping containers for sale Mobile AL with flexible options: buy, rent, or rent to own. Durable, weatherproof units delivered fast.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3568,7 +3568,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/montreal-67232b187d800.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-montreal-67232b187d800-c9e37ecad527.webp",
       alt: "Map of the Montreal, QC area",
       width: 563,
       height: 557
@@ -3580,7 +3580,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Daniel Noiseux, the owner of the renowned Montreal Pizzaiolle restaurants, opened his very first concept restaurant at the historical Old Port in Montreal. Here he is able to deliver fresh, locally sourced, and gourmet cuisine while offering prices that are easy on the wallet. The peculiarity of this enterprise lies with his Müvbox as it’s portable; allowing him to take it anywhere – a festival outdoors, a new venue, or even an event convention. Müvbox, a restaurant made from an upcycled 20-foot shipping container, can seat 28 people and has been outfitted with modern kitchen appliances that are powered by 40% solar energy on the rooftop. The remaining 60%, which likely comes from propane fuel for kitchen equipment, is also eco-friendly. Additionally, this sustainable eatery features recycled tires as flooring and offers local dishes such as Îles-de-la-Madeleine lobster, Brome Lake duck, and Bilboquet ice cream all of which are healthy options!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-muvbox-in-montreal.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-muvbox-in-montreal-ce489b9b1aa8.webp",
         alt: "Shipping Container MuvBox in Montreal",
         width: 468,
         height: 312
@@ -3593,7 +3593,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "In Quebec, renowned architect Pierre Morency crafted the first home from an old shipping container. By assembling three of these containers, he constructed a family cottage that stunned onlookers and earned him the Marcel-Parizeau Prize of Excellence from the Ordre des Architects du Québec. Both creative and ingenious in its conception, this project was born out of his two sons’ dreams: one to own a spaceship and another wishing for a treehouse. Ultimately what emerged were two desires fulfilling an exquisite hideaway nestled amongst nature’s serenity that is as practical as it is attractive!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-cottage-in-quebec.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-cottage-in-quebec-be144da2228d.webp",
         alt: "Shipping Container Cottage in Quebec",
         width: 640,
         height: 360
@@ -3603,7 +3603,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container Montreal | Top Quality & Best Pricing",
       description: "Shipping Container Montreal. Available for sale and rental. On-site storage has the lowest prices! For huge discounts. Call now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3699,7 +3699,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/nashville-6720c89a0258c.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-nashville-6720c89a0258c-afda6bfcf133.webp",
       alt: "Map of the Nashville, TN area",
       width: 641,
       height: 557
@@ -3711,7 +3711,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The menu consists of fresh, raw vegan cuisine that is sure to delight any diner with exceptional flavor combinations and impeccable hospitality. This Millennial-inspired concept will surely bring you culinary satisfaction at a higher-than-average price point but it’s worth every penny! If you’re looking to tantalize your taste buds, come by 3 City Avenue, Suite 200 any day of the week except Sundays they will be open from 11 am – 9 pm Monday through Saturday!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/plant-based-restaurant-avo-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-plant-based-restaurant-avo-1024x683-542b7694fab3.webp",
         alt: "Shipping Container Restaurant in Nashville",
         width: 800,
         height: 533
@@ -3724,7 +3724,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "By 2024, Fisk University in Nashville, Tennessee plans to launch a new traditional dormitory with an additional 330 beds. Many universities opt for renting out hotels when they have too many students; however, Fisk is choosing to invest in 100 units made from prefabricated shipping containers! This innovative decision will not only save the university money but also provide modern and eco-friendly living spaces for its students."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-dorms-in-nashville-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-dorms-in-nashville-1024-a0e2a8e7a70e.webp",
         alt: "Shipping Container Dorms in Nashville",
         width: 800,
         height: 533
@@ -3734,7 +3734,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers Nashville | Top Quality & Best Pricing",
       description: "We have the best prices on new and used shipping containers in Nashville. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3830,7 +3830,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-6720cf661294b.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-6720cf661294b-98c4b117a5fb.webp",
       alt: "Map of the New Orleans, LA area",
       width: 608,
       height: 555
@@ -3842,7 +3842,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Rodewald-Bates explains that the energy-efficient home is equipped with space-saving appliances and has made him and his wife more aware of their stuff. “It’s definitely a trend to reduce clutter in our lives, as well as conserve resources,” he affirms. Not only was the couple impressed with the idea of helping the environment and creating a one-of-a-kind home, they were also drawn to upcycling something prevalent in New Orleans. Rodewald-Bates shared her enthusiasm for this project: “I enjoyed Legos as I was growing up so this felt like an awesome adult-sized test!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/eco-friendly-living-in-new-orleans-shipping-container-homes.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-eco-friendly-living-in-new-orleans-shippin-c08cd965e54a.webp",
         alt: "Eco-Friendly Living in New Orleans Shipping Container Homes",
         width: 600,
         height: 330
@@ -3855,7 +3855,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Utilizing the 50 feet depth of the Lower Mississippi River Ship Channel avoids bridge height restrictions further upriver allowing access to six Class I railroads and four interstate highways. They are swiftly making progress on the U.S. Army Corps of Engineers environmental review project, and construction is slated to begin in 2025 with operations commencing by 2028."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-port-shipping-container-new-facility-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-port-shipping-container-new-fa-95c76fa10d79.webp",
         alt: "New Orleans Port Shipping Container New Facility",
         width: 800,
         height: 450
@@ -3865,7 +3865,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers in New Orleans | Best Priced & Fast Delivery",
       description: "We have the best prices on new and used shipping containers in New Orleans. Call us now for quick delivery or free pick up!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -3961,7 +3961,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-jersey-672195b74e268.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-jersey-672195b74e268-296f30dcbafc.webp",
       alt: "Map of the New York, NY / Newark, NJ area",
       width: 639,
       height: 552
@@ -3973,7 +3973,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "They have two tents with a more rustic camping feel, but they also come equipped with cozy beds and bathrooms – so no worries about compromising your creature comforts on this tour! Experiencing the essence of being in the wilderness without having to physically leave Manhattan is what NYC Glamping offers its guests. As an additional bonus, they also supply a list of interesting tourist spots nearby for visitors to explore!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-glamping-in-new-york.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-glamping-in-new-york-54369a5a89f2.webp",
         alt: "Shipping Container Glamping in New York",
         width: 800,
         height: 589
@@ -3986,7 +3986,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The complex comprises nineteen units. According to Ulerio, “I always tell folks that the containers are only the material, right? What we’re really providing are dignity, space, and security, right?” He went on further to say that this project offers that to individuals. With the rising demand for housing and escalating real estate prices, many cities have found themselves in a quandary on how to accommodate their homeless populations. Fortunately, they’ve discovered that shipping containers are an economical alternative to constructing traditional buildings – at only a fraction of the cost! Ulerio and John Glavin, president of Custom Containers 915 in El Paso, Texas declared that these metal boxes are reasonably inexpensive to retrofit quickly for the city of Newark. These containers measure about 40 feet long and 8 feet wide – much more cost-effective than building a brand-new structure from scratch."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/newark-shipping-container-housing-for-the-homeless-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-newark-shipping-container-housing-for-the-e22dea9ba72c.webp",
         alt: "Newark Shipping Container Housing for the Homeless",
         width: 800,
         height: 450
@@ -3996,7 +3996,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Newark NJ | Best Prices Guaranteed",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Newark NJ. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4092,7 +4092,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/norfolk-67219a30832c0.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-norfolk-67219a30832c0-c9b921873329.webp",
       alt: "Map of the Norfolk, VA area",
       width: 620,
       height: 548
@@ -4104,7 +4104,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Plot is the perfect location to host special events, such as birthday parties or corporate get-togethers! To make sure that your event runs smoothly and legally, be sure to apply for a special permit from the Downtown Norfolk Council at least six weeks in advance. Not only can you find all of the guidelines here, or on their website but feel free to visit The Plot anytime, grab some lunch with friends, take a break from your day, and just enjoy people-watching."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-park-in-norfolk.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-park-in-norfolk-95fec4ca421b.webp",
         alt: "Shipping Container Park in Norfolk",
         width: 800,
         height: 550
@@ -4117,7 +4117,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "There are also plenty of second-hand treasures as well as fresh donations to choose from! With this additional retail outlet, they can generate more money that will be used to continue providing free cancer support services. Shop now and help us make a difference in the lives of those living with cancer! The charity gratefully accepts donations of small furniture items and electrical goods at their new premises. They also accept clothing, shoes, bags, jewelry, books (including DVDs/Blu-Rays), music (CDs/Vinyl/Instruments/Sheet Music), china ware, kitchenware ornaments pictures collectibles blankets curtains toys games wedding dresses coins, and other accessories to help those in need. Your kind donations will be greatly appreciated!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/star-throwers-new-shop.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-star-throwers-new-shop-8448efeb895a.webp",
         alt: "Shipping Container Treasure Trove in Norfolk",
         width: 720,
         height: 720
@@ -4127,7 +4127,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Norfolk | Top Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Norfolk. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4223,7 +4223,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/omaha-6721a3423c112.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-omaha-6721a3423c112-3f5b4036ac7c.webp",
       alt: "Map of the Omaha, NE area",
       width: 577,
       height: 557
@@ -4235,7 +4235,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Justin Caniglia, MCC’s Continuing Education Coordinator, explains that the Freight Farm is a cutting-edge farm operating on computer systems. “We have total control over our dashboard,” he adds. Daphne Cook, Director of Continuing Education at MCC confirms that it’s the first of its kind in Omaha to be used as an educational program classroom! MCC’s new Certification for the Sustainability program, coupled with other learning opportunities available to all ages, will be significantly enhanced by the presence of a shipping container. As Cook expressed: “Most people won’t have their own personal shipping container. But they can still access its concepts and learn how to apply them in the comforts of home through education.”"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-indoor-farm-1024x682.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-indoor-farm-1024x682-7ca2da29375d.webp",
         alt: "shipping container indoor farm",
         width: 800,
         height: 532
@@ -4248,7 +4248,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Not only are container homes significantly more cost-effective to construct, but they also take considerably shorter periods of time. While a conventional house could take anywhere between 4 and 14 months to complete, it would take no longer than two months for a container home. Currently, these types of homes are being built in the south–cities like Austin and Dallas, as well as Arizona cities, included–so why not start this project in Omaha? Doing so will enable the city to seize its moment under the spotlight and increase its visibility!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/kail-walker.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-kail-walker-a0c1fd5a854b.webp",
         alt: "kail walker",
         width: 799,
         height: 533
@@ -4258,7 +4258,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Omaha | Buy, Rent, Rent-to-Own",
       description: "Shipping containers for sale Omaha. Buy, rent, or rent-to-own new and used units with quick delivery and low prices. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4354,7 +4354,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/arizona-6721a73556a58webpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-arizona-6721a73556a58webpbv-resized-ipadwe-539c87d3a8c8.webp",
       alt: "Map of the Phoenix, AZ area",
       width: 565,
       height: 559
@@ -4366,7 +4366,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "After a month-long renovation, The Bar proudly presents its modern minimalistic décor with beautiful black, white, and gold accents. Similarly, the Brill Line bar next to So Far, So Good is also newly refurbished; offering patrons an enticing menu of draft cocktails, shareable punch bowls, and delectable “unique and lesser-known classics.” In addition to these refreshments are 10 small businesses located within The Churchill shipping container development. An expansive 9000 square foot courtyard complete with communal tables adorns this area for weekly curated events such as speakers series’, art classes, and pop-up galleries all in aid of non-profit fundraising initiatives!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/the-churchill-phoenix-1024x1024webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-the-churchill-phoenix-1024x1024webpbv-resi-2d5efc0af757.webp",
         alt: "The Churchill phoenix",
         width: 820,
         height: 820
@@ -4379,7 +4379,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Colorful paper leaves and toadstools line the walls as hidden treasures roost in the trees with animal sounds playing in the background; giving off an airy yet professional ambiance quite unlike any elementary school project from Hurwitz’s past. This unique exhibition was inspired by time spent creating exhibits for children’s museums around town. The Roosevelt Row Community Development Corporation has provided grant money to contract a variety of artists who will present their artwork in the containers each month. Hurwitz, an artist with upcoming exhibitions at two traditional galleries, found this particular showcase especially unique. When night falls and darkness takes over, the container radiates white light that stands out amongst its surroundings – creating a captivating atmosphere for viewers to observe artistry like never before!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-art-galleries-in-phoenixwebpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-art-galleries-in-phoeni-7b8d8fb39b24.webp",
         alt: "Shipping Container Art Galleries in Phoenix",
         width: 700,
         height: 464
@@ -4389,7 +4389,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Phoenix AZ | Buy, or Rent Options",
       description: "Shop shipping containers for sale in Phoenix, AZ. Buy, rent, or rent-to-own with low prices and fast delivery. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4485,7 +4485,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/portland-6721aba7609f8.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-portland-6721aba7609f8-71e86da4d54f.webp",
       alt: "Map of the Portland, OR area",
       width: 589,
       height: 555
@@ -4497,7 +4497,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Although modularly constructed off-site, this Starbucks location is meant to stay permanent in its current spot – according to an official spokesperson from Starbucks. Their design team worked diligently to craft a store aesthetic that reflects the unique culture of Portland. From their world-renowned bike lifestyle, temperate climate, and animal-friendly environment, to their commitment to sustainability and love for coffee – nothing was overlooked in creating this special installation."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/starbucks-portland-shipping-container.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-starbucks-portland-shipping-container-e1a7a8e12f6f.webp",
         alt: "Starbucks Portland Shipping Container",
         width: 512,
         height: 289
@@ -4510,7 +4510,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The Port is extremely grateful for the backing of federal and state representatives, as their assistance was pivotal, and remains so in securing a successful future for this Terminal. The project at the Port of Portland will bring unprecedented prosperity to Oregon and west coast shippers and is designed with the intention of supporting economic growth in the region for many years to come. Not only will members of the community receive job opportunities during construction but also benefit from long-term employment prospects through its operation."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-port-modernization-in-portland-1024x768.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-port-modernization-in-p-988f06a8d61a.webp",
         alt: "Shipping Container Port Modernization in Portland",
         width: 800,
         height: 600
@@ -4520,7 +4520,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Portland Oregon | Lowest Pricing",
       description: "Shipping containers for sale Portland Oregon. Lowest pricing, huge selection, and quick delivery. Get your container now! Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4616,7 +4616,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/raleigh-6721bdf0cb233.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-raleigh-6721bdf0cb233-5a4f108706dd.webp",
       alt: "Map of the Raleigh, NC area",
       width: 643,
       height: 559
@@ -4628,7 +4628,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Step inside The Yard and you’ll find a converted building with an upscale bar, as well as a small kitchen. Surrounding the main area are up to 20 shipping containers that have been transformed into multi-level bars and unique food establishments. Enjoy all this in their outdoor space which includes fire pits, games, and oftentimes different food trucks for your dining pleasure. So if it’s early to mid-June head over to The Yard -a great place for meeting friends, hanging out or simply just chilling!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/the-yard-raleigh-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-the-yard-raleigh-1024x683-b4e30ddf6c59.webp",
         alt: "the yard raleigh",
         width: 800,
         height: 533
@@ -4641,7 +4641,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Boxyard RTP is the ultimate hip entertainment hub and a sneak peek into what’s going on in this bustling epicenter. The 15,000 square feet of repurposed shipping containers-turned-playspace inspired by Boxyard Tulsa gives brainy talent a place to unwind before, during and after work. Everyone is abuzz about it though some may be wondering why it was built here in Raleigh! Boxyard RTP is the kind of vision that Park had been craving to come into fruition since its inception. Quality of life, such as what a giant HQ like Apple can offer just 4 miles away, should be taken into account by potential employers when making their decision on where to locate."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/boxyard-raleigh.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-boxyard-raleigh-cb323eb6437e.webp",
         alt: "boxyard raleigh",
         width: 768,
         height: 450
@@ -4651,7 +4651,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Raleigh NC | Quality & Low Prices",
       description: "Shipping Containers For Sale Raleigh NC. Huge inventory, lowest pricing, and quick delivery Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4666,7 +4666,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     nearbyCities: [],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/saska-67233f3be1a40.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-saska-67233f3be1a40-854a333b0529.webp",
       alt: "Map of the Regina, SK area",
       width: 501,
       height: 557
@@ -4677,7 +4677,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Regina, SK 2 - OnsiteStorage",
       description: "Discover durable and affordable shipping containers for sale in Regina, SK. Explore a range of sizes and configurations to find the perfect storage solution for your needs. Secure your belongings with quality shipping containers in Regina.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4773,7 +4773,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/salt-lake-6721c1e4132c1.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-salt-lake-6721c1e4132c1-c51ea6f24b51.webp",
       alt: "Map of the Salt Lake City area",
       width: 633,
       height: 559
@@ -4785,7 +4785,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Step into the five huts, crafted from recycled shipping containers, stocked with an array of amenities. At each stop you’ll find a generous supply of energy generated by off-grid solar electricity to power a full fridge and freezer as well as gas grill, two-burner stove and all your cooking necessities. Indulge in delicious delights prepared in front of you such as grilled salmon paired with creamy mashed potatoes plus seasonal vegetables or classic burgers and pasta dishes accompanied by sweet desserts that round out any meal. For an extra $50 per person, you can enjoy a far superior menu compared to the typical freeze-dried meals for overnight adventures. Plus, they offer vegetarian and gluten-free options upon request! Cooking your meal is easy enough. All that’s left after savoring your meal is cleaning your appliances afterwards. Don’t miss out on this tantalizing treat while exploring nature!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/aquarius-trail-hut-system.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-aquarius-trail-hut-system-1ca3ca23eac7.webp",
         alt: "Aquarius Trail Hut System",
         width: 800,
         height: 533
@@ -4798,7 +4798,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "With studios ranging from 320 square feet to two-bedroom rentals averaging 640 square feet, the Box 500 Apartments is set to be among the tallest structures constructed out of steel shipping containers. According to Newman, these living units will remain reasonably priced for those making 60% of their area’s median income."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/500-box-apartment.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-500-box-apartment-f3563824365a.webp",
         alt: "500 box apartment",
         width: 700,
         height: 500
@@ -4808,7 +4808,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Salt Lake City | Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Salt Lake City. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -4904,7 +4904,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/san-antonio-6721df6a0105dwebpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-san-antonio-6721df6a0105dwebpbv-resized-ip-e87c10544035.webp",
       alt: "Map of the San Antonio, TX area",
       width: 579,
       height: 554
@@ -4916,7 +4916,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Inside the same property as The Round Top Ballroom and Recycling the Past lies this six-unit facility – making it Texas’ first entirely shipping container based hotel! With all these incredible features, you won’t want to miss out on this extraordinary experience. Constructed with the same care and precision as a mini home, each compact unit is full of style and comfort. Depending on its design, up to six people can sleep in these chic spaces that feature living areas, kitchenettes, bathrooms and sleeping quarters. And don’t fret you won’t miss out on external beauty! Expansive windows sourced from an old school building in Philadelphia give you stunning views of Round Top’s graceful sunsets. Plus every room has access to outdoor areas decked out with hammocks for lounging around in during balmy afternoons or star-studded evenings by the firepit!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/flophouze-1024x683webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-flophouze-1024x683webpbv-resized-ipadwebpb-08d49d0a7d90.webp",
         alt: "Shipping Container Hotel in San Antonio",
         width: 820,
         height: 547
@@ -4928,7 +4928,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Elsewhere Garden Bar & Kitchen is soon to be the talk of the town, brought to life by the entrepreneurial spirit of Terrin Fuhrmann and Nolan Ellis. This spring, they’re set to transform the venue into a verdant retreat, where guests can escape the daily grind and immerse themselves in nature. Picture this: you’re lounging in a haven filled with lush plants, sipping on your choice of craft beer or fine wine, all while being serenaded by live music during happy hours. The aim is to create an environment that not only delights the senses but also fosters relaxation and joy. Elsewhere is designed to be more than just a bar and kitchen; it’s envisioned as a sanctuary where the community can gather, unwind, and experience the bliss of simply being."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-house-charleston-scwebpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-house-charleston-scwebp-9670b2bdc958.webp",
         alt: "shipping container house charleston sc",
         width: 800,
         height: 600
@@ -4938,7 +4938,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale San Antonio | Affordable & Secure",
       description: "Buy shipping containers for sale San Antonio. Durable, reliable containers with fast delivery to your location. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5034,7 +5034,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/california-6721e44a4c6dc.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-california-6721e44a4c6dc-f51fc6009038.webp",
       alt: "Map of the San Francisco / Oakland, CA area",
       width: 553,
       height: 559
@@ -5046,7 +5046,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Minimal insulation needs to be added on the roof and floor. Framing is only needed where bay windows and interior partition walls are added. The house was also designed to minimize energy use through passive solar design. Deep eaves minimize summer solar gain while allowing winter solar heating. Well-placed windows supply excellent daylighting and summer ventilation. Additional energy and water-saving features such as stacked plumbing, roof rainwater collection, high efficacy lighting, and Solatubes further reduce ecological impacts. Three 40′ refrigerated shipping containers were used to build this home in San Francisco, California. Two containers were stacked on top of each other and the third container was cut in half. The refrigerated shipping containers are separated by an inner atrium with large floor-to-ceiling windows."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/refrigerated-shipping-container-home-california.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-refrigerated-shipping-container-home-calif-1f7eedd0028f.webp",
         alt: "Refrigerated Shipping Container Home in San Francisco",
         width: 500,
         height: 666
@@ -5059,7 +5059,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Mezli’s first iteration will possess 15 ingredients which it can then strategically place in a container, rather than just randomly mixing them or merely piling them on top of each other. Mezli is just getting started on its mission, yet it can’t even tell you how many dishes its robot will be able to prepare in an hour. But they’ve already obtained a pre-seed round of funding and plan to have the first autonomous kitchen spot up and running within the month! If this inaugural robotic restaurant proves popular, there’s a strong chance one could appear near you soon enough!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/san-francisco-shipping-container-robo-restaurant-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-san-francisco-shipping-container-robo-rest-d43d71293593.webp",
         alt: "San Francisco Shipping Container Robo-Restaurant",
         width: 800,
         height: 450
@@ -5069,7 +5069,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Oakland | Top Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Oakland. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5084,7 +5084,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     nearbyCities: [],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/saskatkoon-672343425fe80.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-saskatkoon-672343425fe80-b89577f63956.webp",
       alt: "Map of the Saskatoon, SK area",
       width: 577,
       height: 561
@@ -5095,7 +5095,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Saskatoon, SK 2 - OnsiteStorage",
       description: "Are you in search of a shipping container for sale in Saskatoon, SK? Look no further! We offer a diverse range of top-notch containers at budget-friendly prices. Whether you need it for storage, transportation, or transforming it into an innovative living area, we have got you covered. Contact us today and discover the ideal shipping container that suits your requirements.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5191,7 +5191,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/savannah-6721e8415ade1.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-savannah-6721e8415ade1-e95b2e6daf20.webp",
       alt: "Map of the Savannah, GA area",
       width: 610,
       height: 555
@@ -5203,7 +5203,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "They were able to acquire two shipping containers through a port worker which they cleverly repurposed into this one-of-a-kind space. He described the most strenuous part of the project as figuring out how to transport these mammoth containers onto a lush, one-acre plot without damaging its beauty. To ensure no damage was done during delivery and placement, two weeks were invested in meticulously maneuvering them into place. Leaving the exterior in its original form, this structure boasts an industrial aesthetic highlighted by a striking deep blue hue. Don’t let that rustic façade deceive you though – sunlight beams through floor-to-ceiling windows and white double doors open onto a finished 600 square feet of decking for both indoor and outdoor use. Garcia stated that they wanted to make sure it could be used not only indoors but outdoors as well."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/savannah-contemporary-shipping-container-home-1024x661.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-savannah-contemporary-shipping-container-h-cd6d34f09793.webp",
         alt: "Savannah Contemporary Shipping Container Home",
         width: 800,
         height: 516
@@ -5216,7 +5216,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "These huge shipping containers are being cut, lifted, and placed all over the area. This new hangout will be new to the people of Savannah so you’re really in for some fun times. The repurposed containers are artfully arranged in a way that creates an inviting and open atmosphere. Every area of the yard has been carefully designed with vibrant colors, comfortable seating areas, and plenty of space for socializing. Starland Yard provides the perfect place to relax and enjoy live music, outdoor screenings, workshops and other events like pop-ups."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/starland-yard-1024x682.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-starland-yard-1024x682-377c7617482b.webp",
         alt: "Starland Yard",
         width: 800,
         height: 532
@@ -5226,7 +5226,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers in Savannah GA | Top Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers in Savannah. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5322,7 +5322,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/seattle-6721f4a646178.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-seattle-6721f4a646178-ca8f491cb2a5.webp",
       alt: "Map of the Seattle, WA area",
       width: 593,
       height: 570
@@ -5334,7 +5334,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Carlson acquired six 20-foot shipping containers and had them trucked in and laid out within two days during the spring of 2017. Although window openings were pre-cut to meet his particular specifications, the internal buildout comprising drywall for external walls, plumbing, electrical installation took almost a year due to difficulty getting correct permits; it turns out that local authorities weren’t sure how to handle such a residential container home. Carlson left the external aspects of the shipping container home untouched, with four at the bottom and two stacked on top. However, a quaint nautical vibe was created within these walls. The handrail to reach upstairs is mirroring those found in ferries; charming cargo boats have been artfully painted onto an accent wall downstairs; and if you peek inside the master bedroom walk-in closet, you’ll be captivated by its porthole window that transports one into feeling like they are at sea!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-in-seattle.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-in-seattle-e6bc0b1cd9d6.webp",
         alt: "Shipping Container Home in Seattle",
         width: 567,
         height: 378
@@ -5347,7 +5347,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "June 20, 2013, NuBe and Cupcake Royale hosted their grand opening to celebrate the newly renovated Oddfellows Hall digs! They have plenty of food, music, activities such as DIY origami vegetable pots plus a BOGO ice cream offer from NuBe. As if that wasn’t enough already; they also get 10% off cuts and products at Rudy’s Barbershop next door and even score some FREE MOHAWKS. How awesome is that? Moreover, owner Ruth True has completely renovated the Oddfellows Hall digs, reducing their shop footprint significantly in the process."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/nube-green-goes-mobile.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-nube-green-goes-mobile-b2337063bbe1.webp",
         alt: "Shipping Container Boutique in Seattle",
         width: 416,
         height: 333
@@ -5355,19 +5355,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -5376,7 +5376,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Seattle | Buy, Rent, Rent-to-Own Deal",
       description: "Shipping containers for sale in Seattle. Buy, rent, or rent-to-own with fast delivery and affordable prices. Reserve your container today!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5472,7 +5472,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/st-louis-6721fa7e5bd07webpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-st-louis-6721fa7e5bd07webpbv-resized-ipadw-de6ce8740dbf.webp",
       alt: "Map of the St. Louis, MO area",
       width: 574,
       height: 555
@@ -5484,7 +5484,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "When they were constructing the container house, Sheridan says they had the intention of having it on a tour. Not only did this give them an opportunity to show what’s achievable in St. Louis and North St. Louis alike, but also dismiss any false impressions that people may have about North St. Louis as well! After all, what better way to showcase their art than by inviting 300 strangers into your home? It is certainly something they enjoy doing too! The art of this house is prevalent, mainly from local artists in St. Louis and Fresno, California. A 15-panel piece from Firecracker Press – depicting a vibrantly colored solar system – hangs on the foyer wall and was used as inspiration for the home’s interior color palette. You can also find two custom floating walls that act as gallery spaces for additional artwork pieces throughout the home’s design journey."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-home-in-st-louis-768x1024webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-home-in-st-louis-768x10-a2f9f724b2d5.webp",
         alt: "shipping container home in st louis",
         width: 680,
         height: 906
@@ -5497,7 +5497,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "This unit has a steel 3/0 man door on the exterior, and all-electric components have been installed in plain view. Inside you will find beverage coolers and beer taps to get your party going, as well as wall monitors for entertainment. It is clear that North St. Louis has some of the most unique and creative businesses around. These restaurants, bars, and other venues bring life to the community in a way that cannot be ignored – providing entertainment, delicious food, and outstanding art for all to enjoy!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/sandbox-shipping-container-bar-1024x683webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-sandbox-shipping-container-bar-1024x683web-b494c27c26c4.webp",
         alt: "sandbox shipping container bar",
         width: 680,
         height: 453
@@ -5505,19 +5505,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -5526,7 +5526,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale St Louis | Buy, Rent, or Rent-to-Own",
       description: "Shipping containers for sale St Louis. Buy, rent, or rent-to-own strong, secure containers with fast local delivery. Call now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5622,7 +5622,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/tacoma-67230b5e7d396.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-tacoma-67230b5e7d396-943343d87969.webp",
       alt: "Map of the Tacoma, WA area",
       width: 571,
       height: 551
@@ -5634,7 +5634,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Additionally, the facility aims to lower air emissions from ships, trucks, rail, and yard equipment, enhancing the safety and reliability of goods movement in and out of the Port. As part of the project, the Port has already created the Lower Wapato Creek habitat site, preserving over 110 native trees and planting around 150,000 trees, shrubs, and other plants to support local wildlife and the environment."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/off-dock-container-facilities-tacoma-1024x469.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-off-dock-container-facilities-tacoma-1024x-896e885f8624.webp",
         alt: "Off-dock container facilities tacoma",
         width: 800,
         height: 366
@@ -5647,7 +5647,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The shipping industry thrives on the dependability of 40-foot steel containers, which can be swiftly unloaded from ships and then distributed via trucks or trains. These vessels arrive in Tacoma loaded with Asian furniture or electronics and leave carrying frozen potatoes or paper goods. Their efficient flow requires matching transports to come and go according to schedule, as well as personnel who load and transport items. A balanced supply and demand is essential for success within this system."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/mountain-of-shipping-container-tacoma.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-mountain-of-shipping-container-tacoma-611e2c8b85a9.webp",
         alt: "mountain of shipping container tacoma",
         width: 800,
         height: 449
@@ -5657,7 +5657,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Tacoma | Top Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Tacoma. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5753,7 +5753,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/tampa-6723119a3d563.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-tampa-6723119a3d563-e8412be5f51e.webp",
       alt: "Map of the Tampa, FL area",
       width: 570,
       height: 558
@@ -5765,7 +5765,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "When DePiazza constructed his residence at 1369 Prince Road, he intended it to be a refuge for him and his family; an alternative dwelling following Hurricane Irma devastatingly destroying the property adjacent to that of which they had called home for over three decades prior. DePiazza’s PRCH (Prince Road Container House) offers a memorable experience for only $350 per night. Guests will enjoy 1,600 square feet of living space with room to sleep six and many exciting amenities like: a BOSE sound system; Viking gas range; an elegant landing-pad lounge; retro-style dining booth/counter; and even a restored 1957 jukebox or art collection making it the perfect place for family getaways!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-airbnb-in-florida-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-airbnb-in-florida-1024x-66ce5e07d0f4.webp",
         alt: "Shipping Container Airbnb in Florida",
         width: 800,
         height: 533
@@ -5778,7 +5778,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "Beyond Ferg’s and the Getaway, a team of architects has been working diligently on an ambitious project called Mercado. Their dream is to build a 3.25 state acre plaza made out of containers at the intersection between Interstate 275 and Interstate 4; it would serve as both commercial hub and community center. At 12th Street Studio in Tampa, Hicks took charge of this endeavor after spending years perfecting container projects; but out of them all, The Getaway was the first one to come into fruition!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-tampa-bay.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-tampa-bay-8db7c101d1cc.webp",
         alt: "shipping container tampa bay",
         width: 660,
         height: 380
@@ -5788,7 +5788,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Tampa | Rent-to-Own Deals",
       description: "Find budget-friendly shipping containers for sale Tampa. Low prices, flexible rent-to-own options & quick delivery. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -5811,7 +5811,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "To make this dream come true, they've asked Jay Orr from ARQ Architects to create plans for a line of container modifications that will fit on what once were vacant row house foundations after their deconstruction or demolition by Baltimore City. The stability and movability these containers provide give them an edge ideal for such uses, yet with one condition they must be designed in such a way as not to draw attention to themselves being cargo boxes. After conducting extensive research, the Wilsons determined that they can convert cargo containers into homes for around $20,000 each. They want to provide families with a rent-to-own option when it comes to these container houses - not as temporary shelters but as permanent housing. To make this dream come true, they visited City Hall and spoke with officials about what would be required of them in order to start their project; happily receiving a positive response along with some helpful advice on partners that could help bridge the disparity between affordable housing needs within the city limits."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/a-sustainable-solution-1024x576_RcxAHZA.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-a-sustainable-solution-1024x576-rcxahza-690557579507.webp",
         alt: "A Sustainable Solution",
         width: 1024,
         height: 576
@@ -5824,7 +5824,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "David Breeden, Chef de Cuisine at French Laundry commented that his greatest difficulty was altering where each dish goes for final touches before being presented to guests; previously it ran from left to right while now it needs to go right-to-left. At first, it seemed impossible to close the restaurant for more than three months; however, six and then one year felt too long. After researching alternative venues, they realized that their current building already had a dining room - all they needed was a temporary kitchen. The architects came up with an innovative idea: utilizing shipping containers! Once the source of materials was secured and someone was available to modify them, their dream became a reality."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/sustainability-and-efficiency-1024x576.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-sustainability-and-efficiency-1024x576-9784bb789294.webp",
         alt: "Sustainability and Efficiency",
         width: 1024,
         height: 576
@@ -5834,7 +5834,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Temecula, CA - OnsiteStorage",
       description: "4.9 Shipping Containers For Sale Temecula, CA Shipping Containers For Sale Temecula, CA 100% Satisfaction Guaranteed – Highest Customer Satisfaction -Founded in 2002 (888) 977-9085 WE HAVE CONTAINERS FOR EVERY BUDGET! Explore our top-selling shipping containers available in Temecula, CA Get competitive prices and fast delivery across the Temecula, CA area. Click on each product...",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     },
     text: {
       buy: {
@@ -5935,7 +5935,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/toronto-67232eb41df4c.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-toronto-67232eb41df4c-030ff1a094c3.webp",
       alt: "Map of the Toronto, ON area",
       width: 571,
       height: 557
@@ -5947,7 +5947,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "When summer arrives, the hustle is on for entrepreneurs at Market 707! From serving up delicious Afghan food to providing cleaning services, they offer their creations and skills to visitors of Kensington Market as well as employees from the hospital nearby. Reap all that sunshine by taking your meal outdoors and enjoying it with friends or solo in one of the many benches available here. Don’t forget to try out some local favorites like Stuff’D Grilled Cheese, Nom Nom Nom Poutine, Nantana Gushi and more."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-market-707-in-toronto-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-market-707-in-toronto-1-42f99e133130.webp",
         alt: "Shipping Container Market 707 in Toronto",
         width: 800,
         height: 533
@@ -5960,7 +5960,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "It took an entire nine years to complete this 3 bedroom, 320 sqm home into reality from designing it, getting approvals and finally building completion. The containers were modified offsite with all cut-outs done beforehand as well as spray foam insulation beneath them before they were delivered and placed using a crane. One of the biggest obstacles was finding a way to insulate the containers while connecting them to another structure, dropping them between two buildings via an alleyway that was too narrow for their size."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/hybrid-home-shipping-container-toronto.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-hybrid-home-shipping-container-toronto-132b3dcf703e.webp",
         alt: "Hybrid home shipping container toronto",
         width: 300,
         height: 300
@@ -5970,7 +5970,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Container For Sale Toronto | Top Quality & Low Prices",
       description: "At the most affordable pricing, we have a huge selection of shipping containers for sale in Toronto. Get your container now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -6066,7 +6066,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/vancouver-67233463359a0.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-vancouver-67233463359a0-463051f05388.webp",
       alt: "Map of the Vancouver, BC / Delta, BC area",
       width: 598,
       height: 555
@@ -6078,7 +6078,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "If you’re looking for a unique experience, Batch is the perfect spot, offering everything from Nightingale pizza to charcuterie. With local food vendors, craft breweries like 33 Acres and live music performances throughout the weekend – there’s something for everyone. And this Saturday specifically, Rosie’s BBQ & Smokehouse will be onsite with their 19-foot smoker Hank! Don’t miss out – come join us at Batch today. For a genuine taste of Central Texan BBQ, guests can savor an array of locally sourced meats smoked to perfection. From succulent brisket and ribs to the delectable Barbacoa beef and juicy burgers no craving will go unsatisfied! To complete your meal, indulge in some classic southern sides like cornbread and coleslaw for an unforgettable dining experience."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-pop-up-patio-in-vancouver.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-pop-up-patio-in-vancouv-d1fa3edbc27c.webp",
         alt: "Shipping Container Pop-Up Patio in Vancouver",
         width: 800,
         height: 600
@@ -6091,7 +6091,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "A total of 14 two-bedroom units, measuring a generous 420 square feet each and seven micro units at 280 square feet apiece will be constructed out of shipping containers. Every studio unit consists of two 8’x20′ container sections while the larger two bedroom homes are made up with three containers. In order to make this accessible for all income levels, rental rates have been set accordingly – $375/monthly for singles and $570/monthly for a person living with one child; both within the shelter component range in British Columbia’s welfare system. To promote community engagement amongst tenants, an amenity room has also been designed alongside an internal courtyard filled with garden plots providing nature buffers throughout the complex."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-homes-in-vancouver.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-homes-in-vancouver-7106c33a7eb6.webp",
         alt: "Shipping Container Homes in Vancouver",
         width: 800,
         height: 449
@@ -6099,19 +6099,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -6120,7 +6120,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers For Sale Vancouver BC | Buy or Rent Options",
       description: "Get shipping containers for sale in Vancouver, BC, with flexible buy or rent options. Durable, weatherproof, and affordable. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -6216,7 +6216,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/wilmington-67231657cf784.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-wilmington-67231657cf784-f01a9d786526.webp",
       alt: "Map of the Wilmington, NC area",
       width: 587,
       height: 555
@@ -6228,7 +6228,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "One is perched at a slant atop another with an internal wooden staircase leading to what will eventually become an upper patio – above a soon-to-open burger eatery. Ellie Craig from Front Street Brewery and President of Cape Fear Craft Beer Alliance likened this unusual structure to something that could exist only in a child’s imagination! Leslie Smith, the mastermind developer behind the Cargo District, a southwest Ardmore neighborhood with plentiful shipping container-themed apartments and start-ups boasts 85 commercial leases thus far. Establishments such as End of Days Distillery, Queen Street Barber Shop, Coworx, Encore Magazine and various design & technology firms are among them. His brilliant work has become immensely popular in the area!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/alcove-wilmington.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-alcove-wilmington-af572dfb2259.webp",
         alt: "alcove wilmington",
         width: 800,
         height: 532
@@ -6241,7 +6241,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "These residences are now available to be rented out at $1,050 per month–including utilities such as water, sewerage disposal services, trash collection and basic internet access! On the ground level, each of the Live + Work units will be equipped with a full-sized kitchen complete with reverse osmosis filtration system, spacious living room setup and paved patio. Moreover, there is also ample off-street parking for one vehicle as well as a small gardening area. As you ascend to the second floor, you are graced by another bedroom outfitted with a full bathroom along with a walk-in closet and private balcony that feature a stackable washer/dryer unit. To top it all off Smith has plans to add 50-70 more 1 or 2 bedrooms apartments through utilization of over 200 containers!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-apartments-wilmington-1024x683.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-apartments-wilmington-1-194b7afca055.webp",
         alt: "shipping container apartments wilmington",
         width: 800,
         height: 533
@@ -6249,19 +6249,19 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     },
     deliveredLead: [
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/atlanta-8-671b565d04559webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp",
         alt: "Shipping container delivered in Atlanta",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/new-orleans-4-671b565f2a44fwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp",
         alt: "Shipping container delivered in New Orleans",
         width: 365,
         height: 362
       },
       {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/baltimore-7-671b565ebc2a2webpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp",
         alt: "Shipping container delivered in Baltimore",
         width: 365,
         height: 362
@@ -6270,7 +6270,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers Wilmington NC | Top Quality & Best Pricing",
       description: "Shipping Containers Wilmington NC. Lowest pricing, huge inventory, and fast delivery. Call us now for the best pricing!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -6362,7 +6362,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/winnipeg-67233a30e6c31webpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-winnipeg-67233a30e6c31webpbv-resized-ipadw-2a71d67371d4.webp",
       alt: "Map of the Winnipeg, MB area",
       width: 590,
       height: 552
@@ -6374,7 +6374,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "The bright and open concept layout provides stunning lake views right from the living room which features a cozy EQ3 sectional in front of the wood stove! Plus new stainless appliances are found in both bathrooms. To complete this ultimate relaxation experience, pop open a bottle of wine while you take it all in – what could be better? There’s also two double-over-double bunk beds to really make your stay feel like home away from home. A tranquil oasis awaits you at this beautiful lake! As you stroll down the gentle slope of the yard, take in all its natural beauty. When winter arrives, go ice fishing or snowshoeing on the frozen terrain. In summer months, relax with a canoe ride and enjoy unparalleled views along your journey. All year round, this picturesque spot will be sure to give you peace and tranquility like no other place can offer!"
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-cabin-in-manitoba-1024x683webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-cabin-in-manitoba-1024x-f8eb30c51b72.webp",
         alt: "Shipping Container Cabin in Manitoba",
         width: 820,
         height: 547
@@ -6387,7 +6387,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "A total of 90 visitation shelters will be constructed from recycled, single-use shipping containers to form a fully completed visiting facility. Outfitted with electrical systems and heating/cooling units, these spaces will offer a secure area for visitors even during the harsh climates of winter or summer. Every unit contains an enclosed chamber that can accommodate one resident and up to five visitors simultaneously whereby guests enter through the outside entrance while residents have direct access from within their personal care home via an internal pathway."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-homes-in-winnipegwebpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-homes-in-winnipegwebpbv-df2f29537cfd.webp",
         alt: "shipping container homes in winnipeg",
         width: 820,
         height: 615
@@ -6397,7 +6397,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Winnipeg | Buy, Rent, or Rent-to-Own",
       description: "Shipping containers for sale in Winnipeg. Get secure, durable containers at the best prices with fast local delivery. Call us now!",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   },
   {
@@ -6493,7 +6493,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
       }
     ],
     mapImage: {
-      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/worcester-67231d6ee177dwebpbv_resized_ipadwebpbv.webp",
+      src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-worcester-67231d6ee177dwebpbv-resized-ipad-4e9ce2052ab9.webp",
       alt: "Map of the Worcester / Boston, MA area",
       width: 556,
       height: 557
@@ -6505,7 +6505,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "As American Field, a local exhibition and market of handcrafted goods, takes off at the Innovation and Design Building, Mei Mei & Roxy’s Grilled Cheese is proud to announce their opening alongside six other new vendors! With five shipping containers ready for action on site already- Jubali (juice/tea), Yankee Lobster Co. (seafood eatery), Triangle Coffee (high-end coffee stand), Niche Urban Garden Supply (boutique plant shop), Drydock Exchange(hardware supplier) & Cut Splice Salon – this place is not one to be missed! As part of the ongoing transformation plan for South Boston’s Innovation and Design Building, a former warehouse adopted by commercial tenants such as architects, engineers, tech companies, research and development firms, craftspeople, and showrooms – shipping container kiosks have been installed."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/mei-mei-roxys-grilled-cheese-1024x683webpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-mei-mei-roxys-grilled-cheese-1024x683webpb-05035cbc1c80.webp",
         alt: "Mei Mei & Roxy’s Grilled Cheese",
         width: 820,
         height: 547
@@ -6518,7 +6518,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
         "An array of talented musicians, comprising genres such as jazz, classical, and world music, come together to create an extraordinary experience with “Concert for One”. A concept conceived by Rayna Yun Chou, who graduated from the New England Conservatory. With their fantastic performance over 120 hours comes a reward – each musician is paid for their talent! This show is born out of sympathy towards fellow musicians who feel isolated from audience members due to unforeseen circumstances, providing them a way to continue being creative during these uncertain times."
       ],
       image: {
-        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-music-barwebpbv_resized_ipadwebpbv.webp",
+        src: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-music-barwebpbv-resized-b9d30072dc54.webp",
         alt: "shipping container music bar",
         width: 820,
         height: 547
@@ -6528,7 +6528,7 @@ export const LOCATION_PAGE_RECORDS: readonly LocationPage[] = [
     seo: {
       title: "Shipping Containers for Sale Boston MA | New & Used Options",
       description: "Find shipping containers for sale in Boston, MA. Rent-to-own deals, low prices & quick delivery near you. Call us now to get the best deals.",
-      ogImage: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp"
+      ogImage: "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp"
     }
   }
 ]

@@ -52,7 +52,7 @@ export const CONTAINER_TYPES_INTRO = {
   isoLabel: 'International Standards Organization (ISO)',
   isoHref: 'https://www.iso.org/home.html',
   after: ' in 1968 further accelerated their role as the primary means of dry freight shipping by enabling ships, chassis, and handling equipment to be designed to accommodate all containers. This interchangeability drastically reduced shipping times and costs. And according to the Economist magazine, “the shipping container has been more of a driver of globalization than all trade agreements in the past 50 years together.”',
-  image: { src: `${CDN}/2023/08/17055329/who-invented-the-shipping-container.webp`, alt: 'Who Invented The Shipping Container', width: 800, height: 455 },
+  image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-who-invented-the-shipping-container-b465b7b35b70.webp`, alt: 'Who Invented The Shipping Container', width: 800, height: 455 },
   closing: 'Today there are many types of standard shipping containers but the original 20’ shipping container and the 40’ shipping container still remain the most used container types. In fact, global shipping by sea accounts for more than 80% of all traded goods, and most of this is moved in shipping containers. Find out more about each type of container so that you can choose the best container type for your requirements.',
 } as const
 

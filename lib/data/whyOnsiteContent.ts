@@ -51,7 +51,7 @@ export const WHY_INTRO = {
       ' your next container with confidence from On-Site Storage Solutions knowing we have the experience to deliver the shipping container you want, at a price you can afford. We take care of problems our competitors are not even aware of and things that you will never need to lose sleep about.',
     ],
   ] satisfies readonly WhyRich[],
-  image: { src: `${CDN}/2023/08/18050108/buy-shipping-container.webp`, alt: 'Buy Shipping Container', width: 666, height: 722 },
+  image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-buy-shipping-container-c08c352ea0c2.webp`, alt: 'Buy Shipping Container', width: 666, height: 722 },
 } as const
 
 export const WHY_REASONS_BAND = 'Here are the reasons why you’ll not be disappointed:'

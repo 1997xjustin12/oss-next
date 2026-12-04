@@ -31,7 +31,8 @@ const ROOT = process.cwd()
 const WORK = path.join(ROOT, 'docs/reference/image-migration')
 const MAP_FILE = path.join(WORK, 'map.json')
 const REPORT_FILE = path.join(WORK, 'report.md')
-const CONCURRENCY = 3
+/** Files fetched at once. Uploads also wait out the backend's limit (about 30 at a time, then a pause). */
+const CONCURRENCY = 1
 
 // ---- Settings -------------------------------------------------------------
 
@@ -155,7 +156,15 @@ function backend(env) {
       for (let attempt = 1; ; attempt++) {
         const res = await fetch(`${base}/api/files/`, { method: 'POST', headers, body: form })
         if (res.ok) return res.json()
-        if (attempt >= 3 || (res.status < 500 && res.status !== 429)) throw new Error(`upload ${name}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
+        const text = await res.text()
+        // Throttled: wait as long as the backend says ("Expected available in 36 seconds"), then try again.
+        if (res.status === 429 && attempt <= 20) {
+          const seconds = Number(res.headers.get('retry-after')) || Number(/available in (\d+)/.exec(text)?.[1]) || 30
+          console.log(`  throttled: waiting ${seconds + 1}s`)
+          await new Promise((r) => setTimeout(r, (seconds + 1) * 1000))
+          continue
+        }
+        if (attempt >= 3 || res.status < 500) throw new Error(`upload ${name}: HTTP ${res.status} ${text.slice(0, 200)}`)
         await new Promise((r) => setTimeout(r, 2000 * attempt))
       }
     },
@@ -416,9 +425,10 @@ function applyCode() {
           n += text.split(token).length - 1
           text = text.split(token).join(file.url)
         }
-        // A bare path a helper adds the base to (allCityDepots: banner('2022/12/…')). The helper takes full links too.
+        // A bare path or file name a helper adds the base to (allCityDepots: banner('2022/12/…'),
+        // locationTemplate: locationDeliveryPhoto('atlanta-8-….webp')). Both helpers take full links too.
         for (const q of [`'${rest}'`, `"${rest}"`]) {
-          if (rest.includes('/') && text.includes(q)) {
+          if ((rest.includes('/') || /\.(webp|jpe?g|png|gif)$/i.test(rest)) && text.includes(q)) {
             n += text.split(q).length - 1
             text = text.split(q).join(`${q[0]}${file.url}${q[0]}`)
           }

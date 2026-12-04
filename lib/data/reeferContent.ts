@@ -32,7 +32,7 @@ export const REEFER_HERO = {
   subheading: 'New and Used Shipping Containers at Best Prices!',
   cta: 'GET PRICING',
   background: { src: `${CDN}/2022/03/27100616/20-foot-header-img.png`, alt: '' },
-  image: { src: `${CDN}/2023/11/21055609/banner-reefer-655c44c1ba35a.webp`, alt: 'Refrigerated container', width: 800, height: 481 },
+  image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-banner-reefer-655c44c1ba35a-775927ebe8a1.webp`, alt: 'Refrigerated container', width: 800, height: 481 },
 } as const
 
 export const REEFER_INTRO = {

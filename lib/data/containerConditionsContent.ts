@@ -68,7 +68,7 @@ export const CONDITIONS_CARDS: readonly ConditionsCard[] = [
   {
     title: 'New ONE TRIP',
     href: CONDITIONS_LINKS.oneTrip,
-    image: { src: `${CDN}/2023/08/23063201/one-trip-shipping-containers-for-sale-1-e1708320972146.webp`, alt: 'One Trip Shipping Containers For Sale', width: 800, height: 635 },
+    image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-one-trip-shipping-containers-for-sale-1-e170832-c1db7c220c62.webp`, alt: 'One Trip Shipping Containers For Sale', width: 800, height: 635 },
     paragraphs: [
       [{ text: 'New One Trip', href: CONDITIONS_LINKS.oneTrip }, ' shipping containers may have minor dents, dings, and scrapes which are a result of regular shipping and handling during their long ocean journey.'],
       ['These new shipping containers are manufactured in Asia and then shipped to our various depots around the world. In order to reduce the cost of shipping and provide our customers with the best prices we load these new containers with cargo 1 time. This helps us offset the re-positioning costs and pass on the savings to our customers.'],
