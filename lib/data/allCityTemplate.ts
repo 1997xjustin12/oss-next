@@ -5,7 +5,6 @@ import { OFFER_TABS } from './homeOfferTabs'
 import { HOW_IT_WORKS_EYEBROW, HOW_IT_WORKS_STEPS } from './howItWorksSteps'
 import { ONSITE_DIFFERENCE_BODY, ONSITE_DIFFERENCE_BUTTON, ONSITE_DIFFERENCE_POINTS } from './onsiteDifference'
 import { QUOTE_FORM_BODY, QUOTE_FORM_POINTS } from './quoteForm'
-import { CDN } from './containerLandingContent'
 import type { AllCitySections, AllCityTemplate } from '@/types/allCity'
 
 /**
@@ -149,6 +148,6 @@ const SECTIONS: AllCitySections = {
 export const ALL_CITY_TEMPLATE_DEFAULT: AllCityTemplate = {
   sections: SECTIONS,
   media: {
-    heroBackground: `${CDN}/2022/05/27100440/new-location-template-header-bg.webp`,
+    heroBackground: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-new-location-template-header-bg-ea001d286500.webp`,
   },
 }

@@ -95,7 +95,7 @@ export const FOR_SALE_OPTIONS = {
       ' to learn more about our rental terms and conditions.',
     ],
     cta: 'Rent a Container',
-    image: { src: `${CDN}/2024/09/12095608/shipping-container-rental-66e2baa616062.webp`, alt: 'shipping container for rent', width: 541, height: 362 },
+    image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-rental-66e2baa616062-7339e7050ebf.webp`, alt: 'shipping container for rent', width: 541, height: 362 },
   },
   lease: {
     heading: 'Lease-To-Purchase',
@@ -106,7 +106,7 @@ export const FOR_SALE_OPTIONS = {
       ['No credit card check? No Problem! Our second financing option is open to all, with flexible 12, 4, 36, and 48-month terms. For more information on how to secure your storage solution, please call us today.'],
     ],
     cta: 'Lease-To-Purchase A Container',
-    image: { src: `${CDN}/2024/09/12100436/shipping-container-rent-to-own-66e2bc2d01f93.webp`, alt: 'shipping container rent to own', width: 557, height: 365 },
+    image: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-shipping-container-rent-to-own-66e2bc2d01f-5f9e4ee292d0.webp`, alt: 'shipping container rent to own', width: 557, height: 365 },
   },
 } as const
 

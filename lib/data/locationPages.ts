@@ -1,5 +1,5 @@
 import { LOCATION_PAGE_RECORDS } from './locationPageRecords'
-import { LOCATION_MEDIA, locationDeliveryPhoto } from './locationTemplate'
+import { locationDeliveryPhoto } from './locationTemplate'
 import type { LocationPage } from '@/types/locationPage'
 
 /**
@@ -11,7 +11,7 @@ import type { LocationPage } from '@/types/locationPage'
  * holds instead: docs/reference/location-pages.md, "Plan: native location pages".
  */
 
-const OG_IMAGE = 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/05/14063436/google-reviews.webp'
+const OG_IMAGE = 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-google-reviews-9c549c37d5eb.webp'
 
 /** Atlanta, written by hand as the first record; the other locations are generated (locationPageRecords.ts). */
 const ATLANTA: readonly LocationPage[] = [
@@ -47,7 +47,7 @@ const ATLANTA: readonly LocationPage[] = [
       { name: 'Stone Mountain', href: '/storage-stone-mountain-ga' },
       { name: 'Valdosta', href: '/extra-space-storage-valdosta-ga' },
     ],
-    mapImage: { src: `${LOCATION_MEDIA}/location-map-66e27cea688f1-1webpbv.webp`, alt: 'Map of Georgia, from Atlanta to the coast', width: 528, height: 653 },
+    mapImage: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-location-map-66e27cea688f1-1webpbv-57f0849b3a39.webp`, alt: 'Map of Georgia, from Atlanta to the coast', width: 528, height: 653 },
     featured: {
       title: 'Shipping Container Museum in Atlanta',
       paragraphs: [
@@ -55,7 +55,7 @@ const ATLANTA: readonly LocationPage[] = [
         'With The Dignity Museum built inside a shipping container symbolizing homeless individuals’ plight, they were able to make a powerful statement too. Lester explains that shipping containers were the perfect choice for this project because just like homeless people, they travel and possess stories of their own. Homelessness does not equate to a lack of worth; on the contrary, every person carries an immense amount of value with them regardless of their situation.',
       ],
       image: {
-        src: `${LOCATION_MEDIA}/featured-iimage-66e299890c455webpbv_resized_ipadwebpbv.webp`,
+        src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-featured-iimage-66e299890c455webpbv-resize-430001b62b14.webp`,
         alt: 'The Dignity Museum, a red shipping container exhibition',
         width: 575,
         height: 481,
@@ -68,16 +68,16 @@ const ATLANTA: readonly LocationPage[] = [
         'In 2007, Donaldson constructed his three-bedroom, two-and-a-half bath abode out of “high cube” containers that tower nine and a half feet high. This design choice afforded extra headroom to the interior rooms in comparison to regular eight-and-a-half-foot containers. The first house is situated on an eighty-foot-deep lot with only twenty-seven feet at its widest point while the second building sits lengthwise on an eighty by seventeen narrow plot of land from front to back.',
       ],
       image: {
-        src: `${LOCATION_MEDIA}/news-updates-image-66e2998919b18webpbv_resized_ipadwebpbv.webp`,
+        src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-news-updates-image-66e2998919b18webpbv-res-0fb14bbfceaa.webp`,
         alt: 'A three-story shipping container townhome in Atlanta',
         width: 575,
         height: 481,
       },
     },
     deliveredLead: [
-      locationDeliveryPhoto('atlanta-8-671b565d04559webpbv.webp', 'Atlanta'),
-      locationDeliveryPhoto('new-orleans-4-671b565f2a44fwebpbv.webp', 'New Orleans'),
-      locationDeliveryPhoto('baltimore-7-671b565ebc2a2webpbv.webp', 'Baltimore'),
+      locationDeliveryPhoto('https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-atlanta-8-671b565d04559webpbv-19477ad0cfff.webp', 'Atlanta'),
+      locationDeliveryPhoto('https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-orleans-4-671b565f2a44fwebpbv-6581ee77d72b.webp', 'New Orleans'),
+      locationDeliveryPhoto('https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-baltimore-7-671b565ebc2a2webpbv-58977c540538.webp', 'Baltimore'),
     ],
     seo: {
       title: 'Shipping Container for Sale in Atlanta | Buy, Rent & Rent-to-Own',
