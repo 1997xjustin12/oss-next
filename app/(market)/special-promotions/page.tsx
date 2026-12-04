@@ -48,7 +48,7 @@ export default function SpecialPromotionsPage() {
         <h1 className="text-center text-[32px] font-bold uppercase leading-tight text-white">{PROMO_HEADING}</h1>
       </section>
 
-      <LocationFeaturedContainers specs={PROMO_FEATURED_SPECS} className="py-8" />
+      <LocationFeaturedContainers specs={PROMO_FEATURED_SPECS} className="py-8" eager />
 
       <PromoGiveaways />
       <PromoRentalDeals />

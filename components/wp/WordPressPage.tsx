@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { findDepotByPath, toLocalBusinessInput } from '@/lib/locations'
 import { EXTERNAL_HTML_ATTR } from '@/lib/linkEnrich'
+import { responsiveHtmlImages } from '@/lib/responsiveHtmlImages'
 import { breadcrumbFromPath, graph, localBusinessNode, siteNodes, webPageNode } from '@/lib/schema'
 import { ASSET_CDN, fetchWpPage, hasSchemaType } from '@/services/wp-pages.service'
 import type { WpPage } from '@/services/wp-pages.service'
@@ -107,7 +108,8 @@ export function WordPressPageView({ page, slug, path: servedAt }: ViewProps) {
       <div
         {...{ [EXTERNAL_HTML_ATTR]: '' }}
         className={page.wrapperClass}
-        dangerouslySetInnerHTML={{ __html: page.content }}
+        // Phone-sized image copies for phones. WordPress layouts vary, so desktop allows up to 1000px.
+        dangerouslySetInnerHTML={{ __html: responsiveHtmlImages(page.content, '(max-width: 768px) 92vw, 1000px') }}
       />
     </>
   )

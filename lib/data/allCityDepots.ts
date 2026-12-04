@@ -13,7 +13,8 @@ import type { AllCityDepot } from '@/types/allCity'
  * Pages → Depots edits.
  */
 
-const banner = (path: string, height = 455) => ({ src: `${CDN}/${path}`, width: 1024, height })
+/** A banner: a path under the old CDN, or a full link (a Media file). */
+const banner = (path: string, height = 455) => ({ src: path.startsWith('https://') ? path : `${CDN}/${path}`, width: 1024, height })
 
 const DEPOTS: Readonly<Record<string, Omit<AllCityDepot, 'key'>>> = {
   'atlanta-ga': {

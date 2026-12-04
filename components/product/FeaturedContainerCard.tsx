@@ -34,9 +34,11 @@ type Props = {
   product: ProductHit
   /** `rental`: the product is a rental listing, whose `sale_price` is already the monthly rent. */
   paymentType?: 'buy' | 'rental'
+  /** Load the photo right away: the card is the first thing on the page. `first` also fetches it ahead of other images. */
+  eager?: boolean | 'first'
 }
 
-export function FeaturedContainerCard({ product, paymentType = 'buy' }: Props) {
+export function FeaturedContainerCard({ product, paymentType = 'buy', eager = false }: Props) {
   // `desc_title` is the clean derived name — "Used WWT 20ft Shipping Container
   // for Sale". The raw `title` is two names joined by `||`, which is a known
   // data problem rather than something to render.
@@ -98,6 +100,8 @@ export function FeaturedContainerCard({ product, paymentType = 'buy' }: Props) {
               src={image}
               alt=""
               fill
+              loading={eager ? 'eager' : undefined}
+              fetchPriority={eager === 'first' ? 'high' : undefined}
               sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 23vw"
               className="object-contain"
             />

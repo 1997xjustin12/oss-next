@@ -1,4 +1,5 @@
 import { EXTERNAL_HTML_ATTR } from '@/lib/linkEnrich'
+import { responsiveHtmlImages } from '@/lib/responsiveHtmlImages'
 // Renders the post's raw WordPress HTML. The content is first-party (our own
 // blog), so it's injected directly, inside a scoped `.blog-content` wrapper that
 // supplies typographic defaults — the WP install ships no typography plugin here
@@ -51,7 +52,8 @@ export function ArticleBody({ html }: { html: string }) {
       <div
         {...{ [EXTERNAL_HTML_ATTR]: '' }}
         className="blog-content"
-        dangerouslySetInnerHTML={{ __html: html }}
+        // Phone-sized image copies for phones (the article column is at most about 800px).
+        dangerouslySetInnerHTML={{ __html: responsiveHtmlImages(html) }}
       />
     </>
   )
