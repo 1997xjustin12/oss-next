@@ -11,6 +11,7 @@
  * Pure (no I/O); tested in tests/unit/gbpValidate.test.ts.
  */
 
+import { cleanImageLink } from '@/lib/media'
 import type {
   GbpBlogCard,
   GbpFaq,
@@ -94,6 +95,9 @@ export const url: V<string> = (r) => {
   }
 }
 
+/** An image link: a site path or an http(s) link (lib/media.ts cleanImageLink). Not an in-page anchor. */
+export const imageLink: V<string> = (r) => cleanImageLink(r)
+
 /** Only a Google Maps embed, the one iframe source the page renders. */
 export const mapsEmbedUrl: V<string> = (r) => {
   const value = url(r)
@@ -138,7 +142,7 @@ const json: V<Record<string, unknown>> = (r) => (isObj(r) ? r : undefined)
 
 // ─── Location page ───────────────────────────────────────────────────────────
 
-const image = shape<GbpImage>({ src: url, alt: str, width: num, height: num })
+const image = shape<GbpImage>({ src: imageLink, alt: str, width: num, height: num })
 
 const NAMED_ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' }
 
@@ -160,7 +164,7 @@ const copy: V<string> = (r) => {
 }
 const copyOrEmpty: V<string> = (r) => (typeof r === 'string' ? decodeEntities(r) : undefined)
 
-const manualBlogCard = shape<GbpManualBlogCard>({ title: copy, excerpt: copyOrEmpty, url: nullable(url), image: url, imageAlt: copyOrEmpty })
+const manualBlogCard = shape<GbpManualBlogCard>({ title: copy, excerpt: copyOrEmpty, url: nullable(url), image: imageLink, imageAlt: copyOrEmpty })
 const postSlug: V<string> = (r) => (typeof r === 'string' && /^[a-z0-9][a-z0-9-]*$/i.test(r.trim()) ? r.trim() : undefined)
 const postBlogCard = shape<GbpPostBlogCard>({ post: postSlug })
 /** A post card is told apart by its `post` key; one without a valid slug is dropped. */
@@ -208,7 +212,7 @@ const PAGE_FIELDS: { [K in keyof GbpPage]-?: V<GbpPage[K]> } = {
       description: text,
       canonical: url,
       ogType: oneOf('article', 'website'),
-      ogImage: nullable(shape<{ url: string; width?: number; height?: number }>({ url, width: num, height: num }, ['width', 'height'])),
+      ogImage: nullable(shape<{ url: string; width?: number; height?: number }>({ url: imageLink, width: num, height: num }, ['width', 'height'])),
       modifiedTime: nullable(str),
       noindex: bool,
     },
@@ -233,8 +237,8 @@ export function conformGbpPage(raw: unknown, seed: GbpPage): GbpPage {
 
 const SHARED_FIELDS: { [K in keyof GbpSharedContent]-?: V<GbpSharedContent[K]> } = {
   header: shape({ announcement: text, logo: image, nav: list(shape({ label: text, href: url })) }),
-  hero: shape({ tagline: text, bullets: list(text), quoteCtaLabel: text, background: url, badges: list(image) }),
-  trustedLogos: list(shape({ src: url, alt: str })),
+  hero: shape({ tagline: text, bullets: list(text), quoteCtaLabel: text, background: imageLink, badges: list(image) }),
+  trustedLogos: list(shape({ src: imageLink, alt: str })),
   productCards: list(shape({ title: text, features: list(text), image })),
   reviewsHeading: text,
   containerTypes: list(shape({ accent: str, rest: str, body: text, image })),
@@ -244,7 +248,7 @@ const SHARED_FIELDS: { [K in keyof GbpSharedContent]-?: V<GbpSharedContent[K]> }
   }),
   about: shape({ image, cta: text }),
   quote: shape({ heading: text }),
-  newsletter: shape({ heading: text, body: text, note: str, background: url }),
+  newsletter: shape({ heading: text, body: text, note: str, background: imageLink }),
   faqHeading: text,
   footer: shape({ tagline: str, logoHref: url }),
 }

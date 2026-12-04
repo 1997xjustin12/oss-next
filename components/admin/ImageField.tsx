@@ -17,6 +17,10 @@ type Props = {
   help?: string
   /** Shows a Remove button (for an image the setting can do without). */
   onRemove?: () => void
+  /** The Remove button's words, when removing means something else (e.g. "Use the default"). */
+  removeLabel?: string
+  /** What the page shows while the field is empty: previewed in its place. */
+  fallback?: string
   /** Hosts a picked file may come from. Defaults to the ones every page can show. */
   allowedHosts?: readonly string[]
 }
@@ -39,7 +43,7 @@ function describeSource(src: string): string {
  * fallback while images move into Media. "Undo" brings back the image the
  * screen opened with.
  */
-export function ImageField({ value, onChange, label, help, onRemove, allowedHosts = SITE_IMAGE_HOSTS }: Props) {
+export function ImageField({ value, onChange, label, help, onRemove, removeLabel = 'Remove', fallback, allowedHosts = SITE_IMAGE_HOSTS }: Props) {
   const id = useId()
   const format = imageFormatOf(value) ?? 'url'
   const [initial] = useState(value)
@@ -50,6 +54,8 @@ export function ImageField({ value, onChange, label, help, onRemove, allowedHost
   const hasAlt = format === 'image' && 'alt' in record
   const hasSize = format !== 'url' && ('width' in record || 'height' in record || format === 'og')
   const changed = JSON.stringify(value) !== JSON.stringify(initial)
+  // Empty, with a default the page falls back to: show that instead.
+  const shown = src || fallback || ''
 
   function setSrc(next: string, size?: { width: number | null; height: number | null }) {
     if (format === 'url') return onChange(next)
@@ -73,10 +79,10 @@ export function ImageField({ value, onChange, label, help, onRemove, allowedHost
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded border border-theme-border bg-white sm:w-40 dark:border-neutral-700">
-          {src ? (
+          {shown ? (
             // An admin preview of any link the setting holds (site paths and other hosts too), not page content.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+            <img src={shown} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
           ) : (
             <span className="text-xs text-theme-muted">No image</span>
           )}
@@ -85,15 +91,16 @@ export function ImageField({ value, onChange, label, help, onRemove, allowedHost
         <div className="min-w-0 flex-1 text-sm">
           <p className="text-theme-mid dark:text-neutral-300">
             <span className="font-semibold">Now using:</span>{' '}
-            {src ? (
-              <a href={src} target="_blank" rel="noopener noreferrer" title={src} className="break-all text-theme-primary underline dark:text-red-300">
-                {src.split('/').pop() || src}
+            {shown ? (
+              <a href={shown} target="_blank" rel="noopener noreferrer" title={shown} className="break-all text-theme-primary underline dark:text-red-300">
+                {shown.split('/').pop() || shown}
               </a>
             ) : (
               'nothing'
             )}
+            {!src && fallback && <span className="text-theme-muted dark:text-neutral-500"> (the default)</span>}
           </p>
-          {src && <p className="text-xs text-theme-muted dark:text-neutral-500">{describeSource(src)}</p>}
+          {shown && <p className="text-xs text-theme-muted dark:text-neutral-500">{describeSource(shown)}</p>}
           {hasSize && record.width && record.height ? (
             <p className="text-xs text-theme-muted tabular-nums dark:text-neutral-500">
               {record.width} × {record.height} px
@@ -119,10 +126,10 @@ export function ImageField({ value, onChange, label, help, onRemove, allowedHost
                 Undo
               </button>
             )}
-            {onRemove && (
+            {onRemove && (src || format !== 'url') && (
               <button type="button" onClick={onRemove} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-semibold text-red-700 hover:underline dark:text-red-400">
                 <Trash2 className="h-4 w-4" aria-hidden />
-                Remove
+                {removeLabel}
               </button>
             )}
           </div>

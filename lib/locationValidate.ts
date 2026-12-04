@@ -11,7 +11,7 @@
  * Pure (no I/O); tested in tests/unit/locationValidate.test.ts.
  */
 
-import { bool, list, nullable, num, oneOf, optionalYoutubeId, shape, str, text, url, withSeed, type V } from '@/lib/gbpValidate'
+import { bool, list, nullable, num, oneOf, optionalYoutubeId, shape, str, text, url, imageLink, withSeed, type V } from '@/lib/gbpValidate'
 import { LOCATION_TEMPLATE_DEFAULT } from '@/lib/data/locationTemplate'
 import { DEPOT_FEATURED_SPECS, type DepotFeaturedKey } from '@/services/search.service'
 import type { LandingFaq, LandingFaqBlock, LandingInline } from '@/lib/data/containerLandingContent'
@@ -46,7 +46,7 @@ export const href: V<string> = (r) => {
 /** "(951) 399-2653". */
 export const displayPhone: V<string> = (r) => (typeof r === 'string' && /^\(\d{3}\) \d{3}-\d{4}$/.test(r.trim()) ? r.trim() : undefined)
 
-const image = shape<LocationImage>({ src: url, alt: str, width: num, height: num })
+const image = shape<LocationImage>({ src: imageLink, alt: str, width: num, height: num })
 const paragraphs: V<string[]> = (r) => {
   const value = list(text)(r)
   return value?.length ? value : undefined
@@ -123,7 +123,7 @@ const TEMPLATE_FIELDS: { [K in keyof LocationTemplate]-?: V<LocationTemplate[K]>
   sections,
   text: (r) => (isObj(r) ? templateText(r, LOCATION_TEMPLATE_DEFAULT.text) : undefined),
   media: shape<LocationTemplate['media']>({
-    heroBackground: url,
+    heroBackground: imageLink,
     satisfactionSeal: image,
     purchaseImage: image,
     rentalImage: image,
@@ -175,7 +175,7 @@ const PAGE_FIELDS: { [K in keyof LocationPage]-?: V<LocationPage[K]> } = {
   text: textOverrides,
   resources: list(resource),
   faqYoutubeId: optionalYoutubeId,
-  seo: shape<LocationPage['seo']>({ title: text, description: str, ogImage: url }),
+  seo: shape<LocationPage['seo']>({ title: text, description: str, ogImage: imageLink }),
 }
 
 /**

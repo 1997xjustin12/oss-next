@@ -1,7 +1,9 @@
 import { Code2, RotateCcw, Save, Trash2 } from 'lucide-react';
 import { resetPageSeoAction, savePageSeoAction } from '@/actions/seo';
+import { ImageInput } from '@/components/admin/ImageInput';
 import { MAX_PAGE_SCRIPTS } from '@/config/admin';
 import type { NativePage } from '@/config/pages';
+import { FALLBACK_OG_IMAGE } from '@/lib/seo';
 import { ogImageUrl } from '@/types/seo';
 import type { HeadScript, PageSeo, PageSeoDefaults } from '@/types/seo';
 
@@ -333,20 +335,13 @@ export function SeoForm({ page, seo, defaults }: Props) {
             />
           </div>
 
-          <div>
-            <label className={LABEL_CLASS} htmlFor="ogImage">
-              OG Image
-            </label>
-            <input
-              id="ogImage"
-              name="ogImage"
-              type="text"
-              defaultValue={seo?.openGraph?.image ?? ''}
-              placeholder={ogImageUrl(defaults.openGraph?.images?.[0]) ?? '/images/logo/oss-logo.webp'}
-              className={`mt-1 ${INPUT_CLASS}`}
-            />
-            <p className={HELP_CLASS}>1200×630 recommended. Root-relative path or absolute URL.</p>
-          </div>
+          <ImageInput
+            name="ogImage"
+            label="OG Image"
+            help="1200×630 works best. Empty: the page's default image."
+            defaultValue={seo?.openGraph?.image ?? ''}
+            fallback={ogImageUrl(defaults.openGraph?.images?.[0]) ?? FALLBACK_OG_IMAGE}
+          />
         </Section>
 
         <Section

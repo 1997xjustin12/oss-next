@@ -7,6 +7,7 @@ import { ADMIN_ROUTES, MAX_PAGE_SCRIPTS } from '@/config/admin';
 import { CACHE_TAGS } from '@/config/cache';
 import { findNativePageById } from '@/config/pages';
 import { hasAdminAccess } from '@/lib/adminGuard';
+import { cleanImageLink } from '@/lib/media';
 import { cleanKeyphrase } from '@/lib/seoKeywords';
 import { deletePageSeo, savePageSeo } from '@/services/seo.service';
 import type { HeadScript, PageSeo, ScriptStrategy } from '@/types/seo';
@@ -107,7 +108,7 @@ export async function savePageSeoAction(formData: FormData): Promise<void> {
   const openGraph = {
     title: text(formData, 'ogTitle'),
     description: text(formData, 'ogDescription'),
-    image: text(formData, 'ogImage'),
+    image: cleanImageLink(text(formData, 'ogImage')),
   };
   const hasOpenGraph = Object.values(openGraph).some(Boolean);
 
