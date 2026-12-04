@@ -15,6 +15,8 @@ type Props = {
   specs?: readonly DepotFeaturedKey[]
   /** The section's vertical spacing, which each page sets for its own layout. */
   className?: string
+  /** The row is the top of the page: its photos load right away (the first one ahead of the rest). */
+  eager?: boolean
   /** `rental` shows the same specs as monthly rentals (the rental page's row). Default `buy`. */
   paymentType?: FeaturedPaymentType
 }
@@ -54,7 +56,7 @@ type State =
  * Renders nothing at all when the lookup finds none or fails: a heading over an
  * empty row says less than no row.
  */
-export function LocationFeaturedContainers({ specs, className = 'pb-12', paymentType = 'buy' }: Props) {
+export function LocationFeaturedContainers({ specs, className = 'pb-12', paymentType = 'buy', eager = false }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' })
   const { depot: stored, resolved } = useStoredZip()
   // A string, so a parent passing a fresh array with the same keys does not refetch.
@@ -139,9 +141,9 @@ export function LocationFeaturedContainers({ specs, className = 'pb-12', payment
                 <FeaturedContainerCardSkeleton />
               </li>
             ))
-          : state.containers.map(({ spec, product }) => (
+          : state.containers.map(({ spec, product }, i) => (
               <li key={spec.key} className="flex">
-                <FeaturedContainerCard product={product} paymentType={paymentType} />
+                <FeaturedContainerCard product={product} paymentType={paymentType} eager={eager && (i === 0 ? 'first' : true)} />
               </li>
             ))}
       </ul>

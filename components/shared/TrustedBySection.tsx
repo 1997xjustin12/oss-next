@@ -2,50 +2,47 @@ import Image from "next/image";
 import { AccentText } from "@/components/shared/AccentText";
 import { HOME_HEADING_DEFAULTS } from "@/config/homeContent";
 
-// Deliberately alt="" on every logo below (not a placeholder) — the CDN
-// filenames carry no real company names to attribute, and the carousel's own
-// aria-label already conveys the group's meaning ("trusted by several
-// organizations"). Empty alt on repeated decorative images in an already-
-// labeled group is the correct WCAG pattern, not an oversight.
+// Each logo names its company: the logos are the point of the band (who works with us).
+// The carousel shows the list twice for a seamless loop; the second copy has alt="".
 export type TrustedLogo = { src: string; alt: string };
 type Logo = TrustedLogo;
 
 const LOGOS: Logo[] = [
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054023/download-1-150x150-1.webp",
-    alt: "",
+    alt: "Toyota",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054024/download-3-1-150x150-1.webp",
-    alt: "",
+    alt: "Walt Disney",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054024/download-2-1-150x150-1.webp",
-    alt: "",
+    alt: "Walmart",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054025/download-7-150x150-1.webp",
-    alt: "",
+    alt: "Air Liquide",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054026/download-8-150x150-1.webp",
-    alt: "",
+    alt: "BNSF Railway",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054027/download-1-1-150x150-1.webp",
-    alt: "",
+    alt: "TruGreen",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054027/download-6-150x150-1.webp",
-    alt: "",
+    alt: "Advance Auto Parts",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054028/download-9-150x150-1.webp",
-    alt: "",
+    alt: "Boeing",
   },
   {
     src: "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2025/08/21054029/download-10-150x150-1.webp",
-    alt: "",
+    alt: "FedEx",
   },
 ];
 
@@ -82,6 +79,9 @@ export function TrustedBySection({
         }
         .logo-track:hover {
           animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .logo-track { animation: none; }
         }
       `}</style>
 
