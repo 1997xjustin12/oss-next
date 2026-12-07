@@ -40,6 +40,8 @@ type Props = {
   points?: readonly OnsiteDifferencePoint[];
   /** The call button's words. Blank: no button. */
   button?: string;
+  /** Where the button dials: the site's sales line by default; a landing page passes its own. */
+  buttonHref?: string;
   /** `sizes`: for a photo much wider than its frame (a depot banner), which is cropped to the frame's height. */
   image?: { src: string; alt: string; sizes?: string };
   /** The band's colours: the homepage's light grey, an /all-city/ page's white. */
@@ -65,6 +67,7 @@ export function OnsiteDifference({
   body = ONSITE_DIFFERENCE_BODY,
   points = ONSITE_DIFFERENCE_POINTS,
   button = ONSITE_DIFFERENCE_BUTTON,
+  buttonHref = `tel:${CONTACT_NUMBER}`,
   image = ONSITE_DIFFERENCE_IMAGE,
   background = "bg-neutral-100 dark:bg-neutral-950",
   headingColour = "text-theme-primary dark:text-red-400",
@@ -102,7 +105,7 @@ export function OnsiteDifference({
           <div className="lg:col-start-1 lg:row-start-3 lg:text-center">
             <Link
               prefetch={false}
-              href={`tel:${CONTACT_NUMBER}`}
+              href={buttonHref}
               className="block bg-theme-primary px-5 py-3.5 text-center text-[15px] font-semibold text-white shadow-md transition-colors hover:bg-theme-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-primary sm:text-lg lg:inline-block lg:py-2.5"
             >
               {button}
