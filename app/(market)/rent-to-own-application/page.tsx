@@ -16,7 +16,7 @@ export function generateMetadata() {
 const HEADING_ID = 'rto-application-heading'
 const CRUMB_LINK = 'underline underline-offset-2 hover:text-theme-primary dark:hover:text-red-400'
 
-/** The rent-to-own application, new 2026-12-03 (WordPress had none). Static, no client code. */
+/** The rent-to-own application, new 2026-12-03 (WordPress had none). Static; only the form is client code (it sends to Zoho). */
 export default function RentToOwnApplicationPage() {
   const { heading, crumb, panel } = RTO_APPLICATION
   const jsonLd = graph([
