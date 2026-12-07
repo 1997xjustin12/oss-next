@@ -6,12 +6,9 @@
 // would misrepresent who's responsible for keeping them correct.
 
 import { LOCATION_PAGE_SLUGS } from '@/lib/data/locationPageSlugs'
-import { withoutTrailingSlash } from '@/lib/trailingSlash'
-import { WP_BLOG_LIST_PAGE_COUNT } from '@/lib/data/wpBlogListPageCount'
 
 export const ROUTES = {
   HOME: '/',
-  /** TEMPORARY (2026-12-07): preview of the client's paid-ad landing page. Noindex, not in the sitemap. Remove once it becomes a GBP template. */
   PLP: '/sale-shipping-containers',
   PLP_ACCESSORIES: '/sale-shipping-containers?ptype=accessories',
   /** The accessories page, native since 2026-10-26 (was a WordPress page). */
@@ -63,9 +60,9 @@ export const ROUTES = {
   PRODUCT: (handle: string) => `/product/${handle}/`,
   BLOGS: '/blogs',
   /**
-   * WordPress's blog listing, native since 2026-11-16: page 1 is the converted
-   * WordPress page, and every page (1 … WP_BLOG_LIST_PAGE_COUNT) shows its
-   * posts from lib/data/wpBlogListArchive.ts. Page 1 has no number.
+   * The blog listing, on WordPress's URL: every post, old (the WordPress
+   * archive) and new (the backend), one list (docs/reference/blog-list-merge.md).
+   * Page 1 has no number; /2/ … /N/ follow, N growing with new posts.
    */
   WP_BLOG_LIST: '/shipping-containers-blogs',
   WP_BLOG_LIST_PAGE: (page: number) => (page <= 1 ? '/shipping-containers-blogs/' : `/shipping-containers-blogs/${page}/`),
@@ -256,15 +253,22 @@ const NATIVE_EXACT_PATHS: readonly string[] = [
   // Each is claimed by its exact path, so the cities not yet native keep their
   // backend check and their real 404.
   ...LOCATION_PAGE_SLUGS.map((slug) => `${ROUTES.WHERE_TO_BUY}/${slug}`),
-  // The blog listing and its numbered pages, by exact path, so a number past
-  // the end (or anything else under it) keeps the proxy's real 404.
-  // Without their slash: isNativePath compares a path with its slash removed.
-  ...Array.from({ length: WP_BLOG_LIST_PAGE_COUNT }, (_, i) => withoutTrailingSlash(ROUTES.WP_BLOG_LIST_PAGE(i + 1))),
+  // The blog listing. Its numbered pages match BLOG_LIST_PAGE_PATH below; the
+  // proxy 404s a number past the end, and anything else under it.
+  ROUTES.WP_BLOG_LIST,
 ]
+
+/**
+ * A numbered page of the blog listing, `/shipping-containers-blogs/2` on. Their
+ * count grows with new posts, so they are claimed by pattern, not one by one.
+ * No "1" (page 1 has no number) and no leading zeros: one URL per page.
+ */
+export const BLOG_LIST_PAGE_PATH = /^\/shipping-containers-blogs\/([2-9]|[1-9]\d+)$/
 
 export function isNativePath(path: string): boolean {
   const clean = path.replace(/[?#].*$/, '').replace(/\/+$/, '') || '/'
   if (NATIVE_EXACT_PATHS.includes(clean)) return true
+  if (BLOG_LIST_PAGE_PATH.test(clean)) return true
 
   const first = path.replace(/^\/+/, '').split(/[/?#]/)[0]
   if (first === '') return true

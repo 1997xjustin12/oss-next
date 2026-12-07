@@ -186,3 +186,19 @@ describe('queryBlogIndex', () => {
     assert.ok(!r.facets.city.some((f) => f.value === 'winnipeg'))
   })
 })
+
+describe('listing page URLs', async () => {
+  const { BLOG_LIST_PAGE_PATH, isNativePath } = await import('@/config/routes')
+
+  it('claims page 1 and any numbered page, past the archive too', () => {
+    for (const path of ['/shipping-containers-blogs', '/shipping-containers-blogs/', '/shipping-containers-blogs/2', '/shipping-containers-blogs/46/', '/shipping-containers-blogs/47', '/shipping-containers-blogs/120']) {
+      assert.ok(isNativePath(path), path)
+    }
+  })
+
+  it('does not claim a second spelling of a page, or anything else under it', () => {
+    for (const path of ['/shipping-containers-blogs/1', '/shipping-containers-blogs/02', '/shipping-containers-blogs/0', '/shipping-containers-blogs/page/2', '/shipping-containers-blogs/x']) {
+      assert.ok(!BLOG_LIST_PAGE_PATH.test(path), path)
+    }
+  })
+})

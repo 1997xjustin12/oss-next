@@ -3,11 +3,12 @@ import { isMaintenanceMode } from '@/lib/maintenance'
 import { isAdminOpenEnv, isAdminPath } from '@/lib/admin'
 import { ADMIN_COOKIE, verifyAdminToken } from '@/lib/adminSession'
 import { wpPathMayExist } from '@/lib/wpPaths'
-import { blogSlugMayExist } from '@/lib/blogSlugs'
+import { blogPostCount, blogSlugMayExist } from '@/lib/blogSlugs'
+import { WP_BLOG_LIST_PAGE_COUNT, WP_BLOG_LIST_PER_PAGE, WP_BLOG_LIST_POST_COUNT } from '@/lib/data/wpBlogListPageCount'
 import { ROUTES } from '@/config/routes'
 import { HOME_PREVIEW_PARAM, HOME_VARIANTS } from '@/config/homeAb'
 import { recordAgentHit } from '@/lib/agentLog'
-import { isNativePath } from '@/config/routes'
+import { BLOG_LIST_PAGE_PATH, isNativePath } from '@/config/routes'
 import { ORDER_STATUS_DEMO_ID } from '@/lib/data/orderStatusDemo'
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
 import { needsTrailingSlash, withoutTrailingSlash } from '@/lib/trailingSlash'
@@ -155,10 +156,40 @@ async function handleMissingWpPath(
   const blogPath = await handleBlogPath(request, target, event)
   if (blogPath !== undefined) return blogPath
 
+  const listPage = await handleBlogListPage(request, target, event)
+  if (listPage !== undefined) return listPage
+
   if (isNativePath(target)) return null
   if (await wpPathMayExist(target, (p) => event.waitUntil(p))) return null
 
   return notFoundRewrite(request)
+}
+
+/**
+ * Verdict for a numbered page of the blog listing, `/shipping-containers-blogs/N`.
+ *
+ * The list is the WordPress archive plus the backend's posts, so its last page
+ * moves as posts are published. The route renders inside a Suspense boundary,
+ * too late to set a 404, so a number past the end is answered here. The
+ * bound counts every backend post as new (some replace an archive entry), so
+ * it can only allow a page too many, never refuse a real one; with no healthy
+ * backend list, it allows. `undefined`: not a numbered listing page.
+ */
+async function handleBlogListPage(
+  request: NextRequest,
+  pathname: string,
+  event: NextFetchEvent,
+): Promise<NextResponse | null | undefined> {
+  const clean = withoutTrailingSlash(pathname)
+  if (!BLOG_LIST_PAGE_PATH.test(clean)) return undefined
+
+  const page = Number(clean.slice(clean.lastIndexOf('/') + 1))
+  if (page <= WP_BLOG_LIST_PAGE_COUNT) return null
+
+  const backendPosts = await blogPostCount((p) => event.waitUntil(p))
+  if (backendPosts === null) return null
+  const lastPage = Math.ceil((WP_BLOG_LIST_POST_COUNT + backendPosts) / WP_BLOG_LIST_PER_PAGE)
+  return page <= lastPage ? null : notFoundRewrite(request)
 }
 
 /**

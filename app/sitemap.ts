@@ -31,6 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/sale-shipping-containers`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${origin}/sale-shipping-containers?ptype=accessories`, changeFrequency: 'daily', priority: 0.7 },
     { url: `${origin}/blogs`, changeFrequency: 'daily', priority: 0.7 },
+    // The blog listing (every post): a native route, so `isNativePath` drops
+    // its backend row; it had been in neither list since 2026-11-16.
+    { url: `${origin}${ROUTES.WP_BLOG_LIST}`, changeFrequency: 'daily', priority: 0.7 },
     // Listed here because it stopped being listed below: this app owns the
     // depot index as of 2026-10-13, so `isNativePath` now drops WordPress's
     // copy of it from `pageRoutes`. Without this line the page would be in

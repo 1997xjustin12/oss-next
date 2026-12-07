@@ -304,6 +304,22 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     openGraph: { type: 'article', images: ['https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-og-containers-1c5cceb78546.webp'] },
   },
 
+  // Carried over from WordPress's /shipping-containers-blogs (read 2026-12-07):
+  // its Yoast title has no site ending; og:type article; no focus keyphrase or
+  // meta keywords there. The converted page this replaced said only "Blog".
+  [ROUTES.WP_BLOG_LIST]: {
+    title: 'Shipping Container Blogs | Pricing, Uses, and Facts',
+    absoluteTitle: true,
+    description:
+      'Read our interesting shipping container blogs and articles with these categories: uses, facts, DIY stuff, container homes and more.',
+    canonical: ROUTES.WP_BLOG_LIST,
+    openGraph: {
+      type: 'article',
+      images: [{ url: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-uses-600x415.webp', width: 600, height: 415 }],
+    },
+    twitter: { card: 'summary_large_image' },
+  },
+
   [ROUTES.BLOGS]: {
     title: 'Blog',
     description:

@@ -34,6 +34,8 @@ export const NATIVE_PAGES: readonly NativePage[] = [
   { id: 'home', path: ROUTES.HOME, label: 'Homepage', group: 'Storefront', indexable: true },
   { id: 'plp', path: ROUTES.PLP, label: 'Shop / Product Listing', group: 'Storefront', indexable: true },
   { id: 'blogs', path: ROUTES.BLOGS, label: 'Blog Index', group: 'Storefront', indexable: true },
+  // Every post, old and new (docs/reference/blog-list-merge.md). Page 1's head; numbered pages add "– Page N of M".
+  { id: 'blog-list', path: ROUTES.WP_BLOG_LIST, label: 'Shipping Container Blogs (all posts)', group: 'Storefront', indexable: true },
   { id: 'agents', path: ROUTES.AGENTS, label: 'AI Agent Policy', group: 'Storefront', indexable: true },
   { id: 'where-to-buy', path: ROUTES.WHERE_TO_BUY, label: 'Where to Buy / Locations', group: 'Storefront', indexable: true },
   { id: 'accessory-products', path: ROUTES.ACCESSORY_PRODUCTS, label: 'Container Accessories', group: 'Storefront', indexable: true },

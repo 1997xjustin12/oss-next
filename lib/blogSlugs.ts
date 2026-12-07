@@ -128,15 +128,7 @@ export async function blogSlugMayExist(
   const clean = slug.trim().toLowerCase()
   if (!clean) return true
 
-  const now = Date.now()
-
-  if ((!cache || now - cache.at > TTL_MS) && now - lastFailureAt > RETRY_AFTER_FAILURE_MS) {
-    const pending = refresh()
-    // A warm instance answers from its previous list while the refresh runs;
-    // only a cold one, with nothing to answer from, waits for it.
-    if (cache) waitUntil?.(pending)
-    else await pending
-  }
+  await freshEnough(waitUntil)
 
   // No healthy list: allow everything. The route still renders its own
   // noindex'd Not Found page, so this degrades to a soft 404 rather than to a
@@ -144,4 +136,26 @@ export async function blogSlugMayExist(
   if (!cache) return true
 
   return cache.slugs.has(clean)
+}
+
+/**
+ * How many posts the backend has, from the same list, or null when it is not
+ * known (then the caller must allow). For the blog listing's page count in the
+ * proxy (docs/reference/blog-list-merge.md).
+ */
+export async function blogPostCount(waitUntil?: (promise: Promise<unknown>) => void): Promise<number | null> {
+  await freshEnough(waitUntil)
+  return cache ? cache.slugs.size : null
+}
+
+/** Refresh the list when it is stale. */
+async function freshEnough(waitUntil?: (promise: Promise<unknown>) => void): Promise<void> {
+  const now = Date.now()
+  if ((!cache || now - cache.at > TTL_MS) && now - lastFailureAt > RETRY_AFTER_FAILURE_MS) {
+    const pending = refresh()
+    // A warm instance answers from its previous list while the refresh runs;
+    // only a cold one, with nothing to answer from, waits for it.
+    if (cache) waitUntil?.(pending)
+    else await pending
+  }
 }
