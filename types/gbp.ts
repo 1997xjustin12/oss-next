@@ -1,7 +1,8 @@
 /**
  * Google Business Profile (GBP) location pages: one page per GBP listing,
- * e.g. /shipping-containers-for-sale-in-san-diego-ca/. Every page renders the
- * same template; this is what differs between them.
+ * e.g. /shipping-containers-for-sale-in-san-diego-ca/. Each page renders one of
+ * the template presets (lib/data/gbpTemplate.ts, Classic by default); this is
+ * what differs between them.
  *
  * Reference: docs/reference/gbp-subdomain-pages.md
  * Data: lib/data/gbpPages.ts
@@ -42,6 +43,12 @@ export type GbpPage = {
   slug: string
   /** Serves the same page; the canonical is always the path on onsitestorage.com. */
   subdomain: string
+  /**
+   * The template preset the page renders (lib/data/gbpTemplate.ts,
+   * GBP_TEMPLATES). Absent or unknown: Classic, the one every page used
+   * before presets (2026-12-07).
+   */
+  template?: string
   /**
    * The listing's city. Null for the national page (/get, 2026-11-25), which
    * stands for no single listing: it shows the main line and the head office,
@@ -179,8 +186,23 @@ export type GbpCoreSectionType =
   | 'newsletter'
   | 'faq'
 
-/** Pre-coded sections an admin can add; each carries its own content. */
-export type GbpLibrarySectionType = 'textImage' | 'ctaBand' | 'video' | 'spacer'
+/**
+ * Pre-coded sections an admin can add; each carries its own content. The six
+ * from `landingHero` on make up the Landing (paid ads) preset (2026-12-07,
+ * the client's brief in docs/reference/get-os-new-template.md) and can be
+ * added to any template.
+ */
+export type GbpLibrarySectionType =
+  | 'textImage'
+  | 'ctaBand'
+  | 'video'
+  | 'spacer'
+  | 'landingHero'
+  | 'containerCards'
+  | 'onsiteDifference'
+  | 'howItWorks'
+  | 'reviewsSlider'
+  | 'closingQuote'
 
 export type GbpSectionType = GbpCoreSectionType | GbpLibrarySectionType
 
@@ -206,6 +228,33 @@ export type GbpLibraryProps = {
   ctaBand: { heading: string; body: string }
   video: { heading: string; youtubeId: string }
   spacer: { size: 'sm' | 'md' | 'lg' }
+  /** Headline, bullets and stats beside the quote form. */
+  landingHero: {
+    badge: string
+    heading: string
+    subheading: string
+    bullets: string[]
+    stats: { figure: string; label: string }[]
+    formHeading: string
+    /** The photo behind it (a site path or an image host link). */
+    background: string
+  }
+  /** The four featured containers (config/featuredContainers.ts), no prices; each button scrolls to the hero's form. */
+  containerCards: { heading: string; body: string; buttonLabel: string }
+  /** Value boxes beside a photo, with a call button. */
+  onsiteDifference: {
+    heading: string
+    body: string
+    points: { title: string; desc: string }[]
+    image: GbpImage
+    buttonLabel: string
+  }
+  /** Numbered steps joined by a line. */
+  howItWorks: { eyebrow: string; heading: string; subtitle: string; steps: { title: string; desc: string }[] }
+  /** The review cards slider (Google and REVIEWS.io), as plain text: no links out. */
+  reviewsSlider: { heading: string }
+  /** A red band: heading, points and a call button beside the quote form again. */
+  closingQuote: { heading: string; points: string[]; callText: string; formHeading: string }
 }
 
 export type GbpSectionInstance = {
@@ -229,6 +278,31 @@ export type GbpTemplate = {
     accent: string
     font: GbpFontFamily
   }
-  header: { showCallButton: boolean; background: string; backgroundDark: string }
-  footer: { showEmail: boolean; showAddress: boolean; showHours: boolean }
+  header: {
+    showCallButton: boolean
+    background: string
+    backgroundDark: string
+    /**
+     * `minimal`: the logo (not a link), the Google rating and the call
+     * button, and nothing else (the Landing preset). Absent: `full`.
+     */
+    style?: 'full' | 'minimal'
+  }
+  footer: {
+    showEmail: boolean
+    showAddress: boolean
+    showHours: boolean
+    /** `minimal`: the company, the address and the privacy policy only. Absent: `full`. */
+    style?: 'full' | 'minimal'
+    /** A call bar fixed to the bottom of a phone's screen. Absent: off. */
+    callBar?: boolean
+  }
+}
+
+/** A template preset: its id (stored on a page), its name, and its code seed. */
+export type GbpTemplatePreset = {
+  id: string
+  name: string
+  description: string
+  seed: GbpTemplate
 }

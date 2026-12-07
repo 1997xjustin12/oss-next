@@ -23,7 +23,7 @@ import { OfferTabs } from "@/components/shared/OfferTabs";
 import { RightContainer } from "./RightContainer";
 import { ContainerServices } from "./ContainerServices";
 import { OnsiteDifference } from "@/components/shared/OnsiteDifference";
-import { HomeReviews } from "./HomeReviews";
+import { HomeReviews } from "@/components/shared/HomeReviews";
 
 export { HOME_VARIANTS, type HomeVariant };
 

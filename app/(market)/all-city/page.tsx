@@ -1,5 +1,5 @@
 import { HowItWorks } from '@/components/shared/HowItWorks'
-import { HomeReviews } from '@/app/(market)/(home)/_components/HomeReviews'
+import { HomeReviews } from '@/components/shared/HomeReviews'
 import { RightContainer } from '@/app/(market)/(home)/_components/RightContainer'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { LocationSearch } from '@/components/shared/LocationSearch'

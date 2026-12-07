@@ -107,7 +107,8 @@ export function EditorShell<T>({ initialValue, hasDraft: initialHasDraft, status
 
   const previewHref = preview
     ? location && preview.locations
-      ? preview.href.replace(/[^/]+$/, location)
+      ? // The location is the path's last segment; a query (e.g. ?template=) is kept.
+        preview.href.replace(/[^/?]+(?=\?|$)/, location)
       : preview.href
     : undefined
 

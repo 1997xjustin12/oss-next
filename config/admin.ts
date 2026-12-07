@@ -48,9 +48,15 @@ export const ADMIN_ROUTES = {
   GBP_CONTENT: (slug: string) => `/admin/gbp/${slug}`,
   GBP_SEO: (slug: string) => `/admin/gbp/${slug}/seo`,
   GBP_SHARED: '/admin/gbp/shared',
+  /** The template presets (lib/data/gbpTemplate.ts), and each one's editor. */
   GBP_TEMPLATE: '/admin/gbp/template',
-  /** The draft preview: the real GBP layout, so outside /admin (gated via ADMIN_PATHS). */
-  GBP_PREVIEW: (slug: string) => `/admin-preview/gbp/${slug}`,
+  GBP_TEMPLATE_EDIT: (id: string) => `/admin/gbp/template/${id}`,
+  /**
+   * The draft preview: the real GBP layout, so outside /admin (gated via
+   * ADMIN_PATHS). With `template`, the page is shown in that preset instead of
+   * its own (the template editor's preview).
+   */
+  GBP_PREVIEW: (slug: string, template?: string) => `/admin-preview/gbp/${slug}${template ? `?template=${encodeURIComponent(template)}` : ''}`,
   // /where-to-buy-shipping-containers/[location] (docs/reference/location-pages.md, "The configurator").
   LOCATION_PAGES: '/admin/location-pages',
   LOCATION_PAGE: (slug: string) => `/admin/location-pages/${slug}`,

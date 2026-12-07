@@ -20,6 +20,7 @@ if (!process.env.VERCEL && process.env.GBP_SNAPSHOT !== '1') {
 }
 
 const { GBP_PAGES } = await import('../lib/data/gbpPages.ts')
+const { GBP_DEFAULT_TEMPLATE_ID, GBP_TEMPLATE_IDS } = await import('../lib/data/gbpTemplate.ts')
 
 function env(name) {
   if (process.env[name]) return process.env[name]
@@ -35,7 +36,9 @@ function env(name) {
 // config/store.ts (not imported: they pull in next/cache and env handling).
 const store = env('NEXT_PUBLIC_STORE_KEY')?.trim().toLowerCase() || 'onsite'
 const key = (kind, id) => ['oss-next', store, 'gbp', kind, ...(id ? [id] : [])].join(':')
-const keys = [...GBP_PAGES.map((page) => key('page', page.slug)), key('shared'), key('template')]
+// Classic is the legacy `gbp:template`; every other preset is `gbp:template:<id>` (gbpTemplateRecordId).
+const templateKeys = GBP_TEMPLATE_IDS.map((id) => key('template', id === GBP_DEFAULT_TEMPLATE_ID ? undefined : id))
+const keys = [...GBP_PAGES.map((page) => key('page', page.slug)), key('shared'), ...templateKeys]
 
 const rawUrl = env('NEXT_UPSTASH_REDIS_REST_URL')
 const token = env('NEXT_UPSTASH_REDIS_REST_TOKEN')
