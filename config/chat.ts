@@ -92,15 +92,24 @@ export const HISTORY_VERSION = 1
 /** Well past a real session, far short of the ~5MB the cart also draws on. */
 export const MAX_HISTORY_MESSAGES = 60
 
-/** Local-storage key for the cached availability answer ({ value, at }). */
-export const AVAILABILITY_KEY = 'oss:chat-available'
+/**
+ * Local-storage key for the cached availability answer ({ value, at }).
+ * `:v2` since the admin on/off switch (2026-12-07): answers cached before it
+ * are dropped, so switching the assistant off reaches every browser.
+ */
+export const AVAILABILITY_KEY = 'oss:chat-available:v2'
 
 /**
- * How long a cached availability answer is trusted. A "yes" for a day, a "no"
- * for an hour: someone who travels or drops a VPN is not locked out for long,
- * and POST /api/chat re-checks on every message regardless.
+ * How long a cached availability answer is trusted: 15 minutes either way, so
+ * the admin's on/off switch reaches a visitor already on the site within a
+ * quarter of an hour (it was a day for "yes" and an hour for "no" before the
+ * switch existed). The call is one light request; POST /api/chat re-checks on
+ * every message regardless.
  */
-export const AVAILABILITY_TTL_MS = { available: 24 * 60 * 60 * 1000, unavailable: 60 * 60 * 1000 } as const
+export const AVAILABILITY_TTL_MS = { available: 15 * 60 * 1000, unavailable: 15 * 60 * 1000 } as const
+
+/** POST /api/chat's refusal while the admin has the assistant switched off. */
+export const CHAT_DISABLED_MESSAGE = 'The assistant is not available right now. Please call us, or send a quote request, and our team will help.'
 
 // ── Server-side history ─────────────────────────────────────────────────────
 
