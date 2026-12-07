@@ -21,10 +21,10 @@ export async function GET(request: Request): Promise<Response> {
   return withRateLimit(
     request,
     async (headers) => {
-      const { allowed, country } = await chatRegion(request)
+      const { allowed, enabled, country } = await chatRegion(request)
 
       return Response.json(
-        { available: allowed, country },
+        { available: allowed, enabled, country },
         {
           // `private, no-store` is not optional. One cached `available: false`
           // served to a US shopper turns a regional restriction into an outage.
