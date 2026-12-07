@@ -304,12 +304,33 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     openGraph: { type: 'article', images: ['https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-og-containers-1c5cceb78546.webp'] },
   },
 
-  [ROUTES.BLOGS]: {
-    title: 'Blog',
+  // Carried over from WordPress's /shipping-containers-blogs (read 2026-12-07):
+  // its Yoast title has no site ending; og:type article; no focus keyphrase or
+  // meta keywords there. The converted page this replaced said only "Blog".
+  [ROUTES.WP_BLOG_LIST]: {
+    title: 'Shipping Container Blogs | Pricing, Uses, and Facts',
+    absoluteTitle: true,
     description:
-      'Guides, tips, and updates on shipping containers, storage, and delivery from On-Site Storage Solutions.',
-    canonical: ROUTES.BLOGS,
-    openGraph: { type: 'website' },
+      'Read our interesting shipping container blogs and articles with these categories: uses, facts, DIY stuff, container homes and more.',
+    canonical: ROUTES.WP_BLOG_LIST,
+    openGraph: {
+      type: 'article',
+      images: [{ url: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-uses-600x415.webp', width: 600, height: 415 }],
+    },
+    twitter: { card: 'summary_large_image' },
+  },
+
+  // The listing's search and filters: one URL per query, so kept out of search.
+  [ROUTES.BLOG_SEARCH]: {
+    title: 'Search the Shipping Container Blogs',
+    description:
+      'Search every On-Site Storage Solutions article about shipping containers, by topic, city and year.',
+    canonical: ROUTES.BLOG_SEARCH,
+    robots: { index: false, follow: true },
+    openGraph: {
+      type: 'website',
+      images: [{ url: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-uses-600x415.webp', width: 600, height: 415 }],
+    },
   },
 
   [ROUTES.AGENTS]: {

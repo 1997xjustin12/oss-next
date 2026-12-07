@@ -298,6 +298,30 @@ export async function getRelatedPosts(excludeSlug: string, count: number): Promi
 }
 
 /**
+ * Every post's card, for the merged blog list (services/blogIndex.service.ts).
+ * Uncached: its caller caches the merged result. `failed` says the backend did
+ * not answer, so the caller can cache that briefly instead of as "no posts".
+ */
+export async function listAllBlogSummaries(): Promise<{ posts: BlogSummary[]; failed: boolean }> {
+  const posts: BlogSummary[] = []
+  for (let page = 1; page <= MAX_SITEMAP_PAGES; page++) {
+    const { ok, status, data } = await backendFetch<BackendBlogEnvelope<BackendBlogSummary>>(
+      `/api/blogs/?${storeParam()}&page=${page}&page_size=${MAX_PAGE_SIZE}&ordering=-published_at`,
+    )
+    // A 404 past the first page is just the end of the list.
+    if (!ok || !data) {
+      if (page > 1 && status === 404) break
+      console.error(`[blog] full list returned ${status} on page ${page}`)
+      return { posts, failed: true }
+    }
+    const results = Array.isArray(data.results) ? data.results : []
+    posts.push(...results.map(normalizeSummary))
+    if (!data.next || results.length === 0) break
+  }
+  return { posts, failed: false }
+}
+
+/**
  * Every post's slug + last-modified for the sitemap.
  *
  * Returns [] on any failure so a backend blip can't break the whole sitemap.

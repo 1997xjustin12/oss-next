@@ -7,3 +7,6 @@ export const WP_BLOG_LIST_PER_PAGE = 12
 
 /** Pages in the archived listing: /shipping-containers-blogs, then /2 … /46. */
 export const WP_BLOG_LIST_PAGE_COUNT = 46
+
+/** Posts in the archive: the proxy's upper bound for the merged list's pages. */
+export const WP_BLOG_LIST_POST_COUNT = 541
