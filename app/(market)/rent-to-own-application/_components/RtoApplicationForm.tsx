@@ -34,9 +34,9 @@ const FIELDS = Object.entries(RTO_APPLICATION_FIELDS) as [RtoApplicationField, Z
 
 /**
  * The rent-to-own application, sent through /api/zoho-rto-application to its
- * Zoho form (lib/zohoRtoApplication.ts), then on to /thank-you/. The selects
- * start on the design's choices; the size, which Zoho's form has no field for,
- * goes at the start of the delivery notes. Invisible reCAPTCHA v3.
+ * Zoho form (lib/zohoRtoApplication.ts), then on to /thank-you/. Only the
+ * fields Zoho's form has; the selects start on the design's choices.
+ * Invisible reCAPTCHA v3.
  */
 export function RtoApplicationForm({ labelledBy }: Props) {
   const uid = useId()

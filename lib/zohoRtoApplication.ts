@@ -27,19 +27,10 @@ export const ZOHO_RTO_APPLICATION = {
   recaptchaAction: 'rto_application',
 } as const
 
-/** Zoho's comments field, one line of 255 characters. */
-const NOTES_FIELD = 'CONTACTCF30'
-const NOTES_MAX = 255
-/** How the size is written into the notes (see `size` below). */
-const SIZE_PREFIX = 'Container size: '
-
 /**
- * The fields, by our key, with Zoho's names and values (the selects' options
- * are exactly Zoho's, so a choice lands in its pick list).
- *
- * `size` has no field on this Zoho form, so it is sent at the start of the
- * delivery notes ("Container size: 40ft High Cube | <notes>"). The visitor's
- * own notes are limited so that the two fit Zoho's 255 characters.
+ * The fields, by our key, with Zoho's names and values: only what Zoho's form
+ * has (it has no container size), and the selects' options exactly Zoho's, so
+ * a choice lands in its pick list.
  */
 export const RTO_APPLICATION_FIELDS = {
   firstName: { name: 'First Name', label: 'First Name', required: true, maxLength: 40, autoComplete: 'given-name' },
@@ -47,12 +38,12 @@ export const RTO_APPLICATION_FIELDS = {
   email: { name: 'Email', label: 'Email Address', required: true, maxLength: 100, kind: 'email', autoComplete: 'email' },
   phone: { name: 'Phone', label: 'Phone Number', required: true, maxLength: 50, kind: 'tel', autoComplete: 'tel' },
   zip: { name: 'CONTACTCF7', label: 'Delivery ZIP Code', required: true, maxLength: 10, autoComplete: 'postal-code' },
-  size: { name: NOTES_FIELD, label: 'Container Size', required: true, kind: 'select', options: ['20ft Standard', '40ft Standard', '40ft High Cube'] },
   condition: { name: 'CONTACTCF22', label: 'Condition', required: true, kind: 'select', options: ['New one-trip', 'Used', 'As-is'] },
   grade: { name: 'CONTACTCF44', label: 'Grade', required: true, kind: 'select', options: ['IICL', 'Cargo Worthy', 'Wind & Water Tight'] },
   term: { name: 'CONTACTCF43', label: 'Payment Term', required: true, kind: 'select', options: ['12 Months', '24 Months', '36 Months', '48 Months'] },
   quantity: { name: 'CONTACTCF45', label: 'Quantity', required: true, kind: 'select', options: ['1', '2', '3 or more'] },
-  notes: { name: NOTES_FIELD, label: 'Delivery Notes', required: false, maxLength: NOTES_MAX - SIZE_PREFIX.length - '40ft High Cube | '.length },
+  // Zoho's comments field: one line of 255 characters.
+  notes: { name: 'CONTACTCF30', label: 'Delivery Notes', required: false, maxLength: 255 },
 } as const satisfies Record<string, ZohoField>
 
 export type RtoApplicationField = keyof typeof RTO_APPLICATION_FIELDS
@@ -62,7 +53,6 @@ export type RtoApplicationErrors = Partial<Record<RtoApplicationField, string>>
 /** What the form starts with: the choices the design shows picked. */
 export const DEFAULT_RTO_APPLICATION: RtoApplicationValues = {
   ...emptyZohoValues(RTO_APPLICATION_FIELDS),
-  size: '20ft Standard',
   condition: 'Used',
   grade: 'Cargo Worthy',
   term: '48 Months',
@@ -79,12 +69,6 @@ export function validateRtoApplication(values: RtoApplicationValues): RtoApplica
   return validateZohoValues(RTO_APPLICATION_FIELDS, values)
 }
 
-/** The delivery notes as sent: the size first, then the visitor's notes, within Zoho's 255 characters. */
-export function rtoApplicationNotes(values: RtoApplicationValues): string {
-  const notes = values.notes.trim().replace(/\s+/g, ' ')
-  return [values.size.trim() && `${SIZE_PREFIX}${values.size.trim()}`, notes].filter(Boolean).join(' | ').slice(0, NOTES_MAX)
-}
-
 /** The body Zoho's form posts: the hidden values, then each field under Zoho's name, cut to Zoho's length. */
 export function zohoRtoApplicationBody(values: RtoApplicationValues): URLSearchParams {
   const body = new URLSearchParams({ ...ZOHO_RTO_APPLICATION.hidden })
@@ -98,6 +82,6 @@ export function zohoRtoApplicationBody(values: RtoApplicationValues): URLSearchP
   body.set(f.grade.name, values.grade.trim())
   body.set(f.term.name, values.term.trim())
   body.set(f.quantity.name, values.quantity.trim())
-  body.set(NOTES_FIELD, rtoApplicationNotes(values))
+  body.set(f.notes.name, values.notes.trim().replace(/\s+/g, ' ').slice(0, f.notes.maxLength))
   return body
 }

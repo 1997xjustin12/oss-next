@@ -10,7 +10,7 @@ export const RTO_APPLICATION = {
   crumb: 'Rent-To-Own',
   panel: {
     heading: 'Own your container over time.',
-    body: 'Pick your container size, condition and payment term, and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
+    body: 'Pick your container condition, grade and payment term, and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
     points: [
       'No obligation. Free pricing always.',
       'Same-day response from our team.',
@@ -34,11 +34,10 @@ export const RTO_APPLICATION_LAYOUT: Readonly<Record<RtoApplicationField, { wide
   email: { wide: true, placeholder: 'you@company.com' },
   phone: { placeholder: '(888) 000-0000' },
   zip: { placeholder: '90210' },
-  size: {},
   condition: {},
   grade: {},
   term: {},
   quantity: {},
-  // Beside the quantity, as in the design.
-  notes: { placeholder: 'Optional' },
+  // Alone on its row since the size went (Zoho's form has none).
+  notes: { wide: true, placeholder: 'Optional' },
 }

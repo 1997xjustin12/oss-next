@@ -23,6 +23,7 @@ const BLOCKED_ROUTES = [
   '**/api/zoho-rto-agreement**', // the rent-to-own agreement, a Zoho CRM lead
   '**/api/zoho-rto-application**', // the rent-to-own application, a Zoho CRM lead
   '**/api/zoho-landing-quote**', // the paid-ad landing page's quote form, a Zoho CRM lead
+  '**/api/zoho-city-quote**', // the /all-city/ hero's quote card, a Zoho CRM lead
   '**/api/auth/register**', // creating accounts
 ]
 

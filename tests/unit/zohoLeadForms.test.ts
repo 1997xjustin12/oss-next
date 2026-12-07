@@ -1,7 +1,8 @@
-// The paid-ad landing quote form and the rent-to-own application: their checks,
-// the body Zoho gets, and what each route does with each Zoho answer
-// (app/api/zoho-landing-quote, app/api/zoho-rto-application). Zoho and
-// reCAPTCHA are stubbed: nothing here reaches either.
+// The paid-ad landing quote form, the rent-to-own application and the
+// /all-city/ hero card: their checks, the body Zoho gets, and what each route
+// does with each Zoho answer (app/api/zoho-landing-quote,
+// app/api/zoho-rto-application, app/api/zoho-city-quote). Zoho and reCAPTCHA
+// are stubbed: nothing here reaches either.
 import { beforeEach, describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -34,6 +35,8 @@ const landing = await import('@/lib/zohoLandingQuote')
 const rto = await import('@/lib/zohoRtoApplication')
 const landingRoute = await import('@/app/api/zoho-landing-quote/route')
 const rtoRoute = await import('@/app/api/zoho-rto-application/route')
+const city = await import('@/lib/zohoCityQuote')
+const cityRoute = await import('@/app/api/zoho-city-quote/route')
 
 async function post(route: { POST: (r: Request) => Promise<Response> }, body: Record<string, unknown>) {
   const res = await route.POST(new Request('https://site.test/api/x', { method: 'POST', body: JSON.stringify(body) }))
@@ -121,7 +124,6 @@ const validRto = {
   email: 'ann@example.com',
   phone: '555 0100',
   zip: '30303',
-  size: '40ft High Cube',
   condition: 'New one-trip',
   grade: 'Wind & Water Tight',
   term: '24 Months',
@@ -139,7 +141,7 @@ describe('the rent-to-own application', () => {
     assert.deepEqual(Object.keys(rto.validateRtoApplication({ ...validRto, quantity: '5', grade: 'As Is', term: '48 months' })).sort(), ['grade', 'quantity', 'term'])
   })
 
-  it('posts every field under Zoho’s name, with the size in the delivery notes', async () => {
+  it('posts every field under Zoho’s name, and only fields Zoho’s form has', async () => {
     assert.deepEqual(await post(rtoRoute, { ...validRto, extra: 'no' }), { status: 200, body: { ok: true } })
     assert.equal(captchaAction, 'rto_application')
     assert.equal(posted?.get('xmIwtLD'), rto.ZOHO_RTO_APPLICATION.hidden.xmIwtLD)
@@ -152,17 +154,14 @@ describe('the rent-to-own application', () => {
     assert.equal(posted?.get('CONTACTCF44'), 'Wind & Water Tight')
     assert.equal(posted?.get('CONTACTCF43'), '24 Months')
     assert.equal(posted?.get('CONTACTCF45'), '3 or more')
-    assert.equal(posted?.get('CONTACTCF30'), 'Container size: 40ft High Cube | Leave by the barn')
+    assert.equal(posted?.get('CONTACTCF30'), 'Leave by the barn')
     assert.equal(posted?.has('extra'), false)
     assert.equal(posted?.has('CONTACTCF23'), false)
   })
 
-  it('keeps the size whole when the notes are as long as the form allows', async () => {
-    await post(rtoRoute, { ...validRto, notes: 'x'.repeat(rto.RTO_APPLICATION_FIELDS.notes.maxLength) })
-    const notes = posted?.get('CONTACTCF30') ?? ''
-    assert.ok(notes.length <= 255)
-    assert.ok(notes.endsWith('x'.repeat(rto.RTO_APPLICATION_FIELDS.notes.maxLength)))
-    assert.ok(notes.startsWith('Container size: 40ft High Cube | '))
+  it('cuts the notes to Zoho’s 255', async () => {
+    await post(rtoRoute, { ...validRto, notes: 'x'.repeat(400) })
+    assert.equal(posted?.get('CONTACTCF30')?.length, 255)
   })
 
   it('sends nothing for an invalid form, a bot or a failed captcha', async () => {
@@ -177,6 +176,50 @@ describe('the rent-to-own application', () => {
     for (const zoho of ['refused', 'unavailable'] as const) {
       outcome = zoho
       const res = await post(rtoRoute, validRto)
+      assert.deepEqual([res.status, res.body.ok], [200, false])
+    }
+  })
+})
+
+const validCity = { ...city.EMPTY_CITY_QUOTE, intent: 'Rent', zip: '77002', size: '20ft Container', contact: '(888) 555-0100', captchaToken: 'token' }
+
+describe('the /all-city/ hero card', () => {
+  it('takes a phone or an email, a ZIP and one of Zoho’s choices', () => {
+    assert.deepEqual(city.validateCityQuote(validCity), {})
+    assert.deepEqual(city.validateCityQuote({ ...validCity, contact: 'a@b.com', size: '' }), {})
+    assert.deepEqual(Object.keys(city.validateCityQuote({ ...city.EMPTY_CITY_QUOTE, intent: '' })).sort(), ['contact', 'intent', 'zip'])
+    assert.deepEqual(Object.keys(city.validateCityQuote({ ...validCity, contact: 'hello', size: 'Huge', intent: 'Rent-to-own' })).sort(), ['contact', 'intent', 'size'])
+  })
+
+  it('posts every field under Zoho’s name, the ZIP in both of the form’s ZIP fields', async () => {
+    assert.deepEqual(await post(cityRoute, { ...validCity, intent: 'Rent To Own', extra: 'no' }), { status: 200, body: { ok: true } })
+    assert.equal(captchaAction, 'city_quote')
+    assert.equal(posted?.get('xmIwtLD'), city.ZOHO_CITY_QUOTE.hidden.xmIwtLD)
+    assert.equal(posted?.get('CONTACTCF46'), 'Rent To Own')
+    assert.equal(posted?.get('CONTACTCF7'), '77002')
+    assert.equal(posted?.get('CONTACTCF4'), '77002')
+    assert.equal(posted?.get('CONTACTCF23'), '20ft Container')
+    assert.equal(posted?.get('Last Name'), '(888) 555-0100')
+    assert.equal(posted?.has('extra'), false)
+  })
+
+  it('sends Zoho’s “-None-” when no size is chosen', async () => {
+    await post(cityRoute, { ...validCity, size: '' })
+    assert.equal(posted?.get('CONTACTCF23'), '-None-')
+  })
+
+  it('sends nothing for an invalid form, a bot or a failed captcha', async () => {
+    assert.equal((await post(cityRoute, { ...validCity, zip: '' })).status, 400)
+    assert.equal((await post(cityRoute, { ...validCity, website: 'spam' })).body.ok, true)
+    captchaPasses = false
+    assert.equal((await post(cityRoute, validCity)).status, 400)
+    assert.equal(posted, null)
+  })
+
+  it('never says it was sent unless Zoho took it', async () => {
+    for (const zoho of ['refused', 'unavailable'] as const) {
+      outcome = zoho
+      const res = await post(cityRoute, validCity)
       assert.deepEqual([res.status, res.body.ok], [200, false])
     }
   })
