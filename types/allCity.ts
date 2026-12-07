@@ -31,11 +31,15 @@ export type AllCityBreadcrumbsText = {
 /** One figure under the hero ("$1,250" / "Used containers, starting price in …"). */
 export type AllCityHeroStat = { value: string; label: string }
 
-/** The hero's free-quote card: the Zoho form in lib/data/zohoCityQuoteForm.ts. */
+/** The hero's free-quote card: the Zoho form in lib/zohoCityQuote.ts. */
 export type AllCityQuoteCardText = {
   show: boolean
   heading: string
   subheading: string
+  /** The Buy / Rent / Rent-to-own tabs (Zoho's "I want to"). */
+  buyLabel: string
+  rentLabel: string
+  rtoLabel: string
   zipLabel: string
   sizeLabel: string
   contactLabel: string
