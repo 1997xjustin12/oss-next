@@ -1,6 +1,6 @@
 "use client";
 
-import { HERO_FORM_ID } from "./landingPhone";
+import { HERO_FORM_ID } from "./landingIds";
 
 /**
  * "Get Free Quote" on a container card: smooth-scrolls back up to the hero's

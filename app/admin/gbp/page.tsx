@@ -6,6 +6,7 @@ import { ADMIN_ROUTES } from '@/config/admin'
 import { GBP_ROUTE_SEGMENTS } from '@/config/routes'
 import { STORE_KEY } from '@/config/store'
 import { GBP_PAGES } from '@/lib/data/gbpPages'
+import { GBP_TEMPLATE_IDS } from '@/lib/data/gbpTemplate'
 import { gbpPageLabel } from '@/lib/gbp'
 import { readGbpPageState, readGbpSeoDraft, readGbpSharedState, readGbpTemplateState } from '@/services/gbp.service'
 
@@ -31,9 +32,9 @@ export default function GbpPagesAdmin() {
 }
 
 async function Overview() {
-  const [shared, template, locations] = await Promise.all([
+  const [shared, templates, locations] = await Promise.all([
     readGbpSharedState(),
-    readGbpTemplateState(),
+    Promise.all(GBP_TEMPLATE_IDS.map((id) => readGbpTemplateState(id))),
     Promise.all(
       GBP_PAGES.map(async (seed) => {
         const [state, seoDraft] = await Promise.all([readGbpPageState(seed.slug), readGbpSeoDraft(seed.slug)])
@@ -51,7 +52,7 @@ async function Overview() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            { href: ADMIN_ROUTES.GBP_TEMPLATE, Icon: LayoutTemplate, title: 'Template', text: 'Sections, order, styles, header & footer', draft: template.hasDraft },
+            { href: ADMIN_ROUTES.GBP_TEMPLATE, Icon: LayoutTemplate, title: 'Templates', text: 'Each template’s sections, order, styles, header & footer', draft: templates.some((t) => t.hasDraft) },
             { href: ADMIN_ROUTES.GBP_SHARED, Icon: Layers, title: 'Shared content', text: 'Hero, logos, cards, types, forms, footer', draft: shared.hasDraft },
           ].map(({ href, Icon, title, text, draft }) => (
             <Link

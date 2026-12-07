@@ -8,7 +8,7 @@ import { ChevronRight, GripVertical, Plus, Trash2 } from 'lucide-react'
 import { discardGbpRecordAction, publishGbpRecordAction, saveGbpTemplateDraftAction } from '@/actions/gbp'
 import { EditorShell } from '@/components/admin/EditorShell'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
-import { GBP_TEMPLATE_DEFAULT } from '@/lib/data/gbpTemplate'
+import { GBP_LANDING_TEMPLATE } from '@/lib/data/gbpTemplate'
 import { INPUT, ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import type { GbpLibraryProps, GbpLibrarySectionType, GbpSectionInstance, GbpSectionStyle, GbpSectionType, GbpTemplate } from '@/types/gbp'
 
@@ -28,16 +28,45 @@ const LABELS: Record<GbpSectionType, string> = {
   ctaBand: 'Call-to-action band',
   video: 'Video',
   spacer: 'Spacer',
+  landingHero: 'Hero + quote form (landing)',
+  containerCards: 'Container cards (landing)',
+  onsiteDifference: 'On-Site Difference (landing)',
+  howItWorks: 'How It Works (landing)',
+  reviewsSlider: 'Review cards (landing)',
+  closingQuote: 'Closing quote form (landing)',
 }
 
 const CORE: GbpSectionType[] = ['hero', 'trustedBy', 'products', 'reviews', 'types', 'resources', 'whyChoose', 'about', 'quote', 'newsletter', 'faq']
-const LIBRARY: GbpLibrarySectionType[] = ['textImage', 'ctaBand', 'video', 'spacer']
+const LIBRARY: GbpLibrarySectionType[] = [
+  'textImage',
+  'ctaBand',
+  'video',
+  'spacer',
+  'landingHero',
+  'containerCards',
+  'onsiteDifference',
+  'howItWorks',
+  'reviewsSlider',
+  'closingQuote',
+]
+
+/** The Landing preset's own content for a section of this type: what a newly added one starts with. */
+function landingProps<K extends GbpLibrarySectionType>(type: K): GbpLibraryProps[K] {
+  const section = GBP_LANDING_TEMPLATE.sections.find((s) => s.type === type)
+  return section?.props as GbpLibraryProps[K]
+}
 
 const LIBRARY_DEFAULTS: { [K in GbpLibrarySectionType]: GbpLibraryProps[K] } = {
   textImage: { heading: '', body: '', image: null, imageSide: 'right', showCall: true },
   ctaBand: { heading: 'Call Our {city} Team Today', body: '' },
   video: { heading: '', youtubeId: '' },
   spacer: { size: 'md' },
+  landingHero: landingProps('landingHero'),
+  containerCards: landingProps('containerCards'),
+  onsiteDifference: landingProps('onsiteDifference'),
+  howItWorks: landingProps('howItWorks'),
+  reviewsSlider: landingProps('reviewsSlider'),
+  closingQuote: landingProps('closingQuote'),
 }
 
 const PLACEHOLDER_HELP = '{city}, {state} and {phone} are filled in per page. Mark red text with [[ ]].'
@@ -50,6 +79,38 @@ const LIBRARY_HINTS: FieldHints = {
   showCall: { label: 'Show the call button' },
   youtubeId: { label: 'YouTube video', help: 'The id, or paste the link.' },
   size: { kind: 'select', options: [{ value: 'sm', label: 'Small' }, { value: 'md', label: 'Medium' }, { value: 'lg', label: 'Large' }] },
+}
+
+/** Fields named alike mean different things in different sections, so some hints are per type. */
+const TYPE_HINTS: Partial<Record<GbpLibrarySectionType, FieldHints>> = {
+  landingHero: {
+    badge: { label: 'Badge (red label above the headline)' },
+    heading: { label: 'Headline (h1)', help: PLACEHOLDER_HELP },
+    subheading: { label: 'Sub-headline', help: PLACEHOLDER_HELP },
+    bullets: { label: 'Bullet points', itemLabel: 'Bullet', newItem: '' },
+    stats: { label: 'Stats', itemLabel: 'Stat', newItem: { figure: '', label: '' }, help: 'A "+" is added after the figure.' },
+    formHeading: { label: 'Form heading' },
+    background: { label: 'Background photo', kind: 'image' },
+  },
+  containerCards: {
+    body: { multiline: false },
+    buttonLabel: { label: 'Card button', help: 'Each card’s button scrolls up to the hero’s quote form.' },
+  },
+  onsiteDifference: {
+    points: { label: 'Value boxes', itemLabel: 'Box', newItem: { title: '', desc: '' } },
+    image: { label: 'Photo', kind: 'image' },
+    buttonLabel: { label: 'Call button', help: '{phone} is the page’s number; the button dials it.' },
+  },
+  howItWorks: {
+    eyebrow: { label: 'Small red line above the heading' },
+    steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', desc: '' } },
+    'steps.*.desc': { multiline: true },
+  },
+  closingQuote: {
+    points: { label: 'Points', itemLabel: 'Point', newItem: '' },
+    callText: { label: 'Line above the call button' },
+    formHeading: { label: 'Form heading' },
+  },
 }
 
 const STYLE_FIELDS: { key: keyof GbpSectionStyle; label: string }[] = [
@@ -69,10 +130,27 @@ const SETTINGS_HINTS: FieldHints = {
   'header.showCallButton': { label: 'Show the call button (desktop)' },
   'header.background': { kind: 'color' },
   'header.backgroundDark': { label: 'Background (dark mode)', kind: 'color' },
+  'header.style': {
+    label: 'Header style',
+    kind: 'select',
+    options: [
+      { value: 'full', label: 'Full (announcement bar, menu, logo)' },
+      { value: 'minimal', label: 'Minimal (logo, Google rating, call button; no links)' },
+    ],
+  },
   footer: { label: 'Footer' },
   'footer.showEmail': { label: 'Show the email' },
   'footer.showAddress': { label: 'Show the address' },
   'footer.showHours': { label: 'Show the store hours' },
+  'footer.style': {
+    label: 'Footer style',
+    kind: 'select',
+    options: [
+      { value: 'full', label: 'Full (red footer: logo, contact, hours)' },
+      { value: 'minimal', label: 'Minimal (company, address, privacy policy)' },
+    ],
+  },
+  'footer.callBar': { label: 'Call bar fixed to the bottom on phones' },
 }
 
 function SectionRow({
@@ -141,7 +219,11 @@ function SectionContent({ section, onChange }: { section: GbpSectionInstance; on
   return (
     <div className="space-y-4">
       {isLibrary && section.props && (
-        <ValueEditor value={section.props} onChange={(props) => onChange({ ...section, props: props as GbpSectionInstance['props'] })} hints={LIBRARY_HINTS} />
+        <ValueEditor
+          value={section.props}
+          onChange={(props) => onChange({ ...section, props: props as GbpSectionInstance['props'] })}
+          hints={{ ...LIBRARY_HINTS, ...TYPE_HINTS[section.type as GbpLibrarySectionType] }}
+        />
       )}
       <div>
         <p className="text-xs font-bold text-theme-muted uppercase dark:text-neutral-500">Style (empty = the section’s default)</p>
@@ -276,6 +358,10 @@ function Sections({
 }
 
 type Props = {
+  /** The preset being edited (lib/data/gbpTemplate.ts). */
+  templateId: string
+  /** Its code seed: what "Reset" goes back to. */
+  seed: GbpTemplate
   initialValue: GbpTemplate
   /** What the pages show now: the lists mark what the draft changes. */
   published: GbpTemplate
@@ -293,7 +379,7 @@ const SETTINGS: { key: SettingsKey; label: string }[] = [
 ]
 
 /** The section list and the page settings, or one of them in its drawer. */
-function TemplateBody({ value, setValue, published }: { value: GbpTemplate; setValue: (value: GbpTemplate) => void; published: GbpTemplate }) {
+function TemplateBody({ value, setValue, published, seed }: { value: GbpTemplate; setValue: (value: GbpTemplate) => void; published: GbpTemplate; seed: GbpTemplate }) {
   const [openId, setOpenId] = useState<string | null>(null)
   // Closing a drawer puts focus back on the row that opened it.
   const lastOpened = useRef<string | null>(null)
@@ -322,7 +408,7 @@ function TemplateBody({ value, setValue, published }: { value: GbpTemplate; setV
       <DrawerPanel
         title={openSetting.label}
         onBack={() => setOpenId(null)}
-        onReset={() => setValue({ ...value, [openSetting.key]: structuredClone(GBP_TEMPLATE_DEFAULT[openSetting.key]) })}
+        onReset={() => setValue({ ...value, [openSetting.key]: structuredClone(seed[openSetting.key]) })}
       >
         <ValueEditor
           value={value[openSetting.key]}
@@ -362,18 +448,18 @@ function TemplateBody({ value, setValue, published }: { value: GbpTemplate; setV
 }
 
 /** The GBP template: section order and visibility, library sections, styles, theme, header and footer. */
-export function GbpTemplateEditor({ published, previewHref, locations, ...props }: Props) {
+export function GbpTemplateEditor({ templateId, seed, published, previewHref, locations, ...props }: Props) {
   return (
     <EditorShell
       {...props}
       layout="split"
-      scope="every GBP page"
+      scope="every GBP page using this template"
       preview={{ href: previewHref, locations }}
-      save={(value) => saveGbpTemplateDraftAction(value as unknown as Record<string, unknown>)}
-      publish={() => publishGbpRecordAction('template')}
-      discard={() => discardGbpRecordAction('template')}
+      save={(value) => saveGbpTemplateDraftAction(templateId, value as unknown as Record<string, unknown>)}
+      publish={() => publishGbpRecordAction('template', templateId)}
+      discard={() => discardGbpRecordAction('template', templateId)}
     >
-      {(value, setValue) => <TemplateBody value={value} setValue={setValue} published={published} />}
+      {(value, setValue) => <TemplateBody value={value} setValue={setValue} published={published} seed={seed} />}
     </EditorShell>
   )
 }

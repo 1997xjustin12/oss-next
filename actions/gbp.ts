@@ -4,7 +4,7 @@ import { updateTag } from 'next/cache'
 import { notFound } from 'next/navigation'
 import { CACHE_TAGS } from '@/config/cache'
 import { GBP_SHARED_DEFAULTS } from '@/lib/data/gbpShared'
-import { GBP_TEMPLATE_DEFAULT } from '@/lib/data/gbpTemplate'
+import { GBP_TEMPLATE_DEFAULT, GBP_TEMPLATE_IDS } from '@/lib/data/gbpTemplate'
 import { currentAdminUser } from '@/lib/adminGuard'
 import { GBP_CONTENT_KEYS, GBP_SEO_PAGE_KEYS, fromSeoForm, type GbpSeoForm } from '@/lib/gbpAdmin'
 import { conformGbpPage, conformGbpShared, conformGbpTemplate, phoneE164 } from '@/lib/gbpValidate'
@@ -12,6 +12,7 @@ import {
   discardGbpDraft,
   discardGbpSeoDraft,
   gbpTag,
+  gbpTemplateRecordId,
   publishGbpDraft,
   readGbpPageState,
   readGbpSeoDraft,
@@ -140,9 +141,16 @@ export async function saveGbpSharedDraftAction(data: Record<string, unknown>): P
   return ok()
 }
 
-export async function saveGbpTemplateDraftAction(data: Record<string, unknown>): Promise<GbpActionResult> {
+/** A preset id from the form, or a 404: a Server Action is its own endpoint, so nothing upstream checked it. */
+function presetId(templateId: string): string {
+  if (!GBP_TEMPLATE_IDS.includes(templateId)) notFound()
+  return templateId
+}
+
+export async function saveGbpTemplateDraftAction(templateId: string, data: Record<string, unknown>): Promise<GbpActionResult> {
   const by = await admin()
-  const state = await readGbpTemplateState()
+  const id = presetId(templateId)
+  const state = await readGbpTemplateState(id)
   const next = conformGbpTemplate(data, state.value)
   const rejected = rejectedKeys(Object.keys(GBP_TEMPLATE_DEFAULT), data, state.value as unknown as Record<string, unknown>, next as unknown as Record<string, unknown>)
   if (rejected.length) return rejection(rejected)
@@ -150,20 +158,23 @@ export async function saveGbpTemplateDraftAction(data: Record<string, unknown>):
   // duplicate) are a rejection too, not a silent loss.
   const sent = Array.isArray(data.sections) ? data.sections.length : 0
   if (sent && next.sections.length !== sent) return { ok: false, error: 'Not saved: a section has missing or invalid content.' }
-  await saveGbpDraft('template', undefined, next, by)
+  await saveGbpDraft('template', gbpTemplateRecordId(id), next, by)
   return ok()
 }
 
-export async function publishGbpRecordAction(kind: 'shared' | 'template'): Promise<GbpActionResult> {
+/** Shared content, or one template preset (`templateId`; Classic when absent). */
+export async function publishGbpRecordAction(kind: 'shared' | 'template', templateId?: string): Promise<GbpActionResult> {
   const by = await admin()
-  if (!(await publishGbpDraft(kind, undefined, by))) return { ok: false, error: 'Nothing to publish: there is no draft.' }
-  updateTag(gbpTag(kind))
+  const recordId = kind === 'template' ? gbpTemplateRecordId(presetId(templateId ?? 'classic')) : undefined
+  if (!(await publishGbpDraft(kind, recordId, by))) return { ok: false, error: 'Nothing to publish: there is no draft.' }
+  updateTag(gbpTag(kind, recordId))
   return ok()
 }
 
-export async function discardGbpRecordAction(kind: 'shared' | 'template'): Promise<GbpActionResult> {
+export async function discardGbpRecordAction(kind: 'shared' | 'template', templateId?: string): Promise<GbpActionResult> {
   await admin()
-  await discardGbpDraft(kind)
+  const recordId = kind === 'template' ? gbpTemplateRecordId(presetId(templateId ?? 'classic')) : undefined
+  await discardGbpDraft(kind, recordId)
   return ok()
 }
 

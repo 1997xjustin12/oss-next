@@ -26,8 +26,10 @@ type Props = {
  * condition notes" toggle. No visible captcha: the real one is meant to be
  * invisible (Cloudflare Turnstile or reCAPTCHA v3).
  *
- * PREVIEW ONLY: it is not connected to Zoho. Submitting checks the fields and
- * says nothing was sent, so testing it can never create a lead.
+ * NOT CONNECTED YET: it waits for the new Zoho form the admin is creating
+ * (docs/reference/get-os-new-template.md, A4). Submitting checks the fields and
+ * says nothing was sent, so it can never create a lead. Until it is connected,
+ * no live page should use a template with this form.
  */
 export function LandingQuoteForm({ idPrefix, heading, headingLevel = "h2" }: Props) {
   const [intent, setIntent] = useState<(typeof INTENTS)[number]>("Buy");
@@ -127,7 +129,7 @@ export function LandingQuoteForm({ idPrefix, heading, headingLevel = "h2" }: Pro
             <Lock aria-hidden className="inline h-3 w-3 align-[-0.125em]" /> Your information is secure and never shared. No spam, ever.
           </p>
           <p role="status" className="mt-2 text-center text-sm font-semibold text-amber-700 empty:hidden">
-            {sent ? `Preview only: nothing was sent (${intent}).` : ""}
+            {sent ? `Not connected yet: nothing was sent (${intent}). Please call us instead.` : ""}
           </p>
         </div>
       </form>

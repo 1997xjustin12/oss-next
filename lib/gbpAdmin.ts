@@ -13,7 +13,7 @@ import type { GbpListing, GbpPage } from '@/types/gbp'
 import type { HeadScript, PageSeo } from '@/types/seo'
 
 /** The location fields the content screen edits. */
-export const GBP_CONTENT_KEYS = ['location', 'contact', 'headings', 'about', 'blogCards', 'faqs', 'mapEmbedUrl', 'youtubeId'] as const
+export const GBP_CONTENT_KEYS = ['template', 'location', 'contact', 'headings', 'about', 'blogCards', 'faqs', 'mapEmbedUrl', 'youtubeId'] as const
 /** The location fields the SEO screen edits (with the page's PageSeo). */
 export const GBP_SEO_PAGE_KEYS = ['geo', 'areaServed', 'seo', 'listing'] as const
 
