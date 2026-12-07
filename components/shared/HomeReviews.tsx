@@ -59,7 +59,7 @@ function VerifiedTick() {
   );
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review, linked }: { review: Review; linked: boolean }) {
   const [expanded, setExpanded] = useState(false);
   // "Read more" only where the text is cut off; a short review has nothing more to read.
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -110,7 +110,7 @@ function ReviewCard({ review }: { review: Review }) {
             </p>
           </div>
         </div>
-        <SourceMark review={review} />
+        <SourceMark review={review} linked={linked} />
       </header>
 
       <div className="mt-4 flex items-center gap-1.5">
@@ -178,9 +178,12 @@ function ArrowButton({
 export function HomeReviews({
   heading = HOME_HEADING_DEFAULTS["reviews.h2"],
   reviews,
+  linked = true,
 }: {
   heading?: string;
   reviews: Review[];
+  /** Links to Google and REVIEWS.io (default). Off on a paid landing page, so there is no way out. */
+  linked?: boolean;
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -235,7 +238,7 @@ export function HomeReviews({
           REVIEWS.io for container quality, fast delivery, and clear
           communication.
         </p>
-        <GoogleReviewsBadge showRating className="mx-auto mt-4" />
+        <GoogleReviewsBadge showRating linked={linked} className="mx-auto mt-4" />
       </div>
 
       <div className="relative mt-6 sm:mt-8">
@@ -256,7 +259,7 @@ export function HomeReviews({
               key={review.id ?? `google-${i}`}
               className="w-[76vw] shrink-0 snap-center sm:w-[calc((100%-1rem)/2)] sm:snap-start md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] min-[90rem]:w-[calc((100%-4rem)/5)]"
             >
-              <ReviewCard review={review} />
+              <ReviewCard review={review} linked={linked} />
             </li>
           ))}
         </ul>

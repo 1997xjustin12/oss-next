@@ -4,7 +4,7 @@ import { STORE_KEY } from '@/config/store'
 import { getGbpPage as getGbpPageSeed } from '@/lib/data/gbpPages'
 import { GBP_SHARED_DEFAULTS } from '@/lib/data/gbpShared'
 import { GBP_SNAPSHOT } from '@/lib/data/gbpSnapshot'
-import { GBP_TEMPLATE_DEFAULT } from '@/lib/data/gbpTemplate'
+import { gbpTemplatePreset } from '@/lib/data/gbpTemplate'
 import { conformGbpPage, conformGbpShared, conformGbpTemplate } from '@/lib/gbpValidate'
 import { getRedisClient, getWithRetry } from '@/lib/redis'
 import type { GbpPage, GbpSharedContent, GbpTemplate } from '@/types/gbp'
@@ -22,7 +22,8 @@ import type { PageSeo } from '@/types/seo'
  *   oss-next:<store>:gbp:page:<slug>:draft    draft
  *   oss-next:<store>:gbp:seo:<slug>:draft     draft of the page's PageSeo (published lives in seo:<path>)
  *   oss-next:<store>:gbp:shared(:draft)
- *   oss-next:<store>:gbp:template(:draft)
+ *   oss-next:<store>:gbp:template(:draft)          the Classic preset (its key from before presets)
+ *   oss-next:<store>:gbp:template:<id>(:draft)     every other preset (lib/data/gbpTemplate.ts)
  *
  * Records are envelopes, `{ data, updatedAt, updatedBy }`, so the admin can
  * say who changed what and when.
@@ -40,7 +41,18 @@ export function gbpKey(kind: GbpRecordKind | 'seo', id?: string, draft = false):
 
 /** The cache tag for one record, so publishing refreshes just that page (or all, for shared/template). */
 export function gbpTag(kind: GbpRecordKind, id?: string): string {
-  return kind === 'page' ? `gbp:page:${id}` : `gbp:${kind}`
+  if (kind === 'page') return `gbp:page:${id}`
+  return kind === 'template' && id ? `gbp:template:${id}` : `gbp:${kind}`
+}
+
+/**
+ * The id a template preset is stored and tagged under: none for Classic, which
+ * keeps the key and tag it had before presets; its own id for every other.
+ * An unknown id is Classic, as on a page.
+ */
+export function gbpTemplateRecordId(templateId: string | undefined): string | undefined {
+  const preset = gbpTemplatePreset(templateId)
+  return preset.id === 'classic' ? undefined : preset.id
 }
 
 export type GbpEnvelope<T> = { data: T; updatedAt: string; updatedBy: string }
@@ -95,10 +107,13 @@ export async function getGbpShared(): Promise<GbpSharedContent> {
   return readPublished(gbpKey('shared'), 'shared content', (raw) => conformGbpShared(raw, GBP_SHARED_DEFAULTS))
 }
 
-export async function getGbpTemplate(): Promise<GbpTemplate> {
+/** A template preset as published (Classic when the id is absent or unknown). */
+export async function getGbpTemplate(templateId?: string): Promise<GbpTemplate> {
   'use cache: remote'
-  cacheTag(CACHE_TAGS.ALL, CACHE_TAGS.GBP, gbpTag('template'))
-  return readPublished(gbpKey('template'), 'template', (raw) => conformGbpTemplate(raw, GBP_TEMPLATE_DEFAULT))
+  const preset = gbpTemplatePreset(templateId)
+  const recordId = gbpTemplateRecordId(preset.id)
+  cacheTag(CACHE_TAGS.ALL, CACHE_TAGS.GBP, gbpTag('template', recordId))
+  return readPublished(gbpKey('template', recordId), `template ${preset.id}`, (raw) => conformGbpTemplate(raw, preset.seed))
 }
 
 // ─── Admin: drafts and publishing (uncached, admin-only callers) ─────────────
@@ -141,8 +156,9 @@ export function readGbpSharedState(): Promise<GbpDraftState<GbpSharedContent>> {
   return readState('shared', undefined, (raw) => conformGbpShared(raw, GBP_SHARED_DEFAULTS))
 }
 
-export function readGbpTemplateState(): Promise<GbpDraftState<GbpTemplate>> {
-  return readState('template', undefined, (raw) => conformGbpTemplate(raw, GBP_TEMPLATE_DEFAULT))
+export function readGbpTemplateState(templateId?: string): Promise<GbpDraftState<GbpTemplate>> {
+  const preset = gbpTemplatePreset(templateId)
+  return readState('template', gbpTemplateRecordId(preset.id), (raw) => conformGbpTemplate(raw, preset.seed))
 }
 
 function envelope<T>(data: T, by: string): GbpEnvelope<T> {

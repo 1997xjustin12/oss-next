@@ -11,6 +11,7 @@
  * Pure (no I/O); tested in tests/unit/gbpValidate.test.ts.
  */
 
+import { GBP_TEMPLATE_IDS } from '@/lib/data/gbpTemplate'
 import { cleanImageLink } from '@/lib/media'
 import type {
   GbpBlogCard,
@@ -181,6 +182,8 @@ const listing = shape<GbpListing>(
 const PAGE_FIELDS: { [K in keyof GbpPage]-?: V<GbpPage[K]> } = {
   slug: text,
   subdomain: str,
+  // An unknown preset id is dropped, so the page keeps its seed's (Classic).
+  template: oneOf(...GBP_TEMPLATE_IDS),
   // Never null here: whether a page has a location is its seed's (conformGbpPage).
   location: shape({ city: text, stateCode: text, stateName: text }),
   contact: shape({
@@ -272,7 +275,18 @@ export const CORE_SECTION_TYPES = [
   'newsletter',
   'faq',
 ] as const
-export const LIBRARY_SECTION_TYPES = ['textImage', 'ctaBand', 'video', 'spacer'] as const
+export const LIBRARY_SECTION_TYPES = [
+  'textImage',
+  'ctaBand',
+  'video',
+  'spacer',
+  'landingHero',
+  'containerCards',
+  'onsiteDifference',
+  'howItWorks',
+  'reviewsSlider',
+  'closingQuote',
+] as const
 
 const sectionStyle = shape<GbpSectionStyle>(
   {
@@ -291,6 +305,20 @@ const LIBRARY_PROPS: { [K in keyof GbpLibraryProps]: V<GbpLibraryProps[K]> } = {
   ctaBand: shape({ heading: str, body: str }),
   video: shape({ heading: str, youtubeId }),
   spacer: shape({ size: oneOf('sm', 'md', 'lg') }),
+  landingHero: shape({
+    badge: str,
+    heading: str,
+    subheading: str,
+    bullets: list(text),
+    stats: list(shape({ figure: text, label: text })),
+    formHeading: str,
+    background: imageLink,
+  }),
+  containerCards: shape({ heading: str, body: str, buttonLabel: text }),
+  onsiteDifference: shape({ heading: str, body: str, points: list(shape({ title: text, desc: str })), image, buttonLabel: str }),
+  howItWorks: shape({ eyebrow: str, heading: str, subtitle: str, steps: list(shape({ title: text, desc: str })) }),
+  reviewsSlider: shape({ heading: str }),
+  closingQuote: shape({ heading: str, points: list(text), callText: str, formHeading: str }),
 }
 
 const sectionType = oneOf<GbpSectionType>(...CORE_SECTION_TYPES, ...LIBRARY_SECTION_TYPES)
@@ -332,8 +360,9 @@ function sections(raw: unknown): GbpSectionInstance[] | undefined {
 const TEMPLATE_FIELDS: { [K in keyof GbpTemplate]-?: V<GbpTemplate[K]> } = {
   sections,
   theme: shape({ brand: hex, accent: hex, font: oneOf('poppins', 'roboto') }),
-  header: shape({ showCallButton: bool, background: hex, backgroundDark: hex }),
-  footer: shape({ showEmail: bool, showAddress: bool, showHours: bool }),
+  // style and callBar are optional (2026-12-07), so records saved before them still validate.
+  header: shape({ showCallButton: bool, background: hex, backgroundDark: hex, style: oneOf('full', 'minimal') }, ['style']),
+  footer: shape({ showEmail: bool, showAddress: bool, showHours: bool, style: oneOf('full', 'minimal'), callBar: bool }, ['style', 'callBar']),
 }
 
 export function conformGbpTemplate(raw: unknown, seed: GbpTemplate): GbpTemplate {

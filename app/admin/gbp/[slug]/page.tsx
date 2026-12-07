@@ -5,6 +5,7 @@ import { discardGbpLocationAction, publishGbpLocationAction, saveGbpContentDraft
 import { ADMIN_ROUTES } from '@/config/admin'
 import { GBP_ROUTE_SEGMENTS } from '@/config/routes'
 import { GBP_PAGES } from '@/lib/data/gbpPages'
+import { GBP_DEFAULT_TEMPLATE_ID } from '@/lib/data/gbpTemplate'
 import { gbpPageLabel } from '@/lib/gbp'
 import { gbpContentKeys, pickKeys } from '@/lib/gbpAdmin'
 import { readGbpPageState } from '@/services/gbp.service'
@@ -39,7 +40,8 @@ async function Editor({ params }: Props) {
       <GbpLocationNav slug={slug} label={label} current="content" live={(GBP_ROUTE_SEGMENTS as readonly string[]).includes(slug)} />
       <GbpContentEditor
         label={label}
-        initialValue={pickKeys(state.value, gbpContentKeys(state.value))}
+        // A page without a template uses Classic; show it, so the picker has a value.
+        initialValue={pickKeys({ ...state.value, template: state.value.template ?? GBP_DEFAULT_TEMPLATE_ID }, gbpContentKeys(state.value))}
         hasDraft={state.hasDraft}
         status={editorStatus(state)}
         previewHref={ADMIN_ROUTES.GBP_PREVIEW(slug)}

@@ -3,6 +3,7 @@
 import { EditorShell } from '@/components/admin/EditorShell'
 import { GbpBlogPostPicker } from './GbpBlogPostPicker'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
+import { GBP_TEMPLATES } from '@/lib/data/gbpTemplate'
 import type { GbpActionResult } from '@/actions/gbp'
 import type { GbpContentModel } from '@/lib/gbpAdmin'
 
@@ -17,6 +18,12 @@ const MANUAL_CARD_HINTS: FieldHints = {
 }
 
 const HINTS: FieldHints = {
+  template: {
+    label: 'Template',
+    kind: 'select',
+    options: GBP_TEMPLATES.map((preset) => ({ value: preset.id, label: preset.name })),
+    help: 'The layout this page uses; each template’s sections are edited under Templates. Landing’s quote form is not connected yet, so keep live pages on Classic until it is.',
+  },
   location: { help: 'Used in headings, the map title and the structured data.' },
   'contact.phone': { help: 'This location’s own number, as shown. Every call button dials it.' },
   'contact.phoneE164': { kind: 'hidden' },

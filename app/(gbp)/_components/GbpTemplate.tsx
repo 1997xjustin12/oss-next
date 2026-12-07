@@ -14,7 +14,11 @@ import { GbpTrustedBy } from './GbpTrustedBy'
 import { GbpTypes } from './GbpTypes'
 import { GbpWhyChoose } from './GbpWhyChoose'
 import { GBP_ACCENT, GBP_BG_WHITE, sectionVars, themeVars } from './gbpStyles'
+import { GbpLandingSection, isLandingSectionType } from './sections/GbpLandingSection'
 import { GbpLibrarySection } from './sections/GbpLibrarySection'
+import { LandingFooter } from './sections/landing/LandingFooter'
+import { LandingHeader } from './sections/landing/LandingHeader'
+import { StickyCallBar } from './sections/landing/StickyCallBar'
 import type { Review } from '@/config/reviews'
 import type { GbpCoreSectionType, GbpLibrarySectionType, GbpPage, GbpSectionInstance, GbpSharedContent, GbpTemplate as Template } from '@/types/gbp'
 
@@ -76,6 +80,18 @@ const CORE: Record<GbpCoreSectionType, (ctx: Ctx, section: GbpSectionInstance) =
 function renderSection(ctx: Ctx, section: GbpSectionInstance): ReactNode {
   if (section.type in CORE) return CORE[section.type as GbpCoreSectionType](ctx, section)
   if (!section.props) return null
+  if (isLandingSectionType(section.type)) {
+    return (
+      <GbpLandingSection
+        id={section.id}
+        type={section.type}
+        props={section.props as never}
+        page={ctx.page}
+        telHref={ctx.call.telHref}
+        reviews={ctx.reviews}
+      />
+    )
+  }
   return (
     <GbpLibrarySection
       type={section.type as GbpLibrarySectionType}
@@ -88,8 +104,8 @@ function renderSection(ctx: Ctx, section: GbpSectionInstance): ReactNode {
 }
 
 /**
- * The one template every GBP location page renders: header, the template's
- * sections in order, footer. Everything per page comes from `page`, what all
+ * What every GBP location page renders, whichever preset it uses: header, the
+ * template's sections in order, footer. Everything per page comes from `page`, what all
  * pages share from `shared`, and the layout and look from `template`.
  * Reference: docs/reference/gbp-subdomain-pages.md ("Page anatomy",
  * "Admin configurators").
@@ -100,7 +116,11 @@ export function GbpTemplate(props: Props) {
 
   return (
     <div className="flex flex-1 flex-col" style={themeVars(template.theme)}>
-      <GbpHeader {...ctx.call} content={shared.header} options={template.header} />
+      {template.header.style === 'minimal' ? (
+        <LandingHeader logo={shared.header.logo} showCallButton={template.header.showCallButton} {...ctx.call} />
+      ) : (
+        <GbpHeader {...ctx.call} content={shared.header} options={template.header} />
+      )}
       <main className="flex-1">
         {template.sections
           .filter((section) => section.enabled)
@@ -110,7 +130,12 @@ export function GbpTemplate(props: Props) {
             </div>
           ))}
       </main>
-      <GbpFooter contact={page.contact} telHref={ctx.call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
+      {template.footer.style === 'minimal' ? (
+        <LandingFooter addressLine={page.contact.addressLine} showAddress={template.footer.showAddress} />
+      ) : (
+        <GbpFooter contact={page.contact} telHref={ctx.call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
+      )}
+      {template.footer.callBar && <StickyCallBar {...ctx.call} />}
     </div>
   )
 }

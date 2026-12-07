@@ -25,6 +25,8 @@ type Props = {
   showRating?: boolean
   size?: 'sm' | 'md'
   className?: string
+  /** Link to the Google reviews (default). Off on a paid landing page: plain, so there is no way out. */
+  linked?: boolean
 }
 
 /**
@@ -70,6 +72,7 @@ export function GoogleReviewsBadge({
   showRating = false,
   size = 'md',
   className = '',
+  linked = true,
 }: Props) {
   const { rating, count } = GOOGLE_REVIEW_STATS
   const onDark = tone === 'onDark'
@@ -81,13 +84,20 @@ export function GoogleReviewsBadge({
     : 'text-xs text-theme-mid dark:text-gray-300'
 
   // External: a plain anchor (next/link is for this site's routes), new tab.
+  // Unlinked: the same badge as a labelled image, with nothing to click.
+  const Wrapper = linked ? 'a' : 'div'
+  const wrapperProps = linked
+    ? {
+        href: GOOGLE_REVIEWS_URL,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': `Rated ${rating} out of 5 from ${count} Google reviews (opens Google in a new tab)`,
+      }
+    : { role: 'img', 'aria-label': `Rated ${rating} out of 5 from ${count} Google reviews` }
   return (
-    <a
-      href={GOOGLE_REVIEWS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Rated ${rating} out of 5 from ${count} Google reviews (opens Google in a new tab)`}
-      className={`flex w-fit items-center gap-3 rounded-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${className}`}
+    <Wrapper
+      {...wrapperProps}
+      className={`flex w-fit items-center gap-3 rounded-sm ${linked ? 'transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current' : ''} ${className}`}
     >
       <Image
         src={GOOGLE_REVIEWS_IMAGE}
@@ -108,8 +118,8 @@ export function GoogleReviewsBadge({
           <RatingStars rating={rating} px={starPx} />
         </div>
 
-        <div className={`${countClasses} underline-offset-2 hover:underline`}>{countLabel}</div>
+        <div className={`${countClasses} ${linked ? 'underline-offset-2 hover:underline' : ''}`}>{countLabel}</div>
       </div>
-    </a>
+    </Wrapper>
   )
 }

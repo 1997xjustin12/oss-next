@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { conformGbpPage, conformGbpShared, conformGbpTemplate, decodeEntities, hex, mapsEmbedUrl, optionalYoutubeId, phoneE164, youtubeId } from '@/lib/gbpValidate'
 import { GBP_PAGES } from '@/lib/data/gbpPages'
 import { GBP_SHARED_DEFAULTS } from '@/lib/data/gbpShared'
-import { GBP_TEMPLATE_DEFAULT } from '@/lib/data/gbpTemplate'
+import { GBP_LANDING_TEMPLATE, GBP_TEMPLATE_DEFAULT, GBP_TEMPLATES, gbpTemplatePreset } from '@/lib/data/gbpTemplate'
 
 const seed = GBP_PAGES[0]
 
@@ -16,6 +16,38 @@ describe('the code seed passes its own validation', () => {
   it('the shared content and the template round-trip unchanged', () => {
     assert.deepEqual(conformGbpShared(structuredClone(GBP_SHARED_DEFAULTS), GBP_SHARED_DEFAULTS), GBP_SHARED_DEFAULTS)
     assert.deepEqual(conformGbpTemplate(structuredClone(GBP_TEMPLATE_DEFAULT), GBP_TEMPLATE_DEFAULT), GBP_TEMPLATE_DEFAULT)
+  })
+  it('every template preset round-trips unchanged', () => {
+    for (const preset of GBP_TEMPLATES) assert.deepEqual(conformGbpTemplate(structuredClone(preset.seed), preset.seed), preset.seed, preset.id)
+  })
+})
+
+describe('template presets', () => {
+  it('Classic is the original template, and an unknown or missing id falls back to it', () => {
+    assert.equal(gbpTemplatePreset('classic').seed, GBP_TEMPLATE_DEFAULT)
+    assert.equal(gbpTemplatePreset(undefined).id, 'classic')
+    assert.equal(gbpTemplatePreset('nope').id, 'classic')
+    assert.equal(gbpTemplatePreset('landing').seed, GBP_LANDING_TEMPLATE)
+  })
+
+  it('a page names a known template or keeps the seed’s (none)', () => {
+    assert.equal(conformGbpPage({ template: 'landing' }, seed).template, 'landing')
+    assert.equal(conformGbpPage({ template: 'carousel' }, seed).template, seed.template)
+    assert.equal(conformGbpPage({}, seed).template, seed.template)
+  })
+
+  it('a stored template from before the header and footer styles still reads as it was', () => {
+    const t = conformGbpTemplate({ header: { showCallButton: false, background: '#FFFFFF', backgroundDark: '#000000' } }, GBP_TEMPLATE_DEFAULT)
+    assert.deepEqual(t.header, { showCallButton: false, background: '#FFFFFF', backgroundDark: '#000000' })
+    assert.equal(t.header.style, undefined)
+  })
+
+  it('drops a landing section with invalid content', () => {
+    const t = conformGbpTemplate(
+      { sections: [{ id: 'c', type: 'containerCards', enabled: true, props: { heading: 5 } }] },
+      GBP_LANDING_TEMPLATE,
+    )
+    assert.deepEqual(t.sections, [])
   })
 })
 
