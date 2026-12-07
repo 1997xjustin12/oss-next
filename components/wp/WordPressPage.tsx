@@ -46,14 +46,13 @@ export async function WordPressPage({ slug }: Props) {
 
 type ViewProps = Props & {
   page: WpPage
-  /** The URL this is served at, when it isn't `slug` (a numbered blog-listing page). */
+  /** The URL this is served at, when it isn't `slug`. */
   path?: string
 }
 
 /**
- * Renders a converted page the caller already has: for pages built from
- * another page's markup (services/wpBlogList.service.ts). `slug` is the
- * converted page's own path, used for the breadcrumb trail.
+ * Renders a converted page the caller already has. `slug` is the converted
+ * page's own path, used for the breadcrumb trail.
  */
 export function WordPressPageView({ page, slug, path: servedAt }: ViewProps) {
   const path = servedAt ?? `/${slug.join('/')}`
