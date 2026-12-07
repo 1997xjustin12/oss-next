@@ -1,7 +1,8 @@
+import type { RtoApplicationField } from '@/lib/zohoRtoApplication'
+
 /**
  * Copy for /rent-to-own-application, from the supplied design (2026-12-03).
- * The choices are placeholders until the Zoho form is ready; `selected` is what
- * the design shows picked.
+ * The form sends to Zoho (lib/zohoRtoApplication.ts).
  */
 export const RTO_APPLICATION = {
   heading: 'Rent-to-Own Application',
@@ -22,33 +23,22 @@ export const RTO_APPLICATION = {
   footnote: 'Quote request only. Terms, approval and pricing are subject to confirmation.',
 } as const
 
-type Field = {
-  name: string
-  label: string
-  /** Takes the whole row; the rest share one from `sm` up. */
-  wide?: boolean
-  type?: 'text' | 'email' | 'tel'
-  placeholder?: string
-  autoComplete?: string
-  options?: readonly string[]
-  selected?: string
+/**
+ * How the form lays out each field (the fields, their labels and Zoho choices
+ * are in lib/zohoRtoApplication.ts). Wide fields take the whole row; the rest
+ * share one from `sm` up.
+ */
+export const RTO_APPLICATION_LAYOUT: Readonly<Record<RtoApplicationField, { wide?: boolean; placeholder?: string }>> = {
+  firstName: { placeholder: 'John' },
+  lastName: { placeholder: 'Smith' },
+  email: { wide: true, placeholder: 'you@company.com' },
+  phone: { placeholder: '(888) 000-0000' },
+  zip: { placeholder: '90210' },
+  size: {},
+  condition: {},
+  grade: {},
+  term: {},
+  quantity: {},
+  // Beside the quantity, as in the design.
+  notes: { placeholder: 'Optional' },
 }
-
-export const RTO_APPLICATION_FIELDS: readonly Field[] = [
-  { name: 'firstName', label: 'First Name', placeholder: 'John', autoComplete: 'given-name' },
-  { name: 'lastName', label: 'Last Name', placeholder: 'Smith', autoComplete: 'family-name' },
-  { name: 'email', label: 'Email Address', wide: true, type: 'email', placeholder: 'you@company.com', autoComplete: 'email' },
-  { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '(888) 000-0000', autoComplete: 'tel' },
-  { name: 'zip', label: 'Delivery ZIP Code', placeholder: '90210', autoComplete: 'postal-code' },
-  { name: 'size', label: 'Container Size', options: ['20ft Standard', '40ft Standard', '40ft High Cube'], selected: '20ft Standard' },
-  { name: 'condition', label: 'Condition', options: ['New', 'Used'], selected: 'Used' },
-  { name: 'grade', label: 'Grade', options: ['IICL', 'Cargo Worthy', 'Wind and Watertight', 'As Is'], selected: 'Cargo Worthy' },
-  { name: 'term', label: 'Payment Term', options: ['12 months', '24 months', '36 months', '48 months'], selected: '48 months' },
-  {
-    name: 'quantity',
-    label: 'Quantity',
-    options: ['1 container', '2 containers', '3 containers', '4 containers', '5+ containers'],
-    selected: '1 container',
-  },
-  { name: 'notes', label: 'Delivery Notes', placeholder: 'Optional', autoComplete: 'off' },
-]
