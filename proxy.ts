@@ -12,6 +12,7 @@ import { BLOG_LIST_PAGE_PATH, isNativePath } from '@/config/routes'
 import { ORDER_STATUS_DEMO_ID } from '@/lib/data/orderStatusDemo'
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
 import { needsTrailingSlash, withoutTrailingSlash } from '@/lib/trailingSlash'
+import { oldBlogsListTarget } from '@/lib/blogIndex'
 
 // ── Trailing slashes ────────────────────────────────────────────────────────
 // Public pages end in `/` (lib/trailingSlash.ts): a page loaded without it gets
@@ -163,6 +164,17 @@ async function handleMissingWpPath(
   if (await wpPathMayExist(target, (p) => event.waitUntil(p))) return null
 
   return notFoundRewrite(request)
+}
+
+/**
+ * The old /blogs list (backend posts only) is now the merged list at
+ * /shipping-containers-blogs/: a 301, its search, sort and page carried over
+ * (lib/blogIndex.ts). Articles under /blogs/<slug> are not touched.
+ */
+function handleOldBlogsList(request: NextRequest): NextResponse | null {
+  const { pathname, searchParams } = request.nextUrl
+  if (withoutTrailingSlash(pathname) !== ROUTES.BLOGS) return null
+  return NextResponse.redirect(new URL(oldBlogsListTarget(searchParams), request.url), 301)
 }
 
 /**
@@ -334,6 +346,14 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
   // The prebuilt home variants exist only behind the rewrite of `/`.
   if (isHomeVariantPath(request.nextUrl.pathname)) return notFoundRewrite(request)
+
+  // The old /blogs list: one hop to the merged list, before the slash redirect
+  // would add a second.
+  const toBlogList = handleOldBlogsList(request)
+  if (toBlogList) {
+    await logAgent(request, 301)
+    return toBlogList
+  }
 
   // An old city URL goes straight to its /all-city/ page (already slashed),
   // not first to its own slashed form and then on: one hop, not two.

@@ -9,7 +9,8 @@ import { BLOG_INDEX_CONTENT as C } from '@/lib/data/blogIndexContent'
 import { breadcrumbNode, graph, ref, siteNodes } from '@/lib/schema'
 import { resolvePageMetadata } from '@/lib/seo'
 import { getBlogIndexResult } from '@/services/blogIndex.service'
-import { BlogIndexCard } from './BlogIndexCard'
+import { BlogIndexFilters } from './BlogIndexFilters'
+import { BlogIndexGrid } from './BlogIndexGrid'
 import { BlogIndexPager } from './BlogIndexPager'
 import type { Metadata } from 'next'
 import type { BlogIndexResult } from '@/types/blogIndex'
@@ -20,7 +21,8 @@ import type { BlogIndexResult } from '@/types/blogIndex'
  * page around it, same words, in the app's own design.
  */
 export async function BlogIndexPage({ page }: { page: number }) {
-  const result = await getBlogIndexResult(parseBlogIndexQuery({ page: String(page) }))
+  const query = parseBlogIndexQuery({ page: String(page) })
+  const result = await getBlogIndexResult(query)
   // The proxy answers a page past the end with a real 404 (proxy.ts); this
   // catches what it lets through.
   if (result.items.length === 0 && page > 1) notFound()
@@ -28,7 +30,6 @@ export async function BlogIndexPage({ page }: { page: number }) {
   const path = ROUTES.WP_BLOG_LIST_PAGE(page)
   const first = (result.page - 1) * result.pageSize + 1
   const last = first + result.items.length - 1
-  const firstPicture = result.items.findIndex((post) => post.image)
 
   return (
     <div className="page-fill bg-theme-bg text-theme-dark dark:bg-neutral-950 dark:text-neutral-200">
@@ -59,17 +60,12 @@ export async function BlogIndexPage({ page }: { page: number }) {
         </h2>
         <p className="mt-3 max-w-4xl text-base leading-relaxed text-theme-mid dark:text-neutral-300">{C.body}</p>
 
+        <BlogIndexFilters query={query} facets={result.facets} />
+
         <p className="mt-8 text-sm text-theme-muted dark:text-neutral-400">
           Showing {first}–{last} of {result.total} articles
         </p>
-        {/* Each card its own height: a text-only card (an old post without a picture) would otherwise stretch to its row with a gap above "Read more". */}
-        <ul className="mt-4 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {result.items.map((post, i) => (
-            <li key={post.key}>
-              <BlogIndexCard post={post} preload={i === firstPicture && page === 1} />
-            </li>
-          ))}
-        </ul>
+        <BlogIndexGrid posts={result.items} preloadFirst={page === 1} />
 
         <BlogIndexPager page={result.page} totalPages={result.totalPages} href={ROUTES.WP_BLOG_LIST_PAGE} />
       </section>

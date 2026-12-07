@@ -125,7 +125,7 @@ async function ArticleContent({ params }: Props) {
     faqNode(post.faqs),
     breadcrumbNode([
       { name: 'Home', path: ROUTES.HOME },
-      { name: 'Blog', path: ROUTES.BLOGS },
+      { name: 'Shipping Container Blogs', path: ROUTES.WP_BLOG_LIST },
       { name: post.title },
     ]),
   ])
@@ -137,7 +137,7 @@ async function ArticleContent({ params }: Props) {
       <JsonLd data={jsonLd} />
 
       <nav aria-label="Breadcrumb" className="mb-6 text-sm">
-        <Link href={ROUTES.BLOGS} className="font-semibold text-theme-primary underline underline-offset-2 hover:decoration-2 dark:text-red-400">
+        <Link href={ROUTES.WP_BLOG_LIST_PAGE(1)} className="font-semibold text-theme-primary underline underline-offset-2 hover:decoration-2 dark:text-red-400">
           ← Back to Blog
         </Link>
       </nav>

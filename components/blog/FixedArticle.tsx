@@ -59,7 +59,7 @@ export function FixedArticle({ path, slug, article, faqs }: Props) {
     ...siteNodes(),
     node,
     faqs.length ? faqNode(faqs) : null,
-    breadcrumbNode([{ name: 'Home', path: ROUTES.HOME }, { name: 'Blog', path: ROUTES.BLOGS }, { name: title }]),
+    breadcrumbNode([{ name: 'Home', path: ROUTES.HOME }, { name: 'Shipping Container Blogs', path: ROUTES.WP_BLOG_LIST }, { name: title }]),
   ])
 
   // The (market) layout provides <main>.
@@ -70,7 +70,7 @@ export function FixedArticle({ path, slug, article, faqs }: Props) {
 
       <div className="px-[5%] py-10 sm:py-14">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
-          <Link href={ROUTES.BLOGS} className="font-semibold text-theme-primary underline underline-offset-2 hover:decoration-2 dark:text-red-400">
+          <Link href={ROUTES.WP_BLOG_LIST_PAGE(1)} className="font-semibold text-theme-primary underline underline-offset-2 hover:decoration-2 dark:text-red-400">
             ← Back to Blog
           </Link>
         </nav>

@@ -51,8 +51,8 @@ const RESOURCES_LINKS = [
     href: "/complete-shipping-container-delivery-guide",
     label: "Delivery Guide",
   },
-  // This app's own blog, not the old WordPress listing at /shipping-containers-blogs/.
-  { href: ROUTES.BLOGS, label: "Blogs" },
+  // Every post, old and new (docs/reference/blog-list-merge.md). /blogs redirects here.
+  { href: ROUTES.WP_BLOG_LIST_PAGE(1), label: "Blogs" },
 ];
 
 const COMPANY_LINKS = [

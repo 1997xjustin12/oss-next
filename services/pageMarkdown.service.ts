@@ -11,7 +11,9 @@ import { getContainerContent } from '@/lib/data/pdpShippingContainers'
 import { normaliseRating } from '@/lib/ratings'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { fetchWpPageMarkdown } from '@/services/wp-pages.service'
-import { getCachedBlog, getCachedBlogs } from '@/services/blog.service'
+import { getCachedBlog } from '@/services/blog.service'
+import { getBlogIndex } from '@/services/blogIndex.service'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 import { getProductByHandle, cachedEsSearch } from '@/services/search.service'
 import type { ProductHit } from '@/types/product'
 
@@ -236,17 +238,17 @@ export async function getPageMarkdown(segments: string[]): Promise<PageMarkdown 
     )
   }
 
-  if (first === 'blogs' && !second) {
-    const list = await getCachedBlogs()
+  // The blog listing: every post, old and new (docs/reference/blog-list-merge.md).
+  // /blogs is its old address (a 301 for pages; its Markdown still answers).
+  if ((first === 'blogs' || first === 'shipping-containers-blogs') && !second) {
+    const posts = await getBlogIndex()
     return compose(
-      'Blog',
-      ROUTES.BLOGS,
+      'Shipping Container Blogs',
+      ROUTES.WP_BLOG_LIST,
       [
-        `${list.count} articles about shipping containers, storage and delivery.`,
+        `${posts.length} articles about shipping containers, storage and delivery, newest first.`,
         '',
-        ...list.posts.map(
-          (p) => `- [${p.title}](${absoluteUrl(ROUTES.BLOG(p.slug))}): ${htmlToPlainText(p.excerpt, 160)}`,
-        ),
+        ...posts.map((p) => `- [${p.title}](${absoluteUrl(withTrailingSlash(p.path))}) (${p.date}): ${htmlToPlainText(p.excerpt, 160)}`),
       ].join('\n'),
     )
   }

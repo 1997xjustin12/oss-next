@@ -320,12 +320,17 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     twitter: { card: 'summary_large_image' },
   },
 
-  [ROUTES.BLOGS]: {
-    title: 'Blog',
+  // The listing's search and filters: one URL per query, so kept out of search.
+  [ROUTES.BLOG_SEARCH]: {
+    title: 'Search the Shipping Container Blogs',
     description:
-      'Guides, tips, and updates on shipping containers, storage, and delivery from On-Site Storage Solutions.',
-    canonical: ROUTES.BLOGS,
-    openGraph: { type: 'website' },
+      'Search every On-Site Storage Solutions article about shipping containers, by topic, city and year.',
+    canonical: ROUTES.BLOG_SEARCH,
+    robots: { index: false, follow: true },
+    openGraph: {
+      type: 'website',
+      images: [{ url: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/shipping-container-uses-600x415.webp', width: 600, height: 415 }],
+    },
   },
 
   [ROUTES.AGENTS]: {

@@ -202,3 +202,26 @@ describe('listing page URLs', async () => {
     }
   })
 })
+
+describe('the old /blogs list redirect', async () => {
+  const { oldBlogsListTarget } = await import('@/lib/blogIndex')
+  const to = (qs: string) => oldBlogsListTarget(new URLSearchParams(qs))
+
+  it('sends the plain list to the listing, keeping its page', () => {
+    assert.equal(to(''), '/shipping-containers-blogs/')
+    assert.equal(to('page=3'), '/shipping-containers-blogs/3/')
+    assert.equal(to('category=news'), '/shipping-containers-blogs/', 'no post had a category')
+  })
+
+  it('turns a search, sort or page size into the search page', () => {
+    assert.equal(to('search=reefer&page=2'), '/shipping-containers-blogs/search/?q=reefer&page=2')
+    assert.equal(to('ordering=title'), '/shipping-containers-blogs/search/?sort=title')
+    assert.equal(to('ordering=published_at'), '/shipping-containers-blogs/search/?sort=oldest')
+    assert.equal(to('ordering=-published_at'), '/shipping-containers-blogs/')
+    assert.equal(to('per_page=24'), '/shipping-containers-blogs/search/?page_size=24')
+  })
+
+  it('ignores junk', () => {
+    assert.equal(to('ordering=evil&page=abc&search=%20%20'), '/shipping-containers-blogs/')
+  })
+})

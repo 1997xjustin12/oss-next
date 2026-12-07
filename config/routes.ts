@@ -66,6 +66,11 @@ export const ROUTES = {
    */
   WP_BLOG_LIST: '/shipping-containers-blogs',
   WP_BLOG_LIST_PAGE: (page: number) => (page <= 1 ? '/shipping-containers-blogs/' : `/shipping-containers-blogs/${page}/`),
+  /**
+   * The listing's search, filters and sort: `?q=…&topic=…&sort=…&page=N`. Its
+   * own route, noindex, so the listing pages above stay fully static.
+   */
+  BLOG_SEARCH: '/shipping-containers-blogs/search',
   AGENTS: '/agents',
   BLOG: (slug: string) => `/blogs/${slug}/`,
   CART: '/cart',
@@ -253,9 +258,10 @@ const NATIVE_EXACT_PATHS: readonly string[] = [
   // Each is claimed by its exact path, so the cities not yet native keep their
   // backend check and their real 404.
   ...LOCATION_PAGE_SLUGS.map((slug) => `${ROUTES.WHERE_TO_BUY}/${slug}`),
-  // The blog listing. Its numbered pages match BLOG_LIST_PAGE_PATH below; the
-  // proxy 404s a number past the end, and anything else under it.
+  // The blog listing and its search. Its numbered pages match
+  // BLOG_LIST_PAGE_PATH below; the proxy 404s a number past the end.
   ROUTES.WP_BLOG_LIST,
+  ROUTES.BLOG_SEARCH,
 ]
 
 /**

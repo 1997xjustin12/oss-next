@@ -290,7 +290,7 @@ export async function buildLlmsTxt(): Promise<string> {
     if (blogSlugs.length > blogLinks.length) {
       sections.push(
         '',
-        `> Showing ${blogLinks.length} of ${blogSlugs.length} articles. Full index: ${absoluteUrl(ROUTES.BLOGS)}`,
+        `> Showing ${blogLinks.length} of ${blogSlugs.length} articles. Full index: ${absoluteUrl(ROUTES.WP_BLOG_LIST_PAGE(1))}`,
       )
     }
   }

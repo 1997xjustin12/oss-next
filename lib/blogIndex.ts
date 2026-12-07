@@ -1,4 +1,5 @@
 import { BLOG_CITIES, BLOG_TOPICS } from '@/config/blogTopics'
+import { ROUTES } from '@/config/routes'
 import type { BlogSummary } from '@/types/blog'
 import type { BlogIndexFacet, BlogIndexItem, BlogIndexQuery, BlogIndexResult, BlogIndexSort } from '@/types/blogIndex'
 import type { WpBlogListPost } from '@/types/wpBlogList'
@@ -168,6 +169,41 @@ export function blogIndexSearchParams(query: BlogIndexQuery, overrides: Partial<
   if (q.pageSize !== BLOG_INDEX_PAGE_SIZE) params.set('page_size', String(q.pageSize))
   if (q.page > 1) params.set('page', String(q.page))
   return params
+}
+
+// ─── The old /blogs list ────────────────────────────────────────────────────
+
+/** The old /blogs list's `ordering` (config/blog.ts) as this list's sort. */
+const OLD_ORDERING: Record<string, BlogIndexSort> = {
+  '-published_at': 'newest',
+  published_at: 'oldest',
+  '-updated_at': 'newest',
+  updated_at: 'oldest',
+  '-created_at': 'newest',
+  created_at: 'oldest',
+  title: 'title',
+  '-title': '-title',
+}
+
+/**
+ * Where the old /blogs list (backend posts only) sends a visitor now: the
+ * merged list, with the query carried over (`search` → `q`, `ordering` →
+ * `sort`, `page`, `page_size` / `per_page`; `category` dropped: no post had
+ * one). The plain list keeps its own pages; anything else is a search.
+ * The proxy answers /blogs with a 301 to this (docs/reference/blog-list-merge.md §3.4).
+ */
+export function oldBlogsListTarget(params: URLSearchParams): string {
+  const get = (name: string) => params.get(name) ?? undefined
+  const query = parseBlogIndexQuery({
+    q: get('search'),
+    sort: OLD_ORDERING[params.get('ordering')?.trim() ?? ''] ?? 'newest',
+    page: get('page'),
+    page_size: get('page_size'),
+    per_page: get('per_page'),
+  })
+  if (isPlainBlogIndexQuery(query)) return ROUTES.WP_BLOG_LIST_PAGE(query.page)
+  const search = blogIndexSearchParams(query).toString()
+  return `${ROUTES.BLOG_SEARCH}/${search ? `?${search}` : ''}`
 }
 
 // ─── Answering it ───────────────────────────────────────────────────────────
