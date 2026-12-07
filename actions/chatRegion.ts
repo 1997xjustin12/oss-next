@@ -6,6 +6,7 @@ import { ADMIN_ROUTES } from '@/config/admin';
 import { CACHE_TAGS } from '@/config/cache';
 import { hasAdminAccess } from '@/lib/adminGuard';
 import { setChatStrict } from '@/lib/chatCountries';
+import { setChatEnabled } from '@/lib/chatEnabled';
 
 /**
  * The admin AI Assistant screen's country switch.
@@ -31,4 +32,19 @@ export async function setChatCountriesAction(formData: FormData): Promise<void> 
   updateTag(CACHE_TAGS.SETTINGS);
 
   redirect(`${ADMIN_ROUTES.CHAT}?saved=${strict ? 'strict' : 'relaxed'}`);
+}
+
+/**
+ * The AI Assistant screen's master switch (lib/chatEnabled.ts): on or off for
+ * the whole app. Same rules as above: re-checks admin access, compares against
+ * the literal `'on'`, busts CACHE_TAGS.SETTINGS.
+ */
+export async function setChatEnabledAction(formData: FormData): Promise<void> {
+  if (!(await hasAdminAccess())) notFound();
+
+  const enabled = String(formData.get('enabled') ?? '') === 'on';
+  await setChatEnabled(enabled);
+  updateTag(CACHE_TAGS.SETTINGS);
+
+  redirect(`${ADMIN_ROUTES.CHAT}?saved=${enabled ? 'on' : 'off'}`);
 }

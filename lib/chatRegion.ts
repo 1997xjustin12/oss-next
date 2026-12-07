@@ -1,4 +1,5 @@
 import { chatAllowedCountries } from '@/lib/chatCountries'
+import { isChatEnabled } from '@/lib/chatEnabled'
 
 /**
  * Who may use the AI assistant.
@@ -77,6 +78,8 @@ export function countryOf(request: Request): string | null {
 
 export type ChatRegion = {
   allowed: boolean
+  /** The admin's on/off switch (lib/chatEnabled.ts). Off refuses everyone, in every environment. */
+  enabled: boolean
   /** Returned so a refusal can be explained rather than guessed at. */
   country: string | null
   locked: boolean
@@ -101,15 +104,29 @@ export type ChatRegion = {
 export async function chatRegion(request: Request): Promise<ChatRegion> {
   const locked = isRegionLocked()
   const country = countryOf(request)
+  const enabled = await isChatEnabled()
+  // The country list matters only while the assistant is on and the lock applies.
+  const countries = enabled && locked ? await allowedCountries() : null
+  return chatVerdict({ enabled, locked, country, countries })
+}
 
-  if (!locked) return { allowed: true, country, locked, countries: null }
-
-  const countries = await allowedCountries()
-
-  return {
-    allowed: country !== null && countries.includes(country),
-    country,
-    locked,
-    countries,
-  }
+/**
+ * The decision itself, without any reads, so it can be tested: the on/off
+ * switch first (off refuses everyone, locked or not), then the country lock.
+ */
+export function chatVerdict({
+  enabled,
+  locked,
+  country,
+  countries,
+}: {
+  enabled: boolean
+  locked: boolean
+  country: string | null
+  countries: string[] | null
+}): ChatRegion {
+  if (!enabled) return { allowed: false, enabled, country, locked, countries: null }
+  if (!locked) return { allowed: true, enabled, country, locked, countries: null }
+  const list = countries ?? []
+  return { allowed: country !== null && list.includes(country), enabled, country, locked, countries: list }
 }

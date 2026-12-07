@@ -1,5 +1,5 @@
 import { connection } from 'next/server'
-import { BACKEND_TIMEOUT_MS, MAX_MESSAGE_CHARS, regionMessage } from '@/config/chat'
+import { BACKEND_TIMEOUT_MS, CHAT_DISABLED_MESSAGE, MAX_MESSAGE_CHARS, regionMessage } from '@/config/chat'
 import { allowedCountries, chatRegion } from '@/lib/chatRegion'
 import { clientIp } from '@/lib/clientIp'
 import { userTokenFrom } from '@/lib/chatAuth'
@@ -46,6 +46,8 @@ export async function POST(request: Request): Promise<Response> {
   // The message is worded from the same list the verdict used, so a refusal can
   // never name a different set of countries than the one that refused it.
   const region = await chatRegion(request)
+  // Switched off in the admin: refused before anything is spent, in every environment.
+  if (!region.enabled) return fail(CHAT_DISABLED_MESSAGE, 403)
   if (!region.allowed) return fail(regionMessage(region.countries ?? []), 403)
 
   const limit = await checkRateLimit(request, 'chat')
@@ -200,6 +202,7 @@ export async function GET(request: Request): Promise<Response> {
       availability: '/api/chat/availability',
       regions: await allowedCountries(),
       available: region.allowed,
+      enabled: region.enabled,
     },
     { headers: { 'Cache-Control': 'private, no-store' } },
   )
