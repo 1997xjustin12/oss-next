@@ -1,12 +1,13 @@
 import { Check } from "lucide-react";
 import { CallButton } from "./CallButton";
-import { LandingQuoteForm } from "./LandingQuoteForm";
+import { LandingZohoForm } from "./LandingZohoForm";
+import type { LandingPhone } from "./landingPhone";
 
 /**
  * The closing repeat of the quote form and the phone call (client brief,
  * point 5), in the homepage's red quote band.
  */
-export function ClosingQuote({ heading, points }: { heading: string; points: readonly string[] }) {
+export function ClosingQuote({ heading, points, phone }: { heading: string; points: readonly string[]; phone: LandingPhone }) {
   return (
     <section aria-labelledby="lp-closing-title" className="bg-theme-primary px-[5%] py-12 sm:py-16">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-12">
@@ -25,9 +26,9 @@ export function ClosingQuote({ heading, points }: { heading: string; points: rea
             ))}
           </ul>
           <p className="text-lg font-semibold">Prefer to talk? A container specialist answers right away.</p>
-          <CallButton className="mx-auto w-fit bg-white !text-theme-primary hover:!bg-neutral-100 lg:mx-0" />
+          <CallButton phone={phone} className="mx-auto w-fit bg-white !text-theme-primary hover:!bg-neutral-100 lg:mx-0" />
         </div>
-        <LandingQuoteForm idPrefix="closing" heading="Get Your Free Quote" headingLevel="h3" />
+        <LandingZohoForm heading="Get Your Free Quote" headingLevel="h3" />
       </div>
     </section>
   );

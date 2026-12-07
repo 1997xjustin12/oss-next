@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { AccentText } from "@/components/shared/AccentText";
-import { LandingQuoteForm } from "./LandingQuoteForm";
+import { LandingZohoForm } from "./LandingZohoForm";
 import { HERO_FORM_ID } from "./landingPhone";
 
 type Props = { h1: string; h2: string; formHeading: string; bullets: readonly string[] };
@@ -15,8 +15,7 @@ const STATS = [
  * The hero as a two-column split (client brief, point 2): homepage version 1's
  * photo, headline and stats on the left, the quote form on the right, visible
  * without scrolling on a desktop. The Buy / Rent / Rent-To-Own buttons are
- * gone; the form's toggle replaces them. On a phone the form follows the
- * headline.
+ * gone. On a phone the form follows the headline.
  */
 export function LandingHero({ h1, h2, formHeading, bullets }: Props) {
   return (
@@ -64,7 +63,7 @@ export function LandingHero({ h1, h2, formHeading, bullets }: Props) {
         </div>
 
         <div id={HERO_FORM_ID} className="scroll-mt-4">
-          <LandingQuoteForm idPrefix="hero" heading={formHeading} />
+          <LandingZohoForm heading={formHeading} />
         </div>
       </div>
     </section>
