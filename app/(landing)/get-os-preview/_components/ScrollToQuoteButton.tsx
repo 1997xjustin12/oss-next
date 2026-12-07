@@ -12,7 +12,7 @@ export function ScrollToQuoteButton({ label = "Get Free Quote", container }: { l
     if (!target) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    target.querySelector<HTMLInputElement>("input[name='First Name']")?.focus({ preventScroll: true });
+    target.querySelector<HTMLInputElement>("input[name='name']")?.focus({ preventScroll: true });
   }
 
   return (

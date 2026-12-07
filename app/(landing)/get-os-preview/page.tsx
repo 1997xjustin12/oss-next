@@ -21,7 +21,7 @@ import { StickyCallBar } from "./_components/StickyCallBar";
  * from homepage version 1 and the client's brief
  * (docs/reference/get-os-new-template.md, section A). It shows the layout
  * before the GBP template work starts; nothing here is admin-editable yet.
- * The quote forms are the shared Zoho pricing form and post to Zoho for real.
+ * The quote forms follow the client's brief and are not connected: they never send a lead.
  * Every call button uses the /get GBP record's number (the old get-os page's).
  */
 

@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { CallButton } from "./CallButton";
-import { LandingZohoForm } from "./LandingZohoForm";
+import { LandingQuoteForm } from "./LandingQuoteForm";
 import type { LandingPhone } from "./landingPhone";
 
 /**
@@ -28,7 +28,7 @@ export function ClosingQuote({ heading, points, phone }: { heading: string; poin
           <p className="text-lg font-semibold">Prefer to talk? A container specialist answers right away.</p>
           <CallButton phone={phone} className="mx-auto w-fit bg-white !text-theme-primary hover:!bg-neutral-100 lg:mx-0" />
         </div>
-        <LandingZohoForm heading="Get Your Free Quote" headingLevel="h3" />
+        <LandingQuoteForm idPrefix="closing" heading="Get Your Free Quote" headingLevel="h3" />
       </div>
     </section>
   );
