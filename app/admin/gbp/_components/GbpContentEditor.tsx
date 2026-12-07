@@ -12,7 +12,7 @@ const ACCENT_HELP = 'Mark the red part with [[double brackets]].'
 const MANUAL_CARD_HINTS: FieldHints = {
   excerpt: { multiline: true },
   url: { label: 'Post URL', help: 'The post this card opens. Leave empty for no link.' },
-  image: { label: 'Image URL' },
+  image: { label: 'Image', kind: 'image' },
   imageAlt: { label: 'Image alt text' },
 }
 

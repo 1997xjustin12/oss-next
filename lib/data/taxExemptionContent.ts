@@ -8,7 +8,7 @@ export const TAX_EXEMPTION_HERO = {
   heading: { accent: 'Sales Tax Exemption', rest: 'Form' },
   intro: 'Looking to make tax-exempt purchases on our website? We’ve got you covered! Our sales tax exemption form is here to help eligible individuals and organizations save money.',
   cta: 'Start Your Request',
-  image: '/images/home-banners/hero-image.webp',
+  image: 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-hero-image-08e3dbdf618f.webp',
 } as const
 
 export const TAX_EXEMPTION_STEPS = [

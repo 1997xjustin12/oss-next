@@ -28,7 +28,7 @@ export type BlogOrdering = (typeof BLOG_ORDERING)[number]
 export const DEFAULT_ORDERING = '-published_at'
 
 /** Shown when a post has no featured image. */
-export const DEFAULT_BLOG_IMAGE = '/images/logo/oss-logo.webp'
+export const DEFAULT_BLOG_IMAGE = 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-site-oss-logo-fb40598c465a.webp'
 
 /**
  * Related posts shown under an article.

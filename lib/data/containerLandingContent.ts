@@ -17,7 +17,7 @@ export const CDN = 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-conten
 export const REVIEWS_PAGE = '/review-of-shipping-containers'
 
 /** The hero's container-yard photo (a CSS background on WordPress). */
-export const LANDING_HERO_BACKGROUND = { src: `${CDN}/2024/08/22033247/new_homepage_banner.webp`, alt: '' } as const
+export const LANDING_HERO_BACKGROUND = { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-new-homepage-banner-4a38d351a834.webp`, alt: '' } as const
 
 export const LANDING_TAGLINE = 'Lowest Price - Huge Inventory - Highly Recommended - Satisfaction Guaranteed'
 
@@ -87,7 +87,7 @@ export const SATISFACTION = {
   heading: '100% Satisfaction Guaranteed',
   body: 'Our satisfaction guarantee makes buying or renting a container easy and worry-free. Call to order from our friendly experienced sales associates or just order online using our website. Our website is a great place to start learning more about container prices, types, conditions, and grades. Order today you will be glad you did.',
   cta: 'Check out our reviews',
-  seal: { src: `${CDN}/2024/10/08011536/Satisfaction-Guaranteed-1.webp`, alt: '', width: 149, height: 141 },
+  seal: { src: `https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-location-satisfaction-guaranteed-1-feb894c96222.webp`, alt: '', width: 149, height: 141 },
 } as const
 
 export const LANDING_FAQ_HEADING = 'FREQUENTLY ASKED QUESTIONS'

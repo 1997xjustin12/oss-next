@@ -60,7 +60,7 @@ export const SITE = {
   description:
     'On-Site Storage Solutions sells and rents new and used shipping containers — 10ft, 20ft, 40ft, high cube, and specialty units — with delivery from 130+ depots across the USA and Canada. In business since 2002.',
   url: SITE_URL,
-  logo: absoluteUrl('/images/logo/oss-logo.webp'),
+  logo: absoluteUrl('https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-site-oss-logo-fb40598c465a.webp'),
   telephone: '+18889779085',
   /** Display form, matches CONTACT_NUMBER in lib/helpers.ts. */
   telephoneDisplay: '(888) 977-9085',

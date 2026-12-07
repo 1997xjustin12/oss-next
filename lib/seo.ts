@@ -13,7 +13,7 @@ import type { PageSeoDefaults } from '@/types/seo';
 // which is what makes the configurator safe to save from with fields empty.
 
 /** Used when neither the override nor the page supplies an OG image. */
-const FALLBACK_OG_IMAGE = '/images/logo/oss-logo.webp';
+export const FALLBACK_OG_IMAGE = '/images/logo/oss-logo.webp';
 
 export type { PageSeoDefaults };
 

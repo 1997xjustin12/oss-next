@@ -30,7 +30,7 @@ export const CONTAINER_OFFICE_ARTICLE: FixedArticleContent = {
   author: "Gregg Schoenborn",
   datePublished: "2023-08-25T07:37:04+00:00",
   dateModified: "2024-06-13T05:12:08+00:00",
-  hero: {"src":"https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/08/05085232/The-Rise-of-Shipping-Container-Offices.webp","alt":"The Rise of Shipping Container Offices","width":512,"height":288},
+  hero: {"src":"https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-the-rise-of-shipping-container-offices-c555432b7d1d.webp","alt":"The Rise of Shipping Container Offices","width":512,"height":288},
   html: [
     "<p>The scarcity of office spaces has forced businesses to look beyond conventional options and find creative solutions, and one such innovation that has caught on is utilizing<a href=\"/used-shipping-containers-for-sale\"> used storage containers</a> as office buildings.&nbsp;</p>",
     "<a href=\"/where-to-buy-shipping-containers\"><img src=\"https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2021/05/28045957/cheapest-shipping-containers-for-sale.webp\" alt=\"Cheapest Shipping Containers For Sale\" width=\"800\" height=\"258\"></a>",
@@ -116,6 +116,6 @@ export const CONTAINER_OFFICE_FAQS: BlogFaq[] = [
 export const CONTAINER_OFFICE_SEO = {
   "title": "The Rise of Shipping Container Offices | From Cargo to Creativity",
   "description": "Discover the growing trend of utilizing shipping container as offices. Learn why these innovative offices are perfect building option.",
-  "ogImage": "https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/08/05085232/The-Rise-of-Shipping-Container-Offices.webp",
+  "ogImage": "https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana/photos/migrated-seo-the-rise-of-shipping-container-offices-c555432b7d1d.webp",
   "ogType": "article"
 }

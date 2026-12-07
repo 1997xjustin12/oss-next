@@ -114,7 +114,7 @@ export function AllCityTemplateEditor({ initialValue, published, previewPages, p
     'sections.difference.points': { label: 'Points', itemLabel: 'Point', newItem: { title: '', desc: '' } },
     'sections.difference.points.*.desc': { label: 'Text', multiline: true },
     'sections.difference.button': { label: 'Call button', help: 'Calls the sales line. Blank: no button.' },
-    'sections.difference.image': { label: 'Photo', help: 'Blank: each page’s depot banner (Depots screen). Or a CDN link / site path for every page.' },
+    'sections.difference.image': { label: 'Photo', kind: 'image', help: 'Empty: each page shows its depot’s banner (Depots screen). A photo here shows on every page.' },
     'sections.deliveries': {
       label: 'Recently Delivered Containers',
       help: 'The newest deliveries from the page’s depot (Admin → Delivered Containers), photo only. Hidden on a page whose depot has none.',
@@ -151,7 +151,7 @@ export function AllCityTemplateEditor({ initialValue, published, previewPages, p
     'sections.faq.items.*.answer': { label: 'Answer', multiline: true, help: '{phone} is the sales line, as a call link.' },
     'sections.howItWorks.buttonHref': { label: 'Its link', help: '{depotPlp}: the listing at the page’s main depot (the default). {depotPage}: its location page. Or any link.' },
     media: { label: 'Images' },
-    'media.heroBackground': { label: 'Hero photo', help: 'A CDN link (onsite-cdn.sfo3.cdn.digitaloceanspaces.com) or a site path.' },
+    'media.heroBackground': { label: 'Hero photo', kind: 'image', help: 'The first thing visitors see: use an optimised photo.' },
   }
 
   return (
