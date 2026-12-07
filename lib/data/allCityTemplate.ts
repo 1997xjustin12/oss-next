@@ -32,11 +32,14 @@ const SECTIONS: AllCitySections = {
       { value: '3–7 Days', label: 'Typical delivery after checkout' },
       { value: '{depotCount}', label: 'Ships from {depot}' },
     ],
-    // Its Zoho form has no field for buy, rent or rent-to-own, so the card does not ask (2026-12-03).
+    // Sent to Zoho's "City Page - Get Free Quote" form (lib/zohoCityQuote.ts); its tabs are Zoho's "I want to" (since 2026-12-07).
     quote: {
       show: true,
       heading: 'Get your free quote',
       subheading: 'Same day reply. The quote is the final price.',
+      buyLabel: 'Buy',
+      rentLabel: 'Rent',
+      rtoLabel: 'Rent-to-own',
       zipLabel: 'Delivery Zip',
       sizeLabel: 'Size',
       contactLabel: 'Phone or email',

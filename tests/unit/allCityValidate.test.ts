@@ -8,7 +8,7 @@ const { conformAllCityDepot, conformAllCityPage, conformAllCityTemplate, imageSr
 const { applyAllCityBulkChange, matchesAllCityFilter, toAllCityDepotForm, toAllCityPageForm } = await import('@/lib/allCityAdmin')
 const { findAllCityIssues } = await import('@/lib/allCityIssues')
 const { allSeedPages, getSeedPage } = await import('@/lib/allCitySeed')
-const { ZOHO_CITY_QUOTE_FORM } = await import('@/lib/data/zohoCityQuoteForm')
+const { CITY_QUOTE_CONTACT_PATTERN } = await import('@/lib/zohoCityQuote')
 const { ALL_CITY_DEPOTS } = await import('@/lib/data/allCityDepots')
 const { ALL_CITY_TEMPLATE_DEFAULT } = await import('@/lib/data/allCityTemplate')
 
@@ -103,12 +103,13 @@ describe('conformAllCityTemplate', () => {
     assert.equal(ALL_CITY_TEMPLATE_DEFAULT.sections.hero.quote.show, true)
     assert.equal(conformAllCityTemplate({ sections: { hero: { quote: { button: 'Send' } } } }).sections.hero.quote.show, true)
     assert.equal(conformAllCityTemplate({ sections: { hero: { quote: { show: false } } } }).sections.hero.quote.show, false)
-    // A label the card no longer has is dropped.
-    assert.ok(!('buyLabel' in conformAllCityTemplate({ sections: { hero: { quote: { buyLabel: 'Buy' } } } }).sections.hero.quote))
+    // The tabs' labels: kept when saved, the defaults for a template saved before they came back (2026-12-07).
+    assert.equal(conformAllCityTemplate({ sections: { hero: { quote: { buyLabel: 'Purchase' } } } }).sections.hero.quote.buyLabel, 'Purchase')
+    assert.equal(conformAllCityTemplate({ sections: { hero: { quote: { button: 'Send' } } } }).sections.hero.quote.rtoLabel, 'Rent-to-own')
   })
 
   it('the hero form takes a phone or an email, under the pattern flag browsers use', () => {
-    const pattern = new RegExp('^(?:' + ZOHO_CITY_QUOTE_FORM.contact.pattern + ')$', 'v')
+    const pattern = new RegExp('^(?:' + CITY_QUOTE_CONTACT_PATTERN + ')$', 'v')
     for (const ok of ['(888) 977-9085', '+1 888.977.9085', 'a@b.com']) assert.ok(pattern.test(ok), ok)
     for (const bad of ['hello', '123', 'a@b']) assert.ok(!pattern.test(bad), bad)
   })

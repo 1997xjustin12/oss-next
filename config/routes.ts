@@ -12,7 +12,6 @@ import { WP_BLOG_LIST_PAGE_COUNT } from '@/lib/data/wpBlogListPageCount'
 export const ROUTES = {
   HOME: '/',
   /** TEMPORARY (2026-12-07): preview of the client's paid-ad landing page. Noindex, not in the sitemap. Remove once it becomes a GBP template. */
-  GET_OS_PREVIEW: '/get-os-preview',
   PLP: '/sale-shipping-containers',
   PLP_ACCESSORIES: '/sale-shipping-containers?ptype=accessories',
   /** The accessories page, native since 2026-10-26 (was a WordPress page). */
@@ -184,8 +183,6 @@ export const NATIVE_ROUTE_SEGMENTS = [
   'sale-shipping-containers',
   'agents',
   'order-status',
-  // TEMPORARY preview of the paid-ad landing page (ROUTES.GET_OS_PREVIEW).
-  'get-os-preview',
   // Migrated from WordPress; nothing of WordPress's lives beneath them.
   'shipping-container-accessory-products',
   'shipping-container-rent-to-own-financing',
