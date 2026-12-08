@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { GET_POLICY_PAGES, GET_POLICY_PATH } from "@/config/routes";
 import { MINIMAL_FOOTER_TEXT } from "@/lib/data/gbpTemplate";
@@ -17,6 +16,12 @@ const LINE = "flex items-center gap-2.5 break-words text-sm text-[#8a8a8a] sm:te
 /**
  * The policy pages under /get (config/routes.ts), so a visitor stays in the
  * Landing header and footer: the main footer's four links, at their /get addresses.
+ *
+ * Plain <a>, not <Link>, on purpose: get.onsitestorage.com is a Cloudflare
+ * worker in front of /get that serves /get/privacy-policy/ as /privacy-policy/
+ * and rewrites these hrefs in the HTML. A <Link> navigates client-side with
+ * the href from its props, which the worker can't see, and would land on
+ * get.onsitestorage.com/get/…; a plain link loads through the worker.
  */
 const POLICY_LINKS = [
   { href: GET_POLICY_PATH("privacy"), label: GET_POLICY_PAGES.privacy.label },
@@ -95,9 +100,9 @@ export function LandingFooter({ contact, telHref, options }: Props) {
           <ul className="mt-4 flex flex-col gap-3">
             {POLICY_LINKS.map(({ href, label }) => (
               <li key={label}>
-                <Link href={href} className="text-sm text-[#8a8a8a] transition-colors hover:text-white sm:text-[15px]">
+                <a href={href} className="text-sm text-[#8a8a8a] transition-colors hover:text-white sm:text-[15px]">
                   {label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
