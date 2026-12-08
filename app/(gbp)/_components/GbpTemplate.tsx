@@ -131,7 +131,7 @@ export function GbpTemplate(props: Props) {
           ))}
       </main>
       {template.footer.style === 'minimal' ? (
-        <LandingFooter addressLine={page.contact.addressLine} showAddress={template.footer.showAddress} />
+        <LandingFooter contact={page.contact} telHref={ctx.call.telHref} options={template.footer} />
       ) : (
         <GbpFooter contact={page.contact} telHref={ctx.call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
       )}

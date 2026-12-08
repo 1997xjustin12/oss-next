@@ -17,6 +17,7 @@ export const ADMIN_ROUTES = {
   CONTENT_EDITOR_EDIT: (id: string) => `/admin/content-editor/${id}`,
   AGENT_TRAFFIC: '/admin/agent-traffic',
   HOME_AB: '/admin/home-ab',
+  ZIP_INSIGHTS: '/admin/zip-insights',
   DEPOTS: '/admin/depots',
   DELIVERED: '/admin/delivered-containers',
   QUOTE_REQUESTS: '/admin/quote-requests',
@@ -80,7 +81,7 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog';
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog' | 'LocateFixed';
 
 export type AdminNavItem = {
   href: string;
@@ -151,6 +152,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
     label: 'Insights & tools',
     items: [
       { href: ADMIN_ROUTES.HOME_AB, label: 'Homepage A/B', icon: 'Flame', hint: 'Views, clicks & heatmaps per version' },
+      { href: ADMIN_ROUTES.ZIP_INSIGHTS, label: 'Zip Insights', icon: 'LocateFixed', hint: 'Zip codes visitors enter, and where they are' },
       { href: ADMIN_ROUTES.AGENT_TRAFFIC, label: 'Agent Traffic', icon: 'Bot', hint: 'Which AI crawlers visit' },
       { href: ADMIN_ROUTES.CACHE, label: 'Cache', icon: 'DatabaseZap', hint: 'Purge cached pages' },
       { href: ADMIN_ROUTES.HEALTH, label: 'Site Health', icon: 'HeartPulse', hint: 'Is the app, Redis & search up' },

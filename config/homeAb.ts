@@ -17,3 +17,6 @@ export const HOME_PREVIEW_PARAM = 'version'
 
 /** Where the tracker sends its reports (app/api/ab/home/route.ts). */
 export const HOME_AB_REPORT_PATH = '/api/ab/home'
+
+/** This browser's random analytics id (localStorage), shared with the zip insights (lib/zipStatsClient.ts). */
+export const VISITOR_ID_KEY = 'oss-ab-visitor'

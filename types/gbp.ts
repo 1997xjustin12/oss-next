@@ -292,10 +292,22 @@ export type GbpTemplate = {
     showEmail: boolean
     showAddress: boolean
     showHours: boolean
-    /** `minimal`: the company, the address and the privacy policy only. Absent: `full`. */
+    /**
+     * `minimal`: the dark ad-landing footer (logo, text, phone, email,
+     * address; no links to other pages). Absent: `full`.
+     */
     style?: 'full' | 'minimal'
     /** A call bar fixed to the bottom of a phone's screen. Absent: off. */
     callBar?: boolean
+    /**
+     * The minimal footer's own details (2026-12-08). The text under the logo;
+     * phone, email and address override the page's own, '' keeps the page's.
+     * The full footer ignores them.
+     */
+    text?: string
+    phone?: string
+    email?: string
+    address?: string
   }
 }
 

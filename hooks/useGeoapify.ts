@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { saveVisitorZip } from '@/lib/visitorZip'
+import { reportZipEntry } from '@/lib/zipStatsClient'
 import { enrichSaleLinks } from '@/lib/linkEnrich'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { ROUTES } from '@/config/routes'
@@ -331,6 +332,15 @@ export function useGeoapify(
       depot: result.nearestLocation ?? '',
     })
     enrichSaleLinks()
+    // Admin → Zip Insights: every zip box comes through here.
+    reportZipEntry({
+      postcode: result.postcode,
+      kind: 'e',
+      city: result.city,
+      state: result.stateCode,
+      country: result.countryCode,
+      depot: result.nearestLocation ?? '',
+    })
     clear()
 
     if (loadDepotContainers && result.nearestLocation) {

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { conformGbpPage, conformGbpShared, conformGbpTemplate, decodeEntities, hex, mapsEmbedUrl, optionalYoutubeId, phoneE164, youtubeId } from '@/lib/gbpValidate'
 import { GBP_PAGES } from '@/lib/data/gbpPages'
 import { GBP_SHARED_DEFAULTS } from '@/lib/data/gbpShared'
-import { GBP_LANDING_TEMPLATE, GBP_TEMPLATE_DEFAULT, GBP_TEMPLATES, gbpTemplatePreset } from '@/lib/data/gbpTemplate'
+import { GBP_LANDING_TEMPLATE, GBP_TEMPLATE_DEFAULT, GBP_TEMPLATES, MINIMAL_FOOTER_TEXT, gbpTemplatePreset } from '@/lib/data/gbpTemplate'
 
 const seed = GBP_PAGES[0]
 
@@ -40,6 +40,15 @@ describe('template presets', () => {
     const t = conformGbpTemplate({ header: { showCallButton: false, background: '#FFFFFF', backgroundDark: '#000000' } }, GBP_TEMPLATE_DEFAULT)
     assert.deepEqual(t.header, { showCallButton: false, background: '#FFFFFF', backgroundDark: '#000000' })
     assert.equal(t.header.style, undefined)
+  })
+  it('a minimal footer saved before its editable details gets them, empty; a full footer does not', () => {
+    const saved = { showEmail: false, showAddress: true, showHours: false, style: 'minimal', callBar: true }
+    const t = conformGbpTemplate({ footer: saved }, GBP_LANDING_TEMPLATE)
+    assert.deepEqual(t.footer, { ...saved, text: MINIMAL_FOOTER_TEXT, phone: '', email: '', address: '' })
+    const edited = conformGbpTemplate({ footer: { ...saved, text: '', phone: '(800) 555-0100', email: 5 } }, GBP_LANDING_TEMPLATE)
+    assert.deepEqual([edited.footer.text, edited.footer.phone, edited.footer.email], ['', '(800) 555-0100', ''])
+    const full = conformGbpTemplate({ footer: { showEmail: true, showAddress: true, showHours: true } }, GBP_TEMPLATE_DEFAULT)
+    assert.equal('text' in full.footer, false)
   })
 
   it('drops a landing section with invalid content', () => {
