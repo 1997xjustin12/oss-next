@@ -11,7 +11,7 @@
  * Pure (no I/O); tested in tests/unit/gbpValidate.test.ts.
  */
 
-import { GBP_TEMPLATE_IDS } from '@/lib/data/gbpTemplate'
+import { GBP_TEMPLATE_IDS, MINIMAL_FOOTER_TEXT } from '@/lib/data/gbpTemplate'
 import { cleanImageLink } from '@/lib/media'
 import type {
   GbpBlogCard,
@@ -357,12 +357,26 @@ function sections(raw: unknown): GbpSectionInstance[] | undefined {
   })
 }
 
+/** The minimal footer's editable details, filled in so a template saved before them still shows them in the admin. */
+function minimalFooterDefaults(v: V<GbpTemplate['footer']>): V<GbpTemplate['footer']> {
+  return (r) => {
+    const footer = v(r)
+    if (!footer || footer.style !== 'minimal') return footer
+    return { text: MINIMAL_FOOTER_TEXT, phone: '', email: '', address: '', ...footer }
+  }
+}
+
 const TEMPLATE_FIELDS: { [K in keyof GbpTemplate]-?: V<GbpTemplate[K]> } = {
   sections,
   theme: shape({ brand: hex, accent: hex, font: oneOf('poppins', 'roboto') }),
   // style and callBar are optional (2026-12-07), so records saved before them still validate.
   header: shape({ showCallButton: bool, background: hex, backgroundDark: hex, style: oneOf('full', 'minimal') }, ['style']),
-  footer: shape({ showEmail: bool, showAddress: bool, showHours: bool, style: oneOf('full', 'minimal'), callBar: bool }, ['style', 'callBar']),
+  footer: minimalFooterDefaults(
+    shape(
+      { showEmail: bool, showAddress: bool, showHours: bool, style: oneOf('full', 'minimal'), callBar: bool, text: str, phone: str, email: str, address: str },
+      ['style', 'callBar', 'text', 'phone', 'email', 'address'],
+    ),
+  ),
 }
 
 export function conformGbpTemplate(raw: unknown, seed: GbpTemplate): GbpTemplate {

@@ -18,6 +18,10 @@
 
 import type { GbpCoreSectionType, GbpTemplate, GbpTemplatePreset } from '@/types/gbp'
 
+/** The minimal (ad landing) footer's text under the logo, as on the main site footer. */
+export const MINIMAL_FOOTER_TEXT =
+  'America’s leading shipping container wholesaler since 2002. New and used containers for sale, rent, and lease-to-own across the United States and Canada.'
+
 const CORE_ORDER: readonly GbpCoreSectionType[] = [
   'hero',
   'trustedBy',
@@ -135,7 +139,17 @@ export const GBP_LANDING_TEMPLATE: GbpTemplate = {
   ],
   theme: { brand: '#C60C29', accent: '#C60C29', font: 'roboto' },
   header: { showCallButton: true, background: '#FFFFFF', backgroundDark: '#FFFFFF', style: 'minimal' },
-  footer: { showEmail: false, showAddress: true, showHours: false, style: 'minimal', callBar: true },
+  footer: {
+    showEmail: true,
+    showAddress: true,
+    showHours: false,
+    style: 'minimal',
+    callBar: true,
+    text: MINIMAL_FOOTER_TEXT,
+    phone: '',
+    email: '',
+    address: '',
+  },
 }
 
 /** The id a page without one (or with an unknown one) renders. */
