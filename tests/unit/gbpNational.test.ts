@@ -105,3 +105,13 @@ describe('the /get policy pages', () => {
     assert.equal(withRefundAnchor('<p id="x">Refunds and Returns:</p>'), '<p id="x">Refunds and Returns:</p>')
   })
 })
+
+describe('addresses under /get that are not its pages', () => {
+  it('go to /get/; /get, its pages and other paths are left alone', async () => {
+    const { getUnknownChildTarget } = await import('@/config/routes')
+    for (const path of ['/get/cart/', '/get/sale-shipping-containers', '/get/privacy-policy/extra/', '/get/nope'])
+      assert.equal(getUnknownChildTarget(path), '/get/', path)
+    for (const path of ['/get', '/get/', '/get/privacy-policy/', '/get/terms-and-conditions', '/get/shipping-policy/', '/cart/', '/getaway/'])
+      assert.equal(getUnknownChildTarget(path), null, path)
+  })
+})
