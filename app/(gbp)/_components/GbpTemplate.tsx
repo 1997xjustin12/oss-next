@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ReviewsSection } from '@/components/shared/ReviewsSection'
-import { gbpPageLabel, gbpTelHref } from '@/lib/gbp'
+import { gbpPageLabel, gbpPath, gbpTelHref } from '@/lib/gbp'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 import { GbpAbout } from './GbpAbout'
 import { GbpFaq } from './GbpFaq'
 import { GbpFooter } from './GbpFooter'
@@ -134,16 +135,17 @@ export function GbpTemplate(props: Props) {
  */
 export function GbpShell({ page, shared, template, children }: Omit<Props, 'reviews'> & { children: ReactNode }) {
   const call = { phone: page.contact.phone, telHref: gbpTelHref(page) }
+  const homeHref = withTrailingSlash(gbpPath(page))
   return (
     <div className="flex flex-1 flex-col" style={themeVars(template.theme)}>
       {template.header.style === 'minimal' ? (
-        <LandingHeader logo={shared.header.logo} showCallButton={template.header.showCallButton} {...call} />
+        <LandingHeader logo={shared.header.logo} showCallButton={template.header.showCallButton} homeHref={homeHref} {...call} />
       ) : (
         <GbpHeader {...call} content={shared.header} options={template.header} />
       )}
       <main className="flex-1">{children}</main>
       {template.footer.style === 'minimal' ? (
-        <LandingFooter contact={page.contact} telHref={call.telHref} options={template.footer} />
+        <LandingFooter contact={page.contact} telHref={call.telHref} options={template.footer} homeHref={homeHref} />
       ) : (
         <GbpFooter contact={page.contact} telHref={call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
       )}

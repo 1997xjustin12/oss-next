@@ -9,6 +9,8 @@ type Props = {
   contact: GbpPage["contact"];
   telHref: string;
   options: GbpTemplate["footer"];
+  /** The page's own home (`/get/`), which the logo links to. */
+  homeHref: string;
 };
 
 const LINE = "flex items-center gap-2.5 break-words text-sm text-[#8a8a8a] sm:text-[15px]";
@@ -44,11 +46,11 @@ function Icon({ children }: { children: ReactNode }) {
  * the look of the main site footer: the brand column (logo, text, phone, email,
  * address, hours) and the Policy column. Text, phone, email and address are the
  * template's own (editable in the admin), each falling back to the page's when
- * empty; the show switches apply. The only links to other pages are the policy
- * pages. Two columns from `sm` up, stacked on phones; the bottom padding keeps
+ * empty; the show switches apply. The only links to other pages are the logo
+ * (the page's own home) and the /get policy pages, never the main site. Two columns from `sm` up, stacked on phones; the bottom padding keeps
  * it clear of the phone's call bar.
  */
-export function LandingFooter({ contact, telHref, options }: Props) {
+export function LandingFooter({ contact, telHref, options, homeHref }: Props) {
   // The footer's own details (Admin → GBP → template → Footer); empty keeps the page's.
   const phone = options.phone?.trim() || contact.phone;
   const email = options.email?.trim() || contact.email;
@@ -59,7 +61,9 @@ export function LandingFooter({ contact, telHref, options }: Props) {
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           {/* Unoptimized, as in the main footer: the file is already the right size. */}
-          <Image src="/images/logo/oss-logo-290.webp" alt="On-Site Storage Solutions" width={145} height={40} unoptimized />
+          <a href={homeHref} aria-label="On-Site Storage Solutions, home" className="inline-block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Image src="/images/logo/oss-logo-290.webp" alt="On-Site Storage Solutions" width={145} height={40} unoptimized />
+          </a>
           {text.trim() && <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#8a8a8a] sm:text-[15px]">{text}</p>}
           <address className="mt-5 flex flex-col gap-3 not-italic">
             <a href={options.phone?.trim() ? telHrefFor(phone) : telHref} className={`${LINE} w-fit transition-colors hover:text-white`}>
