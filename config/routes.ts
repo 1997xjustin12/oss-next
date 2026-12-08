@@ -188,6 +188,20 @@ export type GetPolicyKey = keyof typeof GET_POLICY_PAGES
 /** `/get/privacy-policy/`, with the trailing slash (no redirect). */
 export const GET_POLICY_PATH = (key: GetPolicyKey) => `/get/${GET_POLICY_PAGES[key].segment}/`
 
+/**
+ * Where an address under /get that is not one of its pages goes: `/get/`
+ * (2026-12-08). get.onsitestorage.com shows only /get and its pages, so a
+ * mistyped or main-site address lands on the ad page instead of a storefront
+ * "Page Not Found". Null for /get itself, its pages, and anything outside /get.
+ */
+export function getUnknownChildTarget(pathname: string): string | null {
+  if (!pathname.startsWith('/get/')) return null
+  const rest = pathname.slice('/get/'.length).replace(/\/+$/, '')
+  if (rest === '') return null
+  const known = Object.values(GET_POLICY_PAGES).some((p) => p.segment === rest)
+  return known ? null : '/get/'
+}
+
 export const NATIVE_ROUTE_SEGMENTS = [
   // GBP location pages, migrated from WordPress one at a time.
   ...GBP_ROUTE_SEGMENTS,
