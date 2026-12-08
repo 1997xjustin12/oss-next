@@ -80,3 +80,28 @@ describe('its admin screens', () => {
     assert.equal(gbpSeoDefaults(saved).robots, undefined)
   })
 })
+
+describe('telHrefFor (the Landing footer’s own phone)', () => {
+  it('dials the digits of a number as typed', async () => {
+    const { telHrefFor } = await import('@/lib/gbp')
+    assert.equal(telHrefFor('(888) 977-9085'), 'tel:+18889779085')
+    assert.equal(telHrefFor('+1 888-977-9085'), 'tel:+18889779085')
+  })
+})
+
+describe('the /get policy pages', () => {
+  it('live under /get with the trailing slash', async () => {
+    const { GET_POLICY_PATH } = await import('@/config/routes')
+    assert.deepEqual([GET_POLICY_PATH('privacy'), GET_POLICY_PATH('terms'), GET_POLICY_PATH('shipping')], ['/get/privacy-policy/', '/get/terms-and-conditions/', '/get/shipping-policy/'])
+  })
+
+  it('anchors the refunds paragraph of the terms, once, and leaves other markup alone', async () => {
+    const { withRefundAnchor } = await import('@/lib/gbp')
+    const html = '<p class="a">7. Delivery:</p><p class="b"><span><b>8. Refunds and Returns:</b></span></p><p>Refunds and Returns: again</p>'
+    const out = withRefundAnchor(html)
+    assert.equal((out.match(/id="refund-policy"/g) ?? []).length, 1)
+    assert.match(out, /<p class="a">7\. Delivery:<\/p><p id="refund-policy" style="scroll-margin-top:96px" class="b">/)
+    assert.equal(withRefundAnchor('<p>No such section</p>'), '<p>No such section</p>')
+    assert.equal(withRefundAnchor('<p id="x">Refunds and Returns:</p>'), '<p id="x">Refunds and Returns:</p>')
+  })
+})

@@ -171,6 +171,23 @@ export const GBP_ROUTE_SEGMENTS = [
   'get',
 ] as const
 
+/**
+ * The policy pages under /get (app/(gbp)/get/<segment>/, 2026-12-08): the
+ * storefront's policy content (the pages API page `source`) inside the
+ * national page's header and footer, so a visitor from an ad reads them
+ * without leaving the Landing template's frame. The Landing footer links here.
+ */
+export const GET_POLICY_PAGES = {
+  privacy: { segment: 'privacy-policy', source: 'privacy-policy', label: 'Privacy Policy' },
+  terms: { segment: 'terms-and-conditions', source: 'terms-and-conditions', label: 'Terms And Conditions' },
+  shipping: { segment: 'shipping-policy', source: 'shipping-policy', label: 'Shipping Policy' },
+} as const
+
+export type GetPolicyKey = keyof typeof GET_POLICY_PAGES
+
+/** `/get/privacy-policy/`, with the trailing slash (no redirect). */
+export const GET_POLICY_PATH = (key: GetPolicyKey) => `/get/${GET_POLICY_PAGES[key].segment}/`
+
 export const NATIVE_ROUTE_SEGMENTS = [
   // GBP location pages, migrated from WordPress one at a time.
   ...GBP_ROUTE_SEGMENTS,
