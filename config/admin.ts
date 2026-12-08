@@ -23,6 +23,8 @@ export const ADMIN_ROUTES = {
   CACHE: '/admin/cache',
   /** What /api/health?checks reports, as a page. */
   HEALTH: '/admin/health',
+  /** Who may use the admin: owners edit it (lib/adminAccess.ts). */
+  ACCESS: '/admin/access',
   // The backend's file store (services/media.service.ts).
   MEDIA: '/admin/media',
   MEDIA_FILE: (id: string) => `/admin/media/${id}`,
@@ -78,7 +80,7 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse';
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog';
 
 export type AdminNavItem = {
   href: string;
@@ -152,6 +154,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
       { href: ADMIN_ROUTES.AGENT_TRAFFIC, label: 'Agent Traffic', icon: 'Bot', hint: 'Which AI crawlers visit' },
       { href: ADMIN_ROUTES.CACHE, label: 'Cache', icon: 'DatabaseZap', hint: 'Purge cached pages' },
       { href: ADMIN_ROUTES.HEALTH, label: 'Site Health', icon: 'HeartPulse', hint: 'Is the app, Redis & search up' },
+      { href: ADMIN_ROUTES.ACCESS, label: 'Admin Access', icon: 'UserCog', hint: 'Who can use this admin' },
     ],
   },
 ];
@@ -163,26 +166,10 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
  */
 export const MAX_PAGE_SCRIPTS = 24;
 
-/**
- * Who may reach /admin.
- *
- * This is the list to edit when someone joins or leaves — the gate logic in
- * lib/admin.ts reads it and needs no changes. Entries may be either a username
- * or an email address; both are compared against the identity the backend
- * returns after it has authenticated the password, never against anything the
- * browser sent.
- *
- * Being on this list grants nothing on its own. A visitor still has to log in
- * through the storefront form at /my-account with a working password; the list
- * only decides whether that successful login also mints an admin session.
- */
-export const ADMIN_USERNAMES: readonly string[] = [
-  'denver@onsitestorage.com',
-  'denver_admin',
-  'onsite_jhie',
-  'onsite_justin',
-  'oss_aira',
-];
+// Who may reach /admin is NOT here: this file is imported by the admin nav, a
+// Client Component, so anything in it ships in the site's JavaScript. The
+// owners are in config/adminAccess.ts (server only); everyone else is on the
+// live list owners edit in Admin → Admin Access (lib/adminAccess.ts).
 
 /**
  * How long an admin session lasts before the user has to log in again.

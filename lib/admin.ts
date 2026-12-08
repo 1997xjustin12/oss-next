@@ -7,8 +7,8 @@
 //      every fresh dev session buys nothing.
 //   2. A valid admin session cookie — everywhere else, including preview
 //      deploys and production. Issued by /api/auth/login only after the backend
-//      authenticated the credentials and the returned identity matched
-//      ADMIN_USERNAMES. See lib/adminSession.ts.
+//      authenticated the credentials and the returned identity is an owner or
+//      on the access list (lib/adminAccess.ts). See lib/adminSession.ts.
 //
 // Enforced in three places, and all three are load-bearing:
 //   - proxy.ts, which is what a visitor actually hits and the only layer that
@@ -21,8 +21,6 @@
 // Before this existed the section was hard-404'd in production because it had
 // no authentication. It has authentication now; that is what changed.
 
-import { ADMIN_USERNAMES } from '@/config/admin';
-
 /**
  * True only where /admin needs no login: a local development box.
  *
@@ -33,27 +31,6 @@ import { ADMIN_USERNAMES } from '@/config/admin';
  */
 export function isAdminOpenEnv(): boolean {
   return process.env.NODE_ENV !== 'production';
-}
-
-/**
- * Does any of these identities appear on the allowlist?
- *
- * Callers pass every identity the backend gave them — typically username and
- * email — because the list holds both kinds and we do not know which one a
- * given account was entered under.
- *
- * Compared case-insensitively: email addresses are not case-sensitive in
- * practice, and an admin who types `Denver@…` should not silently be treated as
- * a stranger. This does assume the backend will not issue two distinct accounts
- * whose usernames differ only in case.
- */
-export function isAdminIdentity(...identities: (string | null | undefined)[]): boolean {
-  const allowed = ADMIN_USERNAMES.map((name) => name.trim().toLowerCase());
-
-  return identities.some((identity) => {
-    const value = identity?.trim().toLowerCase();
-    return !!value && allowed.includes(value);
-  });
 }
 
 /**

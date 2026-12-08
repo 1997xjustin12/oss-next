@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ADMIN_SESSION_TTL_SECONDS } from '@/config/admin'
-import { isAdminIdentity } from '@/lib/admin'
+import { adminStatus, rememberAdminAccount } from '@/lib/adminAccess'
 import { ADMIN_COOKIE, adminCookieOptions, signAdminToken } from '@/lib/adminSession'
 import { loginUser } from '@/services/user.service'
 import { authRateLimited } from '@/lib/authRateLimit'
@@ -55,14 +55,17 @@ export async function POST(request: NextRequest) {
       maxAge: 60 * 60 * 24 * 7, // 7 days
     })
 
-    // The admin session, if this account is one of ours. Checked against the
-    // identity the backend returned — never against the `username` the browser
-    // submitted, which is unverified until loginUser() has accepted it.
-    //
-    // Both fields are offered because ADMIN_USERNAMES holds a mix of usernames
-    // and email addresses, and an account may have been entered under either.
-    if (isAdminIdentity(session.user.username, session.user.email)) {
-      const token = await signAdminToken(session.user.username || session.user.email)
+    // The admin session, if this account is an owner or on the access list
+    // (lib/adminAccess.ts). Checked against the identity the backend returned —
+    // never against the `username` the browser submitted, which is unverified
+    // until loginUser() has accepted it. Both fields are offered because a list
+    // entry may be a username or an email address. When the list can't be read,
+    // only owners get a session.
+    const status = await adminStatus(session.user.username, session.user.email)
+    if (status === 'owner' || status === 'admin') {
+      // So the password pages can recognise this admin by email or account id.
+      await rememberAdminAccount(session.user)
+      const token = await signAdminToken(session.user.username || session.user.email, session.user.email)
       if (token) {
         response.cookies.set(ADMIN_COOKIE, token, adminCookieOptions(ADMIN_SESSION_TTL_SECONDS))
       }
