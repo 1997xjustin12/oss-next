@@ -10,8 +10,10 @@
 //
 // So this module mints its own: an HMAC-signed, httpOnly cookie, issued only
 // after the backend has authenticated the credentials AND the returned identity
-// matched the allowlist in config/admin.ts. The proxy can verify it without a
-// round-trip and without decoding anyone's session token.
+// is an owner or on the access list (lib/adminAccess.ts). The proxy can verify
+// it without a round-trip and without decoding anyone's session token; the
+// admin layout, actions and handlers also re-check the person against the list
+// (lib/adminGuard.ts), so removing someone does not wait for the cookie to expire.
 //
 // Web Crypto rather than node:crypto throughout — the proxy runs on the Edge
 // runtime, where node:crypto is not available.
@@ -22,8 +24,10 @@ export const ADMIN_COOKIE = 'oss_admin'
 
 /** Payload carried in the signed token. Kept tiny — it rides on every request. */
 type AdminTokenPayload = {
-  /** The identity that matched the allowlist, for the audit trail. */
+  /** The account's username (or email when it has none): the audit trail's name for it. */
   u: string
+  /** The account's email, so a list entry written as an email still matches on re-check. */
+  e?: string
   /** Expiry, epoch seconds. */
   exp: number
 }
@@ -68,7 +72,7 @@ async function hmacKey(rawSecret: string): Promise<CryptoKey> {
  * Returns null when no usable secret is configured, so the caller sets no
  * cookie at all rather than one that cannot be verified later.
  */
-export async function signAdminToken(username: string): Promise<string | null> {
+export async function signAdminToken(username: string, email?: string): Promise<string | null> {
   const rawSecret = secret()
   if (!rawSecret) {
     console.error('[adminSession] ADMIN_SESSION_SECRET is unset or too short — refusing to issue an admin session.')
@@ -77,6 +81,7 @@ export async function signAdminToken(username: string): Promise<string | null> {
 
   const payload: AdminTokenPayload = {
     u: username,
+    ...(email ? { e: email } : {}),
     exp: Math.floor(Date.now() / 1000) + ADMIN_SESSION_TTL_SECONDS,
   }
 
@@ -95,6 +100,11 @@ export async function signAdminToken(username: string): Promise<string | null> {
  * expired-looking token still costs a forger a valid MAC.
  */
 export async function verifyAdminToken(token: string | undefined): Promise<string | null> {
+  return (await verifyAdminTokenIdentity(token))?.username ?? null
+}
+
+/** Like verifyAdminToken, with the email the token also carries (absent on a token issued before 2026-12-08). */
+export async function verifyAdminTokenIdentity(token: string | undefined): Promise<{ username: string; email: string } | null> {
   if (!token) return null
 
   const rawSecret = secret()
@@ -116,7 +126,7 @@ export async function verifyAdminToken(token: string | undefined): Promise<strin
     if (typeof payload.exp !== 'number' || payload.exp * 1000 <= Date.now()) return null
     if (typeof payload.u !== 'string' || !payload.u) return null
 
-    return payload.u
+    return { username: payload.u, email: typeof payload.e === 'string' ? payload.e : '' }
   } catch {
     // Malformed base64, malformed JSON, anything else — all the same answer.
     return null

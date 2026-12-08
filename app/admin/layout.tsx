@@ -4,6 +4,7 @@ import { ShieldAlert } from 'lucide-react';
 import { STORE_KEY, STORE_LABELS } from '@/config/store';
 import { hasAdminAccess } from '@/lib/adminGuard';
 import { AdminNav } from './_components/AdminNav';
+import { AdminSessionWatch } from './_components/AdminSessionWatch';
 
 // Admin shell. Deliberately does NOT reuse the (market) chrome — no storefront
 // header, nav or footer — so admin screens can't be mistaken for public pages.
@@ -59,6 +60,8 @@ async function AdminGate({ children }: Readonly<{ children: React.ReactNode }>) 
 
   return (
     <div className="min-h-screen bg-theme-subtle text-theme-dark dark:bg-neutral-950 dark:text-neutral-100">
+      {/* Leaves this tab if an owner removes this admin (lib/adminAccess.ts). */}
+      <AdminSessionWatch />
       <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
         <header className="border-b border-theme-border bg-theme-bg lg:min-h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0 dark:border-neutral-800 dark:bg-neutral-900">
           {/* Sticky and capped at the window's height: the nav is taller than
