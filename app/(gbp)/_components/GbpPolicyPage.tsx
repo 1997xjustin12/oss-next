@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation'
+import { ArrowLeft } from 'lucide-react'
 import { WordPressPageView } from '@/components/wp/WordPressPage'
 import { GET_POLICY_PAGES, GET_POLICY_PATH, type GetPolicyKey } from '@/config/routes'
 import { absoluteUrl } from '@/config/site'
-import { withRefundAnchor } from '@/lib/gbp'
+import { gbpPath, withRefundAnchor } from '@/lib/gbp'
+import { withTrailingSlash } from '@/lib/trailingSlash'
 import { wordPressPageMetadata } from '@/lib/wpPageMetadata'
 import { getGbpPage, getGbpShared, getGbpTemplate } from '@/services/gbp.service'
 import { fetchWpPage } from '@/services/wp-pages.service'
@@ -26,6 +28,16 @@ export async function GbpPolicyPage({ policy }: { policy: GetPolicyKey }) {
 
   return (
     <GbpShell page={frame} shared={shared} template={template}>
+      {/* Back to the ad page (get.onsitestorage.com/ through the subdomain worker). A plain <a>, so the worker can rewrite it. */}
+      <nav aria-label="Back" className="px-[5%] pt-6">
+        <a
+          href={withTrailingSlash(gbpPath(frame))}
+          className="inline-flex items-center gap-2 rounded-md bg-[var(--gbp-brand,#C60C29)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gbp-brand,#C60C29)]"
+        >
+          <ArrowLeft aria-hidden className="h-4 w-4" />
+          Back to Home
+        </a>
+      </nav>
       <WordPressPageView
         page={policy === 'terms' ? { ...content, content: withRefundAnchor(content.content) } : content}
         slug={[source]}
