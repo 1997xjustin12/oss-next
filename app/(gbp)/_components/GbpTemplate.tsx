@@ -115,27 +115,39 @@ export function GbpTemplate(props: Props) {
   const ctx: Ctx = { ...props, call: { phone: page.contact.phone, telHref: gbpTelHref(page) } }
 
   return (
+    <GbpShell page={page} shared={shared} template={template}>
+      {template.sections
+        .filter((section) => section.enabled)
+        .map((section) => (
+          <div key={section.id} data-gbp-section={section.type} className="contents">
+            {renderSection(ctx, section)}
+          </div>
+        ))}
+    </GbpShell>
+  )
+}
+
+/**
+ * The page's frame from its template: header, `<main>` with the children,
+ * footer and the phone call bar. Also used by the pages under a GBP page that
+ * keep its header and footer (the /get policy pages).
+ */
+export function GbpShell({ page, shared, template, children }: Omit<Props, 'reviews'> & { children: ReactNode }) {
+  const call = { phone: page.contact.phone, telHref: gbpTelHref(page) }
+  return (
     <div className="flex flex-1 flex-col" style={themeVars(template.theme)}>
       {template.header.style === 'minimal' ? (
-        <LandingHeader logo={shared.header.logo} showCallButton={template.header.showCallButton} {...ctx.call} />
+        <LandingHeader logo={shared.header.logo} showCallButton={template.header.showCallButton} {...call} />
       ) : (
-        <GbpHeader {...ctx.call} content={shared.header} options={template.header} />
+        <GbpHeader {...call} content={shared.header} options={template.header} />
       )}
-      <main className="flex-1">
-        {template.sections
-          .filter((section) => section.enabled)
-          .map((section) => (
-            <div key={section.id} data-gbp-section={section.type} className="contents">
-              {renderSection(ctx, section)}
-            </div>
-          ))}
-      </main>
+      <main className="flex-1">{children}</main>
       {template.footer.style === 'minimal' ? (
-        <LandingFooter contact={page.contact} telHref={ctx.call.telHref} options={template.footer} />
+        <LandingFooter contact={page.contact} telHref={call.telHref} options={template.footer} />
       ) : (
-        <GbpFooter contact={page.contact} telHref={ctx.call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
+        <GbpFooter contact={page.contact} telHref={call.telHref} content={shared.footer} logo={shared.header.logo} options={template.footer} />
       )}
-      {template.footer.callBar && <StickyCallBar {...ctx.call} />}
+      {template.footer.callBar && <StickyCallBar {...call} />}
     </div>
   )
 }

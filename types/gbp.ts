@@ -294,7 +294,7 @@ export type GbpTemplate = {
     showHours: boolean
     /**
      * `minimal`: the dark ad-landing footer (logo, text, phone, email,
-     * address; no links to other pages). Absent: `full`.
+     * address, and the policy links). Absent: `full`.
      */
     style?: 'full' | 'minimal'
     /** A call bar fixed to the bottom of a phone's screen. Absent: off. */
