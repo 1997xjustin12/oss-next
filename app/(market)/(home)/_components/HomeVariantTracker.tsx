@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { HOME_AB_REPORT_PATH, HOME_PREVIEW_PARAM } from "@/config/homeAb";
+import { HOME_AB_REPORT_PATH, HOME_PREVIEW_PARAM, VISITOR_ID_KEY } from "@/config/homeAb";
 import {
   DESKTOP_MIN_WIDTH,
   HEAT_GRID,
@@ -16,7 +16,7 @@ import {
   type ScrollMark,
 } from "@/lib/homeAb";
 
-const VISITOR_KEY = "oss-ab-visitor";
+const VISITOR_KEY = VISITOR_ID_KEY;
 
 function visitorId(): string | undefined {
   try {

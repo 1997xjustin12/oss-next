@@ -19,6 +19,7 @@ export const CACHE_TAGS = {
   PRICING:    'pricing',  // Delivery quotes (product page, quote page) and cart/checkout totals; the backend busts it when rates change
   AGENT_TRAFFIC: 'agent-traffic', // Admin crawler / MCP traffic report
   HOME_AB:    'home-ab',  // Admin homepage A/B report (lib/homeAbStore.ts)
+  ZIP_STATS:  'zip-stats', // Admin zip insights report (lib/zipStatsStore.ts)
   DEPOTS:     'depots',   // Depot (store) list and records from the backend (services/depot.service.ts)
   QUOTES:     'quotes',   // Admin list of quote requests (leads)
   DELIVERED:  'delivered', // Recently Delivered Containers: archive, delivered orders and admin edits
@@ -135,6 +136,12 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
     tag: CACHE_TAGS.HOME_AB,
     label: 'Homepage A/B Report',
     description: 'The views, clicks and heatmaps on the Homepage A/B screen. Past days are kept; today refreshes every few minutes.',
+    lifetime: 'today: 5 minutes — past days: kept a week',
+  },
+  {
+    tag: CACHE_TAGS.ZIP_STATS,
+    label: 'Zip Insights Report',
+    description: 'The zip codes, states and charts on the Zip Insights screen. Past days are kept; today refreshes every few minutes.',
     lifetime: 'today: 5 minutes — past days: kept a week',
   },
   {

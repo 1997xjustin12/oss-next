@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { saveVisitorZip } from '@/lib/visitorZip'
+import { reportZipEntry } from '@/lib/zipStatsClient'
 import { useCart } from '@/hooks/useCart'
 import { findLocationConflict } from '@/lib/cart'
 import { usePathname } from 'next/navigation'
@@ -76,6 +77,8 @@ export function ZipAutoDetect({ excludePaths = ZIP_AUTODETECT_EXCLUDED_PATHS }: 
           const depot = await nearestDepotTitle(latitude, longitude, data.address?.country_code ?? '')
 
           localStorage.setItem('userZipCode', postcode)
+          // Admin → Zip Insights: where the visitor is (they allowed location).
+          reportZipEntry({ postcode, kind: 'a', city, state, country: data.address?.country_code, depot })
           // No depot (the lookup failed): keep the ZIP for "use my location",
           // but save no location rather than one without a depot.
           if (!depot) return
