@@ -147,7 +147,7 @@ const SETTINGS_HINTS: FieldHints = {
     kind: 'select',
     options: [
       { value: 'full', label: 'Full (red footer: logo, contact, hours)' },
-      { value: 'minimal', label: 'Minimal (dark, no links to other pages)' },
+      { value: 'minimal', label: 'Minimal (dark: contact details and policy links)' },
     ],
   },
   'footer.callBar': { label: 'Call bar fixed to the bottom on phones' },

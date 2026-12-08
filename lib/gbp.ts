@@ -32,6 +32,22 @@ export function gbpPath(page: GbpPage): string {
 }
 
 /** A phone number for `tel:` from its display form. */
+/**
+ * The terms page's "Refunds and Returns" paragraph gets `id="refund-policy"`,
+ * which the policy links point at (`…/terms-and-conditions/#refund-policy`);
+ * the converted WordPress markup has no anchor there. Unchanged when the
+ * heading is missing or already has an id.
+ */
+export function withRefundAnchor(html: string): string {
+  return html.replace(/<p(?![^>]*\bid=)([^>]*)>(?=(?:(?!<\/p>)[\s\S])*?Refunds and Returns:)/i, '<p id="refund-policy" style="scroll-margin-top:96px"$1>')
+}
+
+/** `tel:` for a number as typed, e.g. `(888) 977-9085`: 10 digits are a North American number. */
+export function telHrefFor(phone: string): string {
+  const digits = phone.replace(/\D/g, '')
+  return `tel:+${digits.length === 10 ? `1${digits}` : digits}`
+}
+
 export function gbpTelHref(page: GbpPage): string {
   return `tel:${page.contact.phoneE164}`
 }
