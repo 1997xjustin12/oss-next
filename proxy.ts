@@ -8,7 +8,7 @@ import { WP_BLOG_LIST_PAGE_COUNT, WP_BLOG_LIST_PER_PAGE, WP_BLOG_LIST_POST_COUNT
 import { ROUTES } from '@/config/routes'
 import { HOME_PREVIEW_PARAM, HOME_VARIANTS } from '@/config/homeAb'
 import { recordAgentHit } from '@/lib/agentLog'
-import { BLOG_LIST_PAGE_PATH, isNativePath } from '@/config/routes'
+import { BLOG_LIST_PAGE_PATH, getUnknownChildTarget, isNativePath } from '@/config/routes'
 import { ORDER_STATUS_DEMO_ID } from '@/lib/data/orderStatusDemo'
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
 import { needsTrailingSlash, withoutTrailingSlash } from '@/lib/trailingSlash'
@@ -353,6 +353,13 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   if (toBlogList) {
     await logAgent(request, 301)
     return toBlogList
+  }
+
+  // /get shows only its own pages (get.onsitestorage.com): any other address
+  // under it goes to /get/ (query kept, e.g. an ad's gclid), in one hop.
+  const getTarget = getUnknownChildTarget(request.nextUrl.pathname)
+  if (getTarget && (request.method === 'GET' || request.method === 'HEAD')) {
+    return NextResponse.redirect(new URL(`${getTarget}${request.nextUrl.search}`, request.url), 307)
   }
 
   // An old city URL goes straight to its /all-city/ page (already slashed),
