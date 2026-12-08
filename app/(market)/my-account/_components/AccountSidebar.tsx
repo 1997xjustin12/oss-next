@@ -1,11 +1,11 @@
 'use client'
 
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { HoverPrefetchLink as Link } from '@/components/shared/HoverPrefetchLink'
 import { usePathname } from 'next/navigation'
 import { ShieldCheck } from 'lucide-react'
 import { ADMIN_ROUTES } from '@/config/admin'
 import { ROUTES } from '@/config/routes'
-import { isAdminIdentity } from '@/lib/admin'
 import { useAuth } from '@/hooks/useAuth'
 
 // Downloads and Payment methods are intentionally not linked here — neither
@@ -20,15 +20,37 @@ const NAV_ITEMS = [
   { href: ROUTES.ACCOUNT.EDIT_ACCOUNT, label: 'Account Details' },
 ]
 
+const noSubscribe = () => () => {}
+const adminRemovedInUrl = () => new URLSearchParams(window.location.search).get('admin') === 'removed'
+
 export function AccountSidebar() {
   const pathname = usePathname()
   const { user } = useAuth()
 
   // Presentation only. Hiding this link protects nothing — /admin is gated in
   // the proxy, the layout and every admin action — it just spares the other
-  // ~everyone a link that would 404 for them. The same allowlist is used so the
-  // link and the gate cannot disagree about who should see it.
-  const showAdmin = isAdminIdentity(user?.username, user?.email)
+  // ~everyone a link that would 404 for them. Asked of the server (the admin
+  // cookie against the live list), so the list never reaches the browser and
+  // the link and the gate cannot disagree.
+  // The answer is kept with the user it was asked for, so signing out hides
+  // the link without another request.
+  const [adminFor, setAdminFor] = useState<unknown>(null)
+  const showAdmin = Boolean(user) && adminFor === user
+  // Set when an open admin tab was closed because an owner removed this admin.
+  const removed = useSyncExternalStore(noSubscribe, adminRemovedInUrl, () => false)
+  useEffect(() => {
+    if (!user) return
+    let active = true
+    fetch('/api/auth/admin-session', { cache: 'no-store' })
+      .then((res) => res.json() as Promise<{ state?: string }>)
+      .then(({ state }) => {
+        if (active) setAdminFor(state === 'admin' ? user : null)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [user])
 
   return (
     <nav
@@ -77,6 +99,11 @@ export function AccountSidebar() {
           </Link>
         </li>
       </ul>
+      {removed && (
+        <p role="status" className="border-t border-theme-border px-5 py-3 text-sm text-theme-dark-2 dark:border-gray-700 dark:text-gray-300">
+          Your store admin access has been removed. Contact your administrator if you need it back.
+        </p>
+      )}
     </nav>
   )
 }
