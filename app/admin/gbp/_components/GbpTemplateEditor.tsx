@@ -147,10 +147,14 @@ const SETTINGS_HINTS: FieldHints = {
     kind: 'select',
     options: [
       { value: 'full', label: 'Full (red footer: logo, contact, hours)' },
-      { value: 'minimal', label: 'Minimal (company, address, privacy policy)' },
+      { value: 'minimal', label: 'Minimal (dark, no links to other pages)' },
     ],
   },
   'footer.callBar': { label: 'Call bar fixed to the bottom on phones' },
+  'footer.text': { label: 'Text under the logo (minimal footer)', multiline: true },
+  'footer.phone': { label: 'Phone (minimal footer)', help: 'As shown; it dials this number. Empty: the page’s own phone.' },
+  'footer.email': { label: 'Email (minimal footer)', help: 'Empty: the page’s own email.' },
+  'footer.address': { label: 'Address (minimal footer)', help: 'Empty: the page’s own address.' },
 }
 
 function SectionRow({
