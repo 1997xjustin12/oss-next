@@ -832,6 +832,22 @@ export function ProductInfoPanelV2({
     [rentVariants, selection.sizeIdx, selection.condIdx, selection.gradeIdx],
   );
 
+  /**
+   * The monthly price on a payment term's button: what that term costs for the
+   * size, condition and grade selected, so the terms can be compared at a
+   * glance. Shown only when the term is stocked in the selected size —
+   * findBestMatch would otherwise fall back to another size's product, and its
+   * price beside this size's selection would be wrong.
+   */
+  const termPrice = useCallback(
+    (variant: ProductHit | undefined): string | undefined => {
+      if (!variant || !matchesSize(variant, selection.sizeIdx)) return undefined;
+      const amount = formatMoney(variant.sale_price);
+      return amount ? `${amount}/mo` : undefined;
+    },
+    [selection.sizeIdx],
+  );
+
   const rtoTermOptions = useMemo(
     () =>
       RTO_TERMS.map((term) => ({
@@ -972,7 +988,7 @@ export function ProductInfoPanelV2({
         options: rentTermOptions.map((term) => ({
           key: term.value,
           label: term.label,
-          sublabel: term.variant ? `${formatMoney(term.variant.sale_price)}/mo` : undefined,
+          price: termPrice(term.variant),
           active: selection.rentTerm === term.value,
           available: term.available,
           onSelect: () => handleSelect({ rentTerm: term.value }),
@@ -989,7 +1005,7 @@ export function ProductInfoPanelV2({
         options: rtoTermOptions.map((term) => ({
           key: term.value,
           label: term.label,
-          sublabel: term.variant ? `${formatMoney(term.variant.sale_price)}/mo` : undefined,
+          price: termPrice(term.variant),
           active: selection.rtoTerm === term.value,
           available: term.available,
           onSelect: () => handleSelect({ rtoTerm: term.value }),
@@ -1009,6 +1025,7 @@ export function ProductInfoPanelV2({
     availableGrades,
     rentTermOptions,
     rtoTermOptions,
+    termPrice,
     handleSelect,
   ]);
 
