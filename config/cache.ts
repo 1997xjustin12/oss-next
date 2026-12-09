@@ -22,7 +22,7 @@ export const CACHE_TAGS = {
   ZIP_STATS:  'zip-stats', // Admin zip insights report (lib/zipStatsStore.ts)
   DEPOTS:     'depots',   // Depot (store) list and records from the backend (services/depot.service.ts)
   QUOTES:     'quotes',   // Admin list of quote requests (leads)
-  DELIVERED:  'delivered', // Recently Delivered Containers: archive, delivered orders and admin edits
+  DELIVERED:  'delivered', // Recently Delivered Containers, from the backend (/api/delivered-containers/)
   PDP_MEDIA:  'pdp-media', // Shipping-container media overrides per spec stem (Admin → Container Media)
 } as const;
 
@@ -154,7 +154,7 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
     tag: CACHE_TAGS.DELIVERED,
     label: 'Delivered Containers',
     description:
-      'Recently Delivered Containers on the homepage and location pages: the WordPress archive, delivered orders from the backend, and edits from Admin → Delivered Containers. Purge to show newly delivered orders now.',
+      'Recently Delivered Containers on the homepage and location pages: read from the backend (/api/delivered-containers/, managed in the backend admin). Purge to show a backend change now.',
     lifetime: 'hours',
   },
   {

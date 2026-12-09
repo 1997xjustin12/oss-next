@@ -1,68 +1,85 @@
-// "Recently Delivered Containers" (lib/deliveredContainers.ts): the WordPress
-// archive, the backend's delivered orders and admin records in one shape,
-// matched to depots, merged, and filtered to a location page's depots.
-import { describe, it } from 'node:test'
+// "Recently Delivered Containers" from the backend (GET /api/delivered-containers/):
+// records turned into cards (lib/deliveredContainers.ts), every page read,
+// photo only, newest first, and filtered to a location page's depots
+// (services/deliveredContainer.service.ts). The backend is a stubbed fetch.
+import { afterEach, describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { DELIVERED_CONTAINERS_ARCHIVE } = await import('@/lib/data/deliveredContainersArchive')
+process.env.NEXT_OSS_BACKEND_URL = 'https://backend.test/'
+process.env.NEXT_OSS_BACKEND_KEY = 'test-key'
+process.env.NEXT_PUBLIC_STORE_DOMAIN = 'store.test'
+
+mock.module('next/cache', { namedExports: { cacheLife: () => {}, cacheTag: () => {} } })
+
 const { DEPOT_SNAPSHOT } = await import('@/config/depotCoordinates')
 const lib = await import('@/lib/deliveredContainers')
-const { resolveDepotId, depotFamily, fromArchive, fromOrderRecord, mergeDelivered, filterByDepots, parseDeliveredForm, formatDeliveredOn } = lib
+const { fromBackendRecord, sortDelivered, hasDeliveredPhoto, depotFamily, filterByDepots, formatDeliveredOn } = lib
+const { getDeliveredContainers, getDeliveredForDepot } = await import('@/services/deliveredContainer.service')
 
 const id = (title: string) => DEPOT_SNAPSHOT.find((d) => d.title === title)!.id
-const at = (place: string) => {
-  const found = resolveDepotId(place, DEPOT_SNAPSHOT)
-  return found === null ? null : DEPOT_SNAPSHOT.find((d) => d.id === found)!.title
-}
+const CDN = 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/a.png'
 
-describe('the WordPress archive', () => {
-  it('holds all 616 records, unique, dated, with CDN photos', () => {
-    assert.equal(DELIVERED_CONTAINERS_ARCHIVE.length, 616)
-    assert.equal(new Set(DELIVERED_CONTAINERS_ARCHIVE.map((r) => r.id)).size, 616)
-    for (const r of DELIVERED_CONTAINERS_ARCHIVE) {
-      assert.match(r.deliveredOn, /^\d{4}-\d{2}-\d{2}$/)
-      assert.ok(r.title)
-      assert.match(r.image ?? '', /^https:\/\/onsite-cdn\.sfo3\.cdn\.digitaloceanspaces\.com\//)
-    }
+/** A backend record as the API sends it. */
+const record = (n: number, over: Record<string, unknown> = {}) => ({
+  id: n,
+  reference: `wp-${n}`,
+  source: 'archive',
+  title: `Used 40' High Cube ${n}`,
+  delivered_on: '2026-11-01',
+  location: 'Long Beach',
+  depot: { id: id('Los Angeles / Long Beach, CA'), external_id: 'x', title: 'Los Angeles / Long Beach, CA' },
+  image: CDN,
+  ...over,
+})
+
+describe('fromBackendRecord', () => {
+  it('reads the backend fields into the card shape', () => {
+    assert.deepEqual(fromBackendRecord(record(7)), {
+      id: 'wp-7',
+      source: 'archive',
+      title: "Used 40' High Cube 7",
+      deliveredOn: '2026-11-01',
+      location: 'Long Beach',
+      depotId: id('Los Angeles / Long Beach, CA'),
+      image: CDN,
+    })
   })
 
-  it('matches all but the three that name only a country or a state', () => {
-    const unmatched = DELIVERED_CONTAINERS_ARCHIVE.map((r) => fromArchive(r, DEPOT_SNAPSHOT)).filter((r) => r.depotId === null)
-    assert.deepEqual([...new Set(unmatched.map((r) => r.location))].sort(), ['Canada', 'Texas'])
+  it('falls back to the numeric id, and keeps a record without a depot (it shows on no location page)', () => {
+    const card = fromBackendRecord(record(8, { reference: null, depot: null, location: null, source: undefined }))!
+    assert.equal(card.id, 'dc-8')
+    assert.equal(card.depotId, null)
+    assert.equal(card.location, '')
+    assert.equal(card.source, 'backend')
+  })
+
+  it('carries only the card fields, whatever else a record holds', () => {
+    const card = fromBackendRecord(record(9, { customer_name: 'Jane Doe', email: 'j@x.test', street: '1 Main St' }))!
+    assert.deepEqual(Object.keys(card).sort(), ['deliveredOn', 'depotId', 'id', 'image', 'location', 'source', 'title'])
+    assert.ok(!JSON.stringify(card).includes('Jane'))
+  })
+
+  it('drops a record without a title or a real date; a photo off the CDN or not https is not used', () => {
+    assert.equal(fromBackendRecord(record(1, { title: '  ' })), null)
+    assert.equal(fromBackendRecord(record(1, { delivered_on: null })), null)
+    assert.equal(fromBackendRecord(record(1, { delivered_on: '2026-11-01T10:00:00Z' })), null)
+    assert.equal(fromBackendRecord(record(1, { reference: null, id: null })), null)
+    assert.equal(fromBackendRecord(record(1, { image: 'https://example.com/a.png' }))!.image, null)
+    assert.equal(fromBackendRecord(record(1, { image: CDN.replace('https', 'http') }))!.image, null)
+    assert.equal(fromBackendRecord(record(1, { image: null }))!.image, null)
   })
 })
 
-describe('resolveDepotId', () => {
-  it('reads the place however WordPress wrote it', () => {
-    assert.equal(at('Atlanta'), 'Atlanta, GA')
-    assert.equal(at('Atlanta, GA'), 'Atlanta, GA')
-    assert.equal(at('Baltimore. MD'), 'Baltimore, MD')
-    assert.equal(at('St.Louis'), 'St. Louis, MO')
-    assert.equal(at('Salt Lake City Utah'), 'Salt Lake City')
-    assert.equal(at('Indianapolis, ID'), 'Indianapolis, IN')
-    assert.equal(at('Montreal, QB'), 'Montreal, QB')
-  })
+it('sortDelivered: newest first, a repeated id once', () => {
+  const cards = [record(1, { delivered_on: '2025-01-01' }), record(2, { delivered_on: '2026-02-02' }), record(2), record(3, { delivered_on: '2026-02-02' })]
+    .map((r) => fromBackendRecord(r)!)
+  assert.deepEqual(sortDelivered(cards).map((c) => c.id), ['wp-2', 'wp-3', 'wp-1'])
+})
 
-  it('finds the depot a combined title names', () => {
-    assert.equal(at('Long Beach'), 'Los Angeles / Long Beach, CA')
-    assert.equal(at('Newark'), 'New York, NY / Newark, NJ')
-    assert.equal(at('Oakland, CA'), 'San Francisco / Oakland, CA')
-  })
-
-  it('a main depot over a virtual one of the same name, unless the state says otherwise', () => {
-    assert.equal(at('Columbus'), 'Columbus, OH')
-    assert.equal(at('Columbus, GA'), 'Columbus, GA')
-  })
-
-  it('aliases, and nothing for what names no single depot', () => {
-    assert.equal(at('Tocoma, WA'), 'Tacoma, WA')
-    assert.equal(at('Fallbrook'), 'Temecula, CA')
-    assert.equal(at('Maryland'), 'Baltimore, MD')
-    assert.equal(at('Texas'), null)
-    assert.equal(at('Canada'), null)
-    assert.equal(at(''), null)
-    assert.equal(at('Various North America'), null)
-  })
+it('hasDeliveredPhoto: only a delivery with a photo is shown on the site', () => {
+  assert.equal(hasDeliveredPhoto({ image: CDN }), true)
+  assert.equal(hasDeliveredPhoto({ image: null }), false)
+  assert.equal(hasDeliveredPhoto({ image: '   ' }), false)
 })
 
 describe('a location page: its depot and the virtual depots it serves', () => {
@@ -73,100 +90,15 @@ describe('a location page: its depot and the virtual depots it serves', () => {
     assert.ok(!family.has(id('Charlotte, NC')))
   })
 
-  it('Los Angeles includes Wildomar and Temecula deliveries; Houston includes Austin', () => {
-    const all = DELIVERED_CONTAINERS_ARCHIVE.map((r) => fromArchive(r, DEPOT_SNAPSHOT))
-    const la = filterByDepots(all, depotFamily(id('Los Angeles / Long Beach, CA'), DEPOT_SNAPSHOT))
-    assert.ok(la.some((r) => r.location === 'Wildomar'))
-    assert.ok(la.some((r) => r.location === 'Fallbrook'))
-    assert.ok(la.some((r) => r.location === 'Long Beach'))
-    const houston = filterByDepots(all, depotFamily(id('Houston, TX'), DEPOT_SNAPSHOT))
-    assert.ok(houston.some((r) => r.location.startsWith('Austin')))
-    assert.ok(houston.every((r) => r.depotId !== null))
-  })
-})
-
-describe('fromOrderRecord (the backend’s field names are not known yet)', () => {
-  it('reads the likely flat names', () => {
-    const card = fromOrderRecord(
-      { id: 77, product_title: "Used 40' High Cube", delivered_at: '2026-11-20T15:04:05Z', depot_id: 4, image_url: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/a.png' },
-      DEPOT_SNAPSHOT,
-    )
-    assert.deepEqual(card, {
-      id: 'order-77', source: 'order', title: "Used 40' High Cube", deliveredOn: '2026-11-20', location: '', depotId: 4,
-      image: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/a.png',
-    })
-  })
-
-  it('reads nested names, and matches the depot from the place when no id is given', () => {
-    const card = fromOrderRecord(
-      { order_id: 'A1', product: { name: 'New 20ft', images: [{ src: 'https://x.test/p.png' }] }, delivery_date: '2026-11-21', depot: { title: 'Dallas, TX' } },
-      DEPOT_SNAPSHOT,
-    )!
-    assert.equal(card.title, 'New 20ft')
-    assert.equal(card.location, 'Dallas, TX')
-    assert.equal(card.depotId, id('Dallas, TX'))
-    assert.equal(card.image, 'https://x.test/p.png')
-  })
-
-  it('never carries a customer’s details, and drops a record without a title or date', () => {
-    const card = fromOrderRecord(
-      { id: 1, title: 'X', delivered_at: '2026-11-01', customer_name: 'Jane Doe', email: 'j@x.test', street: '1 Main St', phone: '555' },
-      DEPOT_SNAPSHOT,
-    )!
-    assert.deepEqual(Object.keys(card).sort(), ['deliveredOn', 'depotId', 'id', 'image', 'location', 'source', 'title'])
-    assert.ok(!JSON.stringify(card).includes('Jane'))
-    assert.equal(fromOrderRecord({ id: 2, delivered_at: '2026-11-01' }, DEPOT_SNAPSHOT), null)
-    assert.equal(fromOrderRecord({ id: 3, title: 'Y' }, DEPOT_SNAPSHOT), null)
-    // A non-https photo is not used.
-    assert.equal(fromOrderRecord({ id: 4, title: 'Z', date: '2026-11-01', image: 'http://x.test/a.png' }, DEPOT_SNAPSHOT)!.image, null)
-  })
-})
-
-describe('mergeDelivered', () => {
-  const rec = (rid: string, deliveredOn: string, source: 'archive' | 'order' | 'admin' = 'archive') =>
-    ({ id: rid, source, title: rid, deliveredOn, location: '', depotId: null, image: null }) as const
-
-  it('newest first; an edit replaces its record; hidden ones go', () => {
-    const merged = mergeDelivered([[rec('order-1', '2026-11-10', 'order')], [rec('wp-a', '2026-01-01'), rec('wp-b', '2025-05-05')]], {
-      records: [{ ...rec('wp-a', '2026-01-01'), title: 'Edited' }, rec('admin-x', '2026-11-11', 'admin')],
-      hidden: new Set(['wp-b']),
-    })
-    assert.deepEqual(merged.map((r) => r.id), ['admin-x', 'order-1', 'wp-a'])
-    assert.equal(merged.find((r) => r.id === 'wp-a')!.title, 'Edited')
-  })
-})
-
-describe('parseDeliveredForm (Admin → Delivered Containers)', () => {
-  const fields = { title: "  Used 40'  High Cube ", deliveredOn: '2026-11-05', location: 'Long Beach', depotId: '', image: '' }
-
-  it('a new record matches its depot from the place', () => {
-    const out = parseDeliveredForm(fields, DEPOT_SNAPSHOT, null, 'admin-1')
-    assert.ok('record' in out)
-    assert.deepEqual(out.record, {
-      id: 'admin-1', source: 'admin', title: "Used 40' High Cube", deliveredOn: '2026-11-05', location: 'Long Beach',
-      depotId: id('Los Angeles / Long Beach, CA'), image: null,
-    })
-  })
-
-  it('an edit keeps its id and source; a chosen depot wins', () => {
-    const existing = fromArchive(DELIVERED_CONTAINERS_ARCHIVE[0], DEPOT_SNAPSHOT)
-    const out = parseDeliveredForm({ ...fields, depotId: String(id('Dallas, TX')) }, DEPOT_SNAPSHOT, existing, 'admin-unused')
-    assert.ok('record' in out)
-    assert.equal(out.record.id, existing.id)
-    assert.equal(out.record.source, 'archive')
-    assert.equal(out.record.depotId, id('Dallas, TX'))
-  })
-
-  it('refuses what it cannot show', () => {
-    const bad = (over: Partial<typeof fields>) => 'error' in parseDeliveredForm({ ...fields, ...over }, DEPOT_SNAPSHOT, null, 'admin-1')
-    assert.ok(bad({ title: '  ' }))
-    assert.ok(bad({ deliveredOn: '2026-02-30' }))
-    assert.ok(bad({ deliveredOn: '2999-01-01' }))
-    assert.ok(bad({ depotId: '999999' }))
-    assert.ok(bad({ depotId: String(id('Various North America')) }))
-    assert.ok(bad({ image: 'http://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/a.png' }))
-    assert.ok(bad({ image: 'https://example.com/a.png' }))
-    assert.ok(!bad({ image: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/a.png' }))
+  it('filterByDepots keeps those depots only, never a record without one', () => {
+    const cards = [
+      record(1, { depot: { id: id('Atlanta, GA') } }),
+      record(2, { depot: { id: id('Alpharetta, GA') } }),
+      record(3, { depot: { id: id('Charlotte, NC') } }),
+      record(4, { depot: null }),
+    ].map((r) => fromBackendRecord(r)!)
+    const atlanta = filterByDepots(cards, depotFamily(id('Atlanta, GA'), DEPOT_SNAPSHOT))
+    assert.deepEqual(atlanta.map((c) => c.id), ['wp-1', 'wp-2'])
   })
 })
 
@@ -174,9 +106,61 @@ it('formatDeliveredOn reads as the WordPress cards did', () => {
   assert.equal(formatDeliveredOn('2026-11-09'), 'November 9, 2026')
 })
 
-it('hasDeliveredPhoto: only a delivery with a photo is shown on the site', () => {
-  assert.equal(lib.hasDeliveredPhoto({ image: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/a.png' }), true)
-  assert.equal(lib.hasDeliveredPhoto({ image: null }), false)
-  assert.equal(lib.hasDeliveredPhoto({ image: '' }), false)
-  assert.equal(lib.hasDeliveredPhoto({ image: '   ' }), false)
+describe('getDeliveredContainers (the backend read)', () => {
+  const realFetch = globalThis.fetch
+  const realError = console.error
+  afterEach(() => {
+    globalThis.fetch = realFetch
+    console.error = realError
+  })
+
+  /** Serves `pages` as Django pages; a page past the end is a 404. Records each request. */
+  function serve(pages: unknown[][], status = 200) {
+    const seen: { url: URL; headers: Headers }[] = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input))
+      seen.push({ url, headers: new Headers(init?.headers) })
+      assert.equal(`${url.origin}${url.pathname}`, 'https://backend.test/api/delivered-containers/')
+      if (status !== 200) return new Response('down', { status })
+      const n = Number(url.searchParams.get('page'))
+      if (n > pages.length) return new Response('{"detail":"Invalid page."}', { status: 404 })
+      const next = n < pages.length ? `https://backend.test/api/delivered-containers/?page=${n + 1}` : null
+      return Response.json({ count: pages.flat().length, next, previous: null, results: pages[n - 1] })
+    }) as typeof fetch
+    return seen
+  }
+
+  it('reads every page, keeps photo-only cards newest first, and sends the store and key', async () => {
+    const seen = serve([
+      [record(1, { delivered_on: '2026-10-01' }), record(2, { delivered_on: '2026-11-05', image: null })],
+      [record(3, { delivered_on: '2026-11-04' }), { junk: true }],
+    ])
+    const list = await getDeliveredContainers()
+    assert.deepEqual(list.map((c) => c.id), ['wp-3', 'wp-1'])
+    assert.deepEqual(seen.map((s) => s.url.searchParams.get('page')), ['1', '2'])
+    assert.equal(seen[0].url.searchParams.get('page_size'), '100')
+    assert.equal(seen[0].headers.get('X-Store-Domain'), 'store.test')
+    assert.equal(seen[0].headers.get('Authorization'), 'Api-Key test-key')
+    // Store-wide: no visitor address is sent.
+    assert.equal(seen[0].headers.get('X-Client-IP'), null)
+  })
+
+  it('getDeliveredForDepot: that depot and its virtual depots', async () => {
+    serve([[
+      record(1, { depot: { id: id('Atlanta, GA') } }),
+      record(2, { depot: { id: id('Alpharetta, GA') } }),
+      record(3, { depot: { id: id('Charlotte, NC') } }),
+    ]])
+    assert.deepEqual((await getDeliveredForDepot(id('Atlanta, GA'))).map((c) => c.id).sort(), ['wp-1', 'wp-2'])
+  })
+
+  it('a backend failure hides the sections instead of breaking the page', async () => {
+    console.error = () => {}
+    serve([], 503)
+    assert.deepEqual(await getDeliveredContainers(), [])
+    globalThis.fetch = (async () => {
+      throw new Error('timeout')
+    }) as typeof fetch
+    assert.deepEqual(await getDeliveredContainers(), [])
+  })
 })

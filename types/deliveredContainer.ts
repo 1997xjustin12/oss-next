@@ -1,24 +1,16 @@
 /**
  * "Recently Delivered Containers": one delivery as the site shows it.
  *
- * Every source is turned into this shape before it is merged, sorted or
- * filtered (lib/deliveredContainers.ts):
- *
- * - `archive` — the 616 records of the WordPress plugin, copied once from
- *   old.onsitestorage.com (lib/data/deliveredContainersArchive.ts).
- * - `order`   — the backend's delivered orders, GET api/orders/delivered-products
- *   (services/deliveredProduct.service.ts), mapped field by field.
- * - `admin`   — added by hand in Admin → Delivered Containers (Redis).
- *
- * Only what the card shows: no customer, address or order detail is carried,
- * whatever a source sends.
+ * The records come from the backend, GET /api/delivered-containers/ (since
+ * 2026-12-09; services/deliveredContainer.service.ts), turned into this shape
+ * by lib/deliveredContainers.ts fromBackendRecord. Only what the card shows: no
+ * customer, address or order detail is carried, whatever the backend sends.
  */
-export type DeliveredContainerSource = 'archive' | 'order' | 'admin'
-
 export type DeliveredContainer = {
-  /** Unique across sources: `wp-…` (archive), `order-…`, `admin-…`. */
+  /** The backend's `reference` (e.g. `wp-2026-11-…`), stable across edits. */
   id: string
-  source: DeliveredContainerSource
+  /** Where the backend says it came from: `archive` (the WordPress records), `order`, … */
+  source: string
   /** The card's first line: "Used 40' High Cube", "Shipping Containers Portland Oregon". */
   title: string
   /** The delivery date, `YYYY-MM-DD`. */
@@ -26,17 +18,14 @@ export type DeliveredContainer = {
   /** The place as the card shows it: "Long Beach", "Atlanta, GA". */
   location: string
   /**
-   * The depot it was delivered from (config/depotCoordinates.ts ids). Null
-   * when the source does not say and `location` names no depot: the record
-   * then shows on the homepage but on no location page.
+   * The depot it was delivered from (config/depotCoordinates.ts ids, the
+   * backend's `depot.id`). Null when the backend has none: the record then
+   * shows on no location page.
    */
   depotId: number | null
   /**
-   * The photo, an absolute https URL. A record without one is kept (the admin
-   * lists it, to add a photo) but never shown on the site (hasDeliveredPhoto).
+   * The photo, an https URL on the CDN. A record without one is never shown
+   * on the site (hasDeliveredPhoto).
    */
   image: string | null
 }
-
-/** One record as the WordPress archive holds it: the card's fields, unmatched to a depot. */
-export type ArchivedDelivery = Omit<DeliveredContainer, 'source' | 'depotId'>
