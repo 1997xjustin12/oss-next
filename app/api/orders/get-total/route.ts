@@ -35,12 +35,13 @@ export async function POST(request: NextRequest) {
     //
     // Priced for this visitor: the signed-in customer's token, otherwise their
     // address — a cache miss is made as this visitor, so the backend can count
-    // them (see getCachedOrderTotal). No address is needed once there is a token.
+    // them (see getCachedOrderTotal). The address goes with a token too, so the
+    // backend can record where a signed-in customer is (lib/backendAuth.ts).
     const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') || undefined
     // The delivery quote inside is the one every page shows; it is asked as a
     // guest, so it needs the address even for a signed-in customer.
     const ip = await visitorIp()
-    const reply = await getOrderTotalWithSharedDelivery(payload, { token, ip: token ? null : ip }, ip)
+    const reply = await getOrderTotalWithSharedDelivery(payload, { token, ip }, ip)
     return NextResponse.json(reply.body, { status: reply.status })
   } catch (err) {
     // The backend's 429 travels as itself, with its message and Retry-After.
