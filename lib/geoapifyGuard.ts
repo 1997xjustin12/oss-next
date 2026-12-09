@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { clientIdentity } from '@/lib/clientIp'
 import { getRedisClient, incrementWindow } from '@/lib/redis'
 
 /**
@@ -66,8 +67,7 @@ function dayKey(now: Date): string {
 
 /** The caller's IP, for rate limiting only — hashed before it is stored. */
 export function visitorKey(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for') ?? ''
-  const ip = forwarded.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown'
+  const ip = clientIdentity(request) ?? 'unknown'
   return createHash('sha256').update(ip).digest('hex').slice(0, 24)
 }
 

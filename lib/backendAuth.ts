@@ -31,10 +31,13 @@ const BACKEND_KEY = process.env.NEXT_OSS_BACKEND_KEY
  * outside a request — and must not be called inside `'use cache'`, where a
  * shared answer has no single visitor (those callers pass `ip: null`).
  *
- * Trusts x-forwarded-for / x-real-ip, which Vercel overwrites on every request.
- * If this ever runs behind Cloudflare or nginx instead, switch lib/clientIp.ts
- * to that proxy's real-IP header — a header the visitor can type would let
- * them reset their own limit.
+ * Trusts x-forwarded-for / x-real-ip as the server in front sets them: Vercel
+ * overwrites them on every request; on the Docker host, nginx overwrites them
+ * with $remote_addr, which its cloudflare-real-ip.conf (onsitestorage-deployment)
+ * turns into the visitor's address from CF-Connecting-IP. Without that file
+ * every visitor arrives as a Cloudflare edge address (reported 2026-12-09).
+ * Never trust a header the visitor can type: it would let them reset their
+ * own limit.
  */
 export async function visitorIp(): Promise<string | null> {
   try {
@@ -63,13 +66,16 @@ type Options = {
  * storefront's address.
  */
 export async function visitorAuthHeaders({ token, ip }: Options = {}): Promise<Record<string, string>> {
-  if (token) return { Authorization: `Bearer ${token}` }
-  if (!BACKEND_KEY) return {}
-
   const address = ip === undefined ? await visitorIp() : ip
   // Omit rather than send an empty value or "unknown" — the backend would count
   // every such request as one visitor.
-  return address
-    ? { Authorization: `Api-Key ${BACKEND_KEY}`, 'X-Client-IP': address }
-    : { Authorization: `Api-Key ${BACKEND_KEY}` }
+  const client: Record<string, string> = address ? { 'X-Client-IP': address } : {}
+
+  // Signed in: the token says who it is. The visitor's address rides along too
+  // (2026-12-09), so the backend can record it rather than this server's own
+  // address on sign-in-only calls such as the abandoned cart. The backend
+  // decides whether to believe it on a Bearer call.
+  if (token) return { Authorization: `Bearer ${token}`, ...client }
+  if (!BACKEND_KEY) return {}
+  return { Authorization: `Api-Key ${BACKEND_KEY}`, ...client }
 }
