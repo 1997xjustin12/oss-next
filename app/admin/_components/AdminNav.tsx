@@ -23,7 +23,6 @@ import {
   MessagesSquare,
   ShoppingBag,
   Store,
-  Truck,
   Type,
   Warehouse,
 } from 'lucide-react';
@@ -60,7 +59,6 @@ const ICONS = {
   MessagesSquare,
   ShoppingBag,
   Store,
-  Truck,
   Type,
   Warehouse,
 } satisfies Record<AdminNavIcon, unknown>;
