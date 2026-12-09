@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { clientIdentity } from '@/lib/clientIp'
 import { getRedisClient, incrementWindow } from '@/lib/redis'
 
 /**
@@ -36,10 +37,9 @@ function redisOrNull() {
   }
 }
 
-/** The visitor's address as the platform reports it; 'unknown' when absent. */
+/** The visitor's address (lib/clientIp.ts, the one definition); 'unknown' when absent. */
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  return forwarded || request.headers.get('x-real-ip')?.trim() || 'unknown'
+  return clientIdentity(request) ?? 'unknown'
 }
 
 /**

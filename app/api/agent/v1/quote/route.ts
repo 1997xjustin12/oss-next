@@ -4,6 +4,7 @@ import { deliverQuoteRequest, type QuoteRequest } from '@/services/quote.service
 import { getProductByHandle } from '@/services/search.service'
 import { lookupZipGeo } from '@/lib/zippopotam'
 import { resolveNearestDepot } from '@/services/depot.service'
+import { clientIdentity } from '@/lib/clientIp'
 import { SITE } from '@/config/site'
 
 /**
@@ -163,7 +164,7 @@ export async function POST(request: Request) {
   try {
     const stored = await deliverQuoteRequest(
       quote,
-      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined,
+      clientIdentity(request) ?? undefined,
     )
 
     return agentJson(
