@@ -78,8 +78,8 @@ export async function HomePage({ variant }: { variant: HomeVariant }) {
   // themselves. See config/homeContent.ts for the registry.
   // Cached reads, run together. getReviews() merges every review source (this
   // site's own, REVIEWS.io, Google) — see services/review.service.ts.
-  // getDeliveredContainers() (commented out with its section): every delivery with a photo (the archive, delivered
-  // orders and admin edits; services/deliveredContainer.service.ts).
+  // getDeliveredContainers() (commented out with its section): every delivery with a photo, from the
+  // backend (services/deliveredContainer.service.ts).
   const [copy, jsonLd, reviews /* , delivered */] = await Promise.all([
     getHomeHeadings(),
     buildHomeJsonLd(),

@@ -117,7 +117,7 @@ export function AllCityTemplateEditor({ initialValue, published, previewPages, p
     'sections.difference.image': { label: 'Photo', kind: 'image', help: 'Empty: each page shows its depot’s banner (Depots screen). A photo here shows on every page.' },
     'sections.deliveries': {
       label: 'Recently Delivered Containers',
-      help: 'The newest deliveries from the page’s depot (Admin → Delivered Containers), photo only. Hidden on a page whose depot has none.',
+      help: 'The newest deliveries from the page’s depot (managed in the backend admin), photo only. Hidden on a page whose depot has none.',
     },
     'sections.deliveries.show': { label: 'Show it' },
     'sections.deliveries.body': { label: 'Text under the heading', multiline: true },

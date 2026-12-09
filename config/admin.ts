@@ -19,7 +19,6 @@ export const ADMIN_ROUTES = {
   HOME_AB: '/admin/home-ab',
   ZIP_INSIGHTS: '/admin/zip-insights',
   DEPOTS: '/admin/depots',
-  DELIVERED: '/admin/delivered-containers',
   QUOTE_REQUESTS: '/admin/quote-requests',
   CACHE: '/admin/cache',
   /** What /api/health?checks reports, as a page. */
@@ -79,7 +78,7 @@ export const ADMIN_ROUTES = {
 } as const;
 
 export type AdminNavIcon =
-  | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Truck' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
+  | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
   | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog' | 'LocateFixed';
 
@@ -126,7 +125,6 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
     label: 'Depots & delivery',
     items: [
       { href: ADMIN_ROUTES.DEPOTS, label: 'Depots', icon: 'Warehouse', hint: 'Which depots a ZIP can resolve to' },
-      { href: ADMIN_ROUTES.DELIVERED, label: 'Delivered Containers', icon: 'Truck', hint: 'Recently Delivered Containers: add, edit, hide' },
     ],
   },
   {
