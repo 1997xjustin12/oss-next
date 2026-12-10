@@ -1,6 +1,6 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
 import { HOME_HEADING_DEFAULTS } from '@/config/homeContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoConfiguratorProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -161,10 +161,14 @@ export const RTO_VIDEO_DEFAULT: RtoVideoProps = {
   title: 'Shipping Container Rent-to-Own Process Explained | On-Site Storage Solutions',
 }
 
+/** §4.4: the design's option buttons. */
+export const RTO_CONFIGURATOR_DEFAULT: RtoConfiguratorProps = { optionStyle: 'figma' }
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
   checks: RTO_CHECKS_DEFAULT,
+  configurator: RTO_CONFIGURATOR_DEFAULT,
   offer: RTO_OFFER_DEFAULT,
   process: RTO_STEPS_DEFAULT,
   application: RTO_APPLICATION_SECTION_DEFAULT,
