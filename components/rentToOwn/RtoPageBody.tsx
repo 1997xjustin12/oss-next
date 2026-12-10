@@ -1,0 +1,84 @@
+import { Fragment, type ReactNode } from 'react'
+import { FaqAccordion } from '@/components/shared/FaqAccordion'
+import { ReviewsSection } from '@/components/shared/ReviewsSection'
+import { TrustedBySection } from '@/components/shared/TrustedBySection'
+import { DEFAULT_LOCATION } from '@/lib/constants'
+import {
+  RTO_FAQS,
+  RTO_OFFER,
+  RTO_OWN_BANNER,
+  RTO_READY_BANNER,
+  RTO_REVIEWS_HEADING,
+  RTO_TRUSTED_HEADING,
+} from '@/lib/data/rentToOwnContent'
+import { RtoBanner } from './RtoBanner'
+import { RtoConfigurator } from './RtoConfigurator'
+import { RtoHero } from './RtoHero'
+import { RtoNearMe } from './RtoNearMe'
+import { RtoProcess } from './RtoProcess'
+import { RtoWhyChoose } from './RtoWhyChoose'
+import type { Review } from '@/config/reviews'
+import type { ConfiguratorProduct } from '@/lib/configurator'
+import type { RtoHeroProps, RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
+
+type Props = {
+  template: RtoPageTemplate
+  reviews: Review[]
+  /** The configurator's first results (null: it fetches them in the browser). */
+  initialProducts: ConfiguratorProduct[] | null
+}
+
+/**
+ * The rent-to-own page's sections in the order Admin → Rent-To-Own Page sets,
+ * hidden ones left out. Shared by the page and its admin preview, so the
+ * preview is the page.
+ */
+export function RtoPageBody({ template, reviews, initialProducts }: Props) {
+  const render = (section: RtoSectionInstance): ReactNode => {
+    switch (section.type) {
+      case 'hero':
+        return <RtoHero hero={section.props as RtoHeroProps} />
+      case 'configurator':
+        return <RtoConfigurator initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
+      case 'offer':
+        return <RtoBanner tone="light" ribbon={RTO_OFFER.ribbon} heading={RTO_OFFER.heading} cta={RTO_OFFER.cta} />
+      case 'whyChoose':
+        return <RtoWhyChoose />
+      case 'process':
+        return <RtoProcess />
+      case 'reviews':
+        return <ReviewsSection heading={RTO_REVIEWS_HEADING} reviews={reviews} />
+      case 'nearMe':
+        return <RtoNearMe products={initialProducts ?? []} />
+      case 'trustedBy':
+        return <TrustedBySection heading={RTO_TRUSTED_HEADING} />
+      case 'ownBanner':
+        return <RtoBanner tone="dark" heading={RTO_OWN_BANNER.heading} cta={RTO_OWN_BANNER.cta} sideImage={RTO_OWN_BANNER.image} />
+      case 'faq':
+        return (
+          // lg:pb-32: room for a banner below whose side image stands above its band.
+          <div className="bg-white px-[5%] py-12 sm:py-16 lg:pb-32 dark:bg-neutral-950">
+            <FaqAccordion
+              id="rto-faq"
+              heading="Frequently Asked Questions"
+              items={RTO_FAQS.map((faq) => ({ question: faq.question, answer: <p>{faq.answer}</p> }))}
+            />
+          </div>
+        )
+      case 'readyBanner':
+        return (
+          <RtoBanner tone="light" heading={RTO_READY_BANNER.heading} cta={RTO_READY_BANNER.cta} sideImage={RTO_READY_BANNER.image} sideImageAlign="bottom" />
+        )
+    }
+  }
+
+  return (
+    <>
+      {template.sections
+        .filter((s) => s.enabled)
+        .map((s) => (
+          <Fragment key={s.id}>{render(s)}</Fragment>
+        ))}
+    </>
+  )
+}

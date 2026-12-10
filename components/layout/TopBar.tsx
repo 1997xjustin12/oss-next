@@ -17,7 +17,10 @@ import { RTO_TOP_BAR } from "@/lib/data/rentToOwnTopBar";
 export function TopBar() {
   const pathname = usePathname();
   const path = pathname.replace(/(.)\/+$/, "$1");
-  return path === ROUTES.RENT_TO_OWN ? <RentToOwnBar /> : <DefaultBar />;
+  // The admin preview (ADMIN_ROUTES.RTO_PAGE_PREVIEW, spelled out so config/admin
+  // stays out of every page's JavaScript) shows the page with its bar.
+  const rto = path === ROUTES.RENT_TO_OWN || path === "/admin-preview/rent-to-own";
+  return rto ? <RentToOwnBar /> : <DefaultBar />;
 }
 
 const MY_ACCOUNT = "My Account";

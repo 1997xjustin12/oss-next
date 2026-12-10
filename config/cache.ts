@@ -11,6 +11,7 @@ export const CACHE_TAGS = {
   GBP:        'gbp',      // GBP location pages: their content, shared content and template
   LOCATION_PAGES: 'location-pages', // /where-to-buy-shipping-containers/[location]: template and records
   ALL_CITY:   'all-city', // /all-city/[slug]: template, depots, page records and each state's city lists
+  RTO_PAGE:   'rto-page', // /shipping-container-rent-to-own-financing: its template (Admin → Rent-To-Own Page)
   BLOG:       'blog',     // Blog posts from the Django blogs API
   ORDERS:     'orders',
   USERS:      'users',
@@ -105,6 +106,13 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
     description:
       'Every /all-city/ page (8,539): the template, depots, page edits and the city lists. Publishing in All City Pages already refreshes what changed; this rebuilds every one of them on its next visit.',
     lifetime: 'hours — refreshed hourly, kept a day',
+  },
+  {
+    tag: CACHE_TAGS.RTO_PAGE,
+    label: 'Rent-To-Own Page',
+    description:
+      'The rent-to-own page’s sections, their order, content and colours (Admin → Rent-To-Own Page). Publishing there already refreshes it; the prices and reviews on the page have their own caches.',
+    lifetime: 'days',
   },
   {
     tag: CACHE_TAGS.HOMEPAGE,
