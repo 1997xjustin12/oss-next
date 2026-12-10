@@ -30,6 +30,10 @@ export type ZohoPricingFormClasses = {
   required: string
   /** Inputs and selects. */
   field: string
+  /** Selects, when they differ from inputs (e.g. no native arrow). */
+  select?: string
+  /** Drawn at the right of each select (e.g. a chevron), instead of the browser's arrow. */
+  selectIcon?: ReactNode
   /** The captcha block's wrapper. */
   captchaWrap: string
   captchaInput: string
@@ -103,23 +107,30 @@ export function ZohoPricingForm({ form: FORM = ZOHO_PRICING_FORM, classes, label
               {field.required && <span className={classes.required}> *</span>}
             </label>
             {field.options ? (
-              // An optional pick list may be left on Zoho's own "-None-".
-              <select
-                id={fieldId}
-                name={field.name}
-                required={field.required}
-                defaultValue={field.defaultValue ?? (field.required ? '' : '-None-')}
-                className={classes.field}
-              >
-                <option value={field.required ? '' : '-None-'} disabled={field.required}>
-                  {placeholders[field.name] ?? '-None-'}
-                </option>
-                {field.options.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+              <div className={classes.selectIcon ? 'relative' : 'contents'}>
+                {/* An optional pick list may be left on Zoho's own "-None-". */}
+                <select
+                  id={fieldId}
+                  name={field.name}
+                  required={field.required}
+                  defaultValue={field.defaultValue ?? (field.required ? '' : '-None-')}
+                  className={classes.select ?? classes.field}
+                >
+                  <option value={field.required ? '' : '-None-'} disabled={field.required}>
+                    {placeholders[field.name] ?? '-None-'}
                   </option>
-                ))}
-              </select>
+                  {field.options.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                {classes.selectIcon && (
+                  <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
+                    {classes.selectIcon}
+                  </span>
+                )}
+              </div>
             ) : (
               <input
                 id={fieldId}

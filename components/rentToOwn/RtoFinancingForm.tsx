@@ -1,7 +1,6 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
-import { QUOTE_INPUT_CLS, QUOTE_LABEL_CLS, QUOTE_SUBMIT_CLS } from '@/components/shared/quoteFormClasses'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { ZohoPricingForm, type ZohoPricingFormClasses } from '@/components/shared/ZohoPricingForm'
 import { ZOHO_RTO_FORM } from '@/lib/data/zohoForms'
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
@@ -11,19 +10,31 @@ type Props = {
   labelledBy: string
 }
 
-/** The boxed lead form's look (the homepage quote form's inputs and button). */
+/** The two fields that share a row from 640 px (the design's Phone | Zip Code); the rest take the whole row. */
+const HALF = new Set(['Phone', 'CONTACTCF7'])
+
+const FIELD =
+  'h-11 w-full rounded-[2px] border border-neutral-400 bg-white px-3 text-[15px] text-theme-dark outline-none transition-colors ' +
+  'focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/15 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+
+/** The 2026 design: plain bold labels, thin square boxes, light chevrons, a solid red button. */
 const CLASSES: ZohoPricingFormClasses = {
-  form: 'grid grid-cols-1 gap-[11px] sm:grid-cols-2',
-  fieldWrap: () => 'flex flex-col gap-1',
-  label: QUOTE_LABEL_CLS,
-  required: 'text-theme-primary dark:text-red-400',
-  field: QUOTE_INPUT_CLS,
-  captchaWrap: 'flex flex-col gap-1 sm:col-span-2',
-  captchaInput: `${QUOTE_INPUT_CLS} max-w-48`,
-  captchaImage: 'h-12 w-auto rounded-[4px] bg-white',
+  form: 'grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2',
+  fieldWrap: (name) => `flex flex-col gap-1.5 ${HALF.has(name) ? '' : 'sm:col-span-2'}`,
+  label: 'text-[13px] font-bold text-theme-dark dark:text-gray-200',
+  // The design shows no asterisks; the browser still requires the fields.
+  required: 'hidden',
+  field: FIELD,
+  select: `${FIELD} cursor-pointer appearance-none pr-10`,
+  selectIcon: <ChevronDown className="h-4 w-4 text-neutral-400" strokeWidth={1.5} />,
+  captchaWrap: 'flex flex-col gap-1.5 sm:col-span-2',
+  captchaInput: `${FIELD} max-w-44`,
+  captchaImage: 'h-11 w-auto rounded-[2px] bg-white',
   reload: 'inline-flex items-center gap-1 text-[13px] font-semibold text-theme-primary hover:underline dark:text-red-400',
-  actions: 'mt-[2px] sm:col-span-2',
-  submit: `${QUOTE_SUBMIT_CLS} inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed`,
+  actions: 'mt-1 sm:col-span-2',
+  submit:
+    'inline-flex h-12 w-full items-center justify-center gap-3 rounded-[2px] bg-theme-primary text-lg font-bold uppercase text-white transition-colors ' +
+    'hover:bg-theme-primary-dark disabled:cursor-not-allowed disabled:opacity-70',
 }
 
 /**
@@ -39,13 +50,14 @@ export function RtoFinancingForm({ labelledBy }: Props) {
       form={ZOHO_RTO_FORM}
       classes={CLASSES}
       labelledBy={labelledBy}
-      placeholders={{ 'Last Name': 'John Smith', Email: 'you@company.com', Phone: '(888) 000-0000', CONTACTCF7: '90210', CONTACTCF23: 'Select a size', enterdigest: 'Type the code' }}
+      labels={{ Phone: 'Phone', CONTACTCF7: 'Zip Code', CONTACTCF23: 'Size' }}
+      placeholders={{ CONTACTCF23: 'Select a size', enterdigest: 'Type the code' }}
       submitLabel={
         <>
-          {RTO_APPLICATION.button} <ArrowRight aria-hidden className="h-4 w-4" />
+          {RTO_APPLICATION.button} <ArrowRight aria-hidden className="h-5 w-5" />
         </>
       }
-      footnote={<p className="mt-[9px] text-center text-[11.5px] text-theme-muted dark:text-gray-400">{RTO_APPLICATION.footnote}</p>}
+      footnote={<p className="mt-2 text-center text-[11.5px] text-neutral-500 dark:text-gray-400">{RTO_APPLICATION.footnote}</p>}
     />
   )
 }
