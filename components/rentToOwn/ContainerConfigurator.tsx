@@ -238,7 +238,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-primary
                          disabled:cursor-not-allowed disabled:bg-theme-primary/30 dark:disabled:bg-neutral-700 dark:disabled:text-neutral-400"
             >
-              Get Approved In Minutes
+              Add to Cart
             </button>
           </div>
         </div>
