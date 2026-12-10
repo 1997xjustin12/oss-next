@@ -1,10 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { Container, Lock } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 import { useCartDelivery } from '@/hooks/useCartDelivery'
+import { isOrderableLine } from '@/lib/cart'
 import { CALL_FOR_RATES } from '@/lib/delivery'
+import { withTrailingSlash } from '@/lib/trailingSlash'
+import { ROUTES } from '@/config/routes'
 import { cents } from '@/lib/orderAmounts'
 import { formatMoney } from '@/lib/formatters'
 import type { DeliveryQuoteContext } from '@/types/deliveryQuote'
@@ -73,6 +77,8 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
         image: item.image ?? null,
         quantity: item.quantity,
         value: formatMoney(item.price * item.quantity),
+        // No catalogue product: the backend refuses the whole cart over it.
+        unavailable: !isOrderableLine(item),
       }))
     : [
         {
@@ -81,6 +87,7 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
           image: quote.productImage,
           quantity: quote.quantity,
           value: quote.subtotal ?? '',
+          unavailable: false,
         },
       ]
 
@@ -127,6 +134,14 @@ export function QuoteSummaryPanel({ quote }: { quote: DeliveryQuoteContext }) {
                 </p>
                 {line.quantity > 1 && (
                   <p className="mt-0.5 text-xs text-theme-muted">Qty {line.quantity}</p>
+                )}
+                {line.unavailable && (
+                  <p className="mt-0.5 text-xs font-semibold text-theme-primary dark:text-red-400">
+                    No longer available —{' '}
+                    <Link href={withTrailingSlash(ROUTES.CART)} className="underline underline-offset-2">
+                      remove it from your cart
+                    </Link>
+                  </p>
                 )}
               </div>
 

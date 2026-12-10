@@ -134,6 +134,9 @@ export function isOrderableLine(item: CartItem): boolean {
   return !!item.rawHit && typeof lineProductId(item.rawHit) === 'number'
 }
 
+/** What cart, quote and checkout say instead of a total while such a line is in the cart. */
+export const UNORDERABLE_LINE_NOTICE = 'An item in your cart is no longer available. Please remove it to continue.'
+
 // Backend create/update expect the full raw hit + quantity per item
 // (CartLineItem), not the simplified shape CartContext keeps for display.
 // Items missing rawHit (legacy localStorage carts saved before that field

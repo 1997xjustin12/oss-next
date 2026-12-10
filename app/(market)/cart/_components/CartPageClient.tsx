@@ -8,7 +8,7 @@ import { useCart } from '@/hooks/useCart'
 import { usePriceRefresh } from '@/hooks/usePriceRefresh'
 import { useStoredZip } from '@/hooks/useStoredZip'
 import { DEFAULT_SHIPPING_METHOD, completeZip } from '@/lib/shippingQuote'
-import { cartItemsToLineItems } from '@/lib/cart'
+import { UNORDERABLE_LINE_NOTICE, cartItemsToLineItems, isOrderableLine } from '@/lib/cart'
 import { applyEnrichParams } from '@/lib/linkEnrich'
 import { orderAmounts } from '@/lib/orderAmounts'
 import { readVisitorZip } from '@/lib/visitorZip'
@@ -91,6 +91,14 @@ export function CartPageClient() {
     // refuses it outright ("no_address"). Without a stored ZIP there is none to
     // send, so skip a request that always fails; CartSummary then says
     // "Calculated at checkout".
+    // One line without its catalogue product makes the backend refuse the
+    // whole cart ("A valid integer is required"), so every total read "—" with
+    // no reason (2026-12-10). Say which instead: the line is flagged in the list.
+    if (!items.every(isOrderableLine)) {
+      setPriced({ key, total: null, refusal: UNORDERABLE_LINE_NOTICE })
+      setTotalsLoading(false)
+      return
+    }
     if (lineItems.length === 0 || (hasContainer && !pricedZip)) {
       setPriced({ key, total: null, refusal: null })
       setTotalsLoading(false)

@@ -129,15 +129,21 @@ function reducer(state: Cart, action: Action): Cart {
     case 'RESTORE_CART':
       return action.payload
     case 'REPAIR_LINES': {
-      // Only lines that still lack their product are swapped, so whatever
-      // changed while the lookup ran is kept. A line the catalogue no longer
-      // has stays put: checkout asks for it to be removed.
-      const repaired = (i: CartItem) =>
-        isOrderableLine(i) || !i.sku ? undefined : action.payload[i.sku.toLowerCase()]
-      if (!state.items.some(repaired)) return state
-      const items = state.items.map((i) => {
-        const line = repaired(i)
-        return line ? { ...line, quantity: i.quantity } : i
+      // Only lines that still lack their product are touched, so whatever
+      // changed while the lookup ran is kept. A line the catalogue says it no
+      // longer has is taken out: it can never be ordered, and left in, the
+      // backend refused every total and every saved-cart update over it
+      // (2026-12-10) — the same rule a restored saved cart already follows.
+      const gone = new Set(action.payload.gone)
+      const broken = (i: CartItem) => !isOrderableLine(i) && !!i.sku
+      const changed = state.items.some((i) => broken(i) && (gone.has(i.sku!.toLowerCase()) || action.payload.lines[i.sku!.toLowerCase()]))
+      if (!changed) return state
+      const items = state.items.flatMap((i) => {
+        if (!broken(i)) return [i]
+        const sku = i.sku!.toLowerCase()
+        if (gone.has(sku)) return []
+        const line = action.payload.lines[sku]
+        return [line ? { ...line, quantity: i.quantity } : i]
       })
       return { ...state, items, ...totals(items) }
     }
@@ -216,17 +222,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // saved by an older version of the site, or restored from the saved cart
     // while the catalogue lookup failed. Those can't be priced or ordered, and checkout
     // sat on "Checking delivery…" over one (2026-12-10). Rebuild them from the
-    // catalogue by SKU, as a restored saved cart already is.
+    // catalogue by SKU, as a restored saved cart already is; drop the ones it
+    // no longer has.
     const broken = stored.items.filter((item) => !isOrderableLine(item) && item.sku)
     if (broken.length === 0) return
     // Not cancelled on unmount: dev mode mounts twice, and the second mount
     // finds the cart already restored and would never repair it.
     rebuildRestoredItems(broken).then((rebuilt) => {
       if (rebuilt === broken) return
+      // A lookup that failed returns the lines untouched (above), so a SKU
+      // missing from an answer is one the catalogue really no longer has.
       // Applied in the reducer, to the cart as it is then: read from here,
       // the cart could still be the empty one this page started with.
-      const payload = Object.fromEntries(rebuilt.filter(isOrderableLine).map((item) => [item.sku!.toLowerCase(), item]))
-      dispatch({ type: 'REPAIR_LINES', payload })
+      const lines = Object.fromEntries(rebuilt.filter(isOrderableLine).map((item) => [item.sku!.toLowerCase(), item]))
+      const gone = broken.map((item) => item.sku!.toLowerCase()).filter((sku) => !lines[sku])
+      dispatch({ type: 'REPAIR_LINES', payload: { lines, gone } })
     })
   }, [])
 
