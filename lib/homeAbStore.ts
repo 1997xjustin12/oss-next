@@ -1,10 +1,10 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { CACHE_TAGS } from '@/config/cache'
-import { GTM_ENVIRONMENT } from '@/config/googleTag'
 import { RATE_LIMIT_BUCKETS } from '@/config/rateLimits'
 import { STORE_KEY } from '@/config/store'
 import { getRedisClient } from '@/lib/redis'
 import {
+  recordsVisits,
   HOME_VARIANTS,
   RETENTION_DAYS,
   addHeatHash,
@@ -43,13 +43,12 @@ export const homeAbKeys = {
 export const dayKey = (date: Date) => date.toISOString().slice(0, 10)
 
 /**
- * Only the live site's traffic counts. Staging, previews and a dev box share
- * this Redis and would otherwise mix test visits into the numbers (and React's
- * development double-mount would count each view twice). HOME_AB_RECORD=1
- * records anyway, for checking the pipeline.
+ * Only the live site's traffic counts (recordsVisits, lib/homeAb.ts): staging,
+ * previews and a dev box share this Redis and would otherwise mix test visits
+ * into the numbers. Checked on each report's own Host header.
  */
-export function homeAbRecording(): boolean {
-  return GTM_ENVIRONMENT === 'live' || process.env.HOME_AB_RECORD === '1'
+export function homeAbRecording(request: Request): boolean {
+  return recordsVisits(request.headers.get('host'))
 }
 
 // KEYS: rate-limit counter, stats hash, visitors HLL, heat hash.

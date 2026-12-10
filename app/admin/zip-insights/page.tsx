@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { connection } from 'next/server'
 import { ADMIN_ROUTES } from '@/config/admin'
 import { PAGE_GROUPS, REGION_NAMES, byPlace, topRows, type PageGroup } from '@/lib/zipStats'
-import { lastDays, readZipStats, zipStatsRecording } from '@/lib/zipStatsStore'
+import { lastDays, readZipStats } from '@/lib/zipStatsStore'
 import { BarList } from './_components/BarList'
 import { DailyColumns } from './_components/DailyColumns'
 
@@ -100,9 +100,7 @@ async function Report({ searchParams }: Props) {
         <div className="rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-5 text-sm text-neutral-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
           <p className="font-medium text-neutral-800 dark:text-neutral-200">No zip codes recorded in this range yet.</p>
           <p className="mt-1">
-            {zipStatsRecording()
-              ? 'Each zip a visitor enters is recorded on the live site and shows here within a few minutes.'
-              : 'This deployment does not record (only the live site does, so test visits stay out). The numbers shown are the live site’s.'}
+            {'Zip codes are recorded only on the live site (onsitestorage.com) and show here within a few minutes. Staging, previews and local testing are never counted.'}
           </p>
         </div>
       )}

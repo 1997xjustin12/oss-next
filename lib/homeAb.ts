@@ -29,6 +29,7 @@
  * and mobile are kept apart: their layouts differ.
  */
 
+import { gtmEnvironmentFor } from '@/config/googleTag'
 import { HOME_VARIANTS, type HomeVariant } from '@/config/homeAb'
 
 export { HOME_VARIANTS, type HomeVariant }
@@ -45,6 +46,21 @@ export type ScrollMark = (typeof SCROLL_MARKS)[number]
 /** Below this width a view counts as mobile: the homepage's lg breakpoint, where the hero's layout changes. */
 export const DESKTOP_MIN_WIDTH = 1024
 export const RETENTION_DAYS = 90
+
+/**
+ * Whether a report counts: only when it came in on the live domain
+ * (onsitestorage.com, www. too), whatever image or server is running.
+ * `host` is the request's Host header, which nginx passes through.
+ *
+ * Decided per request, not from the build's NEXT_PUBLIC_BASE_URL: an image
+ * built with another base URL once ran live and silently recorded nothing
+ * for days (8–9 Dec 2026). Staging, previews and a dev box arrive on other
+ * hosts, so their test visits stay out. HOME_AB_RECORD=1 records anyway,
+ * for checking the pipeline.
+ */
+export function recordsVisits(host: string | null | undefined, override = process.env.HOME_AB_RECORD): boolean {
+  return override === '1' || gtmEnvironmentFor(host ?? undefined) === 'live'
+}
 
 export type Device = 'd' | 'm'
 /** Where a click happened: the site header, the page, or the footer. */
