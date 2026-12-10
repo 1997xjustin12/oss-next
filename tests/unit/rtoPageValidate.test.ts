@@ -5,7 +5,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformTrustedBy, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -176,6 +176,13 @@ describe('conformNearMe', () => {
     assert.equal(fallback.heading, '[[Rent-To-Own]] Shipping Containers [[Near Me]]')
     assert.equal(fallback.buttonLabel, 'View All Containers & Pricing')
     assert.match(fallback.intro, /^Choose your rent-to-own payment term/)
+  })
+})
+
+describe('conformTrustedBy', () => {
+  it('keeps the words, allows no line, and falls back on an empty heading', () => {
+    assert.deepEqual(conformTrustedBy({ heading: ' [[Trusted]] by many ', intro: ' Since 2005 ' }), { heading: '[[Trusted]] by many', intro: 'Since 2005' })
+    assert.deepEqual(conformTrustedBy({ heading: '', intro: 7 }), { heading: 'On-Site Storage [[Trusted by Organizations]] Nationwide', intro: '' })
   })
 })
 

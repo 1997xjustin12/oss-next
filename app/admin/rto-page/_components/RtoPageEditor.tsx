@@ -125,6 +125,11 @@ const NEAR_ME_HINTS: FieldHints = {
   buttonLabel: { label: 'Button text', help: 'Opens the rent-to-own listing at the visitor’s depot. The four cards are the homepage’s (titles and photos); their prices are each container’s lowest rent-to-own price over 48 months at the visitor’s depot, and are not edited here.' },
 }
 
+const TRUSTED_BY_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]].' },
+  intro: { label: 'Line under the heading', multiline: true, help: 'Empty: no line.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
@@ -135,6 +140,7 @@ const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; 
   compare: { hints: COMPARE_HINTS, seed: RTO_SECTION_DEFAULTS.compare },
   reviews: { hints: REVIEWS_HINTS, seed: RTO_SECTION_DEFAULTS.reviews },
   nearMe: { hints: NEAR_ME_HINTS, seed: RTO_SECTION_DEFAULTS.nearMe },
+  trustedBy: { hints: TRUSTED_BY_HINTS, seed: RTO_SECTION_DEFAULTS.trustedBy },
 }
 
 function SectionRow({

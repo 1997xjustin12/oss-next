@@ -1,6 +1,6 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_REVIEWS_DEFAULT, RTO_NEAR_ME_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoCompareCard, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
+import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_REVIEWS_DEFAULT, RTO_NEAR_ME_DEFAULT, RTO_TRUSTED_BY_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoCompareCard, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -233,6 +233,15 @@ export function conformNearMe(raw: unknown, base: RtoNearMeProps = RTO_NEAR_ME_D
   }
 }
 
+export function conformTrustedBy(raw: unknown, base: RtoTrustedByProps = RTO_TRUSTED_BY_DEFAULT): RtoTrustedByProps {
+  const r = obj(raw)
+  return {
+    heading: textOr(r?.heading, base.heading, 120),
+    // Empty: no line.
+    intro: textOr(r?.intro, base.intro, 300, false),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
   hero: conformHero,
@@ -243,6 +252,7 @@ const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionPr
   compare: conformCompare,
   reviews: conformReviews,
   nearMe: conformNearMe,
+  trustedBy: conformTrustedBy,
 }
 
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)

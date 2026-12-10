@@ -53,22 +53,30 @@ const LOGOS: Logo[] = [
  * whose band above already says it. `background`: the band's colours (the
  * /all-city/ pages' light grey). `colour`: the logos in colour, not grey
  * until hovered, on white tiles in dark mode (some logos are black).
+ * `align`: the heading's side (the rent-to-own page centres it). `intro`: a
+ * line under the heading. `headingId`: names the section by its heading.
  */
 export function TrustedBySection({
   heading = HOME_HEADING_DEFAULTS['trustedBy.h2'],
   logos,
   background = 'dark:bg-gray-950',
   colour = false,
+  align = 'left',
+  intro,
+  headingId,
 }: {
   heading?: string | null;
   logos?: readonly TrustedLogo[];
   background?: string;
   colour?: boolean;
+  align?: 'left' | 'center';
+  intro?: string;
+  headingId?: string;
 }) {
   const list = logos ?? LOGOS;
   const custom = logos !== undefined;
   return (
-    <section className={`py-8 sm:py-10 overflow-hidden ${background}`}>
+    <section aria-labelledby={heading !== null ? headingId : undefined} className={`py-8 sm:py-10 overflow-hidden ${background}`}>
       <style>{`
         @keyframes marquee {
           from { transform: translateX(0); }
@@ -86,10 +94,11 @@ export function TrustedBySection({
       `}</style>
 
       {heading !== null && (
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 mb-6 sm:mb-8">
-          <h2 className="text-lg sm:text-[20px] font-bold dark:text-white">
+        <div className={`max-w-[1280px] mx-auto px-5 sm:px-10 mb-6 sm:mb-8 ${align === 'center' ? 'text-center' : ''}`}>
+          <h2 id={headingId} className={`font-bold dark:text-white ${align === 'center' ? 'text-xl sm:text-2xl text-theme-dark' : 'text-lg sm:text-[20px]'}`}>
             <AccentText text={heading} accentClassName="text-theme-primary dark:text-red-400" />
           </h2>
+          {intro && <p className="mt-2 text-[15px] leading-relaxed text-theme-dark dark:text-neutral-300">{intro}</p>}
         </div>
       )}
 

@@ -7,7 +7,6 @@ import {
   RTO_FAQS,
   RTO_OWN_BANNER,
   RTO_READY_BANNER,
-  RTO_TRUSTED_HEADING,
 } from '@/lib/data/rentToOwnContent'
 import { RtoApplicationPanel } from './RtoApplicationPanel'
 import { RtoBanner } from './RtoBanner'
@@ -22,7 +21,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -68,7 +67,11 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'nearMe':
         return <RtoNearMe nearMe={section.props as RtoNearMeProps} initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'trustedBy':
-        return <TrustedBySection heading={RTO_TRUSTED_HEADING} />
+        {
+        const trusted = section.props as RtoTrustedByProps
+        // The homepage's band, centred and in colour as in the design.
+        return <TrustedBySection heading={trusted.heading} intro={trusted.intro} align="center" colour headingId="rto-trusted-by" />
+      }
       case 'ownBanner':
         return <RtoBanner tone="dark" heading={RTO_OWN_BANNER.heading} cta={RTO_OWN_BANNER.cta} sideImage={RTO_OWN_BANNER.image} />
       case 'faq':

@@ -1,6 +1,6 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
 import { HOME_HEADING_DEFAULTS } from '@/config/homeContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -150,6 +150,12 @@ export const RTO_NEAR_ME_DEFAULT: RtoNearMeProps = {
   buttonLabel: 'View All Containers & Pricing',
 }
 
+/** §4.12: the 2026 design's heading; no line under it. */
+export const RTO_TRUSTED_BY_DEFAULT: RtoTrustedByProps = {
+  heading: 'On-Site Storage [[Trusted by Organizations]] Nationwide',
+  intro: '',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
@@ -160,6 +166,7 @@ export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionPro
   compare: RTO_COMPARE_DEFAULT,
   reviews: RTO_REVIEWS_DEFAULT,
   nearMe: RTO_NEAR_ME_DEFAULT,
+  trustedBy: RTO_TRUSTED_BY_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

@@ -80,8 +80,6 @@ export const RTO_WHY = {
   ],
 } as const
 
-export const RTO_TRUSTED_HEADING = '[[Trusted By]] Organizations Like'
-
 export const RTO_OWN_BANNER = {
   heading: `Own your own shipping container for as little as ${RTO_STARTING_MONTHLY} per month`,
   cta: 'Start My Application',

@@ -147,6 +147,14 @@ export type RtoNearMeProps = {
   buttonLabel: string
 }
 
+/** §4.12 The homepage's logo band (TrustedBySection), centred, logos in colour. The logos are the site's own. */
+export type RtoTrustedByProps = {
+  /** `[[…]]` marks red words. */
+  heading: string
+  /** The line under the heading. Empty: none. */
+  intro: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -156,6 +164,7 @@ export type RtoSectionProps = {
   compare: RtoCompareProps
   reviews: RtoReviewsProps
   nearMe: RtoNearMeProps
+  trustedBy: RtoTrustedByProps
 }
 
 export type RtoSectionInstance = {
