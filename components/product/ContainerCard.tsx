@@ -54,18 +54,21 @@ export function ContainerCard({ item, image, price, pricePending, href, monthly 
       {/*
         Price and button side by side when the card is wide enough (the design),
         stacked when it is not: the card measures itself (a container query), so
-        this holds at every screen width and in the phone's scrolling row.
+        this holds at every screen width and in the phone's scrolling row. A
+        monthly price ("Starts at $197.73/mo") is always stacked: it is too long
+        to share any card width with the button.
       */}
       <div className="@container mt-auto border-t border-neutral-300 pt-3">
-      <div className="flex flex-col items-start gap-2 @[18.5rem]:flex-row @[18.5rem]:items-center @[18.5rem]:justify-between @[18.5rem]:gap-3">
-        <div className="min-w-0">
+      <div className={`flex flex-col items-start gap-2 ${monthly ? '' : '@[18.5rem]:flex-row @[18.5rem]:items-center @[18.5rem]:justify-between @[18.5rem]:gap-3'}`}>
+        <div className={monthly ? 'w-full min-w-0' : 'min-w-0'}>
           {/* min-h holds the line while the price loads, or when there is none. */}
-          <div className="min-h-7 text-xl leading-tight font-medium whitespace-nowrap text-neutral-800 @[18.5rem]:text-2xl">
+          {/* A monthly price is longer: sized to the card so it stays on one line in the narrowest (206 px at 1024). */}
+          <div className={`min-h-7 leading-tight font-medium whitespace-nowrap text-neutral-800 ${monthly ? 'text-base @[14rem]:text-xl @[18.5rem]:text-2xl' : 'text-xl @[18.5rem]:text-2xl'}`}>
             {pricePending ? (
               <span aria-hidden className="inline-block h-6 w-36 animate-pulse rounded bg-stone-200" />
             ) : price !== null ? (
               monthly ? (
-              <>Starts at {formatMoney(price)}/mo</>
+              <>Starts at {formatMoney(price)}<span className="text-[0.8em]">/mo</span></>
             ) : (
               <>Starts at {formatMoney(price).replace(/\.00$/, '')}</>
             )
@@ -73,7 +76,7 @@ export function ContainerCard({ item, image, price, pricePending, href, monthly 
           </div>
           <div className="mt-0.5 text-xs font-bold whitespace-nowrap text-green-700">Buy &middot; Rent &middot; Rent-To-Own</div>
         </div>
-        <span className="w-full shrink-0 bg-theme-primary px-3 py-2 text-center text-[13px] font-medium whitespace-nowrap text-white transition-colors group-hover:bg-theme-primary-dark sm:text-sm @[18.5rem]:w-auto">
+        <span className={`w-full shrink-0 bg-theme-primary px-3 py-2 text-center text-[13px] font-medium whitespace-nowrap text-white transition-colors group-hover:bg-theme-primary-dark sm:text-sm ${monthly ? '' : '@[18.5rem]:w-auto'}`}>
           {ctaLabel}
         </span>
       </div>
