@@ -23,7 +23,7 @@ export function RtoSteps({ process }: Props) {
     <section aria-labelledby="rto-steps" style={vars} className="bg-white px-[5%] py-12 sm:py-16 dark:bg-neutral-950">
       <div className="text-center">
         {process.eyebrow && (
-          <p className="text-sm font-medium uppercase tracking-wide text-(--rto-accent)">{process.eyebrow}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-(--rto-accent)">{process.eyebrow}</p>
         )}
         <h2 id="rto-steps" style={{ color: process.headingColor }} className="mt-1 text-2xl font-bold sm:text-[28px]">
           {process.heading}
