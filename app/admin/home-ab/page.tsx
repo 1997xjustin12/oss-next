@@ -6,6 +6,7 @@ import { HOME_PREVIEW_PARAM, HOME_VARIANTS } from '@/config/homeAb'
 import { ROUTES } from '@/config/routes'
 import { compareRates, SCROLL_MARKS, type Device, type HomeAbTotals, type HomeVariant } from '@/lib/homeAb'
 import { lastDays, readHomeAbHeat, readHomeAbTotals } from '@/lib/homeAbStore'
+import { RateBars, ScrollDepth, ViewsByDay } from './_components/AbCharts'
 import { HomeHeatmap } from './_components/HomeHeatmap'
 
 /**
@@ -164,7 +165,7 @@ async function Report({ searchParams }: Props) {
   const device: Device = search.d === 'm' ? 'm' : 'd'
   const days = lastDays(range)
 
-  const [{ totals, complete }, heat] = await Promise.all([readHomeAbTotals(days), readHomeAbHeat(days, variant, device)])
+  const [{ totals, daily, complete }, heat] = await Promise.all([readHomeAbTotals(days), readHomeAbHeat(days, variant, device)])
   const cells = Object.entries(heat.cells).map(([key, n]) => [...key.split(':').map(Number), n] as [number, number, number, number])
   const mapped = cells.reduce((sum, c) => sum + c[3], 0)
   const anyViews = HOME_VARIANTS.some((v) => totals[v].views > 0)
@@ -184,6 +185,30 @@ async function Report({ searchParams }: Props) {
             {'Views are recorded only on the live site (onsitestorage.com), as visitors leave the homepage, and show here within a few minutes. Staging, previews and local testing are never counted.'}
           </p>
         </div>
+      )}
+
+      {anyViews && (
+        <>
+          <section className="space-y-2">
+            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Views per day</h2>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">Homepage views each day (UTC), split by the version shown. Hover a day for its numbers.</p>
+            <ViewsByDay days={daily} />
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Engagement and conversion</h2>
+            <div className="grid gap-3 lg:grid-cols-2">
+              <RateBars title="Engaged" hint="Share of views that clicked, or scrolled past 25 %" totals={totals} hits={(t) => t.engaged} />
+              <RateBars title="Form submits" hint="Share of views that sent a homepage form (the conversion)" totals={totals} hits={totalSubmits} />
+            </div>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">How far down the page</h2>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">Share of each version’s views that reached each point of the page. Hover a bar for its numbers.</p>
+            <ScrollDepth totals={totals} />
+          </section>
+        </>
       )}
 
       <section className="space-y-2">
