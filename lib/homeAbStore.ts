@@ -1,10 +1,10 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { CACHE_TAGS } from '@/config/cache'
-import { GTM_ENVIRONMENT } from '@/config/googleTag'
 import { RATE_LIMIT_BUCKETS } from '@/config/rateLimits'
 import { STORE_KEY } from '@/config/store'
 import { getRedisClient } from '@/lib/redis'
 import {
+  recordsVisits,
   HOME_VARIANTS,
   RETENTION_DAYS,
   addHeatHash,
@@ -43,13 +43,12 @@ export const homeAbKeys = {
 export const dayKey = (date: Date) => date.toISOString().slice(0, 10)
 
 /**
- * Only the live site's traffic counts. Staging, previews and a dev box share
- * this Redis and would otherwise mix test visits into the numbers (and React's
- * development double-mount would count each view twice). HOME_AB_RECORD=1
- * records anyway, for checking the pipeline.
+ * Only the live site's traffic counts (recordsVisits, lib/homeAb.ts): staging,
+ * previews and a dev box share this Redis and would otherwise mix test visits
+ * into the numbers. Checked on each report's own Host header.
  */
-export function homeAbRecording(): boolean {
-  return GTM_ENVIRONMENT === 'live' || process.env.HOME_AB_RECORD === '1'
+export function homeAbRecording(request: Request): boolean {
+  return recordsVisits(request.headers.get('host'))
 }
 
 // KEYS: rate-limit counter, stats hash, visitors HLL, heat hash.
@@ -140,8 +139,13 @@ export function lastDays(count: number, now = new Date()): string[] {
   return Array.from({ length: count }, (_, i) => dayKey(new Date(now.getTime() - i * 86_400_000)))
 }
 
+/** One day's homepage views per version; `read: false` when that day could not be read. */
+export type HomeAbDay = { day: string; views: Record<HomeVariant, number>; read: boolean }
+
 export type HomeAbReportData = {
   totals: Record<HomeVariant, HomeAbTotals>
+  /** Views per day and version, oldest first: the same reads as the totals, kept per day for the chart. */
+  daily: HomeAbDay[]
   /** False when Redis could not be read in full: the numbers are partial. */
   complete: boolean
 }
@@ -151,20 +155,28 @@ export async function readHomeAbTotals(days: string[]): Promise<HomeAbReportData
   const totals = Object.fromEntries(HOME_VARIANTS.map((v) => [v, emptyTotals()])) as Record<HomeVariant, HomeAbTotals>
   let complete = true
   const results = await Promise.allSettled(days.map((day, i) => readStatsDay(day, i > 0)))
-  for (const result of results) {
+  const daily: HomeAbDay[] = []
+  results.forEach((result, d) => {
+    const views = Object.fromEntries(HOME_VARIANTS.map((v) => [v, 0])) as Record<HomeVariant, number>
     if (result.status === 'rejected') {
       complete = false
-      continue
+      daily.push({ day: days[d], views, read: false })
+      return
     }
-    HOME_VARIANTS.forEach((v, i) => addStatsHash(totals[v], result.value[i]))
-  }
+    HOME_VARIANTS.forEach((v, i) => {
+      addStatsHash(totals[v], result.value[i])
+      views[v] = Number(result.value[i]?.views) || 0
+    })
+    daily.push({ day: days[d], views, read: true })
+  })
+  daily.reverse()
   try {
     const visitors = await readVisitors(days)
     HOME_VARIANTS.forEach((v, i) => (totals[v].visitors = Number(visitors[i]) || 0))
   } catch {
     complete = false
   }
-  return { totals, complete }
+  return { totals, daily, complete }
 }
 
 /** One variant's click heatmap on one device over the days: `section:x:y` -> clicks. */

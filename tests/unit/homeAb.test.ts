@@ -3,7 +3,19 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { addHeatHash, addStatsHash, cleanLabel, compareRates, emptyTotals, parseHomeAbReport, reportIncrements, MAX_CLICKS_PER_REPORT } = await import('@/lib/homeAb')
+const { addHeatHash, addStatsHash, cleanLabel, compareRates, emptyTotals, parseHomeAbReport, recordsVisits, reportIncrements, MAX_CLICKS_PER_REPORT } = await import('@/lib/homeAb')
+
+describe('recordsVisits', () => {
+  it('records only reports that arrive on the live domain', () => {
+    for (const host of ['onsitestorage.com', 'www.onsitestorage.com', 'ONSITESTORAGE.COM', 'onsitestorage.com:443']) assert.equal(recordsVisits(host, undefined), true, host)
+    for (const host of ['staging.onsitestorage.com', 'localhost:3000', 'oss-next.vercel.app', 'onsitestorage.com.example.net', 'notonsitestorage.com', '', null, undefined])
+      assert.equal(recordsVisits(host, undefined), false, String(host))
+  })
+  it('HOME_AB_RECORD=1 records anywhere', () => {
+    assert.equal(recordsVisits('localhost:3000', '1'), true)
+    assert.equal(recordsVisits('localhost:3000', '0'), false)
+  })
+})
 
 describe('parseHomeAbReport', () => {
   it('needs a known variant and device', () => {
