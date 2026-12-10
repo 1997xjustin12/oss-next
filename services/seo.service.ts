@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_TAGS, OUTAGE_CACHE_LIFE, SHELL_OUTAGE_CACHE_LIFE } from '@/config/cache';
 import { STORE_KEY } from '@/config/store';
 import { NATIVE_PAGES } from '@/config/pages';
-import { getRedisClient } from '@/lib/redis';
+import { getRedisClient, getWithRetry } from '@/lib/redis';
 import type { HeadScript, PageSeo, ScriptStrategy } from '@/types/seo';
 
 // Reads/writes the per-page SEO overrides authored in the admin Page
@@ -103,13 +103,17 @@ function normalize(raw: unknown): PageSeo | null {
  * storefront down, it must just mean "no overrides" — and that fallback is
  * cached only briefly (SHELL_OUTAGE_CACHE_LIFE: it is read by every page's
  * metadata), so the overrides return within 15 minutes of Redis recovering.
+ *
+ * Read with getWithRetry (a second try, 10 s over both): a build prerenders
+ * every page at once, and a single 3 s timeout left pages built with their
+ * default title and description until the fallback expired.
  */
 export async function getPageSeo(path: string): Promise<PageSeo | null> {
   'use cache: remote';
   cacheTag(CACHE_TAGS.ALL, CACHE_TAGS.SEO);
 
   try {
-    const seo = normalize(await getRedisClient().get<unknown>(seoKey(path)));
+    const seo = normalize(await getWithRetry<unknown>(seoKey(path)));
     cacheLife('hours');
     return seo;
   } catch (error) {
