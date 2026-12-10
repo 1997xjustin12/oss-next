@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { RTO_BANNER_BACKGROUND } from '@/lib/data/rentToOwnContent'
+import { RTO_BANNER_BACKGROUND } from '@/lib/data/rentToOwnContentOld'
 import { CornerRibbon } from './CornerRibbon'
 import { RtoCallButton } from './RtoCallButton'
 

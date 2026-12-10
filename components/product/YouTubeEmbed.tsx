@@ -22,14 +22,16 @@ type Props = {
   video: ProductVideo
   /** Corner radius class. Default 10px; the GBP pages pass `rounded-none`, as WordPress has. */
   radiusClassName?: string
+  /** The poster's `sizes`. Default: the product page's half-width slot; a wider player passes its own. */
+  sizes?: string
 }
 
-export function YouTubeEmbed({ video, radiusClassName = 'rounded-[10px]' }: Props) {
+export function YouTubeEmbed({ video, radiusClassName = 'rounded-[10px]', sizes = '(max-width: 1024px) 50vw, 320px' }: Props) {
   const [playing, setPlaying] = useState(false)
 
   if (playing) {
     return (
-      <div className={`relative aspect-video overflow-hidden ${radiusClassName} bg-black`}>
+      <div className={`relative aspect-video w-full overflow-hidden ${radiusClassName} bg-black`}>
         <iframe
           src={youTubeEmbedUrl(video.id)}
           title={video.title}
@@ -58,7 +60,7 @@ export function YouTubeEmbed({ video, radiusClassName = 'rounded-[10px]' }: Prop
         // Decorative: the button's aria-label already names the video, so an
         // alt here would have a screen reader announce it twice.
         aria-hidden="true"
-        sizes="(max-width: 1024px) 50vw, 320px"
+        sizes={sizes}
         className="object-cover transition-transform duration-300 group-hover:scale-105"
       />
 

@@ -15,6 +15,8 @@ export const ROUTES = {
   ACCESSORY_PRODUCTS: '/shipping-container-accessory-products',
   /** The rent-to-own page, native since 2026-10-27 (was a WordPress page). */
   RENT_TO_OWN: '/shipping-container-rent-to-own-financing',
+  /** TEMPORARY (2026-12-10): the pre-redesign rent-to-own page, noindex, for reference while the new one is built. Remove with its folder. */
+  RENT_TO_OWN_OLD: '/shipping-container-rent-to-own-financing-old',
   /** The rent-to-own application form (new 2026-12-03). */
   RTO_APPLICATION: '/rent-to-own-application',
   /** The rent-to-own agreement form and the page it goes to, native since 2026-12-03 (were WordPress pages). */
@@ -219,6 +221,8 @@ export const NATIVE_ROUTE_SEGMENTS = [
   // Migrated from WordPress; nothing of WordPress's lives beneath them.
   'shipping-container-accessory-products',
   'shipping-container-rent-to-own-financing',
+  // TEMPORARY: the pre-redesign copy (ROUTES.RENT_TO_OWN_OLD).
+  'shipping-container-rent-to-own-financing-old',
   'rent-to-own-application',
   'rent-to-own-agreement',
   'rent-to-own-accept',

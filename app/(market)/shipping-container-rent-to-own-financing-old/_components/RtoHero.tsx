@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { Phone } from 'lucide-react'
-import { RTO_HERO } from '@/lib/data/rentToOwnContent'
+import { RTO_HERO } from '@/lib/data/rentToOwnContentOld'
 import { CONTACT_NUMBER, telHref } from '@/lib/helpers'
 import { CornerRibbon } from './CornerRibbon'
 

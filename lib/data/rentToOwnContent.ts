@@ -7,8 +7,6 @@
 import { GOOGLE_REVIEW_STATS } from '@/config/reviews'
 import type { ConfiguratorGroup } from '@/lib/configurator'
 
-const CDN = 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana'
-
 /**
  * The configurator under the hero (the WordPress plugin's "rto-tc" block).
  *
@@ -23,25 +21,25 @@ export const RTO_CONFIGURATOR = {
       key: 'size',
       label: 'Size',
       options: [
-        { value: '20s', label: '20ft Standard' },
-        { value: '40s', label: '40ft Standard' },
-        { value: '40h', label: '40ft High Cube' },
+        { value: '20s', label: '20 FT Standard' },
+        { value: '40s', label: '40 FT Standard' },
+        { value: '40h', label: '40 FT High Cube' },
       ],
     },
     {
       key: 'condition',
       label: 'Condition',
       options: [
-        { value: 'used', label: 'Used' },
         { value: 'new', label: 'New' },
+        { value: 'used', label: 'Used' },
       ],
     },
     {
       key: 'grade',
       label: 'Grade',
       options: [
-        { value: 'wwt', label: 'Wind & Water Tight (WWT)' },
-        { value: 'cw', label: 'Cargo Worthy (CW)' },
+        { value: 'wwt', label: 'Wind & Water Tight' },
+        { value: 'cw', label: 'Cargo Worthy' },
         { value: 'iicl', label: 'IICL' },
       ],
     },
@@ -49,10 +47,10 @@ export const RTO_CONFIGURATOR = {
       key: 'term',
       label: 'Payment Terms',
       options: [
-        { value: '48', label: '48-Month' },
-        { value: '36', label: '36-Month' },
-        { value: '24', label: '24-Month' },
-        { value: '12', label: '12-Month' },
+        { value: '48', label: '48 months' },
+        { value: '36', label: '36 months' },
+        { value: '24', label: '24 months' },
+        { value: '12', label: '12 months' },
       ],
     },
   ] satisfies readonly ConfiguratorGroup[],
@@ -66,111 +64,6 @@ export const RTO_CONFIGURATOR = {
 
 /** The page's lead price: a $1,350 container over the 48-month term. */
 export const RTO_STARTING_MONTHLY = '$61.36'
-
-export const RTO_HERO = {
-  ribbon: `Starts at ${RTO_STARTING_MONTHLY.slice(1)}/month`,
-  /** The page's main heading; WordPress had it as an h2 (it had no h1). */
-  heading: { accent: 'Rent-To-Own', rest: 'Shipping Containers' },
-  subheading: { accent: 'Instant', rest: 'Approval: Secure Your On-Site Storage Today.' },
-  background: { src: `${CDN}/shipping-containers-for-sale-nearby_3CXLAqJ.webp`, alt: '' },
-  badges: ['Flexible Rent-to-Own program.', 'No credit checks.', 'No hidden fees.', 'Just easy monthly payments.'],
-} as const
-
-export const RTO_OFFER = {
-  ribbon: 'limited time offer',
-  heading: 'Pay just $99 to get started—100% refundable at the end of your term.',
-  cta: 'Get Approved in Minutes',
-} as const
-
-export const RTO_WHY = {
-  zipCta: 'See My Monthly Payment',
-  heading: { rest: 'Why Choose', accent: 'Rent-To-Own' },
-  image: { src: `${CDN}/why-rto-1024x576webpbv_resized_desktopwebpbv_rg4ZJmn.webp`, alt: 'On-Site Storage Solutions shipping container on a delivery truck' },
-  badge: { src: `${CDN}/early-payoff-discount-available-badgewebpbv.webp`, alt: 'Early payoff discount available' },
-  points: [
-    { title: 'Keep Your Cash', body: 'Get a rent-to-own shipping container delivered to your site with minimal upfront costs. No need to drain savings or working capital.' },
-    { title: 'No Credit Check Required', body: 'Qualifying for a portable storage container RTO plan is simple. No hard credit pull, no lengthy approval process.' },
-    { title: 'Build Equity With Every Payment', body: 'Every rent-to-own container payment moves you closer to full ownership. Your money works for you instead of disappearing into a rental.' },
-    { title: 'Flexible Terms That Work for You', body: 'Pay off your shipping container early, return it, or cancel anytime. No penalties, no fine print surprises.' },
-  ],
-} as const
-
-export type RtoStepIcon = 'cart' | 'approved' | 'autopay' | 'own'
-
-type RtoStep = { icon: RtoStepIcon; title: string; body: string }
-
-const RTO_STEPS: readonly RtoStep[] = [
-  { icon: 'cart', title: 'Pick Your Rent-to-Own Payment Plan', body: 'Choose your shipping container size and the monthly term that fits your budget.' },
-  { icon: 'approved', title: 'Get Instantly Approved', body: 'Complete the fast, no credit check application and get approved the same day.' },
-  { icon: 'autopay', title: 'Set Up Autopay and Schedule Delivery', body: 'Autopay is required for all RTO container orders. We deliver your portable storage container straight to your property, and every payment builds equity.' },
-  { icon: 'own', title: 'Use It & Own It', body: 'We drop the shipping container at your location. After your final payment, it is 100% yours to keep.' },
-]
-
-export const RTO_PROCESS = {
-  heading: { rest: 'Shipping Container Rent-To-Own Process:', accent: 'How It Works' },
-  steps: RTO_STEPS,
-  zipCta: 'Get Instantly Approved',
-} as const
-
-/**
- * The payment table under step 1, as WordPress shows it: monthly payment by
- * container amount and term. Each figure is the amount over the term's divisor
- * (8.4, 13.4, 18, 22 — RTO_DIVISOR_TABLE in lib/pricing.ts).
- */
-export const RTO_PAYMENT_TABLE = {
-  caption: 'MCR Rent To Own',
-  terms: ['12 Months', '24 Months', '36 Months', '48 Months'],
-  rows: [
-    { amount: '$2,000.00', monthly: ['$238.10', '$149.25', '$111.11', '$90.91'] },
-    { amount: '$2,500.00', monthly: ['$297.62', '$186.57', '$138.89', '$113.64'] },
-    { amount: '$3,000.00', monthly: ['$357.14', '$223.88', '$166.67', '$136.36'] },
-    { amount: '$3,500.00', monthly: ['$416.67', '$261.19', '$194.44', '$159.09'] },
-    { amount: '$4,000.00', monthly: ['$476.19', '$298.51', '$222.22', '$181.82'] },
-  ],
-} as const
-
-export const RTO_REVIEWS_HEADING = "We've Got a Lot of [[Happy Customers]]"
-/**
- * "Rent-To-Own Shipping Containers Near Me". The twelve containers and their
- * names and order as on WordPress, which also links the 12-month listing of each.
- * Each is found in the catalogue by its spec, so the link and photo stay current.
- */
-export const RTO_NEAR_ME = {
-  heading: { accent: 'Rent-To-Own', rest: 'Shipping Containers', accentEnd: 'Near Me' },
-  intro: 'Choose your rent-to-own payment term on our website: 12, 24, 36, or up to 48 months. No credit check is required; everyone qualifies based on valid public background information. A one-time early payment discount of 33% of the remaining balance is also available for extra savings.',
-  term: '12',
-  items: [
-    { name: 'RTO Used 40 ft Standard Shipping Container – Wind & Water Tight', size: '40s', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 40 ft Standard Shipping Container – IICL', size: '40s', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 40 ft Standard Shipping Container – Cargo Worthy', size: '40s', condition: 'used', grade: 'cw' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – Wind & Water Tight', size: '40h', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – IICL', size: '40h', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – Cargo Worthy', size: '40h', condition: 'used', grade: 'cw' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – Wind & Water Tight', size: '20s', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – IICL', size: '20s', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – Cargo Worthy', size: '20s', condition: 'used', grade: 'cw' },
-    { name: 'RTO New 40 ft High Cube Shipping Container – IICL', size: '40h', condition: 'new', grade: 'iicl' },
-    { name: 'RTO New 40 ft Standard Shipping Container – IICL', size: '40s', condition: 'new', grade: 'iicl' },
-    { name: 'RTO New 20 ft Standard Shipping Container – IICL', size: '20s', condition: 'new', grade: 'iicl' },
-  ],
-} as const
-
-export const RTO_TRUSTED_HEADING = '[[Trusted By]] Organizations Like'
-
-export const RTO_OWN_BANNER = {
-  heading: `Own your own shipping container for as little as ${RTO_STARTING_MONTHLY} per month`,
-  cta: 'Start My Application',
-  image: { src: `${CDN}/shipping-cargo-containers-for-sale-1024x601webpbv.webp`, alt: 'Shipping cargo containers for sale' },
-} as const
-
-export const RTO_READY_BANNER = {
-  heading: 'Ready to lock in your low monthly payment?',
-  cta: 'See my monthly payment',
-  image: { src: `${CDN}/cargo-shipping-containers-for-salewebpbv.webp`, alt: 'Cargo shipping containers for sale' },
-} as const
-
-/** Background photo behind the three call-to-action banners. */
-export const RTO_BANNER_BACKGROUND = { src: `${CDN}/shipping-containers-for-sale_WbKvUCy.webp`, alt: '' } as const
 
 export const RTO_FAQS = [
   {

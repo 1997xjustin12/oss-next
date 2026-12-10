@@ -1,13 +1,13 @@
 import { HoverPrefetchLink as Link } from '@/components/shared/HoverPrefetchLink'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { PageHeadScripts } from '@/components/shared/PageHeadScripts'
+import { RtoApplicationPanel } from '@/components/rentToOwn/RtoApplicationPanel'
 import { PAGE_SEO_DEFAULTS } from '@/config/pageSeoDefaults'
 import { ROUTES } from '@/config/routes'
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
 import { breadcrumbNode, graph, siteNodes, webPageNode } from '@/lib/schema'
 import { resolvePageMetadata } from '@/lib/seo'
 import { withTrailingSlash } from '@/lib/trailingSlash'
-import { RtoApplicationForm } from './_components/RtoApplicationForm'
 
 export function generateMetadata() {
   return resolvePageMetadata(ROUTES.RTO_APPLICATION)
@@ -51,20 +51,8 @@ export default function RentToOwnApplicationPage() {
           {heading}
         </h1>
 
-        <div className="mt-8 grid items-center gap-8 bg-theme-dark-2 p-5 sm:p-9 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:px-12">
-          {/* First on phones, beside the form from lg. */}
-          <div className="text-white lg:order-2">
-            <h2 className="text-xl font-bold sm:text-2xl">{panel.heading}</h2>
-            <p className="mt-4 text-base leading-relaxed sm:text-lg">{panel.body}</p>
-            <ul className="mt-6 list-disc space-y-1 pl-6 text-base sm:mt-8 sm:text-lg">
-              {panel.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="bg-white p-5 sm:p-7 lg:order-1 dark:bg-gray-800">
-            <RtoApplicationForm labelledBy={HEADING_ID} />
-          </div>
+        <div className="mt-8">
+          <RtoApplicationPanel {...panel} headingId="rto-application-panel" formLabelledBy={HEADING_ID} />
         </div>
       </section>
     </div>

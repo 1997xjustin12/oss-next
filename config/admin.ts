@@ -75,6 +75,10 @@ export const ADMIN_ROUTES = {
   ALL_CITY_DEPOT: (key: string) => `/admin/all-city-pages/depots/${key}`,
   /** The draft preview: the real page layout, so outside /admin (gated via ADMIN_PATHS). */
   ALL_CITY_PREVIEW: (slug: string) => `/admin-preview/all-city/${slug}`,
+  /** The rent-to-own page's content, look and section order (2026 redesign). */
+  RTO_PAGE: '/admin/rto-page',
+  /** Its draft preview: the real page layout, so outside /admin (gated via ADMIN_PATHS). */
+  RTO_PAGE_PREVIEW: '/admin-preview/rent-to-own',
 } as const;
 
 export type AdminNavIcon =
@@ -119,6 +123,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
       { href: ADMIN_ROUTES.GBP, label: 'GBP Pages', icon: 'Store', hint: 'Google Business pages: content, SEO, template' },
       { href: ADMIN_ROUTES.LOCATION_PAGES, label: 'Location Pages', icon: 'MapPinned', hint: 'Where-to-buy depot pages & template' },
       { href: ADMIN_ROUTES.ALL_CITY, label: 'All City Pages', icon: 'Building2', hint: '/all-city/ pages, depots & template' },
+      { href: ADMIN_ROUTES.RTO_PAGE, label: 'Rent-To-Own Page', icon: 'LayoutPanelTop', hint: 'Rent-to-own page: sections, content & colours' },
     ],
   },
   {

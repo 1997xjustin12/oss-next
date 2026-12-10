@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { FEATURED_CONTAINERS } from '@/config/featuredContainers'
+import { FEATURED_CONTAINERS, type FeaturedContainer } from '@/config/featuredContainers'
 import { useStoredZip } from '@/hooks/useStoredZip'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { toFeaturedCards, type FeaturedCards } from '@/lib/featuredCards'
@@ -11,6 +11,14 @@ import { ContainerCard } from './ContainerCard'
 type Props = {
   /** The national reference listings, rendered into the prebuilt page. */
   defaults: FeaturedCards
+  /**
+   * Prices from elsewhere, by card (`depotSpec`), in place of the listings':
+   * the rent-to-own page's 48-month monthly prices at the visitor's depot. The
+   * photos still come from the listings. `pending` while those prices load.
+   */
+  prices?: { pending: boolean; byKey: Partial<Record<string, number | null>> }
+  /** With `prices`: each card's link (default: the buy listing for its container). */
+  hrefFor?: (item: FeaturedContainer) => string
 }
 
 const SPECS = FEATURED_CONTAINERS.map((item) => item.depotSpec).join(',')
@@ -29,7 +37,7 @@ const SPECS = FEATURED_CONTAINERS.map((item) => item.depotSpec).join(',')
  * listing with no photo uses the card's own, and a depot with no such listing
  * shows no price.
  */
-export function ContainerCardGrid({ defaults }: Props) {
+export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
   const { depot, resolved } = useStoredZip()
   const [fetched, setFetched] = useState<{ location: string; cards: FeaturedCards | null } | null>(null)
 
@@ -108,8 +116,10 @@ export function ContainerCardGrid({ defaults }: Props) {
               <ContainerCard
                 item={item}
                 image={item.cardImage || card?.image || item.image}
-                price={card?.price ?? null}
-                pricePending={pending}
+                price={prices ? (prices.byKey[item.depotSpec] ?? null) : (card?.price ?? null)}
+                pricePending={prices ? prices.pending : pending}
+                href={hrefFor?.(item)}
+                monthly={!!prices}
               />
             </div>
           )
