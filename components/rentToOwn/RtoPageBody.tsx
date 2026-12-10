@@ -16,7 +16,7 @@ import { RtoConfigurator } from './RtoConfigurator'
 import { RtoHero } from './RtoHero'
 import { RtoNearMe } from './RtoNearMe'
 import { RtoOffer } from './RtoOffer'
-import { RtoPaymentTable } from './RtoPaymentTable'
+import { RtoPriceTable } from './RtoPriceTable'
 import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
@@ -51,7 +51,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'process':
         return <RtoSteps process={section.props as RtoStepsProps} />
       case 'paymentTable':
-        return <RtoPaymentTable />
+        return <RtoPriceTable initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'reviews':
         return <ReviewsSection heading={RTO_REVIEWS_HEADING} reviews={reviews} />
       case 'nearMe':

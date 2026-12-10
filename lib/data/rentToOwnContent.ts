@@ -80,26 +80,6 @@ export const RTO_WHY = {
   ],
 } as const
 
-/** The ZIP box under the payment table. (The steps it closed are now Admin → Rent-To-Own Page's.) */
-export const RTO_PAYMENT_ZIP_CTA = 'Get Instantly Approved'
-
-/**
- * The payment table under step 1, as WordPress shows it: monthly payment by
- * container amount and term. Each figure is the amount over the term's divisor
- * (8.4, 13.4, 18, 22 — RTO_DIVISOR_TABLE in lib/pricing.ts).
- */
-export const RTO_PAYMENT_TABLE = {
-  caption: 'MCR Rent To Own',
-  terms: ['12 Months', '24 Months', '36 Months', '48 Months'],
-  rows: [
-    { amount: '$2,000.00', monthly: ['$238.10', '$149.25', '$111.11', '$90.91'] },
-    { amount: '$2,500.00', monthly: ['$297.62', '$186.57', '$138.89', '$113.64'] },
-    { amount: '$3,000.00', monthly: ['$357.14', '$223.88', '$166.67', '$136.36'] },
-    { amount: '$3,500.00', monthly: ['$416.67', '$261.19', '$194.44', '$159.09'] },
-    { amount: '$4,000.00', monthly: ['$476.19', '$298.51', '$222.22', '$181.82'] },
-  ],
-} as const
-
 export const RTO_REVIEWS_HEADING = "We've Got a Lot of [[Happy Customers]]"
 /**
  * "Rent-To-Own Shipping Containers Near Me". The twelve containers and their

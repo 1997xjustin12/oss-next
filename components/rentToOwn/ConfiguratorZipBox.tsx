@@ -17,12 +17,21 @@ type Props = {
    * current location" is an icon inside the field rather than a full-width button.
    */
   compact?: boolean
+  /** With `compact`: the field above the button on a phone (for a long button label). */
+  stack?: boolean
   /**
    * Called with a place we deliver to, once it is saved. Given by the boxes
    * further down the page, which go on to the listing; they are the input and
    * the button alone, as on WordPress.
    */
   onLocated?: (result: GeoapifyResult) => void
+  /**
+   * Called when the button is pressed, with a place we deliver to (saved
+   * first). Unlike `onLocated`, picking a suggestion or "use my location"
+   * only saves the place, so the sections that follow it update in place; the
+   * button is the one way on (the payment table's "View All Containers").
+   */
+  onGo?: (result: GeoapifyResult) => void
 }
 
 /**
@@ -34,7 +43,7 @@ type Props = {
  * refetches. So nothing here knows about products. A parent that wants more
  * than that passes `onLocated`.
  */
-export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, submitLabel = 'Get My Price', compact = false, onLocated }: Props) {
+export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, submitLabel = 'Get My Price', compact = false, stack = false, onLocated, onGo }: Props) {
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const {
@@ -56,14 +65,19 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
   // update, and the same pick must not be saved twice.
   const pickedRef = useRef<string | null>(null)
 
-  function handleSelect(result: GeoapifyResult) {
+  /** Saves the place; true when it was taken and we deliver there. */
+  function handleSelect(result: GeoapifyResult, then?: (result: GeoapifyResult) => void): boolean {
     pickedRef.current = result.placeId
     setOpen(false)
-    // Refused when the cart holds another depot's container; the prompt is up.
-    if (!selectResult(result, () => handleSelect(result))) return
+    // Refused when the cart holds another depot's container; the prompt is up
+    // (and goes on once the visitor agrees).
+    if (!selectResult(result, () => handleSelect(result, then))) return false
     showResult(result)
     setNotice(result.nearestLocation ? null : "We don't deliver to that ZIP yet. Call us and we'll help.")
-    if (result.nearestLocation) onLocated?.(result)
+    if (!result.nearestLocation) return false
+    onLocated?.(result)
+    then?.(result)
+    return true
   }
 
   // One suggestion left for what the visitor typed: take it, as the other boxes do.
@@ -79,6 +93,12 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
     const match = await resolveValue()
     if (!match) {
       setNotice('Enter a valid ZIP or postal code.')
+      return
+    }
+    if (onGo) {
+      // The place already saved: straight on. Else save it, then on.
+      if (pickedRef.current === match.placeId && !edited && match.nearestLocation) onGo(match)
+      else handleSelect(match, onGo)
       return
     }
     // With onLocated a submit means "go", even for the place already picked.
@@ -107,7 +127,7 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
   return (
     <div className={onLocated || compact ? '' : 'rounded-sm bg-neutral-200 p-3 sm:p-4 dark:bg-neutral-800'}>
       <form
-        className={`flex gap-3 ${compact ? 'flex-row' : 'flex-col sm:flex-row'}`}
+        className={`flex gap-3 ${compact && !stack ? 'flex-row' : 'flex-col sm:flex-row'}`}
         onSubmit={(e) => {
           e.preventDefault()
           void handleSubmit()

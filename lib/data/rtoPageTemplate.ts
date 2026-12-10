@@ -14,7 +14,7 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   configurator: 'Configurator (pick a container)',
   offer: 'Offer banner (get approved)',
   process: 'How it works (steps)',
-  paymentTable: 'Payment table + ZIP box (old design)',
+  paymentTable: 'Payment plan table (your depot’s prices)',
   whyChoose: 'Why choose rent-to-own',
   reviews: 'Reviews',
   nearMe: 'Rent-to-own near me',
