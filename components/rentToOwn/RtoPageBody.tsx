@@ -19,7 +19,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoVideo } from './RtoVideo'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoConfiguratorProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -41,7 +41,12 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'checks':
         return <RtoChecks checks={section.props as RtoChecksProps} />
       case 'configurator':
-        return <RtoConfigurator initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
+        return (
+          <RtoConfigurator
+            optionStyle={(section.props as RtoConfiguratorProps).optionStyle}
+            initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }}
+          />
+        )
       case 'offer':
         return <RtoOffer offer={section.props as RtoOfferProps} />
       case 'application': {

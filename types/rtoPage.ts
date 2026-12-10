@@ -153,6 +153,19 @@ export type RtoTrustedByProps = {
   intro: string
 }
 
+/** The configurator's option buttons: the 2026 Figma design's, or the product page's. */
+export type RtoOptionStyle = 'figma' | 'pdp'
+
+/** §4.4 The configurator. Its options, prices and cart are the site's own. */
+export type RtoConfiguratorProps = {
+  /**
+   * 'figma': square boxes, the chosen one filled navy (the design).
+   * 'pdp': the product page's keys, light grey, the chosen one dark with its
+   * price in gold (a red outline on a phone), to try the page with the PDP's look.
+   */
+  optionStyle: RtoOptionStyle
+}
+
 /** §4.13 A heading and one YouTube video (played only on click). */
 export type RtoVideoProps = {
   /** `[[…]]` marks red words. */
@@ -166,6 +179,7 @@ export type RtoVideoProps = {
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
+  configurator: RtoConfiguratorProps
   offer: RtoOfferProps
   process: RtoStepsProps
   application: RtoApplicationProps
