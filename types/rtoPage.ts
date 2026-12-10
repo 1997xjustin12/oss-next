@@ -131,6 +131,12 @@ export type RtoCompareProps = {
   readMore: RtoLink
 }
 
+/** §4.10 The homepage's reviews carousel (HomeReviews); the reviews and the rating are the site's own, not edited here. */
+export type RtoReviewsProps = {
+  /** `[[…]]` marks accent words (the heading is red already). */
+  heading: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -138,6 +144,7 @@ export type RtoSectionProps = {
   process: RtoStepsProps
   application: RtoApplicationProps
   compare: RtoCompareProps
+  reviews: RtoReviewsProps
 }
 
 export type RtoSectionInstance = {

@@ -5,7 +5,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformCompare, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { conformApplication, conformChecks, conformCompare, conformReviews, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -158,6 +158,13 @@ describe('conformCompare', () => {
   it('a picked site photo is kept', () => {
     const src = 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/rto/new.webp'
     assert.deepEqual(conformCompare({ newCard: { image: { src, alt: 'New 40ft', width: 1200, height: 800 } } }).newCard.image, { src, alt: 'New 40ft', width: 1200, height: 800 })
+  })
+})
+
+describe('conformReviews', () => {
+  it('keeps a heading; an empty one falls back to the homepage’s', () => {
+    assert.equal(conformReviews({ heading: ' Happy [[Customers]] ' }).heading, 'Happy [[Customers]]')
+    assert.equal(conformReviews({ heading: '' }).heading, 'What Our Customers Say About Our Shipping Containers')
   })
 })
 

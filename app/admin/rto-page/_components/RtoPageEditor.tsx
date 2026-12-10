@@ -115,6 +115,10 @@ const COMPARE_HINTS: FieldHints = {
   'readMore.href': { label: 'Link', help: LINK_HELP },
 }
 
+const REVIEWS_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'The reviews, the rating line and the Google badge are the site’s own (the same carousel as the homepage) and are not edited here.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
@@ -123,6 +127,7 @@ const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; 
   process: { hints: STEPS_HINTS, seed: RTO_SECTION_DEFAULTS.process },
   application: { hints: APPLICATION_HINTS, seed: RTO_SECTION_DEFAULTS.application },
   compare: { hints: COMPARE_HINTS, seed: RTO_SECTION_DEFAULTS.compare },
+  reviews: { hints: REVIEWS_HINTS, seed: RTO_SECTION_DEFAULTS.reviews },
 }
 
 function SectionRow({

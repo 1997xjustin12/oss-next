@@ -1,5 +1,6 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import { HOME_HEADING_DEFAULTS } from '@/config/homeContent'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -18,8 +19,8 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   paymentTable: 'Payment plan table (your depot’s prices)',
   application: 'Application form',
   compare: 'New vs. used',
-  whyChoose: 'Why choose rent-to-own',
   reviews: 'Reviews',
+  whyChoose: 'Why choose rent-to-own',
   nearMe: 'Rent-to-own near me',
   trustedBy: 'Trusted by (logos)',
   ownBanner: 'Own-it banner',
@@ -139,6 +140,9 @@ export const RTO_COMPARE_DEFAULT: RtoCompareProps = {
   readMore: { label: 'Read more: which container fits your site best?', href: '/new-vs-used-20-ft-containers-making-the-right-choice/' },
 }
 
+/** §4.10: the homepage's heading. */
+export const RTO_REVIEWS_DEFAULT: RtoReviewsProps = { heading: HOME_HEADING_DEFAULTS['reviews.h2'] }
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
@@ -147,6 +151,7 @@ export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionPro
   process: RTO_STEPS_DEFAULT,
   application: RTO_APPLICATION_SECTION_DEFAULT,
   compare: RTO_COMPARE_DEFAULT,
+  reviews: RTO_REVIEWS_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

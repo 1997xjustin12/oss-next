@@ -80,7 +80,6 @@ export const RTO_WHY = {
   ],
 } as const
 
-export const RTO_REVIEWS_HEADING = "We've Got a Lot of [[Happy Customers]]"
 /**
  * "Rent-To-Own Shipping Containers Near Me". The twelve containers and their
  * names and order as on WordPress, which also links the 12-month listing of each.

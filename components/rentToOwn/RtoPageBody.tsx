@@ -1,13 +1,12 @@
 import { Fragment, type ReactNode } from 'react'
 import { FaqAccordion } from '@/components/shared/FaqAccordion'
-import { ReviewsSection } from '@/components/shared/ReviewsSection'
+import { HomeReviews } from '@/components/shared/HomeReviews'
 import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import {
   RTO_FAQS,
   RTO_OWN_BANNER,
   RTO_READY_BANNER,
-  RTO_REVIEWS_HEADING,
   RTO_TRUSTED_HEADING,
 } from '@/lib/data/rentToOwnContent'
 import { RtoApplicationPanel } from './RtoApplicationPanel'
@@ -23,7 +22,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -65,7 +64,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'paymentTable':
         return <RtoPriceTable initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'reviews':
-        return <ReviewsSection heading={RTO_REVIEWS_HEADING} reviews={reviews} />
+        return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} />
       case 'nearMe':
         return <RtoNearMe products={initialProducts ?? []} />
       case 'trustedBy':
