@@ -1,6 +1,6 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_HERO_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoHeroProps, RtoImage, RtoPageTemplate, RtoSectionInstance, RtoSectionType } from '@/types/rtoPage'
+import { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import type { RtoAlign, RtoChecksProps, RtoHeroProps, RtoImage, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -77,12 +77,39 @@ export function conformHero(raw: unknown, base: RtoHeroProps = RTO_HERO_DEFAULT)
   }
 }
 
+export const MAX_CHECK_ITEMS = 6
+
+export function conformChecks(raw: unknown, base: RtoChecksProps = RTO_CHECKS_DEFAULT): RtoChecksProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const items = Array.isArray(r.items)
+    ? r.items
+        .map((item) => textOr(item, '', 80, false))
+        .filter(Boolean)
+        .slice(0, MAX_CHECK_ITEMS)
+    : []
+  return {
+    // The strip with nothing in it is no strip: hide the section instead.
+    items: items.length ? items : structuredClone(base.items),
+    background: hexOr(r.background, base.background),
+    textColor: hexOr(r.textColor, base.textColor),
+    iconColor: hexOr(r.iconColor, base.iconColor),
+  }
+}
+
+/** Each editable section's check, by type. */
+const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
+  hero: conformHero,
+  checks: conformChecks,
+}
+
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)
 
 /**
  * The template: known sections in the saved order, each once. A section the
- * record lacks (one added to the code since) is appended, shown. `base` is
- * what fields fall back to (the stored record when saving, else the default).
+ * record lacks (one added to the code since) goes in after the section it
+ * follows in the code's order, shown. `base` is what fields fall back to (the
+ * stored record when saving, else the default).
  */
 export function conformRtoPage(raw: unknown, base: RtoPageTemplate = RTO_PAGE_DEFAULT): RtoPageTemplate {
   const r = obj(raw)
@@ -94,7 +121,10 @@ export function conformRtoPage(raw: unknown, base: RtoPageTemplate = RTO_PAGE_DE
   const build = (type: RtoSectionType, item: Raw | null): RtoSectionInstance => {
     const fallback = baseOf(type)
     const section: RtoSectionInstance = { id: type, type, enabled: typeof item?.enabled === 'boolean' ? item.enabled : fallback.enabled }
-    if (type === 'hero') section.props = conformHero(item ? item.props : undefined, (fallback.props as RtoHeroProps | undefined) ?? RTO_HERO_DEFAULT)
+    if (hasRtoSettings(type)) {
+      const conform = CONFORM[type] as (raw: unknown, base: unknown) => RtoSectionInstance['props']
+      section.props = conform(item ? item.props : undefined, fallback.props ?? RTO_SECTION_DEFAULTS[type])
+    }
     return section
   }
 
@@ -104,11 +134,24 @@ export function conformRtoPage(raw: unknown, base: RtoPageTemplate = RTO_PAGE_DE
     seen.add(item.type)
     sections.push(build(item.type, item))
   }
-  for (const type of RTO_SECTION_ORDER) if (!seen.has(type)) sections.push(build(type, list.length ? null : (obj(baseOf(type)) as Raw)))
+  RTO_SECTION_ORDER.forEach((type, i) => {
+    if (seen.has(type)) return
+    const section = build(type, list.length ? null : (obj(baseOf(type)) as Raw))
+    // After the nearest section before it in the code's order (first if none).
+    const before = RTO_SECTION_ORDER.slice(0, i).reverse()
+    const at = before.reduce((found, prev) => (found >= 0 ? found : sections.findIndex((s) => s.type === prev)), -1)
+    sections.splice(at + 1, 0, section)
+    seen.add(type)
+  })
   return { sections }
+}
+
+/** A section's settings in a template (always present after conformRtoPage). */
+export function propsOf<K extends keyof RtoSectionProps>(template: RtoPageTemplate, type: K): RtoSectionProps[K] {
+  return (template.sections.find((s) => s.type === type)?.props as RtoSectionProps[K] | undefined) ?? RTO_SECTION_DEFAULTS[type]
 }
 
 /** The hero's settings in a template (always present after conformRtoPage). */
 export function heroOf(template: RtoPageTemplate): RtoHeroProps {
-  return (template.sections.find((s) => s.type === 'hero')?.props as RtoHeroProps | undefined) ?? RTO_HERO_DEFAULT
+  return propsOf(template, 'hero')
 }

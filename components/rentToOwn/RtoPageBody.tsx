@@ -12,6 +12,7 @@ import {
   RTO_TRUSTED_HEADING,
 } from '@/lib/data/rentToOwnContent'
 import { RtoBanner } from './RtoBanner'
+import { RtoChecks } from './RtoChecks'
 import { RtoConfigurator } from './RtoConfigurator'
 import { RtoHero } from './RtoHero'
 import { RtoNearMe } from './RtoNearMe'
@@ -19,7 +20,7 @@ import { RtoProcess } from './RtoProcess'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoHeroProps, RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoHeroProps,RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -38,6 +39,8 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
     switch (section.type) {
       case 'hero':
         return <RtoHero hero={section.props as RtoHeroProps} />
+      case 'checks':
+        return <RtoChecks checks={section.props as RtoChecksProps} />
       case 'configurator':
         return <RtoConfigurator initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'offer':

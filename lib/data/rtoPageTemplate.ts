@@ -1,4 +1,4 @@
-import type { RtoHeroProps, RtoPageTemplate, RtoSectionType } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoHeroProps, RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -10,6 +10,7 @@ import type { RtoHeroProps, RtoPageTemplate, RtoSectionType } from '@/types/rtoP
 /** The sections in the page's order, and what the admin calls them. */
 export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   hero: 'Hero',
+  checks: 'Check-mark strip',
   configurator: 'Configurator (pick a container)',
   offer: 'Offer banner ($99 to start)',
   whyChoose: 'Why choose rent-to-own',
@@ -39,11 +40,27 @@ export const RTO_HERO_DEFAULT: RtoHeroProps = {
   align: 'center',
 }
 
+/** §4.3, from the 2026 design. */
+export const RTO_CHECKS_DEFAULT: RtoChecksProps = {
+  items: ['No credit checks.', 'No hidden fees.', 'Just easy monthly payments.'],
+  background: '#333333',
+  textColor: '#FFFFFF',
+  iconColor: '#F4BE3C',
+}
+
+/** The settings each editable section starts with (and "Reset" goes back to). */
+export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
+  hero: RTO_HERO_DEFAULT,
+  checks: RTO_CHECKS_DEFAULT,
+}
+
+export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS
+
 export const RTO_PAGE_DEFAULT: RtoPageTemplate = {
   sections: RTO_SECTION_ORDER.map((type) => ({
     id: type,
     type,
     enabled: true,
-    ...(type === 'hero' ? { props: RTO_HERO_DEFAULT } : {}),
+    ...(hasRtoSettings(type) ? { props: RTO_SECTION_DEFAULTS[type] } : {}),
   })),
 }

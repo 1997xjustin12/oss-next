@@ -10,6 +10,7 @@
 
 export type RtoSectionType =
   | 'hero'
+  | 'checks'
   | 'configurator'
   | 'offer'
   | 'whyChoose'
@@ -45,8 +46,19 @@ export type RtoHeroProps = {
   align: RtoAlign
 }
 
+/** §4.3 The dark strip of short selling points, each with a check mark. Colours are hex. */
+export type RtoChecksProps = {
+  /** One to six short lines. */
+  items: string[]
+  background: string
+  textColor: string
+  /** The round check mark (its tick takes the background colour). */
+  iconColor: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
+  checks: RtoChecksProps
 }
 
 export type RtoSectionInstance = {

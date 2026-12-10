@@ -9,7 +9,7 @@ import { discardRtoPageAction, publishRtoPageAction, saveRtoPageDraftAction } fr
 import { EditorShell } from '@/components/admin/EditorShell'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
-import { RTO_HERO_DEFAULT, RTO_SECTION_LABELS } from '@/lib/data/rtoPageTemplate'
+import { RTO_SECTION_DEFAULTS, RTO_SECTION_LABELS } from '@/lib/data/rtoPageTemplate'
 import type { RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
 
 const ALIGN_OPTIONS = [
@@ -43,9 +43,17 @@ const HERO_HINTS: FieldHints = {
   align: { label: 'Text alignment', kind: 'select', options: ALIGN_OPTIONS },
 }
 
+const CHECKS_HINTS: FieldHints = {
+  items: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'One to six short lines (up to 80 characters each), spread across the strip.' },
+  background: { label: 'Background', kind: 'color', help: 'The check marks’ tick takes this colour too.' },
+  textColor: { label: 'Text colour', kind: 'color' },
+  iconColor: { label: 'Check-mark colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
-  hero: { hints: HERO_HINTS, seed: RTO_HERO_DEFAULT },
+  hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
+  checks: { hints: CHECKS_HINTS, seed: RTO_SECTION_DEFAULTS.checks },
 }
 
 function SectionRow({
