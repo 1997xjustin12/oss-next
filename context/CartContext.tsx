@@ -197,7 +197,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // ── restore local cart on mount ──
   useEffect(() => {
     const stored = loadCart()
-    if (stored.items.length > 0) dispatch({ type: 'RESTORE_CART', payload: stored })
+    if (stored.items.length === 0) return
+    dispatch({ type: 'RESTORE_CART', payload: stored })
+    // A cart saved by an older version of the site can hold lines without
+    // their product (`rawHit`). Those can't be priced or ordered, and checkout
+    // sat on "Checking delivery…" over one (2026-12-10). Rebuild them from the
+    // catalogue by SKU, as a restored saved cart already is.
+    const broken = stored.items.filter((item) => !item.rawHit && item.sku)
+    if (broken.length === 0) return
+    // Not cancelled on unmount: dev mode mounts twice, and the second mount
+    // finds the cart already restored and would never repair it.
+    rebuildRestoredItems(broken).then((rebuilt) => {
+      if (rebuilt === broken) return
+      const bySku = new Map(rebuilt.map((item) => [item.sku!.toLowerCase(), item]))
+      // Only the lines that were missing their product are swapped, so a
+      // change made while the lookup ran is kept. A line the catalogue no
+      // longer has stays put: checkout asks for it to be removed.
+      const items = cartRef.current.items.map((item) =>
+        item.rawHit || !item.sku ? item : bySku.get(item.sku.toLowerCase()) ?? item,
+      )
+      dispatch({ type: 'RESTORE_CART', payload: { ...cartRef.current, items, ...totals(items) } })
+    })
   }, [])
 
   // ── take today's prices ──
