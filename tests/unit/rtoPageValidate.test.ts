@@ -4,8 +4,9 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER } = await import('@/lib/data/rtoPageTemplate')
-const { conformChecks, conformHero, conformRtoPage, heroOf, hexOr, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, propsOf } = await import('@/lib/rtoPageValidate')
+const { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
+const { conformChecks, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+  await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -34,8 +35,8 @@ describe('conformRtoPage', () => {
   })
 
   it('only sections with settings carry them', () => {
-    const out = conformRtoPage({ sections: [{ type: 'offer', enabled: true, props: { x: 1 } }] })
-    assert.equal(out.sections.find((s) => s.type === 'offer')?.props, undefined)
+    const out = conformRtoPage({ sections: [{ type: 'whyChoose', enabled: true, props: { x: 1 } }] })
+    assert.equal(out.sections.find((s) => s.type === 'whyChoose')?.props, undefined)
     assert.deepEqual(heroOf(out), RTO_HERO_DEFAULT)
   })
 })
@@ -83,6 +84,43 @@ describe('conformChecks', () => {
     assert.equal(out.background, '#111111')
     assert.equal(out.iconColor, RTO_CHECKS_DEFAULT.iconColor)
     assert.deepEqual(conformChecks({ items: ['', '  '] }).items, RTO_CHECKS_DEFAULT.items)
+  })
+})
+
+describe('conformOffer', () => {
+  it('bad link and colours fall back; points trimmed to four', () => {
+    const out = conformOffer({
+      heading: 'Hi',
+      footnote: '',
+      points: ['a', '', 'b', 'c', 'd', 'e'],
+      cta: { label: 'Go', href: 'javascript:alert(1)' },
+      buttonColor: '#00ff00',
+      textColor: 'black',
+    })
+    assert.equal(out.heading, 'Hi')
+    assert.equal(out.footnote, '')
+    assert.deepEqual(out.points, ['a', 'b', 'c', 'd'])
+    assert.equal(out.points.length, MAX_OFFER_POINTS)
+    assert.deepEqual(out.cta, { label: 'Go', href: RTO_OFFER_DEFAULT.cta.href })
+    assert.equal(out.buttonColor, '#00FF00')
+    assert.equal(out.textColor, RTO_OFFER_DEFAULT.textColor)
+  })
+
+  it('isSafeHref: page anchors, site paths and phone numbers only', () => {
+    for (const ok of ['#rto-configurator', '/cart/', '/product/x/?a=1', 'tel:+18889779085', 'tel:(888) 977-9085']) assert.equal(isSafeHref(ok), true, ok)
+    for (const bad of ['https://evil.example', '//evil.example', 'javascript:alert(1)', '#', '/a b', 'tel:1', 'mailto:x@y.z']) assert.equal(isSafeHref(bad), false, bad)
+  })
+})
+
+describe('conformSteps', () => {
+  it('drops untitled steps, keeps at most six; fewer than two: the old steps', () => {
+    const many = Array.from({ length: 8 }, (_, i) => ({ title: `Step ${i}`, body: 'x' }))
+    assert.equal(conformSteps({ steps: many }).steps.length, MAX_STEPS)
+    assert.deepEqual(conformSteps({ steps: [{ title: 'Only', body: '' }, { title: '', body: 'no title' }] }).steps, RTO_STEPS_DEFAULT.steps)
+    const two = conformSteps({ steps: [{ title: ' A ', body: 7 }, { title: 'B', body: 'b' }], eyebrow: '', accentColor: '#123456' })
+    assert.deepEqual(two.steps, [{ title: 'A', body: '' }, { title: 'B', body: 'b' }])
+    assert.equal(two.eyebrow, '')
+    assert.equal(two.accentColor, '#123456')
   })
 })
 

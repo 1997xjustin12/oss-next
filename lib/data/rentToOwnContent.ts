@@ -67,21 +67,6 @@ export const RTO_CONFIGURATOR = {
 /** The page's lead price: a $1,350 container over the 48-month term. */
 export const RTO_STARTING_MONTHLY = '$61.36'
 
-export const RTO_HERO = {
-  ribbon: `Starts at ${RTO_STARTING_MONTHLY.slice(1)}/month`,
-  /** The page's main heading; WordPress had it as an h2 (it had no h1). */
-  heading: { accent: 'Rent-To-Own', rest: 'Shipping Containers' },
-  subheading: { accent: 'Instant', rest: 'Approval: Secure Your On-Site Storage Today.' },
-  background: { src: `${CDN}/shipping-containers-for-sale-nearby_3CXLAqJ.webp`, alt: '' },
-  badges: ['Flexible Rent-to-Own program.', 'No credit checks.', 'No hidden fees.', 'Just easy monthly payments.'],
-} as const
-
-export const RTO_OFFER = {
-  ribbon: 'limited time offer',
-  heading: 'Pay just $99 to get started—100% refundable at the end of your term.',
-  cta: 'Get Approved in Minutes',
-} as const
-
 export const RTO_WHY = {
   zipCta: 'See My Monthly Payment',
   heading: { rest: 'Why Choose', accent: 'Rent-To-Own' },
@@ -95,22 +80,8 @@ export const RTO_WHY = {
   ],
 } as const
 
-export type RtoStepIcon = 'cart' | 'approved' | 'autopay' | 'own'
-
-type RtoStep = { icon: RtoStepIcon; title: string; body: string }
-
-const RTO_STEPS: readonly RtoStep[] = [
-  { icon: 'cart', title: 'Pick Your Rent-to-Own Payment Plan', body: 'Choose your shipping container size and the monthly term that fits your budget.' },
-  { icon: 'approved', title: 'Get Instantly Approved', body: 'Complete the fast, no credit check application and get approved the same day.' },
-  { icon: 'autopay', title: 'Set Up Autopay and Schedule Delivery', body: 'Autopay is required for all RTO container orders. We deliver your portable storage container straight to your property, and every payment builds equity.' },
-  { icon: 'own', title: 'Use It & Own It', body: 'We drop the shipping container at your location. After your final payment, it is 100% yours to keep.' },
-]
-
-export const RTO_PROCESS = {
-  heading: { rest: 'Shipping Container Rent-To-Own Process:', accent: 'How It Works' },
-  steps: RTO_STEPS,
-  zipCta: 'Get Instantly Approved',
-} as const
+/** The ZIP box under the payment table. (The steps it closed are now Admin → Rent-To-Own Page's.) */
+export const RTO_PAYMENT_ZIP_CTA = 'Get Instantly Approved'
 
 /**
  * The payment table under step 1, as WordPress shows it: monthly payment by

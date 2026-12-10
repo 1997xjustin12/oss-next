@@ -5,7 +5,6 @@ import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import {
   RTO_FAQS,
-  RTO_OFFER,
   RTO_OWN_BANNER,
   RTO_READY_BANNER,
   RTO_REVIEWS_HEADING,
@@ -16,11 +15,13 @@ import { RtoChecks } from './RtoChecks'
 import { RtoConfigurator } from './RtoConfigurator'
 import { RtoHero } from './RtoHero'
 import { RtoNearMe } from './RtoNearMe'
-import { RtoProcess } from './RtoProcess'
+import { RtoOffer } from './RtoOffer'
+import { RtoPaymentTable } from './RtoPaymentTable'
+import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoChecksProps, RtoHeroProps,RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -44,11 +45,13 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'configurator':
         return <RtoConfigurator initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'offer':
-        return <RtoBanner tone="light" ribbon={RTO_OFFER.ribbon} heading={RTO_OFFER.heading} cta={RTO_OFFER.cta} />
+        return <RtoOffer offer={section.props as RtoOfferProps} />
       case 'whyChoose':
         return <RtoWhyChoose />
       case 'process':
-        return <RtoProcess />
+        return <RtoSteps process={section.props as RtoStepsProps} />
+      case 'paymentTable':
+        return <RtoPaymentTable />
       case 'reviews':
         return <ReviewsSection heading={RTO_REVIEWS_HEADING} reviews={reviews} />
       case 'nearMe':

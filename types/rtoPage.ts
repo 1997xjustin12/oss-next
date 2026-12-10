@@ -15,6 +15,7 @@ export type RtoSectionType =
   | 'offer'
   | 'whyChoose'
   | 'process'
+  | 'paymentTable'
   | 'reviews'
   | 'nearMe'
   | 'trustedBy'
@@ -56,9 +57,45 @@ export type RtoChecksProps = {
   iconColor: string
 }
 
+/** A button: its words and where it goes (`#anchor` on the page, a site path, or `tel:`). */
+export type RtoLink = { label: string; href: string }
+
+/** §4.5 The yellow offer box: heading and footnote, check-marked points, a button. */
+export type RtoOfferProps = {
+  heading: string
+  /** Small print under the heading. Empty: none. */
+  footnote: string
+  /** One to four lines; `[[…]]` marks bold, underlined words. */
+  points: string[]
+  cta: RtoLink
+  background: string
+  textColor: string
+  /** The round check marks (their tick takes the background colour). */
+  iconColor: string
+  buttonColor: string
+  buttonTextColor: string
+}
+
+/** §4.6 "How Rent-To-Own Works": numbered steps joined by a line. */
+export type RtoStepsProps = {
+  /** The small line above the heading. Empty: none. */
+  eyebrow: string
+  heading: string
+  /** Two to six. */
+  steps: { title: string; body: string }[]
+  /** The eyebrow, the step titles, the first circle and the line. */
+  accentColor: string
+  /** The other circles. */
+  circleColor: string
+  headingColor: string
+  textColor: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
+  offer: RtoOfferProps
+  process: RtoStepsProps
 }
 
 export type RtoSectionInstance = {

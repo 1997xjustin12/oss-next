@@ -50,10 +50,39 @@ const CHECKS_HINTS: FieldHints = {
   iconColor: { label: 'Check-mark colour', kind: 'color' },
 }
 
+const LINK_HELP = 'Where it goes: #rto-configurator (the configurator above), a page on this site (/…), or tel:+18889779085.'
+
+const OFFER_HINTS: FieldHints = {
+  heading: { label: 'Heading', multiline: true },
+  footnote: { label: 'Small print', multiline: true, help: 'Under the heading. Empty: none.' },
+  points: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'One to four, each with a check mark. Mark bold, underlined words with [[ ]].' },
+  cta: { label: 'Button' },
+  'cta.label': { label: 'Button text' },
+  'cta.href': { label: 'Button link', help: LINK_HELP },
+  background: { label: 'Box colour', kind: 'color', help: 'The check marks’ tick takes this colour too.' },
+  textColor: { label: 'Text colour', kind: 'color' },
+  iconColor: { label: 'Check-mark colour', kind: 'color' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+}
+
+const STEPS_HINTS: FieldHints = {
+  eyebrow: { label: 'Small line above the heading', help: 'Shown in capitals. Empty: none.' },
+  heading: { label: 'Heading' },
+  steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', body: '' }, help: 'Two to six, numbered in order.' },
+  'steps.*.body': { label: 'Text', multiline: true },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The small line, the step titles, the first circle and the line joining them.' },
+  circleColor: { label: 'Other circles', kind: 'color' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  textColor: { label: 'Step text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RTO_SECTION_DEFAULTS.checks },
+  offer: { hints: OFFER_HINTS, seed: RTO_SECTION_DEFAULTS.offer },
+  process: { hints: STEPS_HINTS, seed: RTO_SECTION_DEFAULTS.process },
 }
 
 function SectionRow({

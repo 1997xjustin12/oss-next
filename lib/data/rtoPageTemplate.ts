@@ -1,4 +1,4 @@
-import type { RtoChecksProps, RtoHeroProps, RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -12,9 +12,10 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   hero: 'Hero',
   checks: 'Check-mark strip',
   configurator: 'Configurator (pick a container)',
-  offer: 'Offer banner ($99 to start)',
+  offer: 'Offer banner (get approved)',
+  process: 'How it works (steps)',
+  paymentTable: 'Payment table + ZIP box (old design)',
   whyChoose: 'Why choose rent-to-own',
-  process: 'How it works + payment table',
   reviews: 'Reviews',
   nearMe: 'Rent-to-own near me',
   trustedBy: 'Trusted by (logos)',
@@ -48,10 +49,47 @@ export const RTO_CHECKS_DEFAULT: RtoChecksProps = {
   iconColor: '#F4BE3C',
 }
 
+/** §4.5, from the 2026 design. The button goes up to the configurator, where approval starts. */
+export const RTO_OFFER_DEFAULT: RtoOfferProps = {
+  heading: 'Get Approved with Ease. Enjoy Affordable Monthly Payments + 33% Early Payoff Discount',
+  footnote: '*Enjoy Affordable Monthly Payments. 33% early payoff applies to remaining balance prior to final 6 months.',
+  points: [
+    'Get the space you need with easy, hassle-free monthly payments.',
+    '[[SAVE 33%]] on remaining balance if you pay off early (before final 6 mo.)',
+  ],
+  cta: { label: 'Get Approved In Minutes', href: '#rto-configurator' },
+  background: '#F4BE3C',
+  textColor: '#333333',
+  iconColor: '#333333',
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+}
+
+/** §4.6, from the 2026 design. */
+export const RTO_STEPS_DEFAULT: RtoStepsProps = {
+  eyebrow: 'Simple 4-step process',
+  heading: 'How Rent-To-Own Works',
+  steps: [
+    { title: 'Select Size and Grade', body: 'Pick new or used 20ft, 40ft, or 40ft High Cube containers.' },
+    { title: 'Pick Your Payment Plan', body: 'Choose 12, 24, 36, or 48-month terms' },
+    {
+      title: 'Set Up Autopay and Schedule Delivery',
+      body: 'Autopay is required for all RTO container orders. We deliver your portable storage container straight to your property, and every payment builds equity.',
+    },
+    { title: 'Use It & Own It', body: 'We drop the shipping container at your location. After your final payment, it is 100% yours to keep.' },
+  ],
+  accentColor: '#BD112A',
+  circleColor: '#444444',
+  headingColor: '#333333',
+  textColor: '#444444',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
   checks: RTO_CHECKS_DEFAULT,
+  offer: RTO_OFFER_DEFAULT,
+  process: RTO_STEPS_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

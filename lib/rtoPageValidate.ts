@@ -1,6 +1,6 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoChecksProps, RtoHeroProps, RtoImage, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import type { RtoAlign, RtoChecksProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -97,10 +97,76 @@ export function conformChecks(raw: unknown, base: RtoChecksProps = RTO_CHECKS_DE
   }
 }
 
+/** A button's destination: `#anchor` on this page, a site path, or `tel:`. No other sites, no scripts. */
+export function isSafeHref(href: string): boolean {
+  if (/^#[A-Za-z][\w-]*$/.test(href)) return true
+  if (/^tel:\+?[\d\s().-]{7,20}$/.test(href)) return true
+  return href.startsWith('/') && !href.startsWith('//') && !/[\s\\]/.test(href)
+}
+
+function conformLink(raw: unknown, base: RtoLink): RtoLink {
+  const r = obj(raw)
+  const href = typeof r?.href === 'string' ? r.href.trim() : ''
+  return { label: textOr(r?.label, base.label, 40), href: isSafeHref(href) ? href : base.href }
+}
+
+/** Lines of text: trimmed, empty ones dropped, at most `max`; none left: the base's. */
+function linesOr(v: unknown, base: string[], max: number, maxLength: number): string[] {
+  const lines = Array.isArray(v) ? v.map((line) => textOr(line, '', maxLength, false)).filter(Boolean).slice(0, max) : []
+  return lines.length ? lines : structuredClone(base)
+}
+
+export const MAX_OFFER_POINTS = 4
+
+export function conformOffer(raw: unknown, base: RtoOfferProps = RTO_OFFER_DEFAULT): RtoOfferProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    heading: textOr(r.heading, base.heading, 160),
+    footnote: textOr(r.footnote, base.footnote, 300, false),
+    points: linesOr(r.points, base.points, MAX_OFFER_POINTS, 160),
+    cta: conformLink(r.cta, base.cta),
+    background: hexOr(r.background, base.background),
+    textColor: hexOr(r.textColor, base.textColor),
+    iconColor: hexOr(r.iconColor, base.iconColor),
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+  }
+}
+
+export const MIN_STEPS = 2
+export const MAX_STEPS = 6
+
+export function conformSteps(raw: unknown, base: RtoStepsProps = RTO_STEPS_DEFAULT): RtoStepsProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const steps = Array.isArray(r.steps)
+    ? r.steps
+        .map((step) => {
+          const s = obj(step)
+          return { title: textOr(s?.title, '', 80, false), body: textOr(s?.body, '', 300, false) }
+        })
+        .filter((step) => step.title)
+        .slice(0, MAX_STEPS)
+    : []
+  return {
+    eyebrow: textOr(r.eyebrow, base.eyebrow, 60, false),
+    heading: textOr(r.heading, base.heading, 120),
+    // Fewer than two is no process: keep what there was.
+    steps: steps.length >= MIN_STEPS ? steps : structuredClone(base.steps),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    circleColor: hexOr(r.circleColor, base.circleColor),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    textColor: hexOr(r.textColor, base.textColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
+  offer: conformOffer,
+  process: conformSteps,
 }
 
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)
