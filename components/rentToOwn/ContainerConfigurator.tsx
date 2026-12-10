@@ -17,7 +17,7 @@ import {
   type ConfiguratorPaymentType,
   type ConfiguratorSelection,
 } from '@/lib/configurator'
-import { ConfiguratorOptionGroup } from './ConfiguratorOptionGroup'
+import { ConfiguratorOptionGroup, type OptionStyle } from './ConfiguratorOptionGroup'
 import { ConfiguratorZipBox } from './ConfiguratorZipBox'
 
 export type ConfiguratorSetup = {
@@ -34,6 +34,8 @@ type Props = {
   setup: ConfiguratorSetup
   /** The generic listing's products, rendered on the server. Null if that failed. */
   initial: ConfiguratorData | null
+  /** The option buttons' look: the Figma design's (default) or the product page's. */
+  optionStyle?: OptionStyle
 }
 
 const ORDER_LABEL: Record<ConfiguratorPaymentType, string> = { rto: 'Rent-to-Own', rental: 'Rental', buy: 'Purchase' }
@@ -46,7 +48,7 @@ const ORDER_LABEL: Record<ConfiguratorPaymentType, string> = { rto: 'Rent-to-Own
  *
  * Spec: docs/reference/shipping-container-configurator-to-cart-component.md
  */
-export function ContainerConfigurator({ setup, initial }: Props) {
+export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }: Props) {
   const { groups, defaults, leadTerm, maxQuantity, paymentType } = setup
   const specGroups = groups.slice(0, -1)
   const termGroup = groups[groups.length - 1]
@@ -184,6 +186,7 @@ export function ContainerConfigurator({ setup, initial }: Props) {
                 available={available[group.key] ?? new Set()}
                 onChange={(value) => pick(group.key, value)}
                 disabled={loading}
+                look={optionStyle}
                 className={isTerm ? 'grid-cols-4 gap-2 sm:gap-3' : group.options.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}
               />
             )

@@ -5,7 +5,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformTrustedBy, conformVideo, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { conformApplication, conformChecks, conformCompare, conformConfigurator, conformNearMe, conformReviews, conformTrustedBy, conformVideo, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -41,8 +41,8 @@ describe('conformRtoPage', () => {
   })
 
   it('only sections with settings carry them', () => {
-    const out = conformRtoPage({ sections: [{ type: 'configurator', enabled: true, props: { x: 1 } }] })
-    assert.equal(out.sections.find((s) => s.type === 'configurator')?.props, undefined)
+    const out = conformRtoPage({ sections: [{ type: 'faq', enabled: true, props: { x: 1 } }] })
+    assert.equal(out.sections.find((s) => s.type === 'faq')?.props, undefined)
     assert.deepEqual(heroOf(out), RTO_HERO_DEFAULT)
   })
 })
@@ -189,6 +189,15 @@ describe('conformTrustedBy', () => {
   it('keeps the words, allows no line, and falls back on an empty heading', () => {
     assert.deepEqual(conformTrustedBy({ heading: ' [[Trusted]] by many ', intro: ' Since 2005 ' }), { heading: '[[Trusted]] by many', intro: 'Since 2005' })
     assert.deepEqual(conformTrustedBy({ heading: '', intro: 7 }), { heading: 'On-Site Storage [[Trusted by Organizations]] Nationwide', intro: '' })
+  })
+})
+
+describe('conformConfigurator', () => {
+  it('keeps either option style and falls back on anything else', () => {
+    assert.equal(conformConfigurator({ optionStyle: 'pdp' }).optionStyle, 'pdp')
+    assert.equal(conformConfigurator({ optionStyle: 'figma' }, { optionStyle: 'pdp' }).optionStyle, 'figma')
+    assert.equal(conformConfigurator({ optionStyle: 'neon' }, { optionStyle: 'pdp' }).optionStyle, 'pdp')
+    assert.equal(conformConfigurator(undefined).optionStyle, 'figma')
   })
 })
 

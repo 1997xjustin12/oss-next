@@ -115,6 +115,18 @@ const COMPARE_HINTS: FieldHints = {
   'readMore.href': { label: 'Link', help: LINK_HELP },
 }
 
+const CONFIGURATOR_HINTS: FieldHints = {
+  optionStyle: {
+    label: 'Option buttons',
+    kind: 'select',
+    options: [
+      { value: 'figma', label: 'Figma design (square boxes, the chosen one navy)' },
+      { value: 'pdp', label: 'Product page (grey keys, the chosen one dark)' },
+    ],
+    help: 'How the size, condition, grade and term choices look. The options, prices and cart are the site’s own and are not edited here.',
+  },
+}
+
 const REVIEWS_HINTS: FieldHints = {
   heading: { label: 'Heading', help: 'The reviews, the rating line and the Google badge are the site’s own (the same carousel as the homepage) and are not edited here.' },
 }
@@ -140,6 +152,7 @@ const VIDEO_HINTS: FieldHints = {
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RTO_SECTION_DEFAULTS.checks },
+  configurator: { hints: CONFIGURATOR_HINTS, seed: RTO_SECTION_DEFAULTS.configurator },
   offer: { hints: OFFER_HINTS, seed: RTO_SECTION_DEFAULTS.offer },
   process: { hints: STEPS_HINTS, seed: RTO_SECTION_DEFAULTS.process },
   application: { hints: APPLICATION_HINTS, seed: RTO_SECTION_DEFAULTS.application },
