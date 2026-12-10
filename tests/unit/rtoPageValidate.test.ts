@@ -34,9 +34,15 @@ describe('conformRtoPage', () => {
     assert.ok(out.sections.every((s) => s.id === s.type))
   })
 
+  it('drops sections a saved record has that the page no longer has (2026-12-10: why choose, the two banners)', () => {
+    const out = conformRtoPage({ sections: [{ type: 'whyChoose', enabled: true }, { type: 'ownBanner', enabled: true }, { type: 'faq', enabled: true }, { type: 'readyBanner', enabled: true }] })
+    assert.ok(!types(out).some((t) => ['whyChoose', 'ownBanner', 'readyBanner'].includes(t)))
+    assert.equal(new Set(types(out)).size, RTO_SECTION_ORDER.length)
+  })
+
   it('only sections with settings carry them', () => {
-    const out = conformRtoPage({ sections: [{ type: 'whyChoose', enabled: true, props: { x: 1 } }] })
-    assert.equal(out.sections.find((s) => s.type === 'whyChoose')?.props, undefined)
+    const out = conformRtoPage({ sections: [{ type: 'configurator', enabled: true, props: { x: 1 } }] })
+    assert.equal(out.sections.find((s) => s.type === 'configurator')?.props, undefined)
     assert.deepEqual(heroOf(out), RTO_HERO_DEFAULT)
   })
 })

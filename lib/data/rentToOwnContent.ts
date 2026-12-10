@@ -7,8 +7,6 @@
 import { GOOGLE_REVIEW_STATS } from '@/config/reviews'
 import type { ConfiguratorGroup } from '@/lib/configurator'
 
-const CDN = 'https://bbq-spaces.sfo3.cdn.digitaloceanspaces.com/solana'
-
 /**
  * The configurator under the hero (the WordPress plugin's "rto-tc" block).
  *
@@ -66,34 +64,6 @@ export const RTO_CONFIGURATOR = {
 
 /** The page's lead price: a $1,350 container over the 48-month term. */
 export const RTO_STARTING_MONTHLY = '$61.36'
-
-export const RTO_WHY = {
-  zipCta: 'See My Monthly Payment',
-  heading: { rest: 'Why Choose', accent: 'Rent-To-Own' },
-  image: { src: `${CDN}/why-rto-1024x576webpbv_resized_desktopwebpbv_rg4ZJmn.webp`, alt: 'On-Site Storage Solutions shipping container on a delivery truck' },
-  badge: { src: `${CDN}/early-payoff-discount-available-badgewebpbv.webp`, alt: 'Early payoff discount available' },
-  points: [
-    { title: 'Keep Your Cash', body: 'Get a rent-to-own shipping container delivered to your site with minimal upfront costs. No need to drain savings or working capital.' },
-    { title: 'No Credit Check Required', body: 'Qualifying for a portable storage container RTO plan is simple. No hard credit pull, no lengthy approval process.' },
-    { title: 'Build Equity With Every Payment', body: 'Every rent-to-own container payment moves you closer to full ownership. Your money works for you instead of disappearing into a rental.' },
-    { title: 'Flexible Terms That Work for You', body: 'Pay off your shipping container early, return it, or cancel anytime. No penalties, no fine print surprises.' },
-  ],
-} as const
-
-export const RTO_OWN_BANNER = {
-  heading: `Own your own shipping container for as little as ${RTO_STARTING_MONTHLY} per month`,
-  cta: 'Start My Application',
-  image: { src: `${CDN}/shipping-cargo-containers-for-sale-1024x601webpbv.webp`, alt: 'Shipping cargo containers for sale' },
-} as const
-
-export const RTO_READY_BANNER = {
-  heading: 'Ready to lock in your low monthly payment?',
-  cta: 'See my monthly payment',
-  image: { src: `${CDN}/cargo-shipping-containers-for-salewebpbv.webp`, alt: 'Cargo shipping containers for sale' },
-} as const
-
-/** Background photo behind the three call-to-action banners. */
-export const RTO_BANNER_BACKGROUND = { src: `${CDN}/shipping-containers-for-sale_WbKvUCy.webp`, alt: '' } as const
 
 export const RTO_FAQS = [
   {

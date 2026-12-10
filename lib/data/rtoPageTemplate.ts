@@ -20,13 +20,10 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   application: 'Application form',
   compare: 'New vs. used',
   reviews: 'Reviews',
-  whyChoose: 'Why choose rent-to-own',
   nearMe: 'Rent-to-own near me',
   trustedBy: 'Trusted by (logos)',
-  ownBanner: 'Own-it banner',
   video: 'Video',
   faq: 'FAQ',
-  readyBanner: 'Ready banner',
 }
 
 export const RTO_SECTION_ORDER = Object.keys(RTO_SECTION_LABELS) as RtoSectionType[]

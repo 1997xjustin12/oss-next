@@ -13,7 +13,6 @@ export type RtoSectionType =
   | 'checks'
   | 'configurator'
   | 'offer'
-  | 'whyChoose'
   | 'process'
   | 'paymentTable'
   | 'application'
@@ -21,10 +20,8 @@ export type RtoSectionType =
   | 'reviews'
   | 'nearMe'
   | 'trustedBy'
-  | 'ownBanner'
   | 'video'
   | 'faq'
-  | 'readyBanner'
 
 export type RtoAlign = 'left' | 'center' | 'right'
 
