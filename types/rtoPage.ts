@@ -22,6 +22,7 @@ export type RtoSectionType =
   | 'nearMe'
   | 'trustedBy'
   | 'ownBanner'
+  | 'video'
   | 'faq'
   | 'readyBanner'
 
@@ -155,6 +156,16 @@ export type RtoTrustedByProps = {
   intro: string
 }
 
+/** §4.13 A heading and one YouTube video (played only on click). */
+export type RtoVideoProps = {
+  /** `[[…]]` marks red words. */
+  heading: string
+  /** The YouTube id (11 characters); the admin also takes a pasted link. */
+  youtubeId: string
+  /** The video's name, for screen readers and the player's title. */
+  title: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -165,6 +176,7 @@ export type RtoSectionProps = {
   reviews: RtoReviewsProps
   nearMe: RtoNearMeProps
   trustedBy: RtoTrustedByProps
+  video: RtoVideoProps
 }
 
 export type RtoSectionInstance = {

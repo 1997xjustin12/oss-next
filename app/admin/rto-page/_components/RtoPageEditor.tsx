@@ -130,6 +130,12 @@ const TRUSTED_BY_HINTS: FieldHints = {
   intro: { label: 'Line under the heading', multiline: true, help: 'Empty: no line.' },
 }
 
+const VIDEO_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]].' },
+  youtubeId: { label: 'Video', help: 'The YouTube id, or paste the YouTube link. To show no video, hide the section.' },
+  title: { label: 'Video title', help: 'Read out by screen readers and shown on the player.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
@@ -141,6 +147,7 @@ const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; 
   reviews: { hints: REVIEWS_HINTS, seed: RTO_SECTION_DEFAULTS.reviews },
   nearMe: { hints: NEAR_ME_HINTS, seed: RTO_SECTION_DEFAULTS.nearMe },
   trustedBy: { hints: TRUSTED_BY_HINTS, seed: RTO_SECTION_DEFAULTS.trustedBy },
+  video: { hints: VIDEO_HINTS, seed: RTO_SECTION_DEFAULTS.video },
 }
 
 function SectionRow({

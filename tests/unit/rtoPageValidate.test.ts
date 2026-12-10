@@ -5,7 +5,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformTrustedBy, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformTrustedBy, conformVideo, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -183,6 +183,21 @@ describe('conformTrustedBy', () => {
   it('keeps the words, allows no line, and falls back on an empty heading', () => {
     assert.deepEqual(conformTrustedBy({ heading: ' [[Trusted]] by many ', intro: ' Since 2005 ' }), { heading: '[[Trusted]] by many', intro: 'Since 2005' })
     assert.deepEqual(conformTrustedBy({ heading: '', intro: 7 }), { heading: 'On-Site Storage [[Trusted by Organizations]] Nationwide', intro: '' })
+  })
+})
+
+describe('conformVideo', () => {
+  it('takes an id or a pasted YouTube link, and keeps the last video for anything else', () => {
+    assert.equal(conformVideo({ youtubeId: 'https://www.youtube.com/watch?v=Dblsoyhxar8&t=3' }).youtubeId, 'Dblsoyhxar8')
+    assert.equal(conformVideo({ youtubeId: 'https://youtu.be/eLkV26Yh320' }).youtubeId, 'eLkV26Yh320')
+    assert.equal(conformVideo({ youtubeId: ' Q-BfZU7NJ4w ' }).youtubeId, 'Q-BfZU7NJ4w')
+    assert.equal(conformVideo({ youtubeId: 'https://vimeo.com/123' }).youtubeId, 'waZEXjqYRxM')
+    assert.equal(conformVideo({ youtubeId: '' }).youtubeId, 'waZEXjqYRxM')
+  })
+  it('falls back on an empty heading or title', () => {
+    const v = conformVideo({ heading: '', title: '' })
+    assert.equal(v.heading, 'Shipping Container Rent-to-Own Frequently Asked Questions')
+    assert.match(v.title, /Rent-to-Own Process Explained/)
   })
 })
 

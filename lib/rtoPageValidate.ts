@@ -1,6 +1,7 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_REVIEWS_DEFAULT, RTO_NEAR_ME_DEFAULT, RTO_TRUSTED_BY_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoCompareCard, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
+import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_REVIEWS_DEFAULT, RTO_NEAR_ME_DEFAULT, RTO_TRUSTED_BY_DEFAULT, RTO_VIDEO_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import { youtubeId } from '@/lib/gbpValidate'
+import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoCompareCard, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -242,6 +243,16 @@ export function conformTrustedBy(raw: unknown, base: RtoTrustedByProps = RTO_TRU
   }
 }
 
+export function conformVideo(raw: unknown, base: RtoVideoProps = RTO_VIDEO_DEFAULT): RtoVideoProps {
+  const r = obj(raw)
+  return {
+    heading: textOr(r?.heading, base.heading, 120),
+    // An id, or the id out of a pasted YouTube link; anything else keeps the last one.
+    youtubeId: youtubeId(r?.youtubeId) ?? base.youtubeId,
+    title: textOr(r?.title, base.title, 160),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
   hero: conformHero,
@@ -253,6 +264,7 @@ const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionPr
   reviews: conformReviews,
   nearMe: conformNearMe,
   trustedBy: conformTrustedBy,
+  video: conformVideo,
 }
 
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)

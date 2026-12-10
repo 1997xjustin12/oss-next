@@ -18,10 +18,11 @@ import { RtoNearMe } from './RtoNearMe'
 import { RtoOffer } from './RtoOffer'
 import { RtoPriceTable } from './RtoPriceTable'
 import { RtoSteps } from './RtoSteps'
+import { RtoVideo } from './RtoVideo'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -74,13 +75,16 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       }
       case 'ownBanner':
         return <RtoBanner tone="dark" heading={RTO_OWN_BANNER.heading} cta={RTO_OWN_BANNER.cta} sideImage={RTO_OWN_BANNER.image} />
+      case 'video':
+        return <RtoVideo video={section.props as RtoVideoProps} />
       case 'faq':
         return (
-          // lg:pb-32: room for a banner below whose side image stands above its band.
-          <div className="bg-white px-[5%] py-12 sm:py-16 lg:pb-32 dark:bg-neutral-950">
+          // pt-6: no heading now, the video above introduces it. lg:pb-32: room for a banner below whose side image stands above its band.
+          <div className="bg-white px-[5%] pb-12 pt-6 sm:pb-16 sm:pt-8 lg:pb-32 dark:bg-neutral-950">
+            {/* No heading of its own (2026 design): the video above introduces it. */}
             <FaqAccordion
               id="rto-faq"
-              heading="Frequently Asked Questions"
+              heading={null}
               items={RTO_FAQS.map((faq) => ({ question: faq.question, answer: <p>{faq.answer}</p> }))}
             />
           </div>

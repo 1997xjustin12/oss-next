@@ -1,6 +1,6 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
 import { HOME_HEADING_DEFAULTS } from '@/config/homeContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoTrustedByProps, RtoVideoProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -24,6 +24,7 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   nearMe: 'Rent-to-own near me',
   trustedBy: 'Trusted by (logos)',
   ownBanner: 'Own-it banner',
+  video: 'Video',
   faq: 'FAQ',
   readyBanner: 'Ready banner',
 }
@@ -156,6 +157,13 @@ export const RTO_TRUSTED_BY_DEFAULT: RtoTrustedByProps = {
   intro: '',
 }
 
+/** §4.13: "5 FAQs Rent-To-Own" (3:23) from the company's YouTube channel. */
+export const RTO_VIDEO_DEFAULT: RtoVideoProps = {
+  heading: 'Shipping Container Rent-to-Own Frequently Asked Questions',
+  youtubeId: 'waZEXjqYRxM',
+  title: 'Shipping Container Rent-to-Own Process Explained | On-Site Storage Solutions',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
@@ -167,6 +175,7 @@ export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionPro
   reviews: RTO_REVIEWS_DEFAULT,
   nearMe: RTO_NEAR_ME_DEFAULT,
   trustedBy: RTO_TRUSTED_BY_DEFAULT,
+  video: RTO_VIDEO_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS
