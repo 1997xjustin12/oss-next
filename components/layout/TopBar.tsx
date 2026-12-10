@@ -1,6 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { HoverPrefetchLink as Link } from "@/components/shared/HoverPrefetchLink";
 import { ROUTES } from "@/config/routes";
 import { RTO_TOP_BAR } from "@/lib/data/rentToOwnTopBar";
@@ -10,22 +7,35 @@ import { RTO_TOP_BAR } from "@/lib/data/rentToOwnTopBar";
  * My Account); the rent-to-own page has its own yellow announcement bar (2026
  * redesign, docs/reference/rent-to-own-financing-page.md §4.1).
  *
- * A Client Component only to read the address: the layout renders it once for
- * every page, and the page cannot reach above <main> to replace it. Both bars
- * are plain markup, so this costs no request and no layout shift.
+ * The layout renders it once for every page and the page cannot reach above
+ * <main>, so both bars are here and CSS picks one (the `body:has(...)` classes
+ * below): a page that renders <RtoTopBarMarker /> gets the yellow bar. Not the address
+ * (usePathname): on a dynamic route that waits for the request, so the black
+ * bar would show first and the yellow one swap in. This way both are in the
+ * prebuilt HTML, with no request, no swap and no layout shift.
  */
 export function TopBar() {
-  const pathname = usePathname();
-  const path = pathname.replace(/(.)\/+$/, "$1");
-  // The admin preview (ADMIN_ROUTES.RTO_PAGE_PREVIEW, spelled out so config/admin
-  // stays out of every page's JavaScript) shows the page with its bar.
-  const rto = path === ROUTES.RENT_TO_OWN || path === "/admin-preview/rent-to-own";
-  return rto ? <RentToOwnBar /> : <DefaultBar />;
+  return (
+    <>
+      <div className="[body:has([data-top-bar=rto])_&]:hidden">
+        <DefaultTopBar />
+      </div>
+      <div className="hidden [body:has([data-top-bar=rto])_&]:block">
+        <RentToOwnBar />
+      </div>
+    </>
+  );
+}
+
+/** Rendered anywhere in a page, it gives that page the yellow rent-to-own bar (the page and its admin preview). */
+export function RtoTopBarMarker() {
+  return <span data-top-bar="rto" hidden />;
 }
 
 const MY_ACCOUNT = "My Account";
 
-function DefaultBar() {
+/** The black bar every other page has. */
+function DefaultTopBar() {
   return (
     <div className="bg-black px-[5%] py-1.75 flex justify-between items-center gap-2">
       <div className="hidden sm:flex gap-5 flex-wrap">

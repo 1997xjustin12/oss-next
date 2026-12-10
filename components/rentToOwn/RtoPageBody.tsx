@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
+import { RtoTopBarMarker } from '@/components/layout/TopBar'
 import { FaqAccordion } from '@/components/shared/FaqAccordion'
 import { HomeReviews } from '@/components/shared/HomeReviews'
 import { TrustedBySection } from '@/components/shared/TrustedBySection'
@@ -86,6 +87,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
 
   return (
     <>
+      <RtoTopBarMarker />
       {template.sections
         .filter((s) => s.enabled)
         .map((s) => (
