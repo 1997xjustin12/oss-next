@@ -3,13 +3,12 @@
 import { useId, useState } from 'react'
 import Image from 'next/image'
 import { RotateCw } from 'lucide-react'
-import { ZOHO_PRICING_FORM } from '@/lib/data/zohoForms'
+import { ZOHO_PRICING_FORM, type ZohoWebForm } from '@/lib/data/zohoForms'
 import { identifySalesIqVisitor } from '@/lib/salesIqVisitor'
 import type { ReactNode } from 'react'
 
-const FORM = ZOHO_PRICING_FORM
-
-type FieldName = (typeof FORM.fields)[number]['name']
+/** A Zoho field name, e.g. 'Last Name' or 'CONTACTCF7'. */
+type FieldName = string
 
 /** Browser autofill hints, by Zoho field name. */
 const AUTOCOMPLETE: Record<string, string> = {
@@ -43,7 +42,11 @@ export type ZohoPricingFormClasses = {
 }
 
 type Props = {
+  /** Which Zoho form (default the pricing form). */
+  form?: ZohoWebForm
   classes: ZohoPricingFormClasses
+  /** Id of the heading that names the form. */
+  labelledBy?: string
   /** Placeholder text, by Zoho field name. */
   placeholders?: Partial<Record<FieldName | 'enterdigest', string>>
   /** Label overrides, by Zoho field name (the defaults are Zoho's labels). */
@@ -58,7 +61,8 @@ type Props = {
 /**
  * Zoho CRM's web-to-contact pricing form ("Get the Best Pricing Now!", from
  * the WordPress GBP pages), wherever it is shown: the GBP pages and the
- * homepage. A plain form posting straight to Zoho, as Zoho's embed does, with
+ * homepage, and (with `form={ZOHO_RTO_FORM}`) the rent-to-own application.
+ * A plain form posting straight to Zoho, as Zoho's embed does, with
  * the same field names and hidden values (lib/data/zohoForms.ts), so a lead
  * lands in the same CRM fields from either page. Zoho answers in the browser:
  * its thank-you page, or "Invalid CAPTCHA code" and back to the form.
@@ -66,7 +70,7 @@ type Props = {
  * Client only for the captcha's reload button and the sending state. Required
  * fields use the browser's own validation instead of WordPress's alert() boxes.
  */
-export function ZohoPricingForm({ classes, placeholders = {}, labels = {}, submitLabel = 'Submit', showReset = false, footnote }: Props) {
+export function ZohoPricingForm({ form: FORM = ZOHO_PRICING_FORM, classes, labelledBy, placeholders = {}, labels = {}, submitLabel = 'Submit', showReset = false, footnote }: Props) {
   const id = useId()
   // Zoho's reload: the same URL with `&d<time>` so the browser fetches a new image.
   const [captchaKey, setCaptchaKey] = useState<number | null>(null)
@@ -78,6 +82,7 @@ export function ZohoPricingForm({ classes, placeholders = {}, labels = {}, submi
       action={FORM.action}
       method="POST"
       acceptCharset="UTF-8"
+      aria-labelledby={labelledBy}
       onSubmit={(event) => {
         setSending(true)
         const data = new FormData(event.currentTarget)
@@ -97,9 +102,16 @@ export function ZohoPricingForm({ classes, placeholders = {}, labels = {}, submi
               {labels[field.name] ?? field.label}
               {field.required && <span className={classes.required}> *</span>}
             </label>
-            {'options' in field ? (
-              <select id={fieldId} name={field.name} required={field.required} defaultValue="" className={classes.field}>
-                <option value="" disabled>
+            {field.options ? (
+              // An optional pick list may be left on Zoho's own "-None-".
+              <select
+                id={fieldId}
+                name={field.name}
+                required={field.required}
+                defaultValue={field.defaultValue ?? (field.required ? '' : '-None-')}
+                className={classes.field}
+              >
+                <option value={field.required ? '' : '-None-'} disabled={field.required}>
                   {placeholders[field.name] ?? '-None-'}
                 </option>
                 {field.options.map((option) => (
@@ -112,7 +124,7 @@ export function ZohoPricingForm({ classes, placeholders = {}, labels = {}, submi
               <input
                 id={fieldId}
                 name={field.name}
-                type={'type' in field ? field.type : field.name === 'Phone' ? 'tel' : 'text'}
+                type={field.type ?? (field.name === 'Phone' ? 'tel' : 'text')}
                 required={field.required}
                 maxLength={field.maxLength}
                 autoComplete={AUTOCOMPLETE[field.name] ?? 'off'}
