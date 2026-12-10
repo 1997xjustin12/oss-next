@@ -80,31 +80,6 @@ export const RTO_WHY = {
   ],
 } as const
 
-/**
- * "Rent-To-Own Shipping Containers Near Me". The twelve containers and their
- * names and order as on WordPress, which also links the 12-month listing of each.
- * Each is found in the catalogue by its spec, so the link and photo stay current.
- */
-export const RTO_NEAR_ME = {
-  heading: { accent: 'Rent-To-Own', rest: 'Shipping Containers', accentEnd: 'Near Me' },
-  intro: 'Choose your rent-to-own payment term on our website: 12, 24, 36, or up to 48 months. No credit check is required; everyone qualifies based on valid public background information. A one-time early payment discount of 33% of the remaining balance is also available for extra savings.',
-  term: '12',
-  items: [
-    { name: 'RTO Used 40 ft Standard Shipping Container – Wind & Water Tight', size: '40s', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 40 ft Standard Shipping Container – IICL', size: '40s', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 40 ft Standard Shipping Container – Cargo Worthy', size: '40s', condition: 'used', grade: 'cw' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – Wind & Water Tight', size: '40h', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – IICL', size: '40h', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 40 ft High Cube Shipping Container – Cargo Worthy', size: '40h', condition: 'used', grade: 'cw' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – Wind & Water Tight', size: '20s', condition: 'used', grade: 'wwt' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – IICL', size: '20s', condition: 'used', grade: 'iicl' },
-    { name: 'RTO Used 20 ft Standard Shipping Container – Cargo Worthy', size: '20s', condition: 'used', grade: 'cw' },
-    { name: 'RTO New 40 ft High Cube Shipping Container – IICL', size: '40h', condition: 'new', grade: 'iicl' },
-    { name: 'RTO New 40 ft Standard Shipping Container – IICL', size: '40s', condition: 'new', grade: 'iicl' },
-    { name: 'RTO New 20 ft Standard Shipping Container – IICL', size: '20s', condition: 'new', grade: 'iicl' },
-  ],
-} as const
-
 export const RTO_TRUSTED_HEADING = '[[Trusted By]] Organizations Like'
 
 export const RTO_OWN_BANNER = {

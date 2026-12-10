@@ -5,7 +5,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformCompare, conformReviews, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { conformApplication, conformChecks, conformCompare, conformNearMe, conformReviews, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -165,6 +165,17 @@ describe('conformReviews', () => {
   it('keeps a heading; an empty one falls back to the homepage’s', () => {
     assert.equal(conformReviews({ heading: ' Happy [[Customers]] ' }).heading, 'Happy [[Customers]]')
     assert.equal(conformReviews({ heading: '' }).heading, 'What Our Customers Say About Our Shipping Containers')
+  })
+})
+
+describe('conformNearMe', () => {
+  it('keeps the words, allows no line, and falls back on an empty heading or button', () => {
+    const near = conformNearMe({ heading: ' [[RTO]] Near Me ', intro: '', buttonLabel: ' See all ' })
+    assert.deepEqual(near, { heading: '[[RTO]] Near Me', intro: '', buttonLabel: 'See all' })
+    const fallback = conformNearMe({ heading: '', buttonLabel: 42 })
+    assert.equal(fallback.heading, '[[Rent-To-Own]] Shipping Containers [[Near Me]]')
+    assert.equal(fallback.buttonLabel, 'View All Containers & Pricing')
+    assert.match(fallback.intro, /^Choose your rent-to-own payment term/)
   })
 })
 

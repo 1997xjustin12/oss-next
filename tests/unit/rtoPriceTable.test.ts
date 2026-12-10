@@ -2,7 +2,7 @@
 // size, condition and term from one depot's products, and the heading's place.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { placeName, rtoPriceTable } from '@/lib/rtoPriceTable'
+import { placeName, rtoCardPrice, rtoPriceTable } from '@/lib/rtoPriceTable'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 
 const product = (size: string, condition: string, grade: string, term: string, price: number) =>
@@ -40,5 +40,25 @@ describe('placeName', () => {
   it('a bare postcode names no place', () => {
     assert.equal(placeName('30303', '30303'), '')
     assert.equal(placeName('M5V 2T6', 'M5V 2T6'), '')
+  })
+})
+
+describe('rtoCardPrice', () => {
+  const products = [
+    product('20s', 'used', 'wwt', '48', 61.36),
+    product('20s', 'used', 'cw', '48', 70),
+    product('20s', 'used', 'wwt', '12', 160.71),
+    product('40h', 'new', 'cw', '48', 210),
+    product('40h', 'new', 'wwt', '48', 200),
+  ]
+  it('the card’s own grade at 48 months', () => {
+    assert.equal(rtoCardPrice(products, 'used_20s_wwt'), 61.36)
+    assert.equal(rtoCardPrice(products, 'used_20s_wwt', '12'), 160.71)
+  })
+  it('that grade missing: the lowest grade of the same size and condition', () => {
+    assert.equal(rtoCardPrice(products, 'new_40h_iicl'), 200)
+  })
+  it('nothing of that size and condition: null', () => {
+    assert.equal(rtoCardPrice(products, 'used_40s_wwt'), null)
   })
 })

@@ -10,6 +10,10 @@ type Props = {
   price: number | null
   /** The visitor's depot is still being worked out, so no price can be shown yet. */
   pricePending: boolean
+  /** Where the card goes, if not the buy listing for its container (the rent-to-own page: its rent-to-own listing). */
+  href?: string
+  /** A monthly price (rent-to-own): cents kept, "/mo" after it. */
+  monthly?: boolean
 }
 
 /**
@@ -24,14 +28,14 @@ type Props = {
  * The whole card is one link to the listing, filtered to this container; the
  * red "button" is part of it (a link cannot hold another link).
  */
-export function ContainerCard({ item, image, price, pricePending }: Props) {
+export function ContainerCard({ item, image, price, pricePending, href, monthly = false }: Props) {
   const desc = item.home?.desc ?? item.desc
   const ctaLabel = item.home?.ctaLabel ?? item.ctaLabel
 
   return (
     <PlpLink
       prefetch={false}
-      href={featuredListingHref(item.spec)}
+      href={href ?? featuredListingHref(item.spec)}
       className="group flex h-full flex-col rounded-lg bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.12)] ring-2 ring-transparent transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(0,0,0,0.28)] hover:ring-theme-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-primary sm:p-5 dark:shadow-[0_0_0_3px_rgba(147,197,253,0.35),0_10px_30px_rgba(0,0,0,0.35)] dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.45)] dark:focus-visible:outline-amber-400"
     >
       <div className="relative aspect-7/6 overflow-hidden bg-white">
@@ -60,7 +64,11 @@ export function ContainerCard({ item, image, price, pricePending }: Props) {
             {pricePending ? (
               <span aria-hidden className="inline-block h-6 w-36 animate-pulse rounded bg-stone-200" />
             ) : price !== null ? (
+              monthly ? (
+              <>Starts at {formatMoney(price)}/mo</>
+            ) : (
               <>Starts at {formatMoney(price).replace(/\.00$/, '')}</>
+            )
             ) : null}
           </div>
           <div className="mt-0.5 text-xs font-bold whitespace-nowrap text-green-700">Buy &middot; Rent &middot; Rent-To-Own</div>

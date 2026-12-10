@@ -137,6 +137,16 @@ export type RtoReviewsProps = {
   heading: string
 }
 
+/** §4.11 The homepage's four container cards, priced for rent-to-own (48 months) at the visitor's depot. */
+export type RtoNearMeProps = {
+  /** `[[…]]` marks red words. */
+  heading: string
+  /** The line under the heading. Empty: none. */
+  intro: string
+  /** The button under the cards (to the rent-to-own listing). */
+  buttonLabel: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -145,6 +155,7 @@ export type RtoSectionProps = {
   application: RtoApplicationProps
   compare: RtoCompareProps
   reviews: RtoReviewsProps
+  nearMe: RtoNearMeProps
 }
 
 export type RtoSectionInstance = {

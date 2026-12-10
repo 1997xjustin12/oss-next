@@ -22,7 +22,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -66,7 +66,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'reviews':
         return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} />
       case 'nearMe':
-        return <RtoNearMe products={initialProducts ?? []} />
+        return <RtoNearMe nearMe={section.props as RtoNearMeProps} initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'trustedBy':
         return <TrustedBySection heading={RTO_TRUSTED_HEADING} />
       case 'ownBanner':

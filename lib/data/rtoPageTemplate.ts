@@ -1,6 +1,6 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
 import { HOME_HEADING_DEFAULTS } from '@/config/homeContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoReviewsProps, RtoNearMeProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -143,6 +143,13 @@ export const RTO_COMPARE_DEFAULT: RtoCompareProps = {
 /** §4.10: the homepage's heading. */
 export const RTO_REVIEWS_DEFAULT: RtoReviewsProps = { heading: HOME_HEADING_DEFAULTS['reviews.h2'] }
 
+/** §4.11: the 2026 design's words. */
+export const RTO_NEAR_ME_DEFAULT: RtoNearMeProps = {
+  heading: '[[Rent-To-Own]] Shipping Containers [[Near Me]]',
+  intro: 'Choose your rent-to-own payment term on our website: 12, 24, 36, or up to 48 months. No credit check is required; everyone qualifies based on valid public background information.',
+  buttonLabel: 'View All Containers & Pricing',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
@@ -152,6 +159,7 @@ export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionPro
   application: RTO_APPLICATION_SECTION_DEFAULT,
   compare: RTO_COMPARE_DEFAULT,
   reviews: RTO_REVIEWS_DEFAULT,
+  nearMe: RTO_NEAR_ME_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

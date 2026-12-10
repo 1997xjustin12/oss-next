@@ -46,3 +46,22 @@ export function placeName(label: string, postcode: string): string {
   // A bare postcode (the label's fallback) names no place.
   return /^[\dA-Z\s-]+$/i.test(name) && /\d/.test(name) ? '' : name
 }
+
+/**
+ * A featured card's rent-to-own price (the rent-to-own page's "Near Me" cards):
+ * the monthly price of the card's own container (`depotSpec`, e.g.
+ * `used_20s_wwt`) over `term` months, the lowest-priced term. Without that
+ * grade at the depot, the lowest grade of the same size and condition; none:
+ * null (the card shows no price).
+ */
+export function rtoCardPrice(products: readonly ConfiguratorProduct[], depotSpec: string, term = '48'): number | null {
+  const [condition, size, grade] = depotSpec.split('_')
+  let exact: number | null = null
+  let fallback: number | null = null
+  for (const p of products) {
+    if (!(p.price > 0) || p.specs.condition !== condition || p.specs.size !== size || p.specs.term !== term) continue
+    if (p.specs.grade === grade && (exact === null || p.price < exact)) exact = p.price
+    if (fallback === null || p.price < fallback) fallback = p.price
+  }
+  return exact ?? fallback
+}
