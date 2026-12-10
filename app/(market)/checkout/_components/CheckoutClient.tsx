@@ -51,6 +51,9 @@ import type { GetOrderTotalPayload, OrderTotal, PlaceOrderRequest, PlaceOrderRes
 // differ meaningfully from this flat estimate (confirmed live: 10.5% for a
 // 90210/US test, not 8.875%).
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+// How long checkout waits for a total before treating the check as failed.
+// Neither the route nor its backend call has a limit of its own.
+const QUOTE_TIMEOUT_MS = 20_000;
 
 /* ── Helpers ── */
 function itemMeta(item: CartItem): string {
@@ -711,10 +714,16 @@ export function CheckoutClient() {
   useEffect(() => {
     // Nothing to price once the cart is empty — this page redirects to the
     // empty-cart view before a stale quote could be rendered again.
+    // A cart with a line that can't be priced is not asked about at all —
+    // see `unpriceable` below, which stands in for the answer.
     const lineItems = cartItemsToLineItems(items);
-    if (lineItems.length === 0) return;
+    if (lineItems.length === 0 || lineItems.length < items.length) return;
 
     const controller = new AbortController();
+    // A request that never answers must still end in an answer, or the button
+    // waits on it forever. Cancelled this way it counts as a failed check.
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, QUOTE_TIMEOUT_MS);
     const handle = setTimeout(async () => {
       const result = { addressKey, key: quoteKey, total: null as OrderTotal | null, refusal: null as string | null };
       // Only a container cart with a ZIP has delivery to check.
@@ -744,14 +753,16 @@ export function CheckoutClient() {
         // "No address yet" is a form not filled in, not worth a notice.
         else if (data?.code !== 'no_address') result.refusal = couldNotCheck;
       } catch {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted && !timedOut) return;
         result.refusal = couldNotCheck;
       }
+      clearTimeout(timeout);
       setQuoteResult(result);
     }, 600);
 
     return () => {
       clearTimeout(handle);
+      clearTimeout(timeout);
       controller.abort();
     };
   }, [items, hasContainer, pricedZip, shippingCountryCode, pricedAddress, requestMethod, addressKey, quoteKey, priceRefresh]);
@@ -759,7 +770,13 @@ export function CheckoutClient() {
   // The last total received, for display while a newer one is on its way. It
   // is never charged from: Place Order waits for the current address below.
   const liveTotal = quoteResult?.total ?? null;
-  const quoteChecking = quoteResult?.key !== quoteKey;
+  // A line without its product (a cart saved by an older version of the site)
+  // can't be priced or ordered, so no total is asked for — and "waiting for
+  // one" left the button on "Checking delivery…" for good (2026-12-10). It is
+  // a refusal instead. CartContext rebuilds such lines from the catalogue on
+  // load, so this normally clears itself a moment later.
+  const unpriceable = items.length > 0 && cartItemsToLineItems(items).length < items.length;
+  const quoteChecking = !unpriceable && quoteResult?.key !== quoteKey;
   const quoteForAddress = quoteResult?.addressKey === addressKey;
 
   const subtotal = liveTotal?.sub_total ?? clientSubtotal;
@@ -772,7 +789,9 @@ export function CheckoutClient() {
   // only. In `estimate_only` mode (live today) the price is shown but billed
   // after the order, and is not part of `total` — which is what is charged.
   const quote = quoteForAddress ? liveTotal?.shipping : undefined;
-  const deliveryRefusal = quoteForAddress ? (quoteResult?.refusal ?? null) : null;
+  const deliveryRefusal = unpriceable
+    ? 'Something in your cart needs to be added again. Please remove it and add it back from its product page.'
+    : quoteForAddress ? (quoteResult?.refusal ?? null) : null;
   const delivery = hasContainer ? deliveryDisplay(quote) : null;
   const quotedMethod = delivery?.kind === 'price' ? delivery.method : null;
   const deliveryOptions = hasContainer && quote && !quote.accessories_only ? availableShippingOptions(quote) : [];
