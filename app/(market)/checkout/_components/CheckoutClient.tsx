@@ -23,7 +23,7 @@ import { useZipPlace } from '@/hooks/useZipPlace';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/hooks/useAuth';
 import { usePriceRefresh } from '@/hooks/usePriceRefresh';
-import { cartItemsToLineItems } from '@/lib/cart';
+import { cartItemsToLineItems, isOrderableLine } from '@/lib/cart';
 import { getGuestLead, streetLineFromAddress } from '@/lib/guestCapture';
 import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery';
 import { countryForZip } from '@/lib/deliveryQuestion';
@@ -716,8 +716,8 @@ export function CheckoutClient() {
     // empty-cart view before a stale quote could be rendered again.
     // A cart with a line that can't be priced is not asked about at all —
     // see `unpriceable` below, which stands in for the answer.
+    if (items.length === 0 || !items.every(isOrderableLine)) return;
     const lineItems = cartItemsToLineItems(items);
-    if (lineItems.length === 0 || lineItems.length < items.length) return;
 
     const controller = new AbortController();
     // A request that never answers must still end in an answer, or the button
@@ -770,12 +770,12 @@ export function CheckoutClient() {
   // The last total received, for display while a newer one is on its way. It
   // is never charged from: Place Order waits for the current address below.
   const liveTotal = quoteResult?.total ?? null;
-  // A line without its product (a cart saved by an older version of the site)
-  // can't be priced or ordered, so no total is asked for — and "waiting for
+  // A line without its catalogue product (see isOrderableLine) can't be priced
+  // or ordered, so no total is asked for — and "waiting for
   // one" left the button on "Checking delivery…" for good (2026-12-10). It is
   // a refusal instead. CartContext rebuilds such lines from the catalogue on
   // load, so this normally clears itself a moment later.
-  const unpriceable = items.length > 0 && cartItemsToLineItems(items).length < items.length;
+  const unpriceable = items.length > 0 && !items.every(isOrderableLine);
   const quoteChecking = !unpriceable && quoteResult?.key !== quoteKey;
   const quoteForAddress = quoteResult?.addressKey === addressKey;
 
@@ -790,7 +790,7 @@ export function CheckoutClient() {
   // after the order, and is not part of `total` — which is what is charged.
   const quote = quoteForAddress ? liveTotal?.shipping : undefined;
   const deliveryRefusal = unpriceable
-    ? 'Something in your cart needs to be added again. Please remove it and add it back from its product page.'
+    ? 'An item in your cart is no longer available. Please remove it to continue.'
     : quoteForAddress ? (quoteResult?.refusal ?? null) : null;
   const delivery = hasContainer ? deliveryDisplay(quote) : null;
   const quotedMethod = delivery?.kind === 'price' ? delivery.method : null;
@@ -1175,6 +1175,14 @@ export function CheckoutClient() {
                     {itemMeta(item) && (
                       <p className="mt-0.5 text-xs text-theme-muted dark:text-neutral-400">{itemMeta(item)}</p>
                     )}
+                    {/* The line `unpriceable` is about: a product the catalogue
+                        no longer has, so it can't be priced or ordered. */}
+                    {!isOrderableLine(item) && (
+                      <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-theme-primary dark:text-red-400">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        No longer available — please remove it.
+                      </p>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
@@ -1355,6 +1363,13 @@ export function CheckoutClient() {
                   {total !== null ? formatMoney(total) : quoteChecking ? 'Calculating…' : '—'}
                 </span>
               </div>
+              {/* Tax and total come from the backend, which prices only an
+                  address with a ZIP: say so rather than leave bare dashes. */}
+              {total === null && !quoteChecking && !pricedZip && !deliveryRefusal && (
+                <p className="text-xs text-theme-muted dark:text-neutral-500">
+                  Enter your ZIP code to see sales tax and your total.
+                </p>
+              )}
             </div>
 
             {deliveryNotice && (
