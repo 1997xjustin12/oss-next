@@ -20,8 +20,32 @@ export type UseConfiguratorProductsReturn = {
 }
 
 /**
+ * Requests in flight, by depot and payment type: the rent-to-own page has two
+ * sections following the depot (the configurator and the payment table), and
+ * a depot change asks once for both. Dropped when settled, so a retry asks again.
+ */
+const inFlight = new Map<string, Promise<ConfiguratorProduct[]>>()
+
+function fetchShared(depot: string, paymentType: ConfiguratorPaymentType): Promise<ConfiguratorProduct[]> {
+  const key = `${paymentType}|${depot}`
+  const pending = inFlight.get(key)
+  if (pending) return pending
+  const params = new URLSearchParams({ location: depot, paymentType })
+  const request = fetch(`/api/shipping-containers/configurator?${params}`)
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const json = (await res.json()) as { products?: ConfiguratorProduct[] }
+      return json.products ?? []
+    })
+    .finally(() => inFlight.delete(key))
+  inFlight.set(key, request)
+  return request
+}
+
+/**
  * The visitor's depot's products for the configurator: **one fetch per depot
- * change**, whichever ZIP box on the page made the change.
+ * change**, whichever ZIP box on the page made the change (and however many
+ * sections use this hook).
  *
  * Every ZIP box saves the location; this follows it through useStoredZip (same
  * tab and other tabs) rather than each box fetching its own copy. The server
@@ -46,24 +70,24 @@ export function useConfiguratorProducts(
 
   useEffect(() => {
     if (!depot || data?.location === depot) return
-    const controller = new AbortController()
-    const params = new URLSearchParams({ location: depot, paymentType })
+    let superseded = false
 
-    fetch(`/api/shipping-containers/configurator?${params}`, { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const json = (await res.json()) as { products?: ConfiguratorProduct[] }
-        setData({ location: depot, products: json.products ?? [] })
+    fetchShared(depot, paymentType)
+      .then((products) => {
+        if (superseded) return
+        setData({ location: depot, products })
         setFailedFor(null)
       })
       .catch((err: unknown) => {
         // Superseded by a newer depot, or the visitor left: nothing failed.
-        if (controller.signal.aborted || isAbandonedRequest(err)) return
+        if (superseded || isAbandonedRequest(err)) return
         console.error('[useConfiguratorProducts] fetch failed — location:', depot, err)
         setFailedFor(depot)
       })
 
-    return () => controller.abort()
+    return () => {
+      superseded = true
+    }
     // `data` is read for its location only; refetching on every new list would loop.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [depot, paymentType, attempt])

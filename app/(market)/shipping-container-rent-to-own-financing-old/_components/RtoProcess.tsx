@@ -1,5 +1,5 @@
 import { FilePenLine, Package, ShieldCheck, ShoppingCart } from 'lucide-react'
-import { RTO_PAYMENT_TABLE, RTO_PROCESS, type RtoStepIcon } from '@/lib/data/rentToOwnContent'
+import { RTO_PAYMENT_TABLE, RTO_PROCESS, type RtoStepIcon } from '@/lib/data/rentToOwnContentOld'
 import { RtoPaymentZipBox } from './RtoPaymentZipBox'
 import type { LucideIcon } from 'lucide-react'
 

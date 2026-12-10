@@ -3,7 +3,7 @@ import { Stars } from '@/components/product/Stars'
 import { HoverPrefetchLink as Link } from '@/components/shared/HoverPrefetchLink'
 import { ROUTES } from '@/config/routes'
 import { cheapestMatch, type ConfiguratorProduct } from '@/lib/configurator'
-import { RTO_CONFIGURATOR, RTO_NEAR_ME } from '@/lib/data/rentToOwnContent'
+import { RTO_CONFIGURATOR, RTO_NEAR_ME } from '@/lib/data/rentToOwnContentOld'
 import { SnapCarousel } from '@/components/shared/SnapCarousel'
 
 type Props = {

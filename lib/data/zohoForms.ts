@@ -80,3 +80,77 @@ export const ZOHO_FORMS = {
 
 /** The pricing form, wherever it is shown. */
 export const ZOHO_PRICING_FORM = ZOHO_FORMS.quote
+
+/** One field of a Zoho web form, as components/shared/ZohoPricingForm.tsx draws it. */
+export type ZohoWebFormField = {
+  /** Zoho's API name: what the form posts. */
+  readonly name: string
+  readonly label: string
+  readonly required: boolean
+  readonly maxLength?: number
+  readonly type?: 'email'
+  /** A pick list: Zoho's values exactly, so a choice lands in it. */
+  readonly options?: readonly string[]
+  /** The choice the form starts on (default none). */
+  readonly defaultValue?: string
+}
+
+/** A Zoho web-to-contact form with Zoho's image captcha, posted by the visitor's browser. */
+export type ZohoWebForm = {
+  readonly action: string
+  readonly hidden: Readonly<Record<string, string>>
+  readonly fields: readonly ZohoWebFormField[]
+  readonly captcha: { readonly imageUrl: string; readonly field: string }
+}
+
+/**
+ * "New RTO Form": the rent-to-own page's application form (only that page;
+ * /rent-to-own-application has its own, lib/zohoRtoApplication.ts), from Zoho's embed in
+ * docs/reference/rent-to-own-financing-page-form.md (2026-12-10): Full Name
+ * (sent as Zoho's Last Name), container size, payment term and Zoho's image captcha.
+ */
+export const ZOHO_RTO_FORM = {
+  action: 'https://crm.zoho.com/crm/WebToContactForm',
+  hidden: {
+    xnQsjsdp: 'a81e9c8aaf9390958c389db8380f523c82c875d01f5b8c45e8b35fdbd14103b5',
+    zc_gad: '',
+    xmIwtLD: 'da3480f9efbff881107c4b16ae69847feb7cea4daf7d0e9c7355f2d976da77e2b49028adaa171d25aa66fca564cc57b4',
+    actionType: 'Q29udGFjdHM=',
+    returnURL: 'null',
+    /** Honeypot: must stay empty. */
+    aG9uZXlwb3Q: '',
+  },
+  fields: [
+    { name: 'Last Name', label: 'Full Name', required: true, maxLength: 80 },
+    { name: 'Email', label: 'Email', required: true, maxLength: 100, type: 'email' },
+    { name: 'Phone', label: 'Phone Number', required: true, maxLength: 50 },
+    { name: 'CONTACTCF7', label: 'Delivery Zip Code', required: true, maxLength: 255 },
+    {
+      name: 'CONTACTCF23',
+      label: 'Container Size',
+      required: false,
+      options: [
+        '20ft Container',
+        '40ft Container',
+        '40ft High Cube Container',
+        '45ft Container',
+        '20ft Refrigerated Container',
+        '40ft Refrigerated Container',
+        'Other Size or Type',
+      ],
+    },
+    {
+      name: 'CONTACTCF43',
+      label: 'Payment Term',
+      required: false,
+      options: ['48 Months', '36 Months', '24 Months', '12 Months'],
+      // The term the page leads with.
+      defaultValue: '48 Months',
+    },
+  ],
+  captcha: {
+    imageUrl:
+      'https://crm.zoho.com/crm/CaptchaServlet?formId=da3480f9efbff881107c4b16ae69847feb7cea4daf7d0e9c7355f2d976da77e2b49028adaa171d25aa66fca564cc57b4&grpid=a81e9c8aaf9390958c389db8380f523c82c875d01f5b8c45e8b35fdbd14103b5',
+    field: 'enterdigest',
+  },
+} as const satisfies ZohoWebForm

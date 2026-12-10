@@ -8,8 +8,8 @@ export type FaqAccordionItem = {
 }
 
 type Props = {
-  /** Visible heading, e.g. "Frequently Asked Questions". */
-  heading: string
+  /** Visible heading, e.g. "Frequently Asked Questions". null: none (the section is then named "Frequently asked questions"). */
+  heading: string | null
   items: readonly FaqAccordionItem[]
   /** Unique per page: the heading's id, which labels the section. */
   id?: string
@@ -29,16 +29,22 @@ export function FaqAccordion({ heading, items, id = 'faq-heading', className = '
   if (items.length === 0) return null
 
   return (
-    <section aria-labelledby={id} className={className}>
-      <h2
-        id={id}
-        className="bg-[#333] px-4 py-3 text-center font-anton text-3xl uppercase leading-tight tracking-wide text-white
-                   sm:text-4xl dark:bg-neutral-800"
-      >
-        {heading}
-      </h2>
+    <section
+      aria-labelledby={heading === null ? undefined : id}
+      aria-label={heading === null ? 'Frequently asked questions' : undefined}
+      className={className}
+    >
+      {heading !== null && (
+        <h2
+          id={id}
+          className="mb-6 bg-[#333] px-4 py-3 text-center font-anton text-3xl uppercase leading-tight tracking-wide text-white
+                     sm:text-4xl dark:bg-neutral-800"
+        >
+          {heading}
+        </h2>
+      )}
 
-      <div className="mt-6 divide-y divide-white/40 overflow-hidden rounded-sm border border-theme-primary dark:divide-white/20 dark:border-red-900">
+      <div className="divide-y divide-white/40 overflow-hidden rounded-sm border border-theme-primary dark:divide-white/20 dark:border-red-900">
         {items.map((item) => (
           <details key={item.question} className="group">
             <summary

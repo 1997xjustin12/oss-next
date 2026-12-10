@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { RTO_WHY } from '@/lib/data/rentToOwnContent'
+import { RTO_WHY } from '@/lib/data/rentToOwnContentOld'
 import { RtoPaymentZipBox } from './RtoPaymentZipBox'
 
 /**
