@@ -5,7 +5,7 @@ import { ADMIN_ROUTES } from '@/config/admin'
 import { HOME_PREVIEW_PARAM, HOME_VARIANTS } from '@/config/homeAb'
 import { ROUTES } from '@/config/routes'
 import { compareRates, SCROLL_MARKS, type Device, type HomeAbTotals, type HomeVariant } from '@/lib/homeAb'
-import { homeAbRecording, lastDays, readHomeAbHeat, readHomeAbTotals } from '@/lib/homeAbStore'
+import { lastDays, readHomeAbHeat, readHomeAbTotals } from '@/lib/homeAbStore'
 import { HomeHeatmap } from './_components/HomeHeatmap'
 
 /**
@@ -181,9 +181,7 @@ async function Report({ searchParams }: Props) {
         <div className="rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 p-5 text-sm text-neutral-600 dark:text-neutral-400">
           <p className="font-medium text-neutral-800 dark:text-neutral-200">No homepage views recorded in this range yet.</p>
           <p className="mt-1">
-            {homeAbRecording()
-              ? 'Views are recorded on the live site as visitors leave the homepage; they show here within a few minutes.'
-              : 'This deployment does not record (only the live site does, so test visits stay out). The numbers shown are the live site’s.'}
+            {'Views are recorded only on the live site (onsitestorage.com), as visitors leave the homepage, and show here within a few minutes. Staging, previews and local testing are never counted.'}
           </p>
         </div>
       )}

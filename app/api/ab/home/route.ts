@@ -20,7 +20,7 @@ const AUTOMATED = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|
 const done = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
 
 export async function POST(request: Request) {
-  if (!homeAbRecording()) return done()
+  if (!homeAbRecording(request)) return done()
 
   const agent = request.headers.get('user-agent')
   if (!agent || AUTOMATED.test(agent) || identifyCrawler(agent)) return done()
