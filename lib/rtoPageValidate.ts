@@ -1,6 +1,6 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoChecksProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
+import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -161,12 +161,28 @@ export function conformSteps(raw: unknown, base: RtoStepsProps = RTO_STEPS_DEFAU
   }
 }
 
+export const MAX_APPLICATION_POINTS = 6
+
+export function conformApplication(raw: unknown, base: RtoApplicationProps = RTO_APPLICATION_SECTION_DEFAULT): RtoApplicationProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    body: textOr(r.body, base.body, 600, false),
+    // An empty list is allowed here: the panel reads fine without points.
+    points: Array.isArray(r.points) ? r.points.map((p) => textOr(p, '', 120, false)).filter(Boolean).slice(0, MAX_APPLICATION_POINTS) : structuredClone(base.points),
+    background: hexOr(r.background, base.background),
+    textColor: hexOr(r.textColor, base.textColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
   offer: conformOffer,
   process: conformSteps,
+  application: conformApplication,
 }
 
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)

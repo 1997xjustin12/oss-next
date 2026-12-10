@@ -4,8 +4,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformChecks, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
+const { conformApplication, conformChecks, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -121,6 +121,18 @@ describe('conformSteps', () => {
     assert.deepEqual(two.steps, [{ title: 'A', body: '' }, { title: 'B', body: 'b' }])
     assert.equal(two.eyebrow, '')
     assert.equal(two.accentColor, '#123456')
+  })
+})
+
+describe('conformApplication', () => {
+  it('points may be emptied; at most six; colours checked', () => {
+    const out = conformApplication({ heading: '', body: 'B', points: [], background: '#000000', textColor: 'white' })
+    assert.equal(out.heading, RTO_APPLICATION_SECTION_DEFAULT.heading)
+    assert.equal(out.body, 'B')
+    assert.deepEqual(out.points, [])
+    assert.equal(out.background, '#000000')
+    assert.equal(out.textColor, RTO_APPLICATION_SECTION_DEFAULT.textColor)
+    assert.equal(conformApplication({ points: Array(9).fill('x') }).points.length, 6)
   })
 })
 

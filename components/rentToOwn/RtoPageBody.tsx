@@ -10,6 +10,7 @@ import {
   RTO_REVIEWS_HEADING,
   RTO_TRUSTED_HEADING,
 } from '@/lib/data/rentToOwnContent'
+import { RtoApplicationPanel } from './RtoApplicationPanel'
 import { RtoBanner } from './RtoBanner'
 import { RtoChecks } from './RtoChecks'
 import { RtoConfigurator } from './RtoConfigurator'
@@ -21,7 +22,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -46,6 +47,14 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
         return <RtoConfigurator initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'offer':
         return <RtoOffer offer={section.props as RtoOfferProps} />
+      case 'application': {
+        const panel = section.props as RtoApplicationProps
+        return (
+          <section aria-label="Rent-to-own application" className="bg-white px-[5%] py-8 sm:py-10 dark:bg-neutral-950">
+            <RtoApplicationPanel {...panel} headingId="rto-application-panel" large />
+          </section>
+        )
+      }
       case 'whyChoose':
         return <RtoWhyChoose />
       case 'process':

@@ -1,4 +1,5 @@
-import type { RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
+import type { RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -15,6 +16,7 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   offer: 'Offer banner (get approved)',
   process: 'How it works (steps)',
   paymentTable: 'Payment plan table (your depot’s prices)',
+  application: 'Application form',
   whyChoose: 'Why choose rent-to-own',
   reviews: 'Reviews',
   nearMe: 'Rent-to-own near me',
@@ -84,12 +86,22 @@ export const RTO_STEPS_DEFAULT: RtoStepsProps = {
   textColor: '#444444',
 }
 
+/** §4.8: the same words as /rent-to-own-application's panel. */
+export const RTO_APPLICATION_SECTION_DEFAULT: RtoApplicationProps = {
+  heading: RTO_APPLICATION.panel.heading,
+  body: RTO_APPLICATION.panel.body,
+  points: [...RTO_APPLICATION.panel.points],
+  background: '#2B2B2B',
+  textColor: '#FFFFFF',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
   checks: RTO_CHECKS_DEFAULT,
   offer: RTO_OFFER_DEFAULT,
   process: RTO_STEPS_DEFAULT,
+  application: RTO_APPLICATION_SECTION_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

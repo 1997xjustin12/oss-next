@@ -16,6 +16,7 @@ export type RtoSectionType =
   | 'whyChoose'
   | 'process'
   | 'paymentTable'
+  | 'application'
   | 'reviews'
   | 'nearMe'
   | 'trustedBy'
@@ -91,11 +92,22 @@ export type RtoStepsProps = {
   textColor: string
 }
 
+/** §4.8 The application form's panel: the words beside the form (the form itself is fixed: it sends to Zoho). */
+export type RtoApplicationProps = {
+  heading: string
+  body: string
+  /** Up to six. */
+  points: string[]
+  background: string
+  textColor: string
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
   offer: RtoOfferProps
   process: RtoStepsProps
+  application: RtoApplicationProps
 }
 
 export type RtoSectionInstance = {

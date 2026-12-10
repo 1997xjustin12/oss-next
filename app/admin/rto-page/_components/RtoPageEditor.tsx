@@ -77,12 +77,21 @@ const STEPS_HINTS: FieldHints = {
   textColor: { label: 'Step text colour', kind: 'color' },
 }
 
+const APPLICATION_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Beside the form. The form itself is the one on /rent-to-own-application (it sends to Zoho) and is not edited here.' },
+  body: { label: 'Text', multiline: true },
+  points: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'Up to six bullet points.' },
+  background: { label: 'Panel colour', kind: 'color' },
+  textColor: { label: 'Text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RTO_SECTION_DEFAULTS.checks },
   offer: { hints: OFFER_HINTS, seed: RTO_SECTION_DEFAULTS.offer },
   process: { hints: STEPS_HINTS, seed: RTO_SECTION_DEFAULTS.process },
+  application: { hints: APPLICATION_HINTS, seed: RTO_SECTION_DEFAULTS.application },
 }
 
 function SectionRow({
