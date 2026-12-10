@@ -47,7 +47,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
         const panel = section.props as RtoApplicationProps
         return (
           <section aria-label="Rent-to-own application" className="bg-white px-[5%] py-8 sm:py-10 dark:bg-neutral-950">
-            <RtoApplicationPanel {...panel} headingId="rto-application-panel" large />
+            <RtoApplicationPanel {...panel} headingId="rto-application-panel" large form="financing" />
           </section>
         )
       }

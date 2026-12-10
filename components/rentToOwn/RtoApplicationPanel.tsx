@@ -1,4 +1,5 @@
 import { RtoApplicationForm } from './RtoApplicationForm'
+import { RtoFinancingForm } from './RtoFinancingForm'
 
 type Props = {
   heading: string
@@ -13,17 +14,19 @@ type Props = {
   textColor?: string
   /** The rent-to-own page's larger words (its 2026 design); the application page keeps its own. */
   large?: boolean
+  /** Which Zoho form: the rent-to-own page's "New RTO Form", or (default) the application page's own. */
+  form?: 'application' | 'financing'
 }
 
 /**
  * The rent-to-own application in its dark panel: the form (sends to Zoho, then
  * /thank-you/) and, beside it from 1024 px, why to send it. Shared by
  * /rent-to-own-application and the rent-to-own page (§4.8 of
- * docs/reference/rent-to-own-financing-page.md), so both send the same form.
+ * docs/reference/rent-to-own-financing-page.md); each sends its own Zoho form.
  *
  * On a phone the words come first, then the form.
  */
-export function RtoApplicationPanel({ heading, body, points, headingId, formLabelledBy, background, textColor, large = false }: Props) {
+export function RtoApplicationPanel({ heading, body, points, headingId, formLabelledBy, background, textColor, large = false, form = 'application' }: Props) {
   return (
     <div
       style={{ backgroundColor: background, color: textColor }}
@@ -43,7 +46,11 @@ export function RtoApplicationPanel({ heading, body, points, headingId, formLabe
         )}
       </div>
       <div className="bg-white p-5 text-theme-dark sm:p-7 lg:order-1 dark:bg-gray-800 dark:text-white">
-        <RtoApplicationForm labelledBy={formLabelledBy ?? headingId} />
+        {form === 'financing' ? (
+          <RtoFinancingForm labelledBy={formLabelledBy ?? headingId} />
+        ) : (
+          <RtoApplicationForm labelledBy={formLabelledBy ?? headingId} />
+        )}
       </div>
     </div>
   )

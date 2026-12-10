@@ -10,7 +10,7 @@ export const RTO_APPLICATION = {
   crumb: 'Rent-To-Own',
   panel: {
     heading: 'Own your container over time.',
-    body: 'Pick your container size and payment term, and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
+    body: 'Pick your container condition, grade and payment term, and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
     points: [
       'No obligation. Free pricing always.',
       'Same-day response from our team.',

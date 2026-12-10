@@ -86,10 +86,10 @@ export const RTO_STEPS_DEFAULT: RtoStepsProps = {
   textColor: '#444444',
 }
 
-/** §4.8: the same words as /rent-to-own-application's panel. */
+/** §4.8: /rent-to-own-application's panel words, the paragraph naming this page's form's fields. */
 export const RTO_APPLICATION_SECTION_DEFAULT: RtoApplicationProps = {
   heading: RTO_APPLICATION.panel.heading,
-  body: RTO_APPLICATION.panel.body,
+  body: 'Pick your container size and payment term, and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
   points: [...RTO_APPLICATION.panel.points],
   background: '#2B2B2B',
   textColor: '#FFFFFF',

@@ -104,11 +104,10 @@ export type ZohoWebForm = {
 }
 
 /**
- * "New RTO Form": the rent-to-own application (the rent-to-own page's form and
- * /rent-to-own-application), from Zoho's embed in
- * docs/reference/rent-to-own-financing-page-form.md (2026-12-10). The same
- * Zoho form as the earlier application (4105011000318354036), re-made with
- * Full Name (sent as Zoho's Last Name), container size and Zoho's image captcha.
+ * "New RTO Form": the rent-to-own page's application form (only that page;
+ * /rent-to-own-application has its own, lib/zohoRtoApplication.ts), from Zoho's embed in
+ * docs/reference/rent-to-own-financing-page-form.md (2026-12-10): Full Name
+ * (sent as Zoho's Last Name), container size, payment term and Zoho's image captcha.
  */
 export const ZOHO_RTO_FORM = {
   action: 'https://crm.zoho.com/crm/WebToContactForm',

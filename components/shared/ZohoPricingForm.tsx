@@ -61,7 +61,7 @@ type Props = {
 /**
  * Zoho CRM's web-to-contact pricing form ("Get the Best Pricing Now!", from
  * the WordPress GBP pages), wherever it is shown: the GBP pages and the
- * homepage, and (with `form={ZOHO_RTO_FORM}`) the rent-to-own application.
+ * homepage, and (with `form={ZOHO_RTO_FORM}`) the rent-to-own page's application.
  * A plain form posting straight to Zoho, as Zoho's embed does, with
  * the same field names and hidden values (lib/data/zohoForms.ts), so a lead
  * lands in the same CRM fields from either page. Zoho answers in the browser:
