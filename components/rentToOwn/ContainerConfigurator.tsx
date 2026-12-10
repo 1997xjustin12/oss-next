@@ -19,6 +19,7 @@ import {
 } from '@/lib/configurator'
 import { ConfiguratorOptionGroup, type OptionStyle } from './ConfiguratorOptionGroup'
 import { ConfiguratorZipBox } from './ConfiguratorZipBox'
+import type { ShippingContainerHit } from '@/types/product'
 
 export type ConfiguratorSetup = {
   paymentType: ConfiguratorPaymentType
@@ -58,6 +59,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
 
   const [wanted, setWanted] = useState<ConfiguratorSelection>(defaults)
   const [quantity, setQuantity] = useState(1)
+  const [adding, setAdding] = useState(false)
   const zipRef = useRef<HTMLInputElement>(null)
 
   const { selection, available } = useMemo(() => resolveSelection(products, groups, wanted), [products, groups, wanted])
@@ -82,9 +84,31 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
     setQuantity(Math.min(maxQuantity, Math.max(1, Math.floor(next) || 1)))
   }
 
-  function addToCart() {
-    if (!selected || !selection || needsZip) return
+  /**
+   * The catalogue product behind the choice, as every other add-to-cart
+   * stores it (`rawHit`). The configurator's own list is trimmed for the page,
+   * and a line without it can't be priced or ordered: from 2026-10-28 every
+   * container added here left checkout on "Checking delivery…", later on
+   * "needs to be added again" (found 2026-12-10). If the lookup fails the line
+   * is added anyway; CartContext rebuilds it by SKU on the next page load.
+   */
+  async function catalogueProduct(id: string): Promise<ShippingContainerHit | undefined> {
+    try {
+      const res = await fetch(`/api/products/by-ids?ids=${encodeURIComponent(id)}`)
+      if (!res.ok) return undefined
+      const { products = [] } = (await res.json()) as { products?: ShippingContainerHit[] }
+      return products.find((product) => String(product.objectID) === id)
+    } catch {
+      return undefined
+    }
+  }
+
+  async function addToCart() {
+    if (!selected || !selection || needsZip || adding) return
     const size = specGroups.find((g) => g.key === 'size')?.options.find((o) => o.value === selection.size)?.label
+    setAdding(true)
+    const rawHit = await catalogueProduct(selected.id)
+    setAdding(false)
     addContainerToCart({
       id: selected.id,
       name: selected.title,
@@ -97,6 +121,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
       image: selected.images[0],
       isContainer: true,
       location: selected.location,
+      rawHit,
     })
   }
 
@@ -233,12 +258,12 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
             <button
               type="button"
               onClick={addToCart}
-              disabled={!ready || needsZip}
+              disabled={!ready || needsZip || adding}
               className="h-10 flex-1 rounded-[2px] bg-theme-primary px-3 text-sm font-semibold text-white transition-colors hover:bg-theme-primary-dark
                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-primary
                          disabled:cursor-not-allowed disabled:bg-theme-primary/30 dark:disabled:bg-neutral-700 dark:disabled:text-neutral-400"
             >
-              Add to Cart
+              {adding ? 'Adding…' : 'Add to Cart'}
             </button>
           </div>
         </div>

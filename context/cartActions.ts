@@ -21,8 +21,11 @@ export type Action =
   | { type: 'UPDATE_QTY';   id: string; qty: number; guest?: boolean }
   | { type: 'CLEAR_CART' }
   | { type: 'RESTORE_CART'; payload: Cart }
-  /** Catalogue products for lines that had none, by lowercased SKU. Not a change by the visitor. */
-  | { type: 'REPAIR_LINES'; payload: Record<string, CartItem> }
+  /**
+   * Lines rebuilt from the catalogue, by lowercased SKU, and the SKUs the
+   * catalogue answered it no longer has. Not a change by the visitor.
+   */
+  | { type: 'REPAIR_LINES'; payload: { lines: Record<string, CartItem>; gone: string[] } }
   /** Today's catalogue price by line id. Not a change by the visitor. */
   | { type: 'REFRESH_PRICES'; payload: Record<string, number> }
   | { type: 'SET_SERVER_META'; payload: { cartId?: string; referenceNumber?: string } }
