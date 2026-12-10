@@ -85,6 +85,36 @@ const APPLICATION_HINTS: FieldHints = {
   textColor: { label: 'Text colour', kind: 'color' },
 }
 
+const COMPARE_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words and the prices.' },
+  'newCard': { label: 'New card' },
+  'newCard.badge': { label: 'Label on the photo', help: 'Empty: none.' },
+  'newCard.badgeColor': { label: 'Label colour', kind: 'color' },
+  'newCard.image': { label: 'Photo', nullable: true, newItem: { src: '', alt: '', width: 1200, height: 800 }, help: 'Shown whole on white; a 3:2 photo fills the frame. Removed: the photo of the cheapest container in this condition.' },
+  'newCard.title': { label: 'Title' },
+  'newCard.subtitle': { label: 'Line under the title' },
+  'newCard.points': { label: 'Points', itemLabel: 'Point', newItem: { title: '', body: '' }, help: 'Up to six. Bold words in the text: mark them with [[ ]].' },
+  'newCard.points.*.title': { label: 'Bold start' },
+  'newCard.points.*.body': { label: 'Text', multiline: true },
+  'newCard.buttonLabel': { label: 'Button text', help: 'Opens the rent-to-own listing in this condition. The “From” price is live and not edited here.' },
+  'usedCard': { label: 'Used card' },
+  'usedCard.badge': { label: 'Label on the photo', help: 'Empty: none.' },
+  'usedCard.badgeColor': { label: 'Label colour', kind: 'color' },
+  'usedCard.image': { label: 'Photo', nullable: true, newItem: { src: '', alt: '', width: 1200, height: 800 }, help: 'None: the photo of the cheapest container in this condition at the visitor’s depot.' },
+  'usedCard.title': { label: 'Title' },
+  'usedCard.subtitle': { label: 'Line under the title' },
+  'usedCard.points': { label: 'Points', itemLabel: 'Point', newItem: { title: '', body: '' }, help: 'Up to six. Bold words in the text: mark them with [[ ]].' },
+  'usedCard.points.*.title': { label: 'Bold start' },
+  'usedCard.points.*.body': { label: 'Text', multiline: true },
+  'usedCard.buttonLabel': { label: 'Button text', help: 'Opens the rent-to-own listing in this condition. The “From” price is live and not edited here.' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+  readMore: { label: 'Link under the cards' },
+  'readMore.label': { label: 'Text', help: 'Empty: no link.' },
+  'readMore.href': { label: 'Link', help: LINK_HELP },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RTO_SECTION_DEFAULTS.hero },
@@ -92,6 +122,7 @@ const EDITABLE: Partial<Record<RtoSectionInstance['type'], { hints: FieldHints; 
   offer: { hints: OFFER_HINTS, seed: RTO_SECTION_DEFAULTS.offer },
   process: { hints: STEPS_HINTS, seed: RTO_SECTION_DEFAULTS.process },
   application: { hints: APPLICATION_HINTS, seed: RTO_SECTION_DEFAULTS.application },
+  compare: { hints: COMPARE_HINTS, seed: RTO_SECTION_DEFAULTS.compare },
 }
 
 function SectionRow({

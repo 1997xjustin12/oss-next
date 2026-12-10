@@ -1,6 +1,6 @@
 import { SITE_IMAGE_HOSTS } from '@/config/media'
-import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
-import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
+import { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_STEPS_DEFAULT, RTO_SECTION_DEFAULTS, RTO_SECTION_ORDER, hasRtoSettings } from '@/lib/data/rtoPageTemplate'
+import type { RtoAlign, RtoApplicationProps, RtoChecksProps, RtoCompareCard, RtoCompareProps, RtoHeroProps, RtoImage, RtoLink, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoSectionProps, RtoSectionType, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * Checks the rent-to-own page's template (types/rtoPage.ts) field by field,
@@ -176,6 +176,48 @@ export function conformApplication(raw: unknown, base: RtoApplicationProps = RTO
   }
 }
 
+export const MAX_COMPARE_POINTS = 6
+
+function conformCompareCard(raw: unknown, base: RtoCompareCard): RtoCompareCard {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const points = Array.isArray(r.points)
+    ? r.points
+        .map((point) => {
+          const p = obj(point)
+          return { title: textOr(p?.title, '', 60, false), body: textOr(p?.body, '', 400, false) }
+        })
+        .filter((point) => point.title || point.body)
+        .slice(0, MAX_COMPARE_POINTS)
+    : structuredClone(base.points)
+  return {
+    badge: textOr(r.badge, base.badge, 20, false),
+    badgeColor: hexOr(r.badgeColor, base.badgeColor),
+    image: r.image === null ? null : r.image === undefined ? structuredClone(base.image) : conformImage(r.image),
+    title: textOr(r.title, base.title, 80),
+    subtitle: textOr(r.subtitle, base.subtitle, 120, false),
+    points,
+    buttonLabel: textOr(r.buttonLabel, base.buttonLabel, 40),
+  }
+}
+
+export function conformCompare(raw: unknown, base: RtoCompareProps = RTO_COMPARE_DEFAULT): RtoCompareProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const readMore = obj(r.readMore)
+  const label = textOr(readMore?.label, base.readMore.label, 80, false)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    newCard: conformCompareCard(r.newCard, base.newCard),
+    usedCard: conformCompareCard(r.usedCard, base.usedCard),
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+    // An empty label hides the link; its address is kept for when it comes back.
+    readMore: { label, href: conformLink(readMore, base.readMore).href },
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionProps[K]) => RtoSectionProps[K] } = {
   hero: conformHero,
@@ -183,6 +225,7 @@ const CONFORM: { [K in keyof RtoSectionProps]: (raw: unknown, base: RtoSectionPr
   offer: conformOffer,
   process: conformSteps,
   application: conformApplication,
+  compare: conformCompare,
 }
 
 const isType = (v: unknown): v is RtoSectionType => (RTO_SECTION_ORDER as readonly unknown[]).includes(v)

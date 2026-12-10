@@ -17,6 +17,7 @@ export type RtoSectionType =
   | 'process'
   | 'paymentTable'
   | 'application'
+  | 'compare'
   | 'reviews'
   | 'nearMe'
   | 'trustedBy'
@@ -102,12 +103,41 @@ export type RtoApplicationProps = {
   textColor: string
 }
 
+/** One card of §4.9. Its "From" price is live: the lowest monthly price in its condition at the visitor's depot. */
+export type RtoCompareCard = {
+  /** The label on the photo ("NEW"). */
+  badge: string
+  badgeColor: string
+  /** Empty: the photo of the cheapest container in this condition. */
+  image: RtoImage | null
+  title: string
+  subtitle: string
+  /** `body` may mark bold words with `[[…]]`. */
+  points: { title: string; body: string }[]
+  /** Opens the rent-to-own listing in this condition (at the visitor's depot). */
+  buttonLabel: string
+}
+
+/** §4.9 New vs. used: two cards side by side, a link under them. */
+export type RtoCompareProps = {
+  /** `[[…]]` marks the accent words. */
+  heading: string
+  accentColor: string
+  newCard: RtoCompareCard
+  usedCard: RtoCompareCard
+  buttonColor: string
+  buttonTextColor: string
+  /** Under the cards. Empty label: none. */
+  readMore: RtoLink
+}
+
 export type RtoSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
   offer: RtoOfferProps
   process: RtoStepsProps
   application: RtoApplicationProps
+  compare: RtoCompareProps
 }
 
 export type RtoSectionInstance = {

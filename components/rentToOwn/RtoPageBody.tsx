@@ -13,6 +13,7 @@ import {
 import { RtoApplicationPanel } from './RtoApplicationPanel'
 import { RtoBanner } from './RtoBanner'
 import { RtoChecks } from './RtoChecks'
+import { RtoCompare } from './RtoCompare'
 import { RtoConfigurator } from './RtoConfigurator'
 import { RtoHero } from './RtoHero'
 import { RtoNearMe } from './RtoNearMe'
@@ -22,7 +23,7 @@ import { RtoSteps } from './RtoSteps'
 import { RtoWhyChoose } from './RtoWhyChoose'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoHeroProps, RtoOfferProps, RtoPageTemplate, RtoSectionInstance, RtoStepsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RtoPageTemplate
@@ -55,6 +56,8 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
           </section>
         )
       }
+      case 'compare':
+        return <RtoCompare compare={section.props as RtoCompareProps} initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'whyChoose':
         return <RtoWhyChoose />
       case 'process':

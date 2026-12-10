@@ -1,5 +1,5 @@
 import { RTO_APPLICATION } from '@/lib/data/rtoApplicationContent'
-import type { RtoApplicationProps, RtoChecksProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoCompareProps, RtoHeroProps, RtoOfferProps, RtoStepsProps,RtoPageTemplate, RtoSectionProps, RtoSectionType } from '@/types/rtoPage'
 
 /**
  * The rent-to-own page's template as the code ships it: what the page shows
@@ -17,6 +17,7 @@ export const RTO_SECTION_LABELS: Record<RtoSectionType, string> = {
   process: 'How it works (steps)',
   paymentTable: 'Payment plan table (your depot’s prices)',
   application: 'Application form',
+  compare: 'New vs. used',
   whyChoose: 'Why choose rent-to-own',
   reviews: 'Reviews',
   nearMe: 'Rent-to-own near me',
@@ -95,6 +96,49 @@ export const RTO_APPLICATION_SECTION_DEFAULT: RtoApplicationProps = {
   textColor: '#FFFFFF',
 }
 
+/** §4.9, from the 2026 design. The photos are the site's own (Admin → Media can replace them); none: the cheapest container's. */
+export const RTO_COMPARE_DEFAULT: RtoCompareProps = {
+  heading: 'Compare [[New]] Vs. [[Used]] Rent-To-Own Containers',
+  accentColor: '#BD112A',
+  newCard: {
+    badge: 'NEW',
+    badgeColor: '#444444',
+    image: { src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2023/11/21050425/new-40-high-cube-655c38e5ebee3.webp', alt: 'New 40ft high cube shipping container', width: 626, height: 483 },
+    title: 'New (One Trip) Containers',
+    subtitle: 'A cleaner, better-preserved start',
+    points: [
+      { title: 'Shipping History', body: 'New One-Trip containers are manufactured overseas and used for just one cargo voyage.' },
+      {
+        title: 'Condition & Appearance',
+        body: 'New One-Trip containers offer a cleaner, better-preserved appearance, with only minor dents or scratches from their single voyage. Plus, enjoy [[free paint modifications within the first 5 years]] for added value and long-term appeal.',
+      },
+      {
+        title: 'Durability & Maintenance',
+        body: 'Start with less wear and tear. New One-Trip containers have seen significantly less use, potentially reducing immediate maintenance concerns.',
+      },
+      { title: 'Long-Term Value', body: 'Minimal prior use, with more confidence in your RTO investment and no full purchase price upfront.' },
+    ],
+    buttonLabel: 'See New Pricing',
+  },
+  usedCard: {
+    badge: 'USED',
+    badgeColor: '#123D5F',
+    image: { src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2022/10/21081641/used-high-cube-shipping-container-for-sale-1024x1024.webp', alt: 'Used 40ft high cube shipping container', width: 1024, height: 1024 },
+    title: 'Used Containers',
+    subtitle: 'The lowest monthly payment',
+    points: [
+      { title: 'Shipping History', body: 'Used containers typically have 5 to 15 years of heavy-duty shipping history, meaning more previous wear and use.' },
+      { title: 'Condition & Appearance', body: 'Used containers often show visible wear, rust, scratches, and original shipping line markings.' },
+      { title: 'Durability & Maintenance', body: 'Used containers may require more upkeep depending on their age and condition.' },
+      { title: 'Cost', body: 'The most affordable way to own a container over time.' },
+    ],
+    buttonLabel: 'See Used Pricing',
+  },
+  buttonColor: '#E0E0E0',
+  buttonTextColor: '#1A1A1A',
+  readMore: { label: 'Read more: which container fits your site best?', href: '/new-vs-used-20-ft-containers-making-the-right-choice/' },
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionProps[K] } = {
   hero: RTO_HERO_DEFAULT,
@@ -102,6 +146,7 @@ export const RTO_SECTION_DEFAULTS: { [K in keyof RtoSectionProps]: RtoSectionPro
   offer: RTO_OFFER_DEFAULT,
   process: RTO_STEPS_DEFAULT,
   application: RTO_APPLICATION_SECTION_DEFAULT,
+  compare: RTO_COMPARE_DEFAULT,
 }
 
 export const hasRtoSettings = (type: RtoSectionType): type is keyof RtoSectionProps => type in RTO_SECTION_DEFAULTS

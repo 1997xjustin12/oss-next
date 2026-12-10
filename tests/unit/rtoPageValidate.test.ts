@@ -4,8 +4,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
-const { conformApplication, conformChecks, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
+const { RTO_APPLICATION_SECTION_DEFAULT, RTO_CHECKS_DEFAULT, RTO_COMPARE_DEFAULT, RTO_HERO_DEFAULT, RTO_OFFER_DEFAULT, RTO_PAGE_DEFAULT, RTO_SECTION_ORDER, RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
+const { conformApplication, conformChecks, conformCompare, conformHero, conformOffer, conformRtoPage, conformSteps, heroOf, hexOr, isSafeHref, isSiteImage, MAX_CHECK_ITEMS, MAX_HERO_IMAGES, MAX_OFFER_POINTS, MAX_STEPS, propsOf } =
   await import('@/lib/rtoPageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
@@ -133,6 +133,31 @@ describe('conformApplication', () => {
     assert.equal(out.background, '#000000')
     assert.equal(out.textColor, RTO_APPLICATION_SECTION_DEFAULT.textColor)
     assert.equal(conformApplication({ points: Array(9).fill('x') }).points.length, 6)
+  })
+})
+
+describe('conformCompare', () => {
+  it('cards keep their own defaults; bad photo, link and colours fall back; an empty link label hides it', () => {
+    const out = conformCompare({
+      heading: 'Compare',
+      newCard: { badge: '', title: '', image: { src: 'https://evil.example/x.jpg', alt: 'x' }, points: [{ title: 'A', body: '' }, {}, { title: '', body: 'only text' }] },
+      usedCard: { image: null, badgeColor: 'navy' },
+      readMore: { label: '', href: 'javascript:alert(1)' },
+    })
+    assert.equal(out.heading, 'Compare')
+    assert.equal(out.newCard.badge, '')
+    assert.equal(out.newCard.title, RTO_COMPARE_DEFAULT.newCard.title)
+    assert.equal(out.newCard.image, null)
+    assert.deepEqual(out.newCard.points, [{ title: 'A', body: '' }, { title: '', body: 'only text' }])
+    assert.equal(out.usedCard.image, null)
+    assert.equal(out.usedCard.badgeColor, RTO_COMPARE_DEFAULT.usedCard.badgeColor)
+    assert.deepEqual(out.usedCard.points, RTO_COMPARE_DEFAULT.usedCard.points)
+    assert.deepEqual(out.readMore, { label: '', href: RTO_COMPARE_DEFAULT.readMore.href })
+  })
+
+  it('a picked site photo is kept', () => {
+    const src = 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/rto/new.webp'
+    assert.deepEqual(conformCompare({ newCard: { image: { src, alt: 'New 40ft', width: 1200, height: 800 } } }).newCard.image, { src, alt: 'New 40ft', width: 1200, height: 800 })
   })
 })
 
