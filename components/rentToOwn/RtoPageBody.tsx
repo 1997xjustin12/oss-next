@@ -58,7 +58,7 @@ export function RtoPageBody({ template, reviews, initialProducts }: Props) {
       case 'paymentTable':
         return <RtoPriceTable initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'reviews':
-        return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} />
+        return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} scale="section" />
       case 'nearMe':
         return <RtoNearMe nearMe={section.props as RtoNearMeProps} initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }} />
       case 'trustedBy':

@@ -97,12 +97,12 @@ export function RtoCompare({ compare, initial }: Props) {
                 )}
               </div>
 
-              <h3 id={titleId} className="mt-6 text-lg font-bold text-theme-dark dark:text-white">
+              <h3 id={titleId} className="mt-6 text-base font-bold sm:text-lg text-theme-dark dark:text-white">
                 {card.title}
               </h3>
-              {card.subtitle && <p className="mt-1 text-xs text-theme-mid dark:text-neutral-400">{card.subtitle}</p>}
+              {card.subtitle && <p className="mt-1 text-sm text-theme-mid dark:text-neutral-400">{card.subtitle}</p>}
 
-              <ul className="mt-4 space-y-3.5 border-t border-neutral-200 pt-5 text-sm leading-snug text-theme-mid dark:border-neutral-700 dark:text-neutral-300">
+              <ul className="mt-4 space-y-3.5 border-t border-neutral-200 pt-5 text-[15px] leading-snug text-theme-mid dark:border-neutral-700 dark:text-neutral-300">
                 {card.points.map((point, i) => (
                   <li key={`${point.title}-${i}`}>
                     {point.title && <strong className="font-semibold text-theme-dark dark:text-white">{point.title}</strong>}

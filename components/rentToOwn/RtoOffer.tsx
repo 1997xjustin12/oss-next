@@ -32,10 +32,10 @@ export function RtoOffer({ offer }: Props) {
         className="grid gap-6 px-6 py-7 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:px-7 lg:py-8"
       >
         <div>
-          <h2 id="rto-offer" className="text-2xl font-extrabold leading-tight sm:text-[28px]">
+          <h2 id="rto-offer" className="text-2xl font-bold leading-tight sm:text-[28px]">
             {offer.heading}
           </h2>
-          {offer.footnote && <p className="mt-3 text-[11px] leading-snug">{offer.footnote}</p>}
+          {offer.footnote && <p className="mt-3 text-xs leading-snug">{offer.footnote}</p>}
         </div>
 
         <ul className="space-y-4">

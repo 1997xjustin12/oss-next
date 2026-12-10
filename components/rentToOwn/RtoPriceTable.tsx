@@ -66,7 +66,7 @@ export function RtoPriceTable({ initial }: Props) {
                 </>
               )}
             </h2>
-            <p className="mt-1 text-[15px] text-theme-mid dark:text-neutral-300">Choose your shipping container size and the monthly term that fits your budget</p>
+            <p className="mt-1 text-[15px] text-theme-mid sm:text-base dark:text-neutral-300">Choose your shipping container size and the monthly term that fits your budget</p>
           </header>
 
           <div aria-busy={loading} className={`mt-6 overflow-x-auto bg-white transition-opacity dark:bg-neutral-950 ${loading ? 'opacity-60' : ''}`}>

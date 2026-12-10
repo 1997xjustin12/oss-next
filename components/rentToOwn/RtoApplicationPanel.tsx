@@ -30,12 +30,12 @@ export function RtoApplicationPanel({ heading, body, points, headingId, formLabe
       className={`grid items-center gap-8 p-5 sm:p-9 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:px-12 ${background ? '' : 'bg-theme-dark-2'} ${textColor ? '' : 'text-white'}`}
     >
       <div className="lg:order-2">
-        <h2 id={headingId} className={`font-bold ${large ? 'text-2xl sm:text-[34px] sm:leading-tight' : 'text-xl sm:text-2xl'}`}>
+        <h2 id={headingId} className={`font-bold ${large ? 'text-2xl leading-tight sm:text-[28px]' : 'text-xl sm:text-2xl'}`}>
           {heading}
         </h2>
-        {body && <p className={`mt-4 text-base leading-relaxed ${large ? 'sm:mt-6 sm:text-xl' : 'sm:text-lg'}`}>{body}</p>}
+        {body && <p className={`mt-4 leading-relaxed ${large ? 'text-[15px] sm:mt-6 sm:text-base' : 'text-base sm:text-lg'}`}>{body}</p>}
         {points.length > 0 && (
-          <ul className={`mt-6 list-disc space-y-1 pl-6 text-base sm:mt-8 ${large ? 'sm:text-xl' : 'sm:text-lg'}`}>
+          <ul className={`mt-6 list-disc space-y-1 pl-6 sm:mt-8 ${large ? 'text-[15px] sm:text-base' : 'text-base sm:text-lg'}`}>
             {points.map((point, i) => (
               <li key={`${point}-${i}`}>{point}</li>
             ))}

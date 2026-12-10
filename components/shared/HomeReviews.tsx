@@ -179,11 +179,15 @@ export function HomeReviews({
   heading = HOME_HEADING_DEFAULTS["reviews.h2"],
   reviews,
   linked = true,
+  scale = "home",
 }: {
   heading?: string;
   reviews: Review[];
   /** Links to Google and REVIEWS.io (default). Off on a paid landing page, so there is no way out. */
   linked?: boolean;
+  /** Heading and rating-line sizes: the homepage's (default), or "section" for a page whose
+   * section headings are 28px (the rent-to-own page). */
+  scale?: "home" | "section";
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -226,14 +230,14 @@ export function HomeReviews({
       <div className="text-center">
         <h2
           id="home-reviews-title"
-          className="text-2xl leading-tight font-bold text-theme-primary sm:text-3xl lg:text-[34px] dark:text-red-400"
+          className={`text-2xl leading-tight font-bold text-theme-primary dark:text-red-400 ${scale === "section" ? "sm:text-[28px]" : "sm:text-3xl lg:text-[34px]"}`}
         >
           <AccentText
             text={heading}
             accentClassName="text-theme-primary dark:text-red-400"
           />
         </h2>
-        <p className="mx-auto mt-2 hidden max-w-4xl text-base text-neutral-900 sm:block lg:text-lg dark:text-neutral-200">
+        <p className={`mx-auto mt-2 hidden max-w-4xl text-base text-neutral-900 sm:block dark:text-neutral-200 ${scale === "section" ? "" : "lg:text-lg"}`}>
           Customers rate us {GOOGLE_REVIEW_STATS.rating} stars across Google and
           REVIEWS.io for container quality, fast delivery, and clear
           communication.

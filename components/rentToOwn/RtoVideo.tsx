@@ -13,7 +13,7 @@ type Props = { video: RtoVideoProps }
 export function RtoVideo({ video }: Props) {
   return (
     <section aria-labelledby="rto-video" className="bg-white px-[5%] pb-4 pt-12 sm:pb-6 sm:pt-16 dark:bg-neutral-950">
-      <h2 id="rto-video" className="text-center text-xl font-bold leading-tight text-theme-dark sm:text-2xl dark:text-white">
+      <h2 id="rto-video" className="text-center text-2xl font-bold leading-tight text-theme-dark sm:text-[28px] dark:text-white">
         <AccentText text={video.heading} accentClassName="text-theme-primary dark:text-red-400" />
       </h2>
       {/* flex: no inline gap under the poster button. */}

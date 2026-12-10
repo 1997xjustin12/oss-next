@@ -95,10 +95,10 @@ export function TrustedBySection({
 
       {heading !== null && (
         <div className={`max-w-[1280px] mx-auto px-5 sm:px-10 mb-6 sm:mb-8 ${align === 'center' ? 'text-center' : ''}`}>
-          <h2 id={headingId} className={`font-bold dark:text-white ${align === 'center' ? 'text-xl sm:text-2xl text-theme-dark' : 'text-lg sm:text-[20px]'}`}>
+          <h2 id={headingId} className={`font-bold dark:text-white ${align === 'center' ? 'text-2xl sm:text-[28px] leading-tight text-theme-dark' : 'text-lg sm:text-[20px]'}`}>
             <AccentText text={heading} accentClassName="text-theme-primary dark:text-red-400" />
           </h2>
-          {intro && <p className="mt-2 text-[15px] leading-relaxed text-theme-dark dark:text-neutral-300">{intro}</p>}
+          {intro && <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-theme-dark dark:text-neutral-300">{intro}</p>}
         </div>
       )}
 

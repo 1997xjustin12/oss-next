@@ -52,7 +52,7 @@ export function RtoSteps({ process }: Props) {
               {i + 1}
             </span>
             <div className="min-w-0 pt-2 md:mt-5 md:pt-0">
-              <h3 className="text-lg font-bold leading-snug text-(--rto-accent) sm:text-xl">{step.title}</h3>
+              <h3 className="text-base font-bold leading-snug text-(--rto-accent) sm:text-lg">{step.title}</h3>
               {step.body && (
                 <p style={{ color: process.textColor }} className="mt-2 text-[15px] leading-snug md:mx-auto md:max-w-60">
                   {step.body}
