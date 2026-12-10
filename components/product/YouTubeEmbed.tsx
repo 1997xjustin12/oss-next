@@ -31,7 +31,7 @@ export function YouTubeEmbed({ video, radiusClassName = 'rounded-[10px]', sizes 
 
   if (playing) {
     return (
-      <div className={`relative aspect-video overflow-hidden ${radiusClassName} bg-black`}>
+      <div className={`relative aspect-video w-full overflow-hidden ${radiusClassName} bg-black`}>
         <iframe
           src={youTubeEmbedUrl(video.id)}
           title={video.title}
