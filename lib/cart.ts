@@ -122,6 +122,18 @@ export function mergeGuestCartIntoSaved(
   return { items: strip(merged.filter((line) => !removed.includes(line))), removed, keptLocation }
 }
 
+/**
+ * Can this line be priced and ordered? Only with its catalogue product: a
+ * whole-number product id the backend accepts. A line saved by an older
+ * version of the site has no product at all, and a saved-cart line whose
+ * catalogue lookup failed carries only its SKU, over which the backend refuses
+ * the whole request ("A valid integer is required"). Checkout asks for such a
+ * line to be removed rather than waiting on, or sending, a total it can't get.
+ */
+export function isOrderableLine(item: CartItem): boolean {
+  return !!item.rawHit && typeof lineProductId(item.rawHit) === 'number'
+}
+
 // Backend create/update expect the full raw hit + quantity per item
 // (CartLineItem), not the simplified shape CartContext keeps for display.
 // Items missing rawHit (legacy localStorage carts saved before that field

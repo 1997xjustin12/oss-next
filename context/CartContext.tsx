@@ -10,7 +10,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { isCartTimedOut } from '@/lib/cartAbandonment'
 import { usePriceRefresh } from '@/hooks/usePriceRefresh'
 import { fetchLinePrices, notifyAbandonedCart, parseServerCart, rebuildRestoredItems, sendAbandonedCartBeacon, syncCartToBackend } from './cartSync'
-import { announceCartMergeRemovals, mergeGuestCartIntoSaved } from '@/lib/cart'
+import { announceCartMergeRemovals, isOrderableLine, mergeGuestCartIntoSaved } from '@/lib/cart'
 import type { Cart, CartItem } from '@/types/cart'
 
 // ── Actions ───────────────────────────────────────────────────────────────────
@@ -128,6 +128,19 @@ function reducer(state: Cart, action: Action): Cart {
       }
     case 'RESTORE_CART':
       return action.payload
+    case 'REPAIR_LINES': {
+      // Only lines that still lack their product are swapped, so whatever
+      // changed while the lookup ran is kept. A line the catalogue no longer
+      // has stays put: checkout asks for it to be removed.
+      const repaired = (i: CartItem) =>
+        isOrderableLine(i) || !i.sku ? undefined : action.payload[i.sku.toLowerCase()]
+      if (!state.items.some(repaired)) return state
+      const items = state.items.map((i) => {
+        const line = repaired(i)
+        return line ? { ...line, quantity: i.quantity } : i
+      })
+      return { ...state, items, ...totals(items) }
+    }
     case 'REFRESH_PRICES': {
       const changed = state.items.some((i) => (action.payload[i.id] ?? i.price) !== i.price)
       if (!changed) return state
@@ -199,24 +212,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const stored = loadCart()
     if (stored.items.length === 0) return
     dispatch({ type: 'RESTORE_CART', payload: stored })
-    // A cart saved by an older version of the site can hold lines without
-    // their product (`rawHit`). Those can't be priced or ordered, and checkout
+    // A cart can hold lines without their catalogue product (isOrderableLine):
+    // saved by an older version of the site, or restored from the saved cart
+    // while the catalogue lookup failed. Those can't be priced or ordered, and checkout
     // sat on "Checking delivery…" over one (2026-12-10). Rebuild them from the
     // catalogue by SKU, as a restored saved cart already is.
-    const broken = stored.items.filter((item) => !item.rawHit && item.sku)
+    const broken = stored.items.filter((item) => !isOrderableLine(item) && item.sku)
     if (broken.length === 0) return
     // Not cancelled on unmount: dev mode mounts twice, and the second mount
     // finds the cart already restored and would never repair it.
     rebuildRestoredItems(broken).then((rebuilt) => {
       if (rebuilt === broken) return
-      const bySku = new Map(rebuilt.map((item) => [item.sku!.toLowerCase(), item]))
-      // Only the lines that were missing their product are swapped, so a
-      // change made while the lookup ran is kept. A line the catalogue no
-      // longer has stays put: checkout asks for it to be removed.
-      const items = cartRef.current.items.map((item) =>
-        item.rawHit || !item.sku ? item : bySku.get(item.sku.toLowerCase()) ?? item,
-      )
-      dispatch({ type: 'RESTORE_CART', payload: { ...cartRef.current, items, ...totals(items) } })
+      // Applied in the reducer, to the cart as it is then: read from here,
+      // the cart could still be the empty one this page started with.
+      const payload = Object.fromEntries(rebuilt.filter(isOrderableLine).map((item) => [item.sku!.toLowerCase(), item]))
+      dispatch({ type: 'REPAIR_LINES', payload })
     })
   }, [])
 
