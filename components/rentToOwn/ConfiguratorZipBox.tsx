@@ -13,6 +13,11 @@ type Props = {
   busy?: boolean
   submitLabel?: string
   /**
+   * The configurator panel's form (2026 redesign): no grey box, and "Use my
+   * current location" is an icon inside the field rather than a full-width button.
+   */
+  compact?: boolean
+  /**
    * Called with a place we deliver to, once it is saved. Given by the boxes
    * further down the page, which go on to the listing; they are the input and
    * the button alone, as on WordPress.
@@ -29,7 +34,7 @@ type Props = {
  * refetches. So nothing here knows about products. A parent that wants more
  * than that passes `onLocated`.
  */
-export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, submitLabel = 'Get My Price', onLocated }: Props) {
+export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, submitLabel = 'Get My Price', compact = false, onLocated }: Props) {
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const {
@@ -100,9 +105,9 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
   const working = loading || busy || locating
 
   return (
-    <div className={onLocated ? '' : 'rounded-sm bg-neutral-200 p-3 sm:p-4 dark:bg-neutral-800'}>
+    <div className={onLocated || compact ? '' : 'rounded-sm bg-neutral-200 p-3 sm:p-4 dark:bg-neutral-800'}>
       <form
-        className="flex flex-col gap-3 sm:flex-row"
+        className={`flex gap-3 ${compact ? 'flex-row' : 'flex-col sm:flex-row'}`}
         onSubmit={(e) => {
           e.preventDefault()
           void handleSubmit()
@@ -128,18 +133,34 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
                 clear()
               }
             }}
-            placeholder="Enter Your Zipcode"
+            placeholder={compact ? 'Enter ZIP code' : 'Enter Your Zipcode'}
             aria-label="ZIP or postal code"
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={showList}
             aria-controls={listboxId}
-            className="h-12 w-full rounded-sm border border-neutral-400 bg-white px-4 text-base text-theme-dark outline-none transition-colors placeholder:text-neutral-500
+            className={`w-full rounded-sm border border-neutral-400 bg-white text-base text-theme-dark outline-none transition-colors placeholder:text-neutral-500 ${
+              compact ? `h-10 pl-3 pr-10 ${!edited && value ? 'font-semibold underline underline-offset-2' : ''}` : 'h-12 px-4'
+            }
                        focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/15 disabled:cursor-not-allowed disabled:opacity-60
-                       dark:border-neutral-600 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-400"
+                       dark:border-neutral-600 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-400`}
           />
-          {working && (
+          {working ? (
             <Loader2 aria-hidden className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-theme-muted" />
+          ) : (
+            compact && (
+              <button
+                type="button"
+                onClick={handleLocate}
+                disabled={disabled}
+                aria-label="Use my current location"
+                title="Use my current location"
+                className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-sm text-[#123d5f] hover:bg-neutral-100
+                           focus-visible:outline-2 focus-visible:outline-[#123d5f] disabled:opacity-60 dark:text-sky-300 dark:hover:bg-neutral-800"
+              >
+                <LocateFixed aria-hidden className="h-4.5 w-4.5" />
+              </button>
+            )
           )}
 
           {showList && (
@@ -172,15 +193,15 @@ export function ConfiguratorZipBox({ inputRef, disabled = false, busy = false, s
         <button
           type="submit"
           disabled={disabled}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-sm bg-theme-primary px-7 text-base font-semibold text-white transition-colors hover:bg-theme-primary-dark
-                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-primary disabled:cursor-not-allowed disabled:opacity-60"
+          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-theme-primary font-semibold text-white transition-colors hover:bg-theme-primary-dark ${compact ? 'h-10 px-4 text-sm sm:px-6' : 'h-12 px-7 text-base'}
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-primary disabled:cursor-not-allowed disabled:opacity-60`}
         >
           {submitLabel}
           {onLocated && <ArrowRight aria-hidden className="h-5 w-5" />}
         </button>
       </form>
 
-      {!onLocated && (
+      {!onLocated && !compact && (
         <button
           type="button"
           onClick={handleLocate}
