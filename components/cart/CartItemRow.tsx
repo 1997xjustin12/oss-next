@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Minus, Plus, Trash2, Package, Lock } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 import type { CartItem } from '@/types/cart'
+import { isOrderableLine } from '@/lib/cart'
 import { formatMoney } from '@/lib/formatters'
 
 type Props = { item: CartItem }
@@ -12,6 +13,8 @@ type Props = { item: CartItem }
 export function CartItemRow({ item }: Props) {
   const { removeItem, updateQty } = useCart()
   const isAccessory = item.orderType?.toLowerCase() === 'accessory'
+  // No catalogue product: it can't be priced or ordered (lib/cart.ts).
+  const orderable = isOrderableLine(item)
 
   return (
     <div className="rounded-xl border border-theme-border bg-white p-4 sm:p-5 hover:border-theme-primary hover:shadow-md transition-all">
@@ -38,9 +41,15 @@ export function CartItemRow({ item }: Props) {
             <h3 className="text-base sm:text-lg font-bold leading-tight">{item.name}</h3>
 
             <div className="flex flex-wrap gap-1.5 mt-1.5 mb-3">
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-green-50 text-green-700 border border-green-200">
-                ✓ In Stock
-              </span>
+              {orderable ? (
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-green-50 text-green-700 border border-green-200">
+                  ✓ In Stock
+                </span>
+              ) : (
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-red-50 text-theme-primary border border-red-200">
+                  No longer available — please remove it
+                </span>
+              )}
               {item.sku && (
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-theme-subtle text-theme-muted border border-theme-border">
                   SKU: {item.sku}

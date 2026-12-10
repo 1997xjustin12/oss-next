@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { usePriceRefresh } from '@/hooks/usePriceRefresh'
-import { cartItemsToLineItems } from '@/lib/cart'
+import { UNORDERABLE_LINE_NOTICE, cartItemsToLineItems, isOrderableLine } from '@/lib/cart'
 import { deliveryDisplay } from '@/lib/delivery'
 import { deliveryQuestion } from '@/lib/deliveryQuestion'
 import { orderAmounts } from '@/lib/orderAmounts'
@@ -35,7 +35,11 @@ export function useCartDelivery(items: CartItem[], zip: string): CartDelivery {
     tokenRef.current = token
   }, [token])
   // As text, so a re-render with the same cart asks nothing again.
+  // A line without its catalogue product makes the backend refuse the whole
+  // cart, so it is not asked: the refusal says why instead (see isOrderableLine).
+  const unorderable = items.some((item) => !isOrderableLine(item))
   const key = useMemo(() => {
+    if (items.some((item) => !isOrderableLine(item))) return ''
     const question = items.some((item) => item.isContainer) ? deliveryQuestion(cartItemsToLineItems(items), zip) : null
     return question ? JSON.stringify(question) : ''
   }, [items, zip])
@@ -68,6 +72,9 @@ export function useCartDelivery(items: CartItem[], zip: string): CartDelivery {
     return () => controller.abort()
   }, [key, refresh])
 
+  if (unorderable) {
+    return { delivery: null, amounts: null, monthly: false, refusal: UNORDERABLE_LINE_NOTICE, loading: false }
+  }
   const current = key && settled?.key === key ? settled : null
   return {
     delivery: current?.delivery ?? null,

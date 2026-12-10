@@ -23,7 +23,7 @@ import { useZipPlace } from '@/hooks/useZipPlace';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/hooks/useAuth';
 import { usePriceRefresh } from '@/hooks/usePriceRefresh';
-import { cartItemsToLineItems, isOrderableLine } from '@/lib/cart';
+import { UNORDERABLE_LINE_NOTICE, cartItemsToLineItems, isOrderableLine } from '@/lib/cart';
 import { getGuestLead, streetLineFromAddress } from '@/lib/guestCapture';
 import { CALL_FOR_RATES, deliveryDisplay } from '@/lib/delivery';
 import { countryForZip } from '@/lib/deliveryQuestion';
@@ -790,7 +790,7 @@ export function CheckoutClient() {
   // after the order, and is not part of `total` — which is what is charged.
   const quote = quoteForAddress ? liveTotal?.shipping : undefined;
   const deliveryRefusal = unpriceable
-    ? 'An item in your cart is no longer available. Please remove it to continue.'
+    ? UNORDERABLE_LINE_NOTICE
     : quoteForAddress ? (quoteResult?.refusal ?? null) : null;
   const delivery = hasContainer ? deliveryDisplay(quote) : null;
   const quotedMethod = delivery?.kind === 'price' ? delivery.method : null;
