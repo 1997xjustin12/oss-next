@@ -1,4 +1,4 @@
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -22,9 +22,10 @@ export type RentalSectionType =
   | 'form'
   | 'compare'
   | 'selfStorage'
+  | 'reviews'
+  | 'featured'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
-  | 'featured'
   | 'instantPricing'
   | 'why'
   | 'socialProof'
@@ -128,6 +129,32 @@ export type RentalSelfStorageProps = {
   textColor: string
 }
 
+/** The containers a §4.11 card can stand for: the ones rented today (used, wind & water tight). */
+export const RENTAL_CARD_SPECS = ['used_20s_wwt', 'used_40s_wwt', 'used_40h_wwt'] as const
+export type RentalCardSpec = (typeof RENTAL_CARD_SPECS)[number]
+
+/** One card of §4.11. Its price is live: the container's 12-month rental price at the visitor's depot. */
+export type RentalCard = {
+  spec: RentalCardSpec
+  title: string
+  body: string
+  buttonLabel: string
+  /** Null: the photo of the depot's rental listing (the national one before a ZIP). */
+  image: RtoImage | null
+}
+
+/** §4.11 "Choose the right container rental": up to three cards and a button to the rental listing. */
+export type RentalCardsProps = {
+  /** `[[…]]` marks red words. */
+  heading: string
+  /** Under the heading. Empty: none. */
+  intro: string
+  /** One to three, each container once. */
+  cards: RentalCard[]
+  /** The button under the cards (to the rental listing). */
+  buttonLabel: string
+}
+
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -139,6 +166,9 @@ export type RentalSectionProps = {
   form: RtoApplicationProps
   compare: RentalCompareProps
   selfStorage: RentalSelfStorageProps
+  /** §4.10 The rent-to-own page's reviews carousel. */
+  reviews: RtoReviewsProps
+  featured: RentalCardsProps
 }
 
 export type RentalSectionInstance = {

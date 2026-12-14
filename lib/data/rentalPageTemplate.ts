@@ -1,5 +1,5 @@
-import type { RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template as the code ships it: what the page shows until
@@ -21,8 +21,9 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   form: 'Quote form (placeholder)',
   compare: 'Rent vs. buy vs. rent-to-own',
   selfStorage: 'Why rental over self-storage',
+  reviews: 'Reviews',
+  featured: 'Rental container cards (your depot’s prices)',
   intro: 'Intro',
-  featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
   why: 'Why rent from us',
   socialProof: 'Reviews and logos',
@@ -213,6 +214,42 @@ export const RENTAL_SELF_STORAGE_DEFAULT: RentalSelfStorageProps = {
   textColor: '#333333',
 }
 
+/** §4.10, from the 2026 design. */
+export const RENTAL_REVIEWS_DEFAULT: RtoReviewsProps = {
+  heading: 'Your Trusted Choice for Shipping Containers with [[1,000+ Happy Customers]]',
+}
+
+/** §4.11, from the 2026 design (its intro's cut-off end completed). The photos are the depot's rental listings'. */
+export const RENTAL_CARDS_DEFAULT: RentalCardsProps = {
+  heading: 'Choose the Right [[Container Rental]] For Your Needs',
+  intro:
+    'On-Site Storage Solutions specializes in offering secure, sturdy, and weather-tight shipping containers for rent at the best prices, backed by fast local delivery and pickup.',
+  cards: [
+    {
+      spec: 'used_20s_wwt',
+      title: 'Used WWT 20ft Shipping Container For Rent',
+      body: 'A used 20ft shipping container fits most driveways and suits home storage, small business inventory, and construction site tools.',
+      buttonLabel: 'View Container',
+      image: null,
+    },
+    {
+      spec: 'used_40s_wwt',
+      title: 'Used WWT 40ft Shipping Container For Rent',
+      body: 'A used 40ft shipping container doubles the space for farms, retail stock, contractors, and industrial storage.',
+      buttonLabel: 'View Container',
+      image: null,
+    },
+    {
+      spec: 'used_40h_wwt',
+      title: 'Used WWT 40ft High Cube Shipping Container For Rent',
+      body: 'Extra headroom for tall equipment, workshop setups, and high-volume inventory storage.',
+      buttonLabel: 'View Container',
+      image: null,
+    },
+  ],
+  buttonLabel: 'View All Containers & Pricing',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
@@ -223,6 +260,8 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   form: RENTAL_FORM_DEFAULT,
   compare: RENTAL_COMPARE_DEFAULT,
   selfStorage: RENTAL_SELF_STORAGE_DEFAULT,
+  reviews: RENTAL_REVIEWS_DEFAULT,
+  featured: RENTAL_CARDS_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS

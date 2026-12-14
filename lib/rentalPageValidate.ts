@@ -1,7 +1,7 @@
-import { RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
-import { RENTAL_POINT_ICONS } from '@/types/rentalPage'
-import type { RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import { RENTAL_CARDS_DEFAULT, RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
+import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { RENTAL_CARD_SPECS, RENTAL_POINT_ICONS } from '@/types/rentalPage'
+import type { RentalCard, RentalCardSpec, RentalCardsProps, RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
  * Checks the rental page's template (types/rentalPage.ts) field by field, on
@@ -130,6 +130,39 @@ export function conformSelfStorage(raw: unknown, base: RentalSelfStorageProps = 
   }
 }
 
+const isCardSpec = (v: unknown): v is RentalCardSpec => (RENTAL_CARD_SPECS as readonly unknown[]).includes(v)
+
+function conformCard(raw: unknown): RentalCard | null {
+  const r = obj(raw)
+  if (!r || !isCardSpec(r.spec)) return null
+  return {
+    spec: r.spec,
+    title: textOr(r.title, '', 100, false),
+    body: textOr(r.body, '', 300, false),
+    buttonLabel: textOr(r.buttonLabel, 'View Container', 30),
+    image: r.image === null || r.image === undefined ? null : conformImage(r.image),
+  }
+}
+
+export function conformCards(raw: unknown, base: RentalCardsProps = RENTAL_CARDS_DEFAULT): RentalCardsProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const cards: RentalCard[] = []
+  if (Array.isArray(r.cards)) {
+    for (const item of r.cards) {
+      const card = conformCard(item)
+      // Each container once: a second card for it would show the same price and link.
+      if (card && card.title && !cards.some((c) => c.spec === card.spec)) cards.push(card)
+    }
+  }
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    intro: textOr(r.intro, base.intro, 400, false),
+    cards: cards.length ? cards.slice(0, RENTAL_CARD_SPECS.length) : structuredClone(base.cards),
+    buttonLabel: textOr(r.buttonLabel, base.buttonLabel, 60),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
@@ -140,6 +173,8 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   form: conformApplication,
   compare: conformCompare,
   selfStorage: conformSelfStorage,
+  reviews: conformReviews,
+  featured: conformCards,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)
