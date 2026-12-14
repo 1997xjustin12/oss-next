@@ -79,10 +79,11 @@ export function RtoHero({ hero }: Props) {
         className={`flex w-full flex-col justify-center ${ALIGN[hero.align]}`}
       >
         <h1
-          style={{ color: hero.headingColor }}
+          style={{ ...highlight, color: hero.headingColor }}
           className="max-w-5xl text-3xl font-bold leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] sm:text-5xl"
         >
-          {hero.heading}
+          {/* `[[…]]` words in the highlight colour (the rental page's "Best Prices"). */}
+          <AccentText text={hero.heading} accentClassName="text-(--rto-hl)" />
         </h1>
         {hero.subheading && (
           <p

@@ -23,7 +23,7 @@ export function hexOr(v: unknown, fallback: string): string {
 }
 
 /** Trimmed text up to `max` characters; else the fallback (also for empty text when `required`). */
-function textOr(v: unknown, fallback: string, max: number, required = true): string {
+export function textOr(v: unknown, fallback: string, max: number, required = true): string {
   if (typeof v !== 'string') return fallback
   const s = v.trim()
   if (s.length > max) return fallback
