@@ -1,4 +1,4 @@
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoLink, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoLink, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -19,6 +19,7 @@ export type RentalSectionType =
   | 'configurator'
   | 'offer'
   | 'steps'
+  | 'form'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'featured'
@@ -70,6 +71,8 @@ export type RentalSectionProps = {
   configurator: RtoConfiguratorProps
   offer: RentalOfferProps
   steps: RentalStepsProps
+  /** §4.7 The words beside the form (the RTO page's panel). The form is a placeholder until it is chosen. */
+  form: RtoApplicationProps
 }
 
 export type RentalSectionInstance = {

@@ -3,6 +3,7 @@ import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
 import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
 import { YouTubeEmbed } from '@/components/product/YouTubeEmbed'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
+import { RtoApplicationPanel } from '@/components/rentToOwn/RtoApplicationPanel'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { RtoSteps } from '@/components/rentToOwn/RtoSteps'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
@@ -13,6 +14,7 @@ import { DEFAULT_LOCATION } from '@/lib/constants'
 import { RENTAL_FAQS, RENTAL_FEATURED_SPECS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
 import { RentalConfigurator } from './RentalConfigurator'
 import { RentalFinancing } from './RentalFinancing'
+import { RentalFormPlaceholder } from './RentalFormPlaceholder'
 import { RentalIntro } from './RentalIntro'
 import { RentalOffer } from './RentalOffer'
 import { RentalProducts } from './RentalProducts'
@@ -20,7 +22,7 @@ import { RentalWhy } from './RentalWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
   template: RentalPageTemplate
@@ -74,6 +76,17 @@ export function RentalPageBody({ template, reviews, initialProducts, topBar }: P
               />
             )}
           </RtoSteps>
+        )
+      }
+      case 'form': {
+        const panel = section.props as RtoApplicationProps
+        return (
+          <section aria-label="Rental quote" className="bg-white px-[5%] py-8 sm:py-10 dark:bg-neutral-950">
+            <RtoApplicationPanel {...panel} headingId="rental-form-panel" large>
+              {/* Until the rental form is chosen: sends nothing (§4.0.2). */}
+              <RentalFormPlaceholder />
+            </RtoApplicationPanel>
+          </section>
         )
       }
       case 'intro':

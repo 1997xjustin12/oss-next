@@ -39,6 +39,14 @@ const RENTAL_STEPS_HINTS: FieldHints = {
   'zip.buttonLabel': { label: 'Button text' },
 }
 
+const FORM_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Beside the form. The form itself is a placeholder until the rental form is chosen: it sends nothing and shows the phone number instead.' },
+  body: { label: 'Text', multiline: true },
+  points: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'Up to six bullet points.' },
+  background: { label: 'Panel colour', kind: 'color' },
+  textColor: { label: 'Text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
@@ -46,6 +54,7 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   configurator: { hints: CONFIGURATOR_HINTS, seed: RENTAL_SECTION_DEFAULTS.configurator },
   offer: { hints: OFFER_HINTS, seed: RENTAL_SECTION_DEFAULTS.offer },
   steps: { hints: RENTAL_STEPS_HINTS, seed: RENTAL_SECTION_DEFAULTS.steps },
+  form: { hints: FORM_HINTS, seed: RENTAL_SECTION_DEFAULTS.form },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

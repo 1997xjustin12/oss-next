@@ -24,7 +24,8 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 5), ['hero', 'checks', 'configurator', 'offer', 'steps'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 6), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form'])
+    assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'form').points.length, 5)
     assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
     assert.equal(RENTAL_OFFER_DEFAULT.cta.href, 'tel:+18889779085')
     assert.equal(RENTAL_STEPS_DEFAULT.steps.length, 3)
@@ -134,5 +135,15 @@ describe('offer and steps', () => {
     delete old.highlightFirst
     assert.equal(conformSteps(old, { ...RTO_STEPS_DEFAULT, highlightFirst: undefined as unknown as boolean }).highlightFirst, true)
     assert.equal(conformSteps(old).highlightFirst, true)
+  })
+})
+
+describe('form panel', () => {
+  it('checks the words as the RTO panel’s, with this page’s defaults', () => {
+    const out = conformRentalPage({ sections: [{ type: 'form', enabled: true, props: { heading: '', points: [], background: 'dark' } }] })
+    const form = rentalPropsOf(out, 'form')
+    assert.equal(form.heading, 'Rent the space you need, delivered to your home/site.')
+    assert.deepEqual(form.points, [])
+    assert.equal(form.background, '#2B2B2B')
   })
 })

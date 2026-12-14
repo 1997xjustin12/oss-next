@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { RtoApplicationForm } from './RtoApplicationForm'
 import { RtoFinancingForm } from './RtoFinancingForm'
 
@@ -16,6 +17,8 @@ type Props = {
   large?: boolean
   /** Which Zoho form: the rent-to-own page's "New RTO Form", or (default) the application page's own. */
   form?: 'application' | 'financing'
+  /** In place of the Zoho form (the rental page's placeholder, until its form is chosen). */
+  children?: ReactNode
 }
 
 /**
@@ -23,10 +26,11 @@ type Props = {
  * /thank-you/) and, beside it from 1024 px, why to send it. Shared by
  * /rent-to-own-application and the rent-to-own page (§4.8 of
  * docs/reference/rent-to-own-financing-page.md); each sends its own Zoho form.
+ * The rental page uses the panel with a placeholder in the form's place.
  *
  * On a phone the words come first, then the form.
  */
-export function RtoApplicationPanel({ heading, body, points, headingId, formLabelledBy, background, textColor, large = false, form = 'application' }: Props) {
+export function RtoApplicationPanel({ heading, body, points, headingId, formLabelledBy, background, textColor, large = false, form = 'application', children }: Props) {
   return (
     <div
       style={{ backgroundColor: background, color: textColor }}
@@ -46,11 +50,11 @@ export function RtoApplicationPanel({ heading, body, points, headingId, formLabe
         )}
       </div>
       <div className="bg-white p-5 text-theme-dark sm:p-7 lg:order-1 dark:bg-gray-800 dark:text-white">
-        {form === 'financing' ? (
+        {children ?? (form === 'financing' ? (
           <RtoFinancingForm labelledBy={formLabelledBy ?? headingId} />
         ) : (
           <RtoApplicationForm labelledBy={formLabelledBy ?? headingId} />
-        )}
+        ))}
       </div>
     </div>
   )
