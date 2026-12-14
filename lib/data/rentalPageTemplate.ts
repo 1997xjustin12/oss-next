@@ -1,5 +1,5 @@
 import type { RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template as the code ships it: what the page shows until
@@ -18,6 +18,7 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   configurator: 'Configurator (pick a rental container)',
   offer: 'Offer banner (first month on us)',
   steps: 'Three steps + ZIP box',
+  form: 'Quote form (placeholder)',
   intro: 'Intro',
   featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
@@ -95,6 +96,21 @@ export const RENTAL_STEPS_DEFAULT: RentalStepsProps = {
   zip: { show: true, placeholder: 'Enter Zip Code', buttonLabel: 'Get Instant Local Pricing' },
 }
 
+/** §4.7, from the 2026 design. The form beside it is a placeholder until it is chosen. */
+export const RENTAL_FORM_DEFAULT: RtoApplicationProps = {
+  heading: 'Rent the space you need, delivered to your home/site.',
+  body: 'Pick your container size and tell us where it’s going. We reply the same day with an accurate, no-obligation rental quote and delivery timeline from the nearest depot.',
+  points: [
+    'No obligation. Free pricing always.',
+    'Same-day response from our team.',
+    'Flexible short- and long-term rental terms.',
+    '20ft, 40ft and 40ft High Cube containers.',
+    'Delivery & pickup included.',
+  ],
+  background: '#2B2B2B',
+  textColor: '#FFFFFF',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
@@ -102,6 +118,7 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   configurator: RENTAL_CONFIGURATOR_DEFAULT,
   offer: RENTAL_OFFER_DEFAULT,
   steps: RENTAL_STEPS_DEFAULT,
+  form: RENTAL_FORM_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS

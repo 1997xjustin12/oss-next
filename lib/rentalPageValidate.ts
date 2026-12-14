@@ -1,5 +1,5 @@
 import { RENTAL_OFFER_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformChecks, conformConfigurator, conformHero, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { conformApplication, conformChecks, conformConfigurator, conformHero, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import type { RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
@@ -60,6 +60,7 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   configurator: conformConfigurator,
   offer: conformOffer,
   steps: conformRentalSteps,
+  form: conformApplication,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)
