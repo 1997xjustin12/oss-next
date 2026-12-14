@@ -1,6 +1,6 @@
-import { RENTAL_OFFER_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
+import { RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
 import { conformApplication, conformChecks, conformConfigurator, conformHero, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
-import type { RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
  * Checks the rental page's template (types/rentalPage.ts) field by field, on
@@ -53,6 +53,48 @@ export function conformRentalSteps(raw: unknown, base: RentalStepsProps = RENTAL
   }
 }
 
+export const MAX_COMPARE_LINES = 8
+
+/** Lines of text: trimmed, empty ones dropped, at most `max`. An empty list is allowed (the cell is then empty). */
+function lines(v: unknown, base: readonly string[], max: number, maxLength: number): string[] {
+  if (!Array.isArray(v)) return [...base]
+  return v.map((line) => textOr(line, '', maxLength, false)).filter(Boolean).slice(0, max)
+}
+
+function conformCompareColumn(raw: unknown, base: RentalCompareColumn): RentalCompareColumn {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    label: textOr(r.label, base.label, 30),
+    benefits: lines(r.benefits, base.benefits, MAX_COMPARE_LINES, 200),
+    uses: lines(r.uses, base.uses, MAX_COMPARE_LINES, 200),
+  }
+}
+
+export function conformCompare(raw: unknown, base: RentalCompareProps = RENTAL_COMPARE_DEFAULT): RentalCompareProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const labels = obj(r.labels)
+  const readMore = obj(r.readMore)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    subheading: textOr(r.subheading, base.subheading, 200, false),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    labels: {
+      pricing: textOr(labels?.pricing, base.labels.pricing, 60),
+      benefits: textOr(labels?.benefits, base.labels.benefits, 60),
+      uses: textOr(labels?.uses, base.labels.uses, 60),
+    },
+    rent: conformCompareColumn(r.rent, base.rent),
+    buy: conformCompareColumn(r.buy, base.buy),
+    rto: conformCompareColumn(r.rto, base.rto),
+    footnotes: lines(r.footnotes, base.footnotes, 5, 200),
+    // An empty label hides the link; its address is kept for when it comes back.
+    readMore: { label: textOr(readMore?.label, base.readMore.label, 80, false), href: conformLink(readMore, base.readMore).href },
+    shadeColor: hexOr(r.shadeColor, base.shadeColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
@@ -61,6 +103,7 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   offer: conformOffer,
   steps: conformRentalSteps,
   form: conformApplication,
+  compare: conformCompare,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

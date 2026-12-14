@@ -20,6 +20,7 @@ export type RentalSectionType =
   | 'offer'
   | 'steps'
   | 'form'
+  | 'compare'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'featured'
@@ -64,6 +65,39 @@ export type RentalStepsProps = RtoStepsProps & {
   }
 }
 
+/** One column of §4.8's table: a way to pay. */
+export type RentalCompareColumn = {
+  /** The column heading ("RENT"). */
+  label: string
+  /** "What you get": `[[…]]` marks the bold start of a line. */
+  benefits: string[]
+  /** "Best used for". */
+  uses: string[]
+}
+
+/**
+ * §4.8 Rent vs. buy vs. rent-to-own: a table of the three ways to pay for a
+ * used 20 ft WWT. The prices are live (the visitor's depot, else the cheapest
+ * depot) and not edited here.
+ */
+export type RentalCompareProps = {
+  /** `[[…]]` marks the accent words. */
+  heading: string
+  subheading: string
+  accentColor: string
+  /** The row headings. */
+  labels: { pricing: string; benefits: string; uses: string }
+  rent: RentalCompareColumn
+  buy: RentalCompareColumn
+  rto: RentalCompareColumn
+  /** Small print under the table; `{location}` becomes the depot the prices are from. */
+  footnotes: string[]
+  /** Under the table, at the right. Empty label: none. */
+  readMore: RtoLink
+  /** The rent and rent-to-own columns' background (light mode). */
+  shadeColor: string
+}
+
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -73,6 +107,7 @@ export type RentalSectionProps = {
   steps: RentalStepsProps
   /** §4.7 The words beside the form (the RTO page's panel). The form is a placeholder until it is chosen. */
   form: RtoApplicationProps
+  compare: RentalCompareProps
 }
 
 export type RentalSectionInstance = {
