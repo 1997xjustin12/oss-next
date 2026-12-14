@@ -1,4 +1,4 @@
-import type { RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -19,6 +19,7 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   offer: 'Offer banner (first month on us)',
   steps: 'Three steps + ZIP box',
   form: 'Quote form (placeholder)',
+  compare: 'Rent vs. buy vs. rent-to-own',
   intro: 'Intro',
   featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
@@ -111,6 +112,65 @@ export const RENTAL_FORM_DEFAULT: RtoApplicationProps = {
   textColor: '#FFFFFF',
 }
 
+/** §4.8, from the 2026 design (its double spaces removed). The prices are live. */
+export const RENTAL_COMPARE_DEFAULT: RentalCompareProps = {
+  heading: '[[Rent]] Vs. Buy Vs. Rent-To-Own',
+  subheading: 'Compare your options for a 20ft Wind & Water Tight (WWT) container',
+  accentColor: '#BD112A',
+  labels: { pricing: 'Pricing (20ft WWT)', benefits: 'What You Get & Key Benefits', uses: 'Best Used For (Common Applications)' },
+  rent: {
+    label: 'Rent',
+    benefits: [
+      '[[Keep your cash flow free]] - Lowest upfront cost',
+      '[[Zero exit hassle]] - We pick it up when you’re done (no resale stress)',
+      '[[100% maintenance-free]] - Normal wear & tear covered',
+      '[[Scale fast]] - Add or return units anytime demand shifts',
+    ],
+    uses: [
+      'Construction & job site tool storage',
+      'Home renovations & moving overflow',
+      'Seasonal retail inventory surges',
+      'Event & festival equipment storage',
+      'Emergency or disaster relief storage',
+    ],
+  },
+  buy: {
+    label: 'Buy',
+    benefits: [
+      '[[Lowest total cost]] - Best long-term value',
+      '[[Instant ownership]] - Yours outright from day one',
+      '[[Full freedom]] - Modify, paint, or customize immediately',
+    ],
+    uses: [
+      'Domestic shipping & freight transport',
+      'Custom workshops, mobile offices & pop-up shops',
+      'Modified container homes, studios & tiny spaces',
+      'Permanent commercial or industrial warehousing',
+    ],
+  },
+  rto: {
+    label: 'Rent-To-Own',
+    benefits: [
+      '[[Eventual ownership]] - 100% yours after 12 months',
+      '[[Low upfront cost]] - Easy monthly payments',
+      '[[No credit check]] - Everyone qualifies',
+    ],
+    uses: [
+      'Multi-year business inventory overflow',
+      'Agricultural & farm equipment storage',
+      'Growing contractors needing permanent yard storage',
+      'Backyard sheds & equipment storage on a budget',
+    ],
+  },
+  footnotes: [
+    '*RTO can be cheaper as terms can be extended up to 48 months.',
+    '*Rental gives you the option to buy the container after.',
+    '**Pricing sample for a 20ft WWT container in {location}. Prices may vary depending on location.',
+  ],
+  readMore: { label: 'Read more: Should You Rent or Buy A Storage Container', href: '/rent-or-buy-storage-container/' },
+  shadeColor: '#F5F5F5',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
@@ -119,6 +179,7 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   offer: RENTAL_OFFER_DEFAULT,
   steps: RENTAL_STEPS_DEFAULT,
   form: RENTAL_FORM_DEFAULT,
+  compare: RENTAL_COMPARE_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS

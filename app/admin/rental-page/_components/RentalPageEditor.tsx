@@ -47,6 +47,31 @@ const FORM_HINTS: FieldHints = {
   textColor: { label: 'Text colour', kind: 'color' },
 }
 
+const COLUMN_HINTS = (name: string): FieldHints => ({
+  [name]: { label: `${name === 'rto' ? 'Rent-to-own' : name === 'buy' ? 'Buy' : 'Rent'} column` },
+  [`${name}.label`]: { label: 'Column heading' },
+  [`${name}.benefits`]: { label: 'What you get', itemLabel: 'Line', newItem: '', help: 'Up to eight. Mark the bold start of a line with [[ ]].' },
+  [`${name}.uses`]: { label: 'Best used for', itemLabel: 'Line', newItem: '', help: 'Up to eight.' },
+})
+
+const COMPARE_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  subheading: { label: 'Line under the heading', help: 'Empty: none.' },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words and the link under the table.' },
+  labels: { label: 'Row headings' },
+  'labels.pricing': { label: 'Prices row', help: 'The prices are live: the visitor’s depot (from their ZIP), else the cheapest depot. Not edited here.' },
+  'labels.benefits': { label: 'What-you-get row' },
+  'labels.uses': { label: 'Best-used-for row' },
+  ...COLUMN_HINTS('rent'),
+  ...COLUMN_HINTS('buy'),
+  ...COLUMN_HINTS('rto'),
+  footnotes: { label: 'Small print', itemLabel: 'Line', newItem: '', help: 'Up to five. {location} becomes the depot the prices are from (e.g. Chicago, IL).' },
+  readMore: { label: 'Link under the table' },
+  'readMore.label': { label: 'Text', help: 'Empty: no link.' },
+  'readMore.href': { label: 'Link', help: 'A page on this site (/…).' },
+  shadeColor: { label: 'Shaded columns', kind: 'color', help: 'The rent and rent-to-own columns’ background.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
@@ -55,6 +80,7 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   offer: { hints: OFFER_HINTS, seed: RENTAL_SECTION_DEFAULTS.offer },
   steps: { hints: RENTAL_STEPS_HINTS, seed: RENTAL_SECTION_DEFAULTS.steps },
   form: { hints: FORM_HINTS, seed: RENTAL_SECTION_DEFAULTS.form },
+  compare: { hints: COMPARE_HINTS, seed: RENTAL_SECTION_DEFAULTS.compare },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

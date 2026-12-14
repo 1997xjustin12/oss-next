@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { RentalPageBody } from '@/components/rental/RentalPageBody'
 import { hasAdminAccess } from '@/lib/adminGuard'
 import { DEFAULT_LOCATION } from '@/lib/constants'
-import { getConfiguratorProducts } from '@/services/configurator.service'
+import { getConfiguratorProducts, getLowestCompareOffer } from '@/services/configurator.service'
 import { readRentalPageState } from '@/services/rentalPage.service'
 import { getReviews } from '@/services/review.service'
 
@@ -28,10 +28,11 @@ export default function RentalPreviewPage() {
 
 async function Preview() {
   if (!(await hasAdminAccess())) notFound()
-  const [state, reviews, initialProducts] = await Promise.all([
+  const [state, reviews, initialProducts, lowestOffer] = await Promise.all([
     readRentalPageState(),
     getReviews(),
     getConfiguratorProducts(DEFAULT_LOCATION, 'rental').catch(() => null),
+    getLowestCompareOffer(),
   ])
 
   return (
@@ -39,7 +40,7 @@ async function Preview() {
       <p className="sticky top-0 z-50 bg-amber-400 px-4 py-1.5 text-center text-xs font-bold text-black">
         Draft preview{state.hasDraft ? ' (includes unpublished changes)' : ' (no draft: this is what is published)'}. The top bar shows under the menu here; on the page it sits above it.
       </p>
-      <RentalPageBody template={state.value} reviews={reviews} initialProducts={initialProducts} topBar="inline" />
+      <RentalPageBody template={state.value} reviews={reviews} initialProducts={initialProducts} lowestOffer={lowestOffer} topBar="inline" />
     </div>
   )
 }

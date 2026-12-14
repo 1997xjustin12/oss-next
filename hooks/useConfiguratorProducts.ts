@@ -26,7 +26,8 @@ export type UseConfiguratorProductsReturn = {
  */
 const inFlight = new Map<string, Promise<ConfiguratorProduct[]>>()
 
-function fetchShared(depot: string, paymentType: ConfiguratorPaymentType): Promise<ConfiguratorProduct[]> {
+/** One depot's products of one payment type, shared with any section asking for the same at the same time (the rental page's comparison table too). */
+export function fetchConfiguratorProducts(depot: string, paymentType: ConfiguratorPaymentType): Promise<ConfiguratorProduct[]> {
   const key = `${paymentType}|${depot}`
   const pending = inFlight.get(key)
   if (pending) return pending
@@ -72,7 +73,7 @@ export function useConfiguratorProducts(
     if (!depot || data?.location === depot) return
     let superseded = false
 
-    fetchShared(depot, paymentType)
+    fetchConfiguratorProducts(depot, paymentType)
       .then((products) => {
         if (superseded) return
         setData({ location: depot, products })
