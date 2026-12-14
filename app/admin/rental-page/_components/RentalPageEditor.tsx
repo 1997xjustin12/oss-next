@@ -72,6 +72,36 @@ const COMPARE_HINTS: FieldHints = {
   shadeColor: { label: 'Shaded columns', kind: 'color', help: 'The rent and rent-to-own columns’ background.' },
 }
 
+const POINT_ICON_OPTIONS = [
+  { value: 'pin', label: 'Map pin' },
+  { value: 'shield', label: 'Shield' },
+  { value: 'dollar', label: 'Dollar' },
+  { value: 'key', label: 'Key' },
+  { value: 'truck', label: 'Truck' },
+  { value: 'clock', label: 'Clock' },
+  { value: 'lock', label: 'Lock' },
+  { value: 'check', label: 'Check mark' },
+]
+
+const SELF_STORAGE_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  image: { label: 'Photo', nullable: true, newItem: { src: '', alt: '', width: 800, height: 670 }, help: 'Beside the text (above it on a phone), cropped to a square-ish frame. Removed: no photo, the text takes the full width.' },
+  'image.alt': { label: 'Description', help: 'Read out to screen readers: say what the photo shows.' },
+  'image.width': { kind: 'hidden' },
+  'image.height': { kind: 'hidden' },
+  points: { label: 'Points', itemLabel: 'Point', newItem: { icon: 'check', title: '', body: '' }, help: 'Up to six.' },
+  'points.*.icon': { label: 'Icon', kind: 'select', options: POINT_ICON_OPTIONS },
+  'points.*.title': { label: 'Bold title', help: 'A dash follows it.' },
+  'points.*.body': { label: 'Text', multiline: true },
+  readMore: { label: 'Link under the points' },
+  'readMore.label': { label: 'Text', help: 'Empty: no link.' },
+  'readMore.href': { label: 'Link', help: 'A page on this site (/…).' },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words, the icons and the link.' },
+  iconBackground: { label: 'Icon square colour', kind: 'color' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  textColor: { label: 'Text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
@@ -81,6 +111,7 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   steps: { hints: RENTAL_STEPS_HINTS, seed: RENTAL_SECTION_DEFAULTS.steps },
   form: { hints: FORM_HINTS, seed: RENTAL_SECTION_DEFAULTS.form },
   compare: { hints: COMPARE_HINTS, seed: RENTAL_SECTION_DEFAULTS.compare },
+  selfStorage: { hints: SELF_STORAGE_HINTS, seed: RENTAL_SECTION_DEFAULTS.selfStorage },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

@@ -1,6 +1,7 @@
-import { RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformApplication, conformChecks, conformConfigurator, conformHero, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
-import type { RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import { RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
+import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { RENTAL_POINT_ICONS } from '@/types/rentalPage'
+import type { RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
  * Checks the rental page's template (types/rentalPage.ts) field by field, on
@@ -95,6 +96,40 @@ export function conformCompare(raw: unknown, base: RentalCompareProps = RENTAL_C
   }
 }
 
+export const MAX_SELF_STORAGE_POINTS = 6
+
+const isPointIcon = (v: unknown): v is RentalPointIcon => (RENTAL_POINT_ICONS as readonly unknown[]).includes(v)
+
+function conformPoint(raw: unknown, base: RentalSelfStoragePoint | undefined): RentalSelfStoragePoint | null {
+  const r = obj(raw)
+  if (!r) return null
+  const title = textOr(r.title, '', 80, false)
+  const body = textOr(r.body, '', 600, false)
+  // A point with no words is dropped, not shown as an empty row.
+  if (!title && !body) return null
+  return { icon: isPointIcon(r.icon) ? r.icon : (base?.icon ?? 'check'), title, body }
+}
+
+export function conformSelfStorage(raw: unknown, base: RentalSelfStorageProps = RENTAL_SELF_STORAGE_DEFAULT): RentalSelfStorageProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const readMore = obj(r.readMore)
+  const points = Array.isArray(r.points)
+    ? r.points.map((p, i) => conformPoint(p, base.points[i])).filter((p): p is RentalSelfStoragePoint => !!p).slice(0, MAX_SELF_STORAGE_POINTS)
+    : []
+  return {
+    heading: textOr(r.heading, base.heading, 160),
+    // null: removed on purpose; missing: the base's; a bad link: none.
+    image: r.image === null ? null : r.image === undefined ? structuredClone(base.image) : conformImage(r.image),
+    points: points.length ? points : structuredClone(base.points),
+    readMore: { label: textOr(readMore?.label, base.readMore.label, 80, false), href: conformLink(readMore, base.readMore).href },
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    iconBackground: hexOr(r.iconBackground, base.iconBackground),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    textColor: hexOr(r.textColor, base.textColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
@@ -104,6 +139,7 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   steps: conformRentalSteps,
   form: conformApplication,
   compare: conformCompare,
+  selfStorage: conformSelfStorage,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

@@ -1,4 +1,4 @@
-import type { RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -20,6 +20,7 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   steps: 'Three steps + ZIP box',
   form: 'Quote form (placeholder)',
   compare: 'Rent vs. buy vs. rent-to-own',
+  selfStorage: 'Why rental over self-storage',
   intro: 'Intro',
   featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
@@ -171,6 +172,47 @@ export const RENTAL_COMPARE_DEFAULT: RentalCompareProps = {
   shadeColor: '#F5F5F5',
 }
 
+/**
+ * §4.9, from the 2026 design (the last point's Title Case put in sentence
+ * case). The photo is the old page's job-site one until another is picked in Media.
+ */
+export const RENTAL_SELF_STORAGE_DEFAULT: RentalSelfStorageProps = {
+  heading: 'Why Choose [[Storage Container Rental]] Over Traditional Self-Storage?',
+  image: {
+    src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/10/25081823/rent-page-2024-10-img-1.webp',
+    alt: 'Rented shipping container on a job site',
+    width: 800,
+    height: 670,
+  },
+  points: [
+    {
+      icon: 'pin',
+      title: 'Convenience & Accessibility',
+      body: 'Traditional self-storage requires you to travel to an off-site facility and follow its access hours. With a shipping container rental, your storage space is delivered directly to your property, giving you convenient ground-level access whenever you need it.',
+    },
+    {
+      icon: 'shield',
+      title: 'Security & Control',
+      body: 'Traditional storage facilities are shared spaces with facility-managed security. Storage unit break-ins happen at roughly 1 in 500 units per year at modern, well-secured facilities, and up to 1 in 50 units per year at sites with minimal security. A shipping container on your property gives you greater control over access and lets you keep an eye on your belongings.',
+    },
+    {
+      icon: 'dollar',
+      title: 'Affordable Monthly Rates',
+      body: 'Traditional self-storage can cost more for comparable space. Rent a 20ft shipping container starting at just $95/month (12-month term), compared to approximately $194–$204/month for a traditional 10x20 storage unit.',
+    },
+    {
+      icon: 'key',
+      title: 'Flexible Rental & Ownership',
+      body: 'Traditional self-storage involves ongoing rental payments without ownership. With our shipping container rental, you have the option to purchase your container later, with your pickup fee and last month’s rent applied toward the purchase price, based on the current market rate.',
+    },
+  ],
+  readMore: { label: 'Read more: Shipping Containers vs Self Storage Units', href: '/available-storage-units-for-rent-near-me/' },
+  accentColor: '#BD112A',
+  iconBackground: '#FBE3E6',
+  headingColor: '#1A1A1A',
+  textColor: '#333333',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
@@ -180,6 +222,7 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   steps: RENTAL_STEPS_DEFAULT,
   form: RENTAL_FORM_DEFAULT,
   compare: RENTAL_COMPARE_DEFAULT,
+  selfStorage: RENTAL_SELF_STORAGE_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS
