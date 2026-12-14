@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { CACHE_TAGS, OUTAGE_CACHE_LIFE } from '@/config/cache'
 import { DEPOTS, depotPagePath } from '@/lib/locations'
+import { currentPath } from '@/lib/currentPath'
 import { NATIVE_PAGES } from '@/config/pages'
 import { ROUTES } from '@/config/routes'
 import { SITE, SITE_URL, absoluteUrl } from '@/config/site'
@@ -78,6 +79,16 @@ const SECTION_PAGES: { path: string; note: string }[] = [
 ]
 
 type Link = { title: string; url: string; note?: string }
+
+/**
+ * The pages the backend lists, each at the address it lives at now (see
+ * lib/currentPath.ts), deduplicated: an old page and its new home would
+ * otherwise be the same link twice.
+ */
+async function currentPaths(contentPages: { path?: string | null }[]): Promise<string[]> {
+  const listed = contentPages.map((p) => p.path).filter((p): p is string => !!p)
+  return [...new Set(await Promise.all(listed.map(currentPath)))]
+}
 
 function renderLinks(links: Link[]): string {
   return links.map((l) => `- [${l.title}](${l.url})${l.note ? `: ${l.note}` : ''}`).join('\n')
@@ -236,7 +247,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
   const [contentPages, blogSlugs] = await Promise.all([fetchPageSitemap(), getAllBlogSlugs()])
 
-  const paths = contentPages.map((p) => p.path).filter(Boolean).map((p) => `/${p.replace(/^\/+|\/+$/g, '')}`)
+  const paths = await currentPaths(contentPages)
   const live = new Set(paths)
 
   const locations = depotLinks(live)
@@ -330,7 +341,7 @@ export async function buildLlmsFullTxt(): Promise<string> {
     getCachedBlogs(),
   ])
 
-  const paths = contentPages.map((p) => p.path).filter(Boolean).map((p) => `/${p.replace(/^\/+|\/+$/g, '')}`)
+  const paths = await currentPaths(contentPages)
   const live = new Set(paths)
   const candidates = paths.filter((path) => path.replace(/^\/|\/$/g, '').split('/').length === 1 && path.length > 1)
 
