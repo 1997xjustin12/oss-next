@@ -82,6 +82,7 @@ export const RTO_STEPS_DEFAULT: RtoStepsProps = {
   ],
   accentColor: '#BD112A',
   circleColor: '#444444',
+  highlightFirst: true,
   headingColor: '#333333',
   textColor: '#444444',
 }

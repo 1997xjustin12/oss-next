@@ -55,3 +55,15 @@ export const CONFIGURATOR_HINTS: FieldHints = {
     help: 'How the size, condition, grade and term choices look. The options, prices and cart are the site’s own and are not edited here.',
   },
 }
+
+export const STEPS_HINTS: FieldHints = {
+  eyebrow: { label: 'Small line above the heading', help: 'Shown in capitals. Empty: none.' },
+  heading: { label: 'Heading' },
+  steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', body: '' }, help: 'Two to six, numbered in order.' },
+  'steps.*.body': { label: 'Text', multiline: true },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The small line, the step titles, the line joining the circles, and the first circle when it is highlighted.' },
+  circleColor: { label: 'Circle colour', kind: 'color', help: 'The circles (all but the first when it is highlighted).' },
+  highlightFirst: { label: 'First circle in the accent colour' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  textColor: { label: 'Step text colour', kind: 'color' },
+}

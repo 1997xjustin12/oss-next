@@ -6,7 +6,10 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RENTAL_CHECKS_DEFAULT, RENTAL_HERO_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_ORDER, RENTAL_TOP_BAR_DEFAULT } = await import('@/lib/data/rentalPageTemplate')
-const { conformRentalPage, conformTopBar, rentalPropsOf, sameTopBar, MAX_TOP_BAR_TEXT } = await import('@/lib/rentalPageValidate')
+const { conformOffer, conformRentalPage, conformRentalSteps, conformTopBar, rentalPropsOf, sameTopBar, MAX_TOP_BAR_TEXT } = await import('@/lib/rentalPageValidate')
+const { RENTAL_OFFER_DEFAULT, RENTAL_STEPS_DEFAULT } = await import('@/lib/data/rentalPageTemplate')
+const { conformSteps } = await import('@/lib/rtoPageValidate')
+const { RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -21,7 +24,11 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 3), ['hero', 'checks', 'configurator'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 5), ['hero', 'checks', 'configurator', 'offer', 'steps'])
+    assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
+    assert.equal(RENTAL_OFFER_DEFAULT.cta.href, 'tel:+18889779085')
+    assert.equal(RENTAL_STEPS_DEFAULT.steps.length, 3)
+    assert.equal(RENTAL_STEPS_DEFAULT.highlightFirst, false)
   })
 
   it('keeps the saved order, drops unknown and repeated types, adds missing ones after their neighbour', () => {
@@ -100,5 +107,32 @@ describe('RENTAL_CONFIGURATOR', () => {
     assert.deepEqual(RENTAL_CONFIGURATOR.groups.slice(0, 3), RTO_CONFIGURATOR.groups.slice(0, 3))
     assert.equal(RENTAL_CONFIGURATOR.defaults.term, '12')
     assert.equal(RENTAL_CONFIGURATOR.leadTerm, '12')
+  })
+})
+
+describe('offer and steps', () => {
+  it('the offer keeps safe links only, never an empty heading', () => {
+    const out = conformOffer({ heading: '', subheading: '', cta: { label: 'Go', href: 'javascript:alert(1)' }, background: '#000000' })
+    assert.equal(out.heading, RENTAL_OFFER_DEFAULT.heading)
+    assert.equal(out.subheading, '')
+    assert.equal(out.cta.href, RENTAL_OFFER_DEFAULT.cta.href)
+    assert.equal(out.cta.label, 'Go')
+    assert.equal(out.background, '#000000')
+    assert.equal(conformOffer({ cta: { label: 'Configure', href: '#rental-configurator' } }).cta.href, '#rental-configurator')
+  })
+
+  it('the steps check as the RTO page’s, plus the ZIP box', () => {
+    const out = conformRentalSteps({ steps: [{ title: 'Only one' }], highlightFirst: true, zip: { show: false, placeholder: '', buttonLabel: 'Go' } })
+    assert.deepEqual(out.steps, RENTAL_STEPS_DEFAULT.steps)
+    assert.equal(out.highlightFirst, true)
+    assert.deepEqual(out.zip, { show: false, placeholder: RENTAL_STEPS_DEFAULT.zip.placeholder, buttonLabel: 'Go' })
+    assert.deepEqual(conformRentalSteps(undefined), RENTAL_STEPS_DEFAULT)
+  })
+
+  it('an RTO record saved before the first-circle switch keeps the red first circle', () => {
+    const old: Partial<typeof RTO_STEPS_DEFAULT> = { ...RTO_STEPS_DEFAULT }
+    delete old.highlightFirst
+    assert.equal(conformSteps(old, { ...RTO_STEPS_DEFAULT, highlightFirst: undefined as unknown as boolean }).highlightFirst, true)
+    assert.equal(conformSteps(old).highlightFirst, true)
   })
 })

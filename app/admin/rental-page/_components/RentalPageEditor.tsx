@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { ChevronRight, GripVertical } from 'lucide-react'
 import { discardRentalPageAction, publishRentalPageAction, saveRentalPageDraftAction } from '@/actions/rentalPage'
 import { EditorShell } from '@/components/admin/EditorShell'
-import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, STEPS_HINTS } from '@/components/admin/rtoSectionHints'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import { RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_LABELS, RENTAL_TOP_BAR_DEFAULT } from '@/lib/data/rentalPageTemplate'
@@ -19,11 +19,33 @@ const TOP_BAR_HINTS: FieldHints = {
   textColor: { label: 'Text colour', kind: 'color', help: 'Also “My Account”. Keep it readable on the bar colour (4.5:1).' },
 }
 
+const OFFER_HINTS: FieldHints = {
+  heading: { label: 'Heading' },
+  subheading: { label: 'Line under the heading', help: 'Empty: none.' },
+  cta: { label: 'Button' },
+  'cta.label': { label: 'Button text' },
+  'cta.href': { label: 'Button link', help: 'tel:+18889779085 (shows a phone icon), #rental-configurator (the configurator above), or a page on this site (/…).' },
+  background: { label: 'Banner colour', kind: 'color' },
+  textColor: { label: 'Text colour', kind: 'color' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+}
+
+const RENTAL_STEPS_HINTS: FieldHints = {
+  ...STEPS_HINTS,
+  zip: { label: 'ZIP box under the steps' },
+  'zip.show': { label: 'Show the ZIP box', help: 'A picked ZIP opens the rental listing at the nearest depot.' },
+  'zip.placeholder': { label: 'Text in the empty field' },
+  'zip.buttonLabel': { label: 'Button text' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RENTAL_SECTION_DEFAULTS.checks },
   configurator: { hints: CONFIGURATOR_HINTS, seed: RENTAL_SECTION_DEFAULTS.configurator },
+  offer: { hints: OFFER_HINTS, seed: RENTAL_SECTION_DEFAULTS.offer },
+  steps: { hints: RENTAL_STEPS_HINTS, seed: RENTAL_SECTION_DEFAULTS.steps },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

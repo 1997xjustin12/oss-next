@@ -1,4 +1,4 @@
-import type { RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -16,11 +16,12 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   hero: 'Hero',
   checks: 'Check-mark strip',
   configurator: 'Configurator (pick a rental container)',
+  offer: 'Offer banner (first month on us)',
+  steps: 'Three steps + ZIP box',
   intro: 'Intro',
   featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
   why: 'Why rent from us',
-  steps: 'Three steps',
   socialProof: 'Reviews and logos',
   video: 'Video',
   products: 'Rental products',
@@ -63,11 +64,44 @@ export const RENTAL_CHECKS_DEFAULT: RtoChecksProps = {
 /** §4.4: the design's option buttons, as on the rent-to-own page. */
 export const RENTAL_CONFIGURATOR_DEFAULT: RtoConfiguratorProps = { optionStyle: 'figma' }
 
+/**
+ * §4.5, from the 2026 design. The phone is written out: this file is read by
+ * the site layout, so it imports nothing (CONTACT_NUMBER is the same number).
+ */
+export const RENTAL_OFFER_DEFAULT: RentalOfferProps = {
+  heading: 'YOUR FIRST MONTH IS ON US!',
+  subheading: 'Call Us To See If You Qualify.',
+  cta: { label: '(888) 977-9085', href: 'tel:+18889779085' },
+  background: '#F4BE3C',
+  textColor: '#333333',
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+}
+
+/** §4.6, from the 2026 design: every circle grey, the ZIP box under the steps. */
+export const RENTAL_STEPS_DEFAULT: RentalStepsProps = {
+  eyebrow: 'Simple process',
+  heading: 'Purchase Or Rent Your Shipping Container In 3 Easy Steps',
+  steps: [
+    { title: 'Enter Your ZIP Code', body: 'Enter zip/postal code for container prices near you.' },
+    { title: 'Choose Your Option', body: 'Affordable pricing options based on your type, size, and condition preferences.' },
+    { title: 'Get It Delivered', body: 'Wait for your delivery! Delivery takes 3-7 days after checkout.' },
+  ],
+  accentColor: '#BD112A',
+  circleColor: '#444444',
+  highlightFirst: false,
+  headingColor: '#333333',
+  textColor: '#444444',
+  zip: { show: true, placeholder: 'Enter Zip Code', buttonLabel: 'Get Instant Local Pricing' },
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
   checks: RENTAL_CHECKS_DEFAULT,
   configurator: RENTAL_CONFIGURATOR_DEFAULT,
+  offer: RENTAL_OFFER_DEFAULT,
+  steps: RENTAL_STEPS_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS

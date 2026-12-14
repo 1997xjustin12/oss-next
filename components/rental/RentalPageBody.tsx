@@ -4,20 +4,22 @@ import { LocationFeaturedContainers } from '@/components/product/LocationFeature
 import { YouTubeEmbed } from '@/components/product/YouTubeEmbed'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
+import { RtoSteps } from '@/components/rentToOwn/RtoSteps'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
-import { LandingThreeSteps } from '@/components/shared/LandingThreeSteps'
+import { LocationSearch } from '@/components/shared/LocationSearch'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { RENTAL_FAQS, RENTAL_FEATURED_SPECS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
 import { RentalConfigurator } from './RentalConfigurator'
 import { RentalFinancing } from './RentalFinancing'
 import { RentalIntro } from './RentalIntro'
+import { RentalOffer } from './RentalOffer'
 import { RentalProducts } from './RentalProducts'
 import { RentalWhy } from './RentalWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { RentalPageTemplate, RentalSectionInstance } from '@/types/rentalPage'
+import type { RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -55,6 +57,25 @@ export function RentalPageBody({ template, reviews, initialProducts, topBar }: P
             initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }}
           />
         )
+      case 'offer':
+        return <RentalOffer offer={section.props as RentalOfferProps} />
+      case 'steps': {
+        const steps = section.props as RentalStepsProps
+        return (
+          <RtoSteps process={steps} headingId="rental-steps">
+            {steps.zip.show && (
+              // The old page's "Get Instant Local Pricing" box: a pick opens the rental listing at that depot.
+              <LocationSearch
+                ptype="rental"
+                tone="onLight"
+                placeholder={steps.zip.placeholder}
+                submitLabel={steps.zip.buttonLabel}
+                className="mx-auto mt-10 w-full max-w-3xl"
+              />
+            )}
+          </RtoSteps>
+        )
+      }
       case 'intro':
         return <RentalIntro />
       case 'featured':
@@ -63,8 +84,6 @@ export function RentalPageBody({ template, reviews, initialProducts, topBar }: P
         return <LandingInstantPricing bg="blue" ptype="rental" />
       case 'why':
         return <RentalWhy />
-      case 'steps':
-        return <LandingThreeSteps ptype="rental" />
       case 'socialProof':
         return <LandingSocialProof reviews={reviews} />
       case 'video':
