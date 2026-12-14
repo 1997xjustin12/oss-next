@@ -1,0 +1,45 @@
+import type { FieldHints } from '@/components/admin/ValueEditor'
+
+/**
+ * The admin fields of the sections the rent-to-own and rental pages share (the
+ * hero and the check-mark strip: same component, same settings). Used by
+ * Admin → Rent-To-Own Page and Admin → Rental Page.
+ */
+
+const ALIGN_OPTIONS = [
+  { value: 'left', label: 'Left' },
+  { value: 'center', label: 'Centre' },
+  { value: 'right', label: 'Right' },
+]
+
+export const HERO_HINTS: FieldHints = {
+  images: {
+    label: 'Background photos',
+    itemLabel: 'Photo',
+    newItem: { src: '', alt: '', width: 1600, height: 1067 },
+    help: 'Up to three, side by side (a phone shows the first only). None: the fallback colour. Upload in Admin → Media, then pick.',
+  },
+  'images.*.alt': { label: 'Description', help: 'Decorative here, so it is not read out; it helps you tell photos apart.' },
+  'images.*.width': { kind: 'hidden' },
+  'images.*.height': { kind: 'hidden' },
+  fallbackColor: { label: 'Fallback colour', kind: 'color', help: 'Shows while the photos load, and alone when there are none.' },
+  overlay: { label: 'Dark layer over the photos (0–90 %)', help: 'Keeps white text readable. 0: none.' },
+  ribbon: { label: 'Corner ribbon' },
+  'ribbon.show': { label: 'Show the ribbon' },
+  'ribbon.text': { label: 'Text', help: 'Up to 60 characters.' },
+  'ribbon.background': { label: 'Ribbon colour', kind: 'color' },
+  'ribbon.color': { label: 'Text colour', kind: 'color' },
+  heading: { label: 'Heading (the page’s h1)', help: 'Mark highlighted words with [[ ]] (they take the highlight colour).' },
+  subheading: { label: 'Subheading', multiline: true, help: 'Mark highlighted words with [[ ]].' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  textColor: { label: 'Subheading colour', kind: 'color' },
+  highlightColor: { label: 'Highlight colour', kind: 'color', help: 'The [[marked]] words in the heading and the subheading.' },
+  align: { label: 'Text alignment', kind: 'select', options: ALIGN_OPTIONS },
+}
+
+export const CHECKS_HINTS: FieldHints = {
+  items: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'One to six short lines (up to 80 characters each), spread across the strip.' },
+  background: { label: 'Background', kind: 'color', help: 'The check marks’ tick takes this colour too.' },
+  textColor: { label: 'Text colour', kind: 'color' },
+  iconColor: { label: 'Check-mark colour', kind: 'color' },
+}

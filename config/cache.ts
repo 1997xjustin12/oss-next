@@ -12,6 +12,8 @@ export const CACHE_TAGS = {
   LOCATION_PAGES: 'location-pages', // /where-to-buy-shipping-containers/[location]: template and records
   ALL_CITY:   'all-city', // /all-city/[slug]: template, depots, page records and each state's city lists
   RTO_PAGE:   'rto-page', // /shipping-container-rent-to-own-financing: its template (Admin → Rent-To-Own Page)
+  RENTAL_PAGE: 'rental-page', // /shipping-container-rental: its template (Admin → Rental Page)
+  RENTAL_TOP_BAR: 'rental-top-bar', // The rental page's top bar, read by the site layout (so on every page)
   BLOG:       'blog',     // Blog posts from the Django blogs API
   ORDERS:     'orders',
   USERS:      'users',
@@ -112,6 +114,20 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
     label: 'Rent-To-Own Page',
     description:
       'The rent-to-own page’s sections, their order, content and colours (Admin → Rent-To-Own Page). Publishing there already refreshes it; the prices and reviews on the page have their own caches.',
+    lifetime: 'days',
+  },
+  {
+    tag: CACHE_TAGS.RENTAL_PAGE,
+    label: 'Rental Page',
+    description:
+      'The rental page’s sections, their order, content and colours (Admin → Rental Page). Publishing there already refreshes it; the prices and reviews on the page have their own caches.',
+    lifetime: 'days',
+  },
+  {
+    tag: CACHE_TAGS.RENTAL_TOP_BAR,
+    label: 'Rental Page top bar',
+    description:
+      'The yellow bar above the menu on the rental page. The site layout reads it, so this refreshes every page in the background. Publishing in Admin → Rental Page already does it when the bar changed.',
     lifetime: 'days',
   },
   {
