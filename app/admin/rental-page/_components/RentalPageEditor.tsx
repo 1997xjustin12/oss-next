@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { ChevronRight, GripVertical } from 'lucide-react'
 import { discardRentalPageAction, publishRentalPageAction, saveRentalPageDraftAction } from '@/actions/rentalPage'
 import { EditorShell } from '@/components/admin/EditorShell'
-import { CHECKS_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import { RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_LABELS, RENTAL_TOP_BAR_DEFAULT } from '@/lib/data/rentalPageTemplate'
@@ -23,6 +23,7 @@ const TOP_BAR_HINTS: FieldHints = {
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RENTAL_SECTION_DEFAULTS.checks },
+  configurator: { hints: CONFIGURATOR_HINTS, seed: RENTAL_SECTION_DEFAULTS.configurator },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

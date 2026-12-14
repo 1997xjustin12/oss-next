@@ -1,4 +1,4 @@
-import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -16,6 +16,7 @@ import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
 export type RentalSectionType =
   | 'hero'
   | 'checks'
+  | 'configurator'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'featured'
@@ -42,6 +43,8 @@ export type RentalTopBarProps = {
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
+  /** The option buttons' look; the options, prices and cart are the site's own (rental products only). */
+  configurator: RtoConfiguratorProps
 }
 
 export type RentalSectionInstance = {

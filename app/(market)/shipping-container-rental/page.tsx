@@ -3,10 +3,12 @@ import { PageHeadScripts } from '@/components/shared/PageHeadScripts'
 import { RentalPageBody } from '@/components/rental/RentalPageBody'
 import { PAGE_SEO_DEFAULTS } from '@/config/pageSeoDefaults'
 import { ROUTES } from '@/config/routes'
+import { DEFAULT_LOCATION } from '@/lib/constants'
 import { landingFaqText } from '@/lib/data/containerLandingContent'
 import { RENTAL_FAQS, RENTAL_FEATURED_SPECS, RENTAL_PRODUCT_NAME } from '@/lib/data/rentalContent'
 import { aggregateOfferProductNode, breadcrumbNode, faqNode, graph, siteNodes, webPageNode } from '@/lib/schema'
 import { resolvePageMetadata } from '@/lib/seo'
+import { getConfiguratorProducts } from '@/services/configurator.service'
 import { getRentalPage } from '@/services/rentalPage.service'
 import { getReviews } from '@/services/review.service'
 import { getNationalFeaturedContainers } from '@/services/search.service'
@@ -30,10 +32,12 @@ export function generateMetadata() {
  * the review slider and the video are the client code.
  */
 export default async function RentalPage() {
-  const [template, reviews, rentals] = await Promise.all([
+  const [template, reviews, rentals, initialProducts] = await Promise.all([
     getRentalPage(),
     getReviews(),
     getNationalFeaturedContainers(RENTAL_FEATURED_SPECS, 'rental'),
+    // Rental products only. A failed search renders the configurator empty; it fetches in the browser.
+    getConfiguratorProducts(DEFAULT_LOCATION, 'rental').catch(() => null),
   ])
 
   const faqShown = template.sections.some((s) => s.type === 'faq' && s.enabled)
@@ -54,7 +58,7 @@ export default async function RentalPage() {
     <div className="page-fill bg-white dark:bg-neutral-950">
       <JsonLd data={jsonLd} />
       <PageHeadScripts path={ROUTES.RENTAL} />
-      <RentalPageBody template={template} reviews={reviews} topBar="layout" />
+      <RentalPageBody template={template} reviews={reviews} initialProducts={initialProducts} topBar="layout" />
     </div>
   )
 }

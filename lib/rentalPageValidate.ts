@@ -1,5 +1,5 @@
 import { RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformChecks, conformHero, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { conformChecks, conformConfigurator, conformHero, hexOr, textOr } from '@/lib/rtoPageValidate'
 import type { RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
@@ -30,6 +30,7 @@ export function conformTopBar(raw: unknown, base: RentalTopBarProps = RENTAL_TOP
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
+  configurator: conformConfigurator,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

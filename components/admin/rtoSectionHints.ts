@@ -43,3 +43,15 @@ export const CHECKS_HINTS: FieldHints = {
   textColor: { label: 'Text colour', kind: 'color' },
   iconColor: { label: 'Check-mark colour', kind: 'color' },
 }
+
+export const CONFIGURATOR_HINTS: FieldHints = {
+  optionStyle: {
+    label: 'Option buttons',
+    kind: 'select',
+    options: [
+      { value: 'figma', label: 'Figma design (square boxes, the chosen one navy)' },
+      { value: 'pdp', label: 'Product page (grey keys, the chosen one dark)' },
+    ],
+    help: 'How the size, condition, grade and term choices look. The options, prices and cart are the site’s own and are not edited here.',
+  },
+}

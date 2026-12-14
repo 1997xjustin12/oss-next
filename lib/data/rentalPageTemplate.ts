@@ -1,5 +1,5 @@
 import type { RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template as the code ships it: what the page shows until
@@ -15,6 +15,7 @@ import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
 export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   hero: 'Hero',
   checks: 'Check-mark strip',
+  configurator: 'Configurator (pick a rental container)',
   intro: 'Intro',
   featured: 'Featured rentals (your depot’s prices)',
   instantPricing: 'Instant pricing (ZIP box)',
@@ -59,10 +60,14 @@ export const RENTAL_CHECKS_DEFAULT: RtoChecksProps = {
   iconColor: '#F4BE3C',
 }
 
+/** §4.4: the design's option buttons, as on the rent-to-own page. */
+export const RENTAL_CONFIGURATOR_DEFAULT: RtoConfiguratorProps = { optionStyle: 'figma' }
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
   checks: RENTAL_CHECKS_DEFAULT,
+  configurator: RENTAL_CONFIGURATOR_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS
