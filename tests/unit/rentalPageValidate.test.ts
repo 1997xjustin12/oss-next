@@ -21,7 +21,7 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 2), ['hero', 'checks'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 3), ['hero', 'checks', 'configurator'])
   })
 
   it('keeps the saved order, drops unknown and repeated types, adds missing ones after their neighbour', () => {
@@ -52,6 +52,13 @@ describe('conformRentalPage', () => {
     assert.deepEqual(rentalPropsOf(out, 'checks'), RENTAL_CHECKS_DEFAULT)
   })
 
+  it('the configurator keeps a known option style only', () => {
+    const pdp = conformRentalPage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'pdp' } }] })
+    assert.equal(rentalPropsOf(pdp, 'configurator').optionStyle, 'pdp')
+    const bad = conformRentalPage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'neon' } }] })
+    assert.equal(rentalPropsOf(bad, 'configurator').optionStyle, 'figma')
+  })
+
   it('falls back to the base (the stored record) when saving', () => {
     const base = conformRentalPage({ topBar: { text: 'Saved text' } })
     const out = conformRentalPage({ topBar: { text: '   ', background: 'red' } }, base)
@@ -79,5 +86,19 @@ describe('conformTopBar', () => {
     assert.ok(sameTopBar(RENTAL_TOP_BAR_DEFAULT, { ...RENTAL_TOP_BAR_DEFAULT }))
     assert.ok(!sameTopBar(RENTAL_TOP_BAR_DEFAULT, { ...RENTAL_TOP_BAR_DEFAULT, text: 'Other' }))
     assert.ok(!sameTopBar(RENTAL_TOP_BAR_DEFAULT, { ...RENTAL_TOP_BAR_DEFAULT, textColor: '#000000' }))
+  })
+})
+
+describe('RENTAL_CONFIGURATOR', () => {
+  it('rental products, the rental terms (12 first), the RTO page’s spec boxes', async () => {
+    const { RENTAL_CONFIGURATOR } = await import('@/lib/data/rentalContent')
+    const { RTO_CONFIGURATOR } = await import('@/lib/data/rentToOwnContent')
+    assert.equal(RENTAL_CONFIGURATOR.paymentType, 'rental')
+    const groups = RENTAL_CONFIGURATOR.groups.map((g) => g.key)
+    assert.deepEqual(groups, ['size', 'condition', 'grade', 'term'])
+    assert.deepEqual(RENTAL_CONFIGURATOR.groups[3].options.map((o) => o.value), ['12', '6', '3'])
+    assert.deepEqual(RENTAL_CONFIGURATOR.groups.slice(0, 3), RTO_CONFIGURATOR.groups.slice(0, 3))
+    assert.equal(RENTAL_CONFIGURATOR.defaults.term, '12')
+    assert.equal(RENTAL_CONFIGURATOR.leadTerm, '12')
   })
 })

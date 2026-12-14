@@ -1,8 +1,10 @@
 import { CONTACT_NUMBER, telHref } from '@/lib/helpers'
 import { ROUTES } from '@/config/routes'
 import { CDN, p, type LandingFaq } from './containerLandingContent'
+import { RTO_CONFIGURATOR } from './rentToOwnContent'
 import type { ProductVideo } from '@/config/productVideos'
 import type { DepotFeaturedKey } from '@/services/search.service'
+import type { ConfiguratorGroup } from '@/lib/configurator'
 
 /**
  * /shipping-container-rental, word for word from WordPress (visible sections
@@ -36,6 +38,35 @@ export const RENTAL_HERO = {
 
 /** WordPress's row: the same three used WWT containers, to rent. */
 export const RENTAL_FEATURED_SPECS: readonly DepotFeaturedKey[] = ['used_20s_wwt', 'used_40s_wwt', 'used_40h_wwt']
+
+/**
+ * The configurator (2026 redesign, docs/reference/shipping-container-rental-page.md
+ * §4.4): the rent-to-own page's, on the depot's **rental** products only
+ * (getConfiguratorProducts filters on `payment_type`). Same size, condition and
+ * grade boxes; the terms are the rental listings' 12 / 6 / 3 months, 12 first,
+ * as in the design. Rentals are stocked used and wind & water tight today, so
+ * New, Cargo Worthy and IICL show as not available until a depot lists them.
+ */
+export const RENTAL_CONFIGURATOR = {
+  paymentType: 'rental',
+  groups: [
+    ...RTO_CONFIGURATOR.groups.filter((group) => group.key !== 'term'),
+    {
+      key: 'term',
+      label: 'Payment Terms',
+      options: [
+        { value: '12', label: '12 months' },
+        { value: '6', label: '6 months' },
+        { value: '3', label: '3 months' },
+      ],
+    },
+  ] satisfies readonly ConfiguratorGroup[],
+  defaults: { size: '20s', condition: 'used', grade: 'wwt', term: '12' },
+  /** The term "Starts at" quotes: the lowest monthly rent. */
+  leadTerm: '12',
+  fallbackRating: RTO_CONFIGURATOR.fallbackRating,
+  maxQuantity: RTO_CONFIGURATOR.maxQuantity,
+} as const
 
 /** The structured data's product name, as WordPress declared it. */
 export const RENTAL_PRODUCT_NAME = 'Rental Used 20 ft Standard Shipping Container - Wind & Water Tight (WWT)'

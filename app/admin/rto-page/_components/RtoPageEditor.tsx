@@ -8,7 +8,7 @@ import { ChevronRight, GripVertical } from 'lucide-react'
 import { discardRtoPageAction, publishRtoPageAction, saveRtoPageDraftAction } from '@/actions/rtoPage'
 import { EditorShell } from '@/components/admin/EditorShell'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
-import { CHECKS_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import { RTO_SECTION_DEFAULTS, RTO_SECTION_LABELS } from '@/lib/data/rtoPageTemplate'
 import type { RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
@@ -76,18 +76,6 @@ const COMPARE_HINTS: FieldHints = {
   readMore: { label: 'Link under the cards' },
   'readMore.label': { label: 'Text', help: 'Empty: no link.' },
   'readMore.href': { label: 'Link', help: LINK_HELP },
-}
-
-const CONFIGURATOR_HINTS: FieldHints = {
-  optionStyle: {
-    label: 'Option buttons',
-    kind: 'select',
-    options: [
-      { value: 'figma', label: 'Figma design (square boxes, the chosen one navy)' },
-      { value: 'pdp', label: 'Product page (grey keys, the chosen one dark)' },
-    ],
-    help: 'How the size, condition, grade and term choices look. The options, prices and cart are the site’s own and are not edited here.',
-  },
 }
 
 const REVIEWS_HINTS: FieldHints = {
