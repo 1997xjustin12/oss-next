@@ -7,6 +7,7 @@ import { useStoredZip } from '@/hooks/useStoredZip'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { toFeaturedCards, type FeaturedCards } from '@/lib/featuredCards'
 import { ContainerCard } from './ContainerCard'
+import type { FeaturedPaymentType } from '@/services/search.service'
 
 type Props = {
   /** The national reference listings, rendered into the prebuilt page. */
@@ -19,9 +20,20 @@ type Props = {
   prices?: { pending: boolean; byKey: Partial<Record<string, number | null>> }
   /** With `prices`: each card's link (default: the buy listing for its container). */
   hrefFor?: (item: FeaturedContainer) => string
+  /** The cards (default: the homepage's four). */
+  items?: readonly FeaturedContainer[]
+  /** Whose listings the depot's photos come from (the rental page: its rentals). Default `buy`. */
+  paymentType?: FeaturedPaymentType
+  /** How each price reads (ContainerCard). Default: `mo` with `prices`, else `once`. */
+  priceStyle?: 'once' | 'mo' | 'month'
 }
 
-const SPECS = FEATURED_CONTAINERS.map((item) => item.depotSpec).join(',')
+/** Columns from `sm` / `lg` by how many cards there are, so three fill the row. A lookup, so Tailwind sees each class. */
+const COLUMNS: Record<number, string> = {
+  1: 'sm:grid-cols-1 lg:grid-cols-1',
+  2: 'sm:grid-cols-2 lg:grid-cols-2',
+  3: 'sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3',
+}
 
 /**
  * The homepage's four cards, with each image and price read from the catalogue.
@@ -37,7 +49,9 @@ const SPECS = FEATURED_CONTAINERS.map((item) => item.depotSpec).join(',')
  * listing with no photo uses the card's own, and a depot with no such listing
  * shows no price.
  */
-export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
+export function ContainerCardGrid({ defaults, prices, hrefFor, items = FEATURED_CONTAINERS, paymentType = 'buy', priceStyle = prices ? 'mo' : 'once' }: Props) {
+  // A string, so a parent passing a fresh array with the same cards does not refetch.
+  const specs = items.map((item) => item.depotSpec).join(',')
   const { depot, resolved } = useStoredZip()
   const [fetched, setFetched] = useState<{ location: string; cards: FeaturedCards | null } | null>(null)
 
@@ -54,7 +68,8 @@ export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
 
     void (async () => {
       try {
-        const query = new URLSearchParams({ depot: location, specs: SPECS })
+        const query = new URLSearchParams({ depot: location, specs })
+        if (paymentType !== 'buy') query.set('ptype', paymentType)
         const res = await fetch(`/api/shipping-containers/featured?${query}`, { signal: abort.signal })
         if (!res.ok) throw new Error(`status ${res.status}`)
         const body = (await res.json()) as { containers: Parameters<typeof toFeaturedCards>[0] }
@@ -67,7 +82,7 @@ export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
     })()
 
     return () => abort.abort()
-  }, [resolved, useDefaults, location])
+  }, [resolved, useDefaults, location, specs, paymentType])
 
   // The phone carousel: which end the track is at, for greying out its buttons.
   const trackRef = useRef<HTMLDivElement>(null)
@@ -107,9 +122,9 @@ export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
         role="region"
         aria-label="Featured containers"
         // p-1 / scroll-px-1: room for a card's hover ring and lift inside the scrolling box, which clips.
-        className="scrollbar-none flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto scroll-smooth p-1 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 sm:snap-none lg:grid-cols-4 lg:gap-8"
+        className={`scrollbar-none flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto scroll-smooth p-1 sm:grid sm:gap-6 sm:overflow-visible sm:p-0 sm:snap-none lg:gap-8 ${COLUMNS[items.length] ?? 'sm:grid-cols-2 lg:grid-cols-4'}`}
       >
-        {FEATURED_CONTAINERS.map((item) => {
+        {items.map((item) => {
           const card = pending ? defaults[item.depotSpec] : current?.[item.depotSpec]
           return (
             <div key={item.key} className="w-full shrink-0 snap-start sm:w-auto sm:shrink">
@@ -119,7 +134,7 @@ export function ContainerCardGrid({ defaults, prices, hrefFor }: Props) {
                 price={prices ? (prices.byKey[item.depotSpec] ?? null) : (card?.price ?? null)}
                 pricePending={prices ? prices.pending : pending}
                 href={hrefFor?.(item)}
-                monthly={!!prices}
+                priceStyle={priceStyle}
               />
             </div>
           )

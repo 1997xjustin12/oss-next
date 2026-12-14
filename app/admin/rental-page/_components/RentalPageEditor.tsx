@@ -102,6 +102,36 @@ const SELF_STORAGE_HINTS: FieldHints = {
   textColor: { label: 'Text colour', kind: 'color' },
 }
 
+const REVIEWS_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]]. The reviews, the rating line and the Google badge are the site’s own (the rent-to-own page’s carousel) and are not edited here.' },
+}
+
+const CARD_SPEC_OPTIONS = [
+  { value: 'used_20s_wwt', label: 'Used 20ft WWT' },
+  { value: 'used_40s_wwt', label: 'Used 40ft WWT' },
+  { value: 'used_40h_wwt', label: 'Used 40ft High Cube WWT' },
+]
+
+const CARDS_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]].' },
+  intro: { label: 'Line under the heading', multiline: true, help: 'Empty: no line.' },
+  cards: {
+    label: 'Cards',
+    itemLabel: 'Card',
+    newItem: { spec: 'used_20s_wwt', title: '', body: '', buttonLabel: 'View Container', image: null },
+    help: 'Up to three, each container once. Each price is live: the container’s 12-month rental price at the visitor’s depot (before a ZIP, the general listing’s). Not edited here.',
+  },
+  'cards.*.spec': { label: 'Container', kind: 'select', options: CARD_SPEC_OPTIONS, help: 'Sets the price and where the card goes (that container’s rental listing).' },
+  'cards.*.title': { label: 'Title' },
+  'cards.*.body': { label: 'Text', multiline: true },
+  'cards.*.buttonLabel': { label: 'Button text' },
+  'cards.*.image': { label: 'Photo', nullable: true, newItem: { src: '', alt: '', width: 800, height: 686 }, help: 'None: the photo of the depot’s rental listing.' },
+  'cards.*.image.alt': { kind: 'hidden' },
+  'cards.*.image.width': { kind: 'hidden' },
+  'cards.*.image.height': { kind: 'hidden' },
+  buttonLabel: { label: 'Button under the cards', help: 'Opens the rental listing at the visitor’s depot.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
@@ -112,6 +142,8 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   form: { hints: FORM_HINTS, seed: RENTAL_SECTION_DEFAULTS.form },
   compare: { hints: COMPARE_HINTS, seed: RENTAL_SECTION_DEFAULTS.compare },
   selfStorage: { hints: SELF_STORAGE_HINTS, seed: RENTAL_SECTION_DEFAULTS.selfStorage },
+  reviews: { hints: REVIEWS_HINTS, seed: RENTAL_SECTION_DEFAULTS.reviews },
+  featured: { hints: CARDS_HINTS, seed: RENTAL_SECTION_DEFAULTS.featured },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

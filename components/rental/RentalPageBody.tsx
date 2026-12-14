@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
 import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
-import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
 import { YouTubeEmbed } from '@/components/product/YouTubeEmbed'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoApplicationPanel } from '@/components/rentToOwn/RtoApplicationPanel'
@@ -8,10 +7,12 @@ import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { RtoSteps } from '@/components/rentToOwn/RtoSteps'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
+import { HomeReviews } from '@/components/shared/HomeReviews'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
 import { LocationSearch } from '@/components/shared/LocationSearch'
 import { DEFAULT_LOCATION } from '@/lib/constants'
-import { RENTAL_FAQS, RENTAL_FEATURED_SPECS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
+import { RENTAL_FAQS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
+import { RentalCards } from './RentalCards'
 import { RentalCompare } from './RentalCompare'
 import { RentalSelfStorage } from './RentalSelfStorage'
 import { RentalConfigurator } from './RentalConfigurator'
@@ -24,8 +25,8 @@ import { RentalWhy } from './RentalWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { CompareOffer } from '@/lib/rentalCompare'
-import type { RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
 
 type Props = {
   template: RentalPageTemplate
@@ -51,6 +52,9 @@ type Props = {
  * with this page's settings; the sections not redesigned yet are today's.
  */
 export function RentalPageBody({ template, reviews, initialProducts, lowestOffer, topBar }: Props) {
+  // The generic listing's rental products: the configurator's and the cards' prices before a ZIP.
+  const initial = initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }
+
   const render = (section: RentalSectionInstance): ReactNode => {
     switch (section.type) {
       case 'hero':
@@ -61,7 +65,7 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
         return (
           <RentalConfigurator
             optionStyle={(section.props as RtoConfiguratorProps).optionStyle}
-            initial={initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }}
+            initial={initial}
           />
         )
       case 'offer':
@@ -98,10 +102,12 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
         return <RentalCompare compare={section.props as RentalCompareProps} initial={lowestOffer} />
       case 'selfStorage':
         return <RentalSelfStorage section={section.props as RentalSelfStorageProps} />
+      case 'reviews':
+        return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} scale="section" accentOnly />
+      case 'featured':
+        return <RentalCards section={section.props as RentalCardsProps} initial={initial} />
       case 'intro':
         return <RentalIntro />
-      case 'featured':
-        return <LocationFeaturedContainers specs={RENTAL_FEATURED_SPECS} paymentType="rental" className="pb-12 sm:pb-16" />
       case 'instantPricing':
         return <LandingInstantPricing bg="blue" ptype="rental" />
       case 'why':
