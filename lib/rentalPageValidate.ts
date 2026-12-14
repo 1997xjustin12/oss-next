@@ -1,6 +1,6 @@
-import { RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformChecks, conformConfigurator, conformHero, hexOr, textOr } from '@/lib/rtoPageValidate'
-import type { RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalTopBarProps } from '@/types/rentalPage'
+import { RENTAL_OFFER_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
+import { conformChecks, conformConfigurator, conformHero, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import type { RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
  * Checks the rental page's template (types/rentalPage.ts) field by field, on
@@ -26,11 +26,40 @@ export function conformTopBar(raw: unknown, base: RentalTopBarProps = RENTAL_TOP
   }
 }
 
+export function conformOffer(raw: unknown, base: RentalOfferProps = RENTAL_OFFER_DEFAULT): RentalOfferProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    subheading: textOr(r.subheading, base.subheading, 200, false),
+    cta: conformLink(r.cta, base.cta),
+    background: hexOr(r.background, base.background),
+    textColor: hexOr(r.textColor, base.textColor),
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+  }
+}
+
+export function conformRentalSteps(raw: unknown, base: RentalStepsProps = RENTAL_STEPS_DEFAULT): RentalStepsProps {
+  const r = obj(raw)
+  const zip = obj(r?.zip)
+  return {
+    ...conformSteps(raw, base),
+    zip: {
+      show: typeof zip?.show === 'boolean' ? zip.show : base.zip.show,
+      placeholder: textOr(zip?.placeholder, base.zip.placeholder, 40),
+      buttonLabel: textOr(zip?.buttonLabel, base.zip.buttonLabel, 40),
+    },
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
   configurator: conformConfigurator,
+  offer: conformOffer,
+  steps: conformRentalSteps,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

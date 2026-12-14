@@ -1,4 +1,4 @@
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoLink, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -17,12 +17,13 @@ export type RentalSectionType =
   | 'hero'
   | 'checks'
   | 'configurator'
+  | 'offer'
+  | 'steps'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'featured'
   | 'instantPricing'
   | 'why'
-  | 'steps'
   | 'socialProof'
   | 'video'
   | 'products'
@@ -40,11 +41,35 @@ export type RentalTopBarProps = {
   textColor: string
 }
 
+/** §4.5 The yellow offer banner: a heading, a line under it, a button (the phone, by default). Colours are hex. */
+export type RentalOfferProps = {
+  heading: string
+  /** Under the heading. Empty: none. */
+  subheading: string
+  /** `tel:` shows a phone icon before the label. */
+  cta: RtoLink
+  background: string
+  textColor: string
+  buttonColor: string
+  buttonTextColor: string
+}
+
+/** §4.6 The steps (the RTO page's, every circle grey) with a ZIP box under them that opens the rental listing. */
+export type RentalStepsProps = RtoStepsProps & {
+  zip: {
+    show: boolean
+    placeholder: string
+    buttonLabel: string
+  }
+}
+
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
   /** The option buttons' look; the options, prices and cart are the site's own (rental products only). */
   configurator: RtoConfiguratorProps
+  offer: RentalOfferProps
+  steps: RentalStepsProps
 }
 
 export type RentalSectionInstance = {

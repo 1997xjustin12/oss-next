@@ -31,9 +31,11 @@ type Props = {
   /** A worded submit button, as some WordPress boxes have ("Get Instant Local Pricing"). Without it, the icon alone. */
   submitLabel?: string
   placeholder?: string
+  /** The box's width and placement; replaces the default `w-full max-w-md` (the rental steps' wider, centred box). */
+  className?: string
 }
 
-export function LocationSearch({ ptype = 'buy', tone = 'onDark', submitLabel, placeholder = 'Enter your Zip/Postal Code' }: Props = {}) {
+export function LocationSearch({ ptype = 'buy', tone = 'onDark', submitLabel, placeholder = 'Enter your Zip/Postal Code', className = 'w-full max-w-md' }: Props = {}) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -136,7 +138,7 @@ export function LocationSearch({ ptype = 'buy', tone = 'onDark', submitLabel, pl
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className={className}>
       <form
         role="search"
         aria-label="Find shipping containers near a location"

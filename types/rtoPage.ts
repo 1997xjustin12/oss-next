@@ -85,8 +85,10 @@ export type RtoStepsProps = {
   steps: { title: string; body: string }[]
   /** The eyebrow, the step titles, the first circle and the line. */
   accentColor: string
-  /** The other circles. */
+  /** The other circles (all of them when `highlightFirst` is off). */
   circleColor: string
+  /** The first circle in the accent colour (the RTO design); off: every circle in `circleColor` (the rental design). */
+  highlightFirst: boolean
   headingColor: string
   textColor: string
 }

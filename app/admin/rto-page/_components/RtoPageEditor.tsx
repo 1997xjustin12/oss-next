@@ -8,7 +8,7 @@ import { ChevronRight, GripVertical } from 'lucide-react'
 import { discardRtoPageAction, publishRtoPageAction, saveRtoPageDraftAction } from '@/actions/rtoPage'
 import { EditorShell } from '@/components/admin/EditorShell'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
-import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS } from '@/components/admin/rtoSectionHints'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, STEPS_HINTS } from '@/components/admin/rtoSectionHints'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import { RTO_SECTION_DEFAULTS, RTO_SECTION_LABELS } from '@/lib/data/rtoPageTemplate'
 import type { RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
@@ -27,17 +27,6 @@ const OFFER_HINTS: FieldHints = {
   iconColor: { label: 'Check-mark colour', kind: 'color' },
   buttonColor: { label: 'Button colour', kind: 'color' },
   buttonTextColor: { label: 'Button text colour', kind: 'color' },
-}
-
-const STEPS_HINTS: FieldHints = {
-  eyebrow: { label: 'Small line above the heading', help: 'Shown in capitals. Empty: none.' },
-  heading: { label: 'Heading' },
-  steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', body: '' }, help: 'Two to six, numbered in order.' },
-  'steps.*.body': { label: 'Text', multiline: true },
-  accentColor: { label: 'Accent colour', kind: 'color', help: 'The small line, the step titles, the first circle and the line joining them.' },
-  circleColor: { label: 'Other circles', kind: 'color' },
-  headingColor: { label: 'Heading colour', kind: 'color' },
-  textColor: { label: 'Step text colour', kind: 'color' },
 }
 
 const APPLICATION_HINTS: FieldHints = {
