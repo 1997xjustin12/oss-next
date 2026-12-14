@@ -13,6 +13,7 @@ import { LocationSearch } from '@/components/shared/LocationSearch'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { RENTAL_FAQS, RENTAL_FEATURED_SPECS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
 import { RentalCompare } from './RentalCompare'
+import { RentalSelfStorage } from './RentalSelfStorage'
 import { RentalConfigurator } from './RentalConfigurator'
 import { RentalFinancing } from './RentalFinancing'
 import { RentalFormPlaceholder } from './RentalFormPlaceholder'
@@ -23,7 +24,7 @@ import { RentalWhy } from './RentalWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { CompareOffer } from '@/lib/rentalCompare'
-import type { RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
+import type { RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
 import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -95,6 +96,8 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
       }
       case 'compare':
         return <RentalCompare compare={section.props as RentalCompareProps} initial={lowestOffer} />
+      case 'selfStorage':
+        return <RentalSelfStorage section={section.props as RentalSelfStorageProps} />
       case 'intro':
         return <RentalIntro />
       case 'featured':

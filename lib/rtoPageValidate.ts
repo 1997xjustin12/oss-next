@@ -43,7 +43,7 @@ export function isSiteImage(src: string): boolean {
 
 const size = (v: unknown): number | undefined => (Number.isInteger(v) && (v as number) > 0 && (v as number) <= 10_000 ? (v as number) : undefined)
 
-function conformImage(raw: unknown): RtoImage | null {
+export function conformImage(raw: unknown): RtoImage | null {
   const r = obj(raw)
   const src = typeof r?.src === 'string' ? r.src.trim() : ''
   if (!r || !src || !isSiteImage(src)) return null

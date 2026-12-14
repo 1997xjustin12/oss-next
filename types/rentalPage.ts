@@ -1,4 +1,4 @@
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoLink, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -21,6 +21,7 @@ export type RentalSectionType =
   | 'steps'
   | 'form'
   | 'compare'
+  | 'selfStorage'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'featured'
@@ -98,6 +99,35 @@ export type RentalCompareProps = {
   shadeColor: string
 }
 
+/** The icons a §4.9 point can show (lucide icons, in a tinted square). */
+export const RENTAL_POINT_ICONS = ['pin', 'shield', 'dollar', 'key', 'truck', 'clock', 'lock', 'check'] as const
+export type RentalPointIcon = (typeof RENTAL_POINT_ICONS)[number]
+
+/** One point of §4.9: an icon, a bold title, the text after it. */
+export type RentalSelfStoragePoint = {
+  icon: RentalPointIcon
+  title: string
+  body: string
+}
+
+/** §4.9 Why rent a container over self-storage: a photo beside a heading, points with icons and a link. */
+export type RentalSelfStorageProps = {
+  /** `[[…]]` marks the accent words. */
+  heading: string
+  /** Null: no photo (the text takes the full width). */
+  image: RtoImage | null
+  /** One to six. */
+  points: RentalSelfStoragePoint[]
+  /** Under the points. Empty label: none. */
+  readMore: RtoLink
+  /** The heading's marked words, the icons and the link. */
+  accentColor: string
+  /** The square behind each icon (light mode). */
+  iconBackground: string
+  headingColor: string
+  textColor: string
+}
+
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -108,6 +138,7 @@ export type RentalSectionProps = {
   /** §4.7 The words beside the form (the RTO page's panel). The form is a placeholder until it is chosen. */
   form: RtoApplicationProps
   compare: RentalCompareProps
+  selfStorage: RentalSelfStorageProps
 }
 
 export type RentalSectionInstance = {
