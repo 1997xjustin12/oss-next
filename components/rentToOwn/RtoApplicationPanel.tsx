@@ -17,7 +17,7 @@ type Props = {
   large?: boolean
   /** Which Zoho form: the rent-to-own page's "New RTO Form", or (default) the application page's own. */
   form?: 'application' | 'financing'
-  /** In place of the Zoho form (the rental page's placeholder, until its form is chosen). */
+  /** In place of the RTO Zoho forms (the rental page's own Zoho form). */
   children?: ReactNode
 }
 
@@ -26,7 +26,7 @@ type Props = {
  * /thank-you/) and, beside it from 1024 px, why to send it. Shared by
  * /rent-to-own-application and the rent-to-own page (§4.8 of
  * docs/reference/rent-to-own-financing-page.md); each sends its own Zoho form.
- * The rental page uses the panel with a placeholder in the form's place.
+ * The rental page uses the panel with its own form in the form's place.
  *
  * On a phone the words come first, then the form.
  */

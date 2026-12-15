@@ -18,7 +18,7 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   configurator: 'Configurator (pick a rental container)',
   offer: 'Offer banner (first month on us)',
   steps: 'Three steps + ZIP box',
-  form: 'Quote form (placeholder)',
+  form: 'Quote form',
   compare: 'Rent vs. buy vs. rent-to-own',
   selfStorage: 'Why rental over self-storage',
   reviews: 'Reviews',
@@ -94,7 +94,7 @@ export const RENTAL_STEPS_DEFAULT: RentalStepsProps = {
   zip: { show: true, placeholder: 'Enter Zip Code', buttonLabel: 'Get Instant Local Pricing' },
 }
 
-/** §4.7, from the 2026 design. The form beside it is a placeholder until it is chosen. */
+/** §4.7, from the 2026 design. The form beside it is Zoho's rental form (components/rental/RentalForm.tsx). */
 export const RENTAL_FORM_DEFAULT: RtoApplicationProps = {
   heading: 'Rent the space you need, delivered to your home/site.',
   body: 'Pick your container size and tell us where it’s going. We reply the same day with an accurate, no-obligation rental quote and delivery timeline from the nearest depot.',

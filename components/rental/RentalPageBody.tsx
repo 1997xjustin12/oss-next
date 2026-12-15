@@ -15,7 +15,7 @@ import { RentalCards } from './RentalCards'
 import { RentalCompare } from './RentalCompare'
 import { RentalSelfStorage } from './RentalSelfStorage'
 import { RentalConfigurator } from './RentalConfigurator'
-import { RentalFormPlaceholder } from './RentalFormPlaceholder'
+import { RentalForm } from './RentalForm'
 import { RentalOffer } from './RentalOffer'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
@@ -87,8 +87,7 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
         return (
           <section aria-label="Rental quote" className="bg-white px-[5%] py-8 sm:py-10 dark:bg-neutral-950">
             <RtoApplicationPanel {...panel} headingId="rental-form-panel" large>
-              {/* Until the rental form is chosen: sends nothing (§4.0.2). */}
-              <RentalFormPlaceholder />
+              <RentalForm labelledBy="rental-form-panel" />
             </RtoApplicationPanel>
           </section>
         )
