@@ -157,7 +157,7 @@ export type RentalSectionProps = {
   configurator: RtoConfiguratorProps
   offer: RentalOfferProps
   steps: RentalStepsProps
-  /** §4.7 The words beside the form (the RTO page's panel). The form is a placeholder until it is chosen. */
+  /** §4.7 The words beside the form (the RTO page's panel). The form is Zoho's rental form. */
   form: RtoApplicationProps
   compare: RentalCompareProps
   selfStorage: RentalSelfStorageProps

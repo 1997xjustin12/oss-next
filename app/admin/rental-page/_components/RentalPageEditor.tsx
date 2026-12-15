@@ -40,7 +40,7 @@ const RENTAL_STEPS_HINTS: FieldHints = {
 }
 
 const FORM_HINTS: FieldHints = {
-  heading: { label: 'Heading', help: 'Beside the form. The form itself is a placeholder until the rental form is chosen: it sends nothing and shows the phone number instead.' },
+  heading: { label: 'Heading', help: 'Beside the form. The form itself is Zoho’s rental form: its fields are set in Zoho, not here.' },
   body: { label: 'Text', multiline: true },
   points: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'Up to six bullet points.' },
   background: { label: 'Panel colour', kind: 'color' },
