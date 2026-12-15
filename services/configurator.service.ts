@@ -56,8 +56,8 @@ function toConfiguratorProduct(hit: FormattedContainerHit, pdpMedia: PdpMediaOve
  * It throws here, outside the cache: during a build an error thrown inside a
  * `'use cache'` function fails the page even when the page catches it (the
  * rent-to-own and rental pages do), as the depot search once did
- * (/shipping-container-rent-to-own-financing-old, 2026-12-15; the same
- * reason as cachedLocationPool's).
+ * (the old rent-to-own copy page's build, 2026-12-15; the same reason as
+ * cachedLocationPool's).
  */
 export async function getConfiguratorProducts(
   location: string,
