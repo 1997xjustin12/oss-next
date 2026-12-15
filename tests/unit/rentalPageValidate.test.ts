@@ -24,7 +24,7 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 10), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 12), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video'])
     assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'form').points.length, 5)
     assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
     assert.equal(RENTAL_OFFER_DEFAULT.cta.href, 'tel:+18889779085')
@@ -65,6 +65,19 @@ describe('conformRentalPage', () => {
     assert.equal(rentalPropsOf(pdp, 'configurator').optionStyle, 'pdp')
     const bad = conformRentalPage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'neon' } }] })
     assert.equal(rentalPropsOf(bad, 'configurator').optionStyle, 'figma')
+  })
+
+  it('trusted-by and video: the design’s defaults; a pasted YouTube link keeps its id, a bad one the default', () => {
+    assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'trustedBy').heading, '[[Trusted By]] Organizations Like')
+    assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'video').youtubeId, 'eLkV26Yh320')
+    // A record saved before the video had settings: the defaults.
+    const old = conformRentalPage({ sections: [{ type: 'video', enabled: true }] })
+    assert.equal(rentalPropsOf(old, 'video').heading, 'Shipping Container Rentals Frequently Asked Questions')
+    const pasted = conformRentalPage({ sections: [{ type: 'video', enabled: true, props: { youtubeId: 'https://www.youtube.com/watch?v=waZEXjqYRxM', heading: '' } }] })
+    assert.equal(rentalPropsOf(pasted, 'video').youtubeId, 'waZEXjqYRxM')
+    assert.equal(rentalPropsOf(pasted, 'video').heading, 'Shipping Container Rentals Frequently Asked Questions')
+    const bad = conformRentalPage({ sections: [{ type: 'video', enabled: true, props: { youtubeId: 'not a video' } }] })
+    assert.equal(rentalPropsOf(bad, 'video').youtubeId, 'eLkV26Yh320')
   })
 
   it('falls back to the base (the stored record) when saving', () => {
