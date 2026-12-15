@@ -207,6 +207,29 @@ export async function cachedCustomFieldsSearch(input: CustomFieldsSearchInput) {
   return customFieldsSearch(input)
 }
 
+/**
+ * The search, uncached, rejecting after LOCATION_POOL_DEADLINE_MS (20 s): for
+ * a `'use cache'` function that runs several searches and must answer before
+ * Next's 54 s limit on filling a cache during a build. Through
+ * cachedCustomFieldsSearch, a stalled search is a nested cache fill with no
+ * limit of its own, and it failed the rental page's build
+ * (getLowestCompareOffer, 2026-12-15). The caller catches and falls back.
+ */
+export async function customFieldsSearchWithin(input: CustomFieldsSearchInput) {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const search = customFieldsSearch(input)
+  // The search may still fail after the deadline has answered; that must not surface as unhandled.
+  search.catch(() => {})
+  try {
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`no answer within ${LOCATION_POOL_DEADLINE_MS / 1000} s`)), LOCATION_POOL_DEADLINE_MS)
+    })
+    return await Promise.race([search, deadline])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** The search itself, uncached: cachedCustomFieldsSearch and cachedLocationPool each cache it their own way. */
 async function customFieldsSearch(input: CustomFieldsSearchInput) {
   const { filters, categories = [], page, hitsPerPage } = input
