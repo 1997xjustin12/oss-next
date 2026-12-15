@@ -25,8 +25,9 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
     assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 13), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video', 'faq'])
-    // The design ends with the FAQ: today's other sections follow it, hidden.
-    assert.deepEqual(RENTAL_PAGE_DEFAULT.sections.filter((s) => !s.enabled).map((s) => s.type), ['intro', 'instantPricing', 'why', 'socialProof', 'products', 'financing'])
+    // The 2026 design's sections only, all shown (the old page's were removed 2026-12-15).
+    assert.equal(RENTAL_PAGE_DEFAULT.sections.length, 13)
+    assert.ok(RENTAL_PAGE_DEFAULT.sections.every((s) => s.enabled))
     assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'form').points.length, 5)
     assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
     assert.equal(RENTAL_OFFER_DEFAULT.cta.href, 'tel:+18889779085')
@@ -53,12 +54,14 @@ describe('conformRentalPage', () => {
   })
 
   it('only the redesigned sections carry settings, checked with this page’s defaults', () => {
-    const out = conformRentalPage({ sections: [{ type: 'hero', enabled: true, props: { heading: '', overlay: 500, align: 'sideways' } }, { type: 'intro', enabled: true, props: { x: 1 } }] })
+    const out = conformRentalPage({ sections: [{ type: 'hero', enabled: true, props: { heading: '', overlay: 500, align: 'sideways' } }, { type: 'faq', enabled: true, props: { x: 1 } }, { type: 'intro', enabled: true }] })
     const hero = rentalPropsOf(out, 'hero')
     assert.equal(hero.heading, RENTAL_HERO_DEFAULT.heading)
     assert.equal(hero.overlay, 90)
     assert.equal(hero.align, RENTAL_HERO_DEFAULT.align)
-    assert.equal(out.sections.find((s) => s.type === 'intro')?.props, undefined)
+    assert.equal(out.sections.find((s) => s.type === 'faq')?.props, undefined)
+    // A record saved before 2026-12-15 may name an old section: dropped.
+    assert.equal(out.sections.some((s) => (s.type as string) === 'intro'), false)
     assert.deepEqual(rentalPropsOf(out, 'checks'), RENTAL_CHECKS_DEFAULT)
   })
 

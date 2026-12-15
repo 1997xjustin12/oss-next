@@ -8,9 +8,10 @@ import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHero
  *
  * Built like the rent-to-own page's (types/rtoPage.ts), and the redesigned
  * sections that look the same use its components and settings (hero, checks).
- * Every section type appears once. A section not redesigned yet has no
- * settings (`props` absent): it can be moved and hidden, and its words stay in
- * lib/data/rentalContent.ts until its redesign moves them here.
+ * Every section type appears once. A section without settings (`props`
+ * absent, the FAQ: its questions are in lib/data/rentalContent.ts) can be
+ * moved and hidden only. The old page's sections were removed 2026-12-15; a
+ * saved record that still names one drops it.
  */
 
 export type RentalSectionType =
@@ -26,13 +27,6 @@ export type RentalSectionType =
   | 'featured'
   | 'trustedBy'
   | 'video'
-  // Not redesigned yet: today's sections, moved and hidden only.
-  | 'intro'
-  | 'instantPricing'
-  | 'why'
-  | 'socialProof'
-  | 'products'
-  | 'financing'
   | 'faq'
 
 /**
