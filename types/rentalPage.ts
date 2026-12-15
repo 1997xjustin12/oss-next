@@ -1,4 +1,4 @@
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template (Admin → Rental Page): the yellow bar above the
@@ -24,12 +24,13 @@ export type RentalSectionType =
   | 'selfStorage'
   | 'reviews'
   | 'featured'
+  | 'trustedBy'
+  | 'video'
   // Not redesigned yet: today's sections, moved and hidden only.
   | 'intro'
   | 'instantPricing'
   | 'why'
   | 'socialProof'
-  | 'video'
   | 'products'
   | 'financing'
   | 'faq'
@@ -169,6 +170,10 @@ export type RentalSectionProps = {
   /** §4.10 The rent-to-own page's reviews carousel. */
   reviews: RtoReviewsProps
   featured: RentalCardsProps
+  /** §4.12 The rent-to-own page's logo band, left-aligned (the design's). */
+  trustedBy: RtoTrustedByProps
+  /** §4.13 The rent-to-own page's video section: a heading and one YouTube video. */
+  video: RtoVideoProps
 }
 
 export type RentalSectionInstance = {

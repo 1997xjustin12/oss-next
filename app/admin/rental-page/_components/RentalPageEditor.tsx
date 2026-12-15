@@ -133,6 +133,17 @@ const CARDS_HINTS: FieldHints = {
 }
 
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
+const TRUSTED_BY_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]]. The logos are the site’s own (the homepage’s) and are not edited here.' },
+  intro: { label: 'Line under the heading', multiline: true, help: 'Empty: no line.' },
+}
+
+const VIDEO_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]].' },
+  youtubeId: { label: 'Video', help: 'The YouTube id, or paste the YouTube link. The rent-to-own FAQ video is waZEXjqYRxM. To show no video, hide the section.' },
+  title: { label: 'Video title', help: 'Read out by screen readers and shown on the player.' },
+}
+
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RENTAL_SECTION_DEFAULTS.checks },
@@ -144,6 +155,8 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   selfStorage: { hints: SELF_STORAGE_HINTS, seed: RENTAL_SECTION_DEFAULTS.selfStorage },
   reviews: { hints: REVIEWS_HINTS, seed: RENTAL_SECTION_DEFAULTS.reviews },
   featured: { hints: CARDS_HINTS, seed: RENTAL_SECTION_DEFAULTS.featured },
+  trustedBy: { hints: TRUSTED_BY_HINTS, seed: RENTAL_SECTION_DEFAULTS.trustedBy },
+  video: { hints: VIDEO_HINTS, seed: RENTAL_SECTION_DEFAULTS.video },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */

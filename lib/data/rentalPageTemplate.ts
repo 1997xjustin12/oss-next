@@ -1,5 +1,5 @@
 import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
  * The rental page's template as the code ships it: what the page shows until
@@ -23,11 +23,12 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   selfStorage: 'Why rental over self-storage',
   reviews: 'Reviews',
   featured: 'Rental container cards (your depot’s prices)',
+  trustedBy: 'Trusted by (logos)',
+  video: 'Video (rental FAQs)',
   intro: 'Intro',
   instantPricing: 'Instant pricing (ZIP box)',
   why: 'Why rent from us',
   socialProof: 'Reviews and logos',
-  video: 'Video',
   products: 'Rental products',
   financing: 'Financing',
   faq: 'FAQ',
@@ -251,6 +252,23 @@ export const RENTAL_CARDS_DEFAULT: RentalCardsProps = {
 }
 
 /** The settings each editable section starts with (and "Reset" goes back to). */
+/** §4.12: the design's heading ("Organization" made plural). The logos are the site's own. */
+export const RENTAL_TRUSTED_BY_DEFAULT: RtoTrustedByProps = {
+  heading: '[[Trusted By]] Organizations Like',
+  intro: '',
+}
+
+/**
+ * §4.13: the design's heading. The design's poster is the rent-to-own page's
+ * "5 FAQs Rent-To-Own"; the default is the rental FAQ video today's page plays
+ * (lib/data/rentalContent.ts RENTAL_VIDEO), which answers rental questions.
+ */
+export const RENTAL_VIDEO_DEFAULT: RtoVideoProps = {
+  heading: 'Shipping Container Rentals Frequently Asked Questions',
+  youtubeId: 'eLkV26Yh320',
+  title: 'Top 5 Shipping Container Rental Questions',
+}
+
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
   checks: RENTAL_CHECKS_DEFAULT,
@@ -262,6 +280,8 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   selfStorage: RENTAL_SELF_STORAGE_DEFAULT,
   reviews: RENTAL_REVIEWS_DEFAULT,
   featured: RENTAL_CARDS_DEFAULT,
+  trustedBy: RENTAL_TRUSTED_BY_DEFAULT,
+  video: RENTAL_VIDEO_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS

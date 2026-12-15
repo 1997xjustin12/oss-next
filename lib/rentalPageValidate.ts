@@ -1,5 +1,5 @@
 import { RENTAL_CARDS_DEFAULT, RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
-import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, conformTrustedBy, conformVideo, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { RENTAL_CARD_SPECS, RENTAL_POINT_ICONS } from '@/types/rentalPage'
 import type { RentalCard, RentalCardSpec, RentalCardsProps, RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
@@ -175,6 +175,8 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   selfStorage: conformSelfStorage,
   reviews: conformReviews,
   featured: conformCards,
+  trustedBy: conformTrustedBy,
+  video: conformVideo,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

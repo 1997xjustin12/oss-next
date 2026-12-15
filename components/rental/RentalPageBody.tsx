@@ -1,17 +1,18 @@
 import { Fragment, type ReactNode } from 'react'
 import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
-import { YouTubeEmbed } from '@/components/product/YouTubeEmbed'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoApplicationPanel } from '@/components/rentToOwn/RtoApplicationPanel'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { RtoSteps } from '@/components/rentToOwn/RtoSteps'
+import { RtoVideo } from '@/components/rentToOwn/RtoVideo'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { HomeReviews } from '@/components/shared/HomeReviews'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
 import { LocationSearch } from '@/components/shared/LocationSearch'
+import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { DEFAULT_LOCATION } from '@/lib/constants'
-import { RENTAL_FAQS, RENTAL_VIDEO } from '@/lib/data/rentalContent'
+import { RENTAL_FAQS } from '@/lib/data/rentalContent'
 import { RentalCards } from './RentalCards'
 import { RentalCompare } from './RentalCompare'
 import { RentalSelfStorage } from './RentalSelfStorage'
@@ -26,7 +27,7 @@ import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { CompareOffer } from '@/lib/rentalCompare'
 import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
-import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
+import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 type Props = {
   template: RentalPageTemplate
@@ -106,6 +107,14 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
         return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} scale="section" accentOnly />
       case 'featured':
         return <RentalCards section={section.props as RentalCardsProps} initial={initial} />
+      case 'trustedBy': {
+        const trusted = section.props as RtoTrustedByProps
+        // The rent-to-own page's band, in colour; the heading on the left, as in the design.
+        return <TrustedBySection heading={trusted.heading} intro={trusted.intro} colour headingId="rental-trusted-by" />
+      }
+      case 'video':
+        // The player stays full width once playing (YouTubeEmbed, 1226edc).
+        return <RtoVideo video={section.props as RtoVideoProps} headingId="rental-video" />
       case 'intro':
         return <RentalIntro />
       case 'instantPricing':
@@ -114,14 +123,6 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
         return <RentalWhy />
       case 'socialProof':
         return <LandingSocialProof reviews={reviews} />
-      case 'video':
-        return (
-          <section aria-label={RENTAL_VIDEO.title} className="bg-white px-[5%] pb-12 sm:pb-16 dark:bg-neutral-950">
-            <div className="mx-auto max-w-4xl">
-              <YouTubeEmbed video={RENTAL_VIDEO} />
-            </div>
-          </section>
-        )
       case 'products':
         return <RentalProducts />
       case 'financing':
