@@ -6,9 +6,7 @@ import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { RtoSteps } from '@/components/rentToOwn/RtoSteps'
 import { RtoVideo } from '@/components/rentToOwn/RtoVideo'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
-import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { HomeReviews } from '@/components/shared/HomeReviews'
-import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
 import { LocationSearch } from '@/components/shared/LocationSearch'
 import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { DEFAULT_LOCATION } from '@/lib/constants'
@@ -17,12 +15,8 @@ import { RentalCards } from './RentalCards'
 import { RentalCompare } from './RentalCompare'
 import { RentalSelfStorage } from './RentalSelfStorage'
 import { RentalConfigurator } from './RentalConfigurator'
-import { RentalFinancing } from './RentalFinancing'
 import { RentalFormPlaceholder } from './RentalFormPlaceholder'
-import { RentalIntro } from './RentalIntro'
 import { RentalOffer } from './RentalOffer'
-import { RentalProducts } from './RentalProducts'
-import { RentalWhy } from './RentalWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { CompareOffer } from '@/lib/rentalCompare'
@@ -115,18 +109,6 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
       case 'video':
         // The player stays full width once playing (YouTubeEmbed, 1226edc).
         return <RtoVideo video={section.props as RtoVideoProps} headingId="rental-video" />
-      case 'intro':
-        return <RentalIntro />
-      case 'instantPricing':
-        return <LandingInstantPricing bg="blue" ptype="rental" />
-      case 'why':
-        return <RentalWhy />
-      case 'socialProof':
-        return <LandingSocialProof reviews={reviews} />
-      case 'products':
-        return <RentalProducts />
-      case 'financing':
-        return <RentalFinancing />
       case 'faq':
         return (
           // As the rent-to-own page's FAQ: no heading bar (the video above introduces it), so less space on top.
