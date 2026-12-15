@@ -154,3 +154,55 @@ export const ZOHO_RTO_FORM = {
     field: 'enterdigest',
   },
 } as const satisfies ZohoWebForm
+
+/**
+ * The rental page's quote form, from Zoho's embed in
+ * docs/reference/shipping-container-rental-page-form.md (2026-12-15): Full Name
+ * (sent as Zoho's Last Name), container size, rental term and Zoho's image
+ * captcha, every field required. Zoho sends the visitor on to its returnURL.
+ */
+export const ZOHO_RENTAL_FORM = {
+  action: 'https://crm.zoho.com/crm/WebToContactForm',
+  hidden: {
+    xnQsjsdp: '889b787bfad69a2e8d651b45a1b134791e9cc8994e669501904dec48f7517101',
+    zc_gad: '',
+    xmIwtLD: '165838b047f4c6d6e6e28f5a1517fb79132e3c84c9b7eea9c9636107a07595068d405cecd2cc22abe29796ffa106b8c5',
+    actionType: 'Q29udGFjdHM=',
+    returnURL: 'https://onsitestorage.com/thank-you',
+    /** Honeypot: must stay empty. */
+    aG9uZXlwb3Q: '',
+  },
+  fields: [
+    { name: 'Last Name', label: 'Full Name', required: true, maxLength: 80 },
+    { name: 'Email', label: 'Email', required: true, maxLength: 100, type: 'email' },
+    { name: 'Phone', label: 'Phone Number', required: true, maxLength: 50 },
+    { name: 'CONTACTCF7', label: 'Shipping Zip Code', required: true, maxLength: 255 },
+    {
+      name: 'CONTACTCF23',
+      label: 'Container Size',
+      required: true,
+      options: [
+        '20ft Container',
+        '40ft Container',
+        '40ft High Cube Container',
+        '45ft Container',
+        '20ft Refrigerated Container',
+        '40ft Refrigerated Container',
+        'Other Size or Type',
+      ],
+    },
+    {
+      name: 'CONTACTCF47',
+      label: 'Rental Term',
+      required: true,
+      options: ['3 Months +', '6 Months +', '12 Months +'],
+      // The design's choice.
+      defaultValue: '12 Months +',
+    },
+  ],
+  captcha: {
+    imageUrl:
+      'https://crm.zoho.com/crm/CaptchaServlet?formId=165838b047f4c6d6e6e28f5a1517fb79132e3c84c9b7eea9c9636107a07595068d405cecd2cc22abe29796ffa106b8c5&grpid=889b787bfad69a2e8d651b45a1b134791e9cc8994e669501904dec48f7517101',
+    field: 'enterdigest',
+  },
+} as const satisfies ZohoWebForm

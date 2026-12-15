@@ -17,8 +17,8 @@ const FIELD =
   'h-11 w-full rounded-[2px] border border-neutral-400 bg-white px-3 text-[15px] text-theme-dark outline-none transition-colors ' +
   'focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/15 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
 
-/** The 2026 design: plain bold labels, thin square boxes, light chevrons, a solid red button. */
-const CLASSES: ZohoPricingFormClasses = {
+/** The 2026 design: plain bold labels, thin square boxes, light chevrons, a solid red button. Shared with the rental page's form. */
+export const RTO_FORM_CLASSES: ZohoPricingFormClasses = {
   form: 'grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2',
   fieldWrap: (name) => `flex flex-col gap-1.5 ${HALF.has(name) ? '' : 'sm:col-span-2'}`,
   label: 'text-[13px] font-bold text-theme-dark dark:text-gray-200',
@@ -48,7 +48,7 @@ export function RtoFinancingForm({ labelledBy }: Props) {
   return (
     <ZohoPricingForm
       form={ZOHO_RTO_FORM}
-      classes={CLASSES}
+      classes={RTO_FORM_CLASSES}
       labelledBy={labelledBy}
       labels={{ Phone: 'Phone', CONTACTCF7: 'Zip Code', CONTACTCF23: 'Size' }}
       placeholders={{ CONTACTCF23: 'Select a size', enterdigest: 'Type the code' }}
