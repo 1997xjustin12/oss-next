@@ -24,7 +24,9 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 12), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 13), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video', 'faq'])
+    // The design ends with the FAQ: today's other sections follow it, hidden.
+    assert.deepEqual(RENTAL_PAGE_DEFAULT.sections.filter((s) => !s.enabled).map((s) => s.type), ['intro', 'instantPricing', 'why', 'socialProof', 'products', 'financing'])
     assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'form').points.length, 5)
     assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
     assert.equal(RENTAL_OFFER_DEFAULT.cta.href, 'tel:+18889779085')

@@ -128,7 +128,12 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
       case 'financing':
         return <RentalFinancing />
       case 'faq':
-        return <LandingFaqSection faqs={RENTAL_FAQS} />
+        return (
+          // As the rent-to-own page's FAQ: no heading bar (the video above introduces it), so less space on top.
+          <div className="bg-white px-[5%] pb-12 pt-6 sm:pb-16 sm:pt-8 dark:bg-neutral-950">
+            <LandingFaqSection faqs={RENTAL_FAQS} heading={null} bare />
+          </div>
+        )
     }
   }
 
