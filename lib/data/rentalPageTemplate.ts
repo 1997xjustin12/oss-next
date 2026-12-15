@@ -25,16 +25,22 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   featured: 'Rental container cards (your depot’s prices)',
   trustedBy: 'Trusted by (logos)',
   video: 'Video (rental FAQs)',
+  faq: 'FAQ (no heading)',
   intro: 'Intro',
   instantPricing: 'Instant pricing (ZIP box)',
   why: 'Why rent from us',
   socialProof: 'Reviews and logos',
   products: 'Rental products',
   financing: 'Financing',
-  faq: 'FAQ',
 }
 
 export const RENTAL_SECTION_ORDER = Object.keys(RENTAL_SECTION_LABELS) as RentalSectionType[]
+
+/**
+ * Today's sections the 2026 design leaves out (it ends with the FAQ): after
+ * the FAQ and hidden, so each is one switch away in the admin. §4.14.
+ */
+export const RENTAL_HIDDEN_BY_DEFAULT: readonly RentalSectionType[] = ['intro', 'instantPricing', 'why', 'socialProof', 'products', 'financing']
 
 /** §4.1, from the 2026 design: the rent-to-own page's yellow, the rental offer. */
 export const RENTAL_TOP_BAR_DEFAULT: RentalTopBarProps = {
@@ -291,7 +297,7 @@ export const RENTAL_PAGE_DEFAULT: RentalPageTemplate = {
   sections: RENTAL_SECTION_ORDER.map((type) => ({
     id: type,
     type,
-    enabled: true,
+    enabled: !RENTAL_HIDDEN_BY_DEFAULT.includes(type),
     ...(hasRentalSettings(type) ? { props: RENTAL_SECTION_DEFAULTS[type] } : {}),
   })),
 }
