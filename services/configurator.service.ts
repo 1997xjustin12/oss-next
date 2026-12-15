@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import { CACHE_TAGS, SHELL_OUTAGE_CACHE_LIFE } from '@/config/cache'
+import { CACHE_TAGS, OUTAGE_CACHE_LIFE, SHELL_OUTAGE_CACHE_LIFE } from '@/config/cache'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { conditionSlug, gradeSlug, sizeSlug } from '@/lib/containerSpecTerms'
 import { resolveContainerVariant } from '@/lib/containerVariant'
@@ -9,7 +9,7 @@ import { getContainerVideo } from '@/lib/containerVideo'
 import { getCustomFieldValue, isInStockHit } from '@/lib/pricing'
 import { normaliseRating } from '@/lib/ratings'
 import { comparePrices, lowestOffer, type CompareOffer } from '@/lib/rentalCompare'
-import { ALL_RESULTS_CAP, cachedCustomFieldsSearch, getShippingContainersByLocation } from '@/services/search.service'
+import { ALL_RESULTS_CAP, customFieldsSearchWithin, getShippingContainersByLocation } from '@/services/search.service'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ConfiguratorPaymentType, ConfiguratorProduct } from '@/lib/configurator'
@@ -53,22 +53,46 @@ function toConfiguratorProduct(hit: FormattedContainerHit, pdpMedia: PdpMediaOve
  * unpriced listings are left out, so their options show as unavailable.
  *
  * Throws when the search does: a failure is not cached as an empty depot.
+ * It throws here, outside the cache: during a build an error thrown inside a
+ * `'use cache'` function fails the page even when the page catches it (the
+ * rent-to-own and rental pages do), as the depot search once did
+ * (/shipping-container-rent-to-own-financing-old, 2026-12-15; the same
+ * reason as cachedLocationPool's).
  */
 export async function getConfiguratorProducts(
   location: string,
   paymentType: ConfiguratorPaymentType,
 ): Promise<ConfiguratorProduct[]> {
+  const result = await cachedConfiguratorProducts(location, paymentType)
+  if (!result.ok) throw new Error(`[configurator] the ${paymentType} products at ${location} could not be read`)
+  return result.products
+}
+
+/** getConfiguratorProducts' cache: a failure answers `{ ok: false }`, kept a minute only. */
+async function cachedConfiguratorProducts(
+  location: string,
+  paymentType: ConfiguratorPaymentType,
+): Promise<{ ok: true; products: ConfiguratorProduct[] } | { ok: false }> {
   'use cache'
-  cacheLife('minutes')
   cacheTag(CACHE_TAGS.ALL, CACHE_TAGS.PRODUCTS)
 
-  // The overrides read carries its own tag into this entry, so a save in
-  // Admin → Container Media refreshes the configurator too.
-  const [hits, pdpMedia] = await Promise.all([getShippingContainersByLocation(location), getPdpMediaOverrides()])
-  return hits
-    .filter((hit) => getCustomFieldValue(hit, 'payment_type') === paymentType)
-    .filter((hit) => hit.sale_price > 0 && isInStockHit(hit))
-    .map((hit) => toConfiguratorProduct(hit, pdpMedia))
+  try {
+    // The overrides read carries its own tag into this entry, so a save in
+    // Admin → Container Media refreshes the configurator too.
+    const [hits, pdpMedia] = await Promise.all([getShippingContainersByLocation(location), getPdpMediaOverrides()])
+    cacheLife('minutes')
+    return {
+      ok: true,
+      products: hits
+        .filter((hit) => getCustomFieldValue(hit, 'payment_type') === paymentType)
+        .filter((hit) => hit.sale_price > 0 && isInStockHit(hit))
+        .map((hit) => toConfiguratorProduct(hit, pdpMedia)),
+    }
+  } catch (err) {
+    console.error('[configurator] products at', location, 'failed:', err)
+    cacheLife(OUTAGE_CACHE_LIFE)
+    return { ok: false }
+  }
 }
 
 /** What the compared container's listings carry, as custom field values. */
@@ -84,8 +108,9 @@ const COMPARE_FILTERS = { length_width: ["20'"], condition: ['Used'], grade: ['W
  * build. The national listing ("Various North America") is left out: it is not
  * a depot, and not the cheapest (2026-12-14: $1,350 to buy against Chicago's
  * $1,099). Cached for hours; a price change reaches it through the products
- * tag. Null when the search fails or nothing is listed: the table then waits
- * for the visitor's depot.
+ * tag. Null when the search fails, takes over 20 s (each search runs
+ * uncached with a deadline, so a stalled backend can't fail the build) or
+ * nothing is listed: the table then waits for the visitor's depot.
  */
 export async function getLowestCompareOffer(): Promise<CompareOffer | null> {
   'use cache'
@@ -93,7 +118,7 @@ export async function getLowestCompareOffer(): Promise<CompareOffer | null> {
 
   try {
     const search = (paymentType: ConfiguratorPaymentType) =>
-      cachedCustomFieldsSearch({ filters: { ...COMPARE_FILTERS, payment_type: [paymentType] }, page: 0, hitsPerPage: ALL_RESULTS_CAP })
+      customFieldsSearchWithin({ filters: { ...COMPARE_FILTERS, payment_type: [paymentType] }, page: 0, hitsPerPage: ALL_RESULTS_CAP })
     const [rental, buy, rto] = await Promise.all([search('rental'), search('buy'), search('rto')])
 
     const byDepot = new Map<string, { rental: ConfiguratorProduct[]; buy: ConfiguratorProduct[]; rto: ConfiguratorProduct[] }>()
