@@ -287,6 +287,8 @@ export async function getProducts() {
 | `CACHE_TAGS.HOMEPAGE` | `'homepage'` | Homepage-specific content |
 | `CACHE_TAGS.PAGES` | `'pages'` | Converted WordPress pages (Django pages API) |
 | `CACHE_TAGS.SEO` | `'seo'` | Per-page SEO overrides from the admin Page Configurator |
+| `CACHE_TAGS.RENTAL_PAGE` | `'rental-page'` | The rental page's template (Admin → Rental Page) |
+| `CACHE_TAGS.RENTAL_TOP_BAR` | `'rental-top-bar'` | The rental page's top bar; the site layout reads it, so it is on every page (refresh in the background) |
 | `CACHE_TAGS.PDP_MEDIA` | `'pdp-media'` | Shipping-container photos, video images and spec sheets set in Admin → Container Media |
 | `CACHE_TAGS.PRICING` | `'pricing'` | Every delivery figure (product page, quote page) and cart/checkout totals; the backend sends it to `/api/revalidate` when rates or prices change |
 | `CACHE_TAGS.ORDERS` | `'orders'` | Order data |

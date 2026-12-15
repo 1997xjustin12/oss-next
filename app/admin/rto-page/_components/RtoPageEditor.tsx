@@ -8,47 +8,10 @@ import { ChevronRight, GripVertical } from 'lucide-react'
 import { discardRtoPageAction, publishRtoPageAction, saveRtoPageDraftAction } from '@/actions/rtoPage'
 import { EditorShell } from '@/components/admin/EditorShell'
 import { DrawerPanel, Switch, same } from '@/components/admin/SectionDrawers'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, STEPS_HINTS } from '@/components/admin/rtoSectionHints'
 import { ValueEditor, type FieldHints } from '@/components/admin/ValueEditor'
 import { RTO_SECTION_DEFAULTS, RTO_SECTION_LABELS } from '@/lib/data/rtoPageTemplate'
 import type { RtoPageTemplate, RtoSectionInstance } from '@/types/rtoPage'
-
-const ALIGN_OPTIONS = [
-  { value: 'left', label: 'Left' },
-  { value: 'center', label: 'Centre' },
-  { value: 'right', label: 'Right' },
-]
-
-const HERO_HINTS: FieldHints = {
-  images: {
-    label: 'Background photos',
-    itemLabel: 'Photo',
-    newItem: { src: '', alt: '', width: 1600, height: 1067 },
-    help: 'Up to three, side by side (a phone shows the first only). None: the fallback colour. Upload in Admin → Media, then pick.',
-  },
-  'images.*.alt': { label: 'Description', help: 'Decorative here, so it is not read out; it helps you tell photos apart.' },
-  'images.*.width': { kind: 'hidden' },
-  'images.*.height': { kind: 'hidden' },
-  fallbackColor: { label: 'Fallback colour', kind: 'color', help: 'Shows while the photos load, and alone when there are none.' },
-  overlay: { label: 'Dark layer over the photos (0–90 %)', help: 'Keeps white text readable. 0: none.' },
-  ribbon: { label: 'Corner ribbon' },
-  'ribbon.show': { label: 'Show the ribbon' },
-  'ribbon.text': { label: 'Text', help: 'Up to 60 characters.' },
-  'ribbon.background': { label: 'Ribbon colour', kind: 'color' },
-  'ribbon.color': { label: 'Text colour', kind: 'color' },
-  heading: { label: 'Heading (the page’s h1)' },
-  subheading: { label: 'Subheading', multiline: true, help: 'Mark highlighted words with [[ ]].' },
-  headingColor: { label: 'Heading colour', kind: 'color' },
-  textColor: { label: 'Subheading colour', kind: 'color' },
-  highlightColor: { label: 'Highlight colour', kind: 'color', help: 'The [[marked]] words.' },
-  align: { label: 'Text alignment', kind: 'select', options: ALIGN_OPTIONS },
-}
-
-const CHECKS_HINTS: FieldHints = {
-  items: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'One to six short lines (up to 80 characters each), spread across the strip.' },
-  background: { label: 'Background', kind: 'color', help: 'The check marks’ tick takes this colour too.' },
-  textColor: { label: 'Text colour', kind: 'color' },
-  iconColor: { label: 'Check-mark colour', kind: 'color' },
-}
 
 const LINK_HELP = 'Where it goes: #rto-configurator (the configurator above), a page on this site (/…), or tel:+18889779085.'
 
@@ -64,17 +27,6 @@ const OFFER_HINTS: FieldHints = {
   iconColor: { label: 'Check-mark colour', kind: 'color' },
   buttonColor: { label: 'Button colour', kind: 'color' },
   buttonTextColor: { label: 'Button text colour', kind: 'color' },
-}
-
-const STEPS_HINTS: FieldHints = {
-  eyebrow: { label: 'Small line above the heading', help: 'Shown in capitals. Empty: none.' },
-  heading: { label: 'Heading' },
-  steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', body: '' }, help: 'Two to six, numbered in order.' },
-  'steps.*.body': { label: 'Text', multiline: true },
-  accentColor: { label: 'Accent colour', kind: 'color', help: 'The small line, the step titles, the first circle and the line joining them.' },
-  circleColor: { label: 'Other circles', kind: 'color' },
-  headingColor: { label: 'Heading colour', kind: 'color' },
-  textColor: { label: 'Step text colour', kind: 'color' },
 }
 
 const APPLICATION_HINTS: FieldHints = {
@@ -113,18 +65,6 @@ const COMPARE_HINTS: FieldHints = {
   readMore: { label: 'Link under the cards' },
   'readMore.label': { label: 'Text', help: 'Empty: no link.' },
   'readMore.href': { label: 'Link', help: LINK_HELP },
-}
-
-const CONFIGURATOR_HINTS: FieldHints = {
-  optionStyle: {
-    label: 'Option buttons',
-    kind: 'select',
-    options: [
-      { value: 'figma', label: 'Figma design (square boxes, the chosen one navy)' },
-      { value: 'pdp', label: 'Product page (grey keys, the chosen one dark)' },
-    ],
-    help: 'How the size, condition, grade and term choices look. The options, prices and cart are the site’s own and are not edited here.',
-  },
 }
 
 const REVIEWS_HINTS: FieldHints = {

@@ -39,7 +39,8 @@ export default async function RentToOwnPage() {
     ...siteNodes(),
     webPageNode({
       path: ROUTES.RENT_TO_OWN,
-      name: heroOf(template).heading,
+      // Without the [[ ]] highlight marks.
+      name: heroOf(template).heading.replace(/\[\[|\]\]/g, ''),
       description: PAGE_SEO_DEFAULTS[ROUTES.RENT_TO_OWN]?.description,
     }),
     breadcrumbNode([{ name: 'Home', path: ROUTES.HOME }, { name: 'Rent-To-Own Shipping Containers' }]),

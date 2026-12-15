@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import { Stars } from '@/components/product/Stars'
 import { PlpLink } from '@/components/shared/PlpLink'
 import { featuredListingHref, type FeaturedContainer } from '@/config/featuredContainers'
+import { GOOGLE_REVIEW_STATS } from '@/config/reviews'
 import { formatMoney } from '@/lib/formatters'
 
 type Props = {
@@ -12,8 +14,13 @@ type Props = {
   pricePending: boolean
   /** Where the card goes, if not the buy listing for its container (the rent-to-own page: its rent-to-own listing). */
   href?: string
-  /** A monthly price (rent-to-own): cents kept, "/mo" after it. */
-  monthly?: boolean
+  /**
+   * How the price reads. `once` (default): "Starts at $2,850", with "Buy · Rent ·
+   * Rent-To-Own" under it. `mo` (rent-to-own): "Starts at $61.36/mo", cents
+   * kept, always above the button. `month` (rental): "Starting at $95/month",
+   * beside the button when it fits, with the Google rating under it.
+   */
+  priceStyle?: 'once' | 'mo' | 'month'
 }
 
 /**
@@ -28,7 +35,17 @@ type Props = {
  * The whole card is one link to the listing, filtered to this container; the
  * red "button" is part of it (a link cannot hold another link).
  */
-export function ContainerCard({ item, image, price, pricePending, href, monthly = false }: Props) {
+export function ContainerCard({ item, image, price, pricePending, href, priceStyle = 'once' }: Props) {
+  const monthly = priceStyle === 'mo'
+  const rental = priceStyle === 'month'
+  /**
+   * Price beside the button from this card width up. A rental card (the
+   * rental page's design: smaller title, price and button) needs more room for
+   * "Starting at $150/month" than "Starts at $2,850" does.
+   */
+  const row = rental
+    ? '@[19.5rem]:flex-row @[19.5rem]:items-center @[19.5rem]:justify-between @[19.5rem]:gap-3'
+    : '@[18.5rem]:flex-row @[18.5rem]:items-center @[18.5rem]:justify-between @[18.5rem]:gap-3'
   const desc = item.home?.desc ?? item.desc
   const ctaLabel = item.home?.ctaLabel ?? item.ctaLabel
 
@@ -48,7 +65,7 @@ export function ContainerCard({ item, image, price, pricePending, href, monthly 
         />
       </div>
 
-      <div className="mt-4 text-xl leading-tight font-medium text-neutral-800 sm:text-2xl">{item.type}</div>
+      <div className={`mt-4 leading-tight font-medium text-neutral-800 ${rental ? 'text-lg' : 'text-xl sm:text-2xl'}`}>{item.type}</div>
       <p className="mt-2 line-clamp-4 min-h-[3.75rem] text-justify text-[13px] leading-snug text-neutral-600">{desc}</p>
 
       {/*
@@ -59,24 +76,35 @@ export function ContainerCard({ item, image, price, pricePending, href, monthly 
         to share any card width with the button.
       */}
       <div className="@container mt-auto border-t border-neutral-300 pt-3">
-      <div className={`flex flex-col items-start gap-2 ${monthly ? '' : '@[18.5rem]:flex-row @[18.5rem]:items-center @[18.5rem]:justify-between @[18.5rem]:gap-3'}`}>
+      <div className={`flex flex-col items-start gap-2 ${monthly ? '' : row}`}>
         <div className={monthly ? 'w-full min-w-0' : 'min-w-0'}>
           {/* min-h holds the line while the price loads, or when there is none. */}
           {/* A monthly price is longer: sized to the card so it stays on one line in the narrowest (206 px at 1024). */}
-          <div className={`min-h-7 leading-tight font-medium whitespace-nowrap text-neutral-800 ${monthly ? 'text-base @[14rem]:text-xl @[18.5rem]:text-2xl' : 'text-xl @[18.5rem]:text-2xl'}`}>
+          <div className={`min-h-7 leading-tight ${rental ? 'font-semibold' : 'font-medium'} whitespace-nowrap text-neutral-800 ${monthly ? 'text-base @[14rem]:text-xl @[18.5rem]:text-2xl' : rental ? 'text-[17px]' : 'text-xl @[18.5rem]:text-2xl'}`}>
             {pricePending ? (
               <span aria-hidden className="inline-block h-6 w-36 animate-pulse rounded bg-stone-200" />
             ) : price !== null ? (
               monthly ? (
               <>Starts at {formatMoney(price)}<span className="text-[0.8em]">/mo</span></>
+            ) : rental ? (
+              <>Starting at {formatMoney(price).replace(/\.00$/, '')}/month</>
             ) : (
               <>Starts at {formatMoney(price).replace(/\.00$/, '')}</>
             )
             ) : null}
           </div>
-          <div className="mt-0.5 text-xs font-bold whitespace-nowrap text-green-700">Buy &middot; Rent &middot; Rent-To-Own</div>
+          {rental ? (
+            <div className="mt-1 flex items-center gap-1.5 text-xs whitespace-nowrap text-neutral-700">
+              <span className="underline">{GOOGLE_REVIEW_STATS.rating.toFixed(1)}</span>
+              <Stars count={Math.round(GOOGLE_REVIEW_STATS.rating)} className="h-3.5 w-3.5" />
+              <span>({GOOGLE_REVIEW_STATS.count})</span>
+              <span className="sr-only">Google reviews</span>
+            </div>
+          ) : (
+            <div className="mt-0.5 text-xs font-bold whitespace-nowrap text-green-700">Buy &middot; Rent &middot; Rent-To-Own</div>
+          )}
         </div>
-        <span className={`w-full shrink-0 bg-theme-primary px-3 py-2 text-center text-[13px] font-medium whitespace-nowrap text-white transition-colors group-hover:bg-theme-primary-dark sm:text-sm ${monthly ? '' : '@[18.5rem]:w-auto'}`}>
+        <span className={`w-full shrink-0 bg-theme-primary px-3 py-2 text-center font-medium whitespace-nowrap text-white transition-colors group-hover:bg-theme-primary-dark ${rental ? 'text-[13px] @[19.5rem]:w-auto @[19.5rem]:px-2.5 @[19.5rem]:text-xs' : `text-[13px] sm:text-sm ${monthly ? '' : '@[18.5rem]:w-auto'}`}`}>
           {ctaLabel}
         </span>
       </div>

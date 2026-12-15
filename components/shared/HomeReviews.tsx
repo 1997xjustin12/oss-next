@@ -180,6 +180,7 @@ export function HomeReviews({
   reviews,
   linked = true,
   scale = "home",
+  accentOnly = false,
 }: {
   heading?: string;
   reviews: Review[];
@@ -188,6 +189,8 @@ export function HomeReviews({
   /** Heading and rating-line sizes: the homepage's (default), or "section" for a page whose
    * section headings are 28px (the rent-to-own page). */
   scale?: "home" | "section";
+  /** Only the `[[…]]` words red, the rest dark (the rental page's design). Default: the whole heading red. */
+  accentOnly?: boolean;
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -230,7 +233,7 @@ export function HomeReviews({
       <div className="text-center">
         <h2
           id="home-reviews-title"
-          className={`text-2xl leading-tight font-bold text-theme-primary dark:text-red-400 ${scale === "section" ? "sm:text-[28px]" : "sm:text-3xl lg:text-[34px]"}`}
+          className={`text-2xl leading-tight font-bold ${accentOnly ? "text-theme-dark dark:text-white" : "text-theme-primary dark:text-red-400"} ${scale === "section" ? "sm:text-[28px]" : "sm:text-3xl lg:text-[34px]"}`}
         >
           <AccentText
             text={heading}

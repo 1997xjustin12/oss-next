@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import { CACHE_TAGS } from '@/config/cache'
+import { CACHE_TAGS, SHELL_OUTAGE_CACHE_LIFE } from '@/config/cache'
+import { DEFAULT_LOCATION } from '@/lib/constants'
 import { conditionSlug, gradeSlug, sizeSlug } from '@/lib/containerSpecTerms'
 import { resolveContainerVariant } from '@/lib/containerVariant'
 import { resolveCondition, resolveGrade } from '@/lib/containerOverview'
@@ -7,7 +8,8 @@ import { getContainerImages } from '@/lib/containerImages'
 import { getContainerVideo } from '@/lib/containerVideo'
 import { getCustomFieldValue, isInStockHit } from '@/lib/pricing'
 import { normaliseRating } from '@/lib/ratings'
-import { getShippingContainersByLocation } from '@/services/search.service'
+import { comparePrices, lowestOffer, type CompareOffer } from '@/lib/rentalCompare'
+import { ALL_RESULTS_CAP, cachedCustomFieldsSearch, getShippingContainersByLocation } from '@/services/search.service'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import type { ConfiguratorPaymentType, ConfiguratorProduct } from '@/lib/configurator'
@@ -67,4 +69,53 @@ export async function getConfiguratorProducts(
     .filter((hit) => getCustomFieldValue(hit, 'payment_type') === paymentType)
     .filter((hit) => hit.sale_price > 0 && isInStockHit(hit))
     .map((hit) => toConfiguratorProduct(hit, pdpMedia))
+}
+
+/** What the compared container's listings carry, as custom field values. */
+const COMPARE_FILTERS = { length_width: ["20'"], condition: ['Used'], grade: ['Wind and Water tight (WWT)'] }
+
+/**
+ * The rental page's "Rent Vs. Buy Vs. Rent-To-Own" table before the visitor
+ * gives a ZIP: the depot with the lowest offer for a used 20 ft WWT, and its
+ * three prices (lib/rentalCompare.ts picks it).
+ *
+ * Three searches across every depot (one per way to pay, filtered to that
+ * container), not one per depot: the depot searches are the slow part of a
+ * build. The national listing ("Various North America") is left out: it is not
+ * a depot, and not the cheapest (2026-12-14: $1,350 to buy against Chicago's
+ * $1,099). Cached for hours; a price change reaches it through the products
+ * tag. Null when the search fails or nothing is listed: the table then waits
+ * for the visitor's depot.
+ */
+export async function getLowestCompareOffer(): Promise<CompareOffer | null> {
+  'use cache'
+  cacheTag(CACHE_TAGS.ALL, CACHE_TAGS.PRODUCTS)
+
+  try {
+    const search = (paymentType: ConfiguratorPaymentType) =>
+      cachedCustomFieldsSearch({ filters: { ...COMPARE_FILTERS, payment_type: [paymentType] }, page: 0, hitsPerPage: ALL_RESULTS_CAP })
+    const [rental, buy, rto] = await Promise.all([search('rental'), search('buy'), search('rto')])
+
+    const byDepot = new Map<string, { rental: ConfiguratorProduct[]; buy: ConfiguratorProduct[]; rto: ConfiguratorProduct[] }>()
+    const add = (type: 'rental' | 'buy' | 'rto', hits: FormattedContainerHit[]) => {
+      for (const hit of hits) {
+        if (!(hit.sale_price > 0) || !isInStockHit(hit)) continue
+        const product = toConfiguratorProduct(hit, {})
+        if (!product.location || product.location === DEFAULT_LOCATION) continue
+        const depot = byDepot.get(product.location) ?? { rental: [], buy: [], rto: [] }
+        depot[type].push(product)
+        byDepot.set(product.location, depot)
+      }
+    }
+    add('rental', rental.hits)
+    add('buy', buy.hits)
+    add('rto', rto.hits)
+
+    cacheLife('hours')
+    return lowestOffer([...byDepot].map(([location, products]) => ({ location, prices: comparePrices(products) })))
+  } catch (err) {
+    console.error('[configurator] lowest compare offer failed:', err)
+    cacheLife(SHELL_OUTAGE_CACHE_LIFE)
+    return null
+  }
 }

@@ -23,7 +23,7 @@ export function hexOr(v: unknown, fallback: string): string {
 }
 
 /** Trimmed text up to `max` characters; else the fallback (also for empty text when `required`). */
-function textOr(v: unknown, fallback: string, max: number, required = true): string {
+export function textOr(v: unknown, fallback: string, max: number, required = true): string {
   if (typeof v !== 'string') return fallback
   const s = v.trim()
   if (s.length > max) return fallback
@@ -43,7 +43,7 @@ export function isSiteImage(src: string): boolean {
 
 const size = (v: unknown): number | undefined => (Number.isInteger(v) && (v as number) > 0 && (v as number) <= 10_000 ? (v as number) : undefined)
 
-function conformImage(raw: unknown): RtoImage | null {
+export function conformImage(raw: unknown): RtoImage | null {
   const r = obj(raw)
   const src = typeof r?.src === 'string' ? r.src.trim() : ''
   if (!r || !src || !isSiteImage(src)) return null
@@ -105,7 +105,7 @@ export function isSafeHref(href: string): boolean {
   return href.startsWith('/') && !href.startsWith('//') && !/[\s\\]/.test(href)
 }
 
-function conformLink(raw: unknown, base: RtoLink): RtoLink {
+export function conformLink(raw: unknown, base: RtoLink): RtoLink {
   const r = obj(raw)
   const href = typeof r?.href === 'string' ? r.href.trim() : ''
   return { label: textOr(r?.label, base.label, 40), href: isSafeHref(href) ? href : base.href }
@@ -157,6 +157,8 @@ export function conformSteps(raw: unknown, base: RtoStepsProps = RTO_STEPS_DEFAU
     steps: steps.length >= MIN_STEPS ? steps : structuredClone(base.steps),
     accentColor: hexOr(r.accentColor, base.accentColor),
     circleColor: hexOr(r.circleColor, base.circleColor),
+    // Records saved before the switch existed keep the RTO look.
+    highlightFirst: typeof r.highlightFirst === 'boolean' ? r.highlightFirst : (base.highlightFirst ?? true),
     headingColor: hexOr(r.headingColor, base.headingColor),
     textColor: hexOr(r.textColor, base.textColor),
   }

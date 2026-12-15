@@ -188,7 +188,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
         </div>
 
         <h2 id="rto-configurator-title" className="mt-4 text-lg font-bold leading-snug text-theme-dark sm:text-xl dark:text-white">
-          {selected?.title ?? 'Rent-to-Own Shipping Container'}
+          {selected?.title ?? `${ORDER_LABEL[paymentType]} Shipping Container`}
         </h2>
 
         <div className="mt-3 space-y-3">
