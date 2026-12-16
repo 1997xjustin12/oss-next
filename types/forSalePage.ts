@@ -27,6 +27,7 @@ export type ForSaleSectionType =
   | 'states'
   | 'trustedBy'
   | 'video'
+  | 'faq'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -37,7 +38,6 @@ export type ForSaleSectionType =
   | 'types'
   | 'options'
   | 'guarantee'
-  | 'faq'
 
 /** The announcement bar above the site header, on this page only: the rental page's bar, with this page's words. */
 export type ForSaleTopBarProps = RentalTopBarProps

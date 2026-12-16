@@ -117,7 +117,12 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
       case 'guarantee':
         return <ForSaleGuarantee />
       case 'faq':
-        return <LandingFaqSection faqs={FOR_SALE_FAQS} />
+        return (
+          // As the rental and rent-to-own pages' FAQ: no heading (the video above introduces it), so less space on top.
+          <div className="bg-white px-[5%] pb-12 pt-6 sm:pb-16 sm:pt-8 dark:bg-neutral-950">
+            <LandingFaqSection faqs={FOR_SALE_FAQS} heading={null} bare />
+          </div>
+        )
     }
   }
 

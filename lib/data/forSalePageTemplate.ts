@@ -27,6 +27,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   states: 'States we deliver to (dark band)',
   trustedBy: 'Trusted by (logos)',
   video: 'Video (buying FAQs)',
+  faq: 'FAQ (no heading)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -35,7 +36,6 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   why: 'Why buy from On-Site Storage (+ video)',
   options: 'Rental and financing options',
   guarantee: 'Money-back guarantee',
-  faq: 'FAQ',
 }
 
 export const FOR_SALE_SECTION_ORDER = Object.keys(FOR_SALE_SECTION_LABELS) as ForSaleSectionType[]
