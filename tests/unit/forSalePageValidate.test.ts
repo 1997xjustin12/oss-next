@@ -6,7 +6,8 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformStates, conformAccessories, conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformFaq, conformStates, conformAccessories, conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { FOR_SALE_FAQS, forSaleFaqs } = await import('@/lib/data/forSaleContent')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -16,8 +17,9 @@ describe('conformForSalePage', () => {
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
     assert.deepEqual(types(out).slice(0, 15), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states', 'trustedBy', 'video', 'faq'])
+    assert.ok(out.sections.every((s) => s.props !== undefined))
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 23)
+    assert.equal(out.sections.length, 15)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,10 +43,10 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 23)
+    assert.equal(out.sections.length, 15)
   })
 
-  it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
+  it('drops unknown and repeated sections; bad settings fall back field by field; the removed old sections are dropped', () => {
     const out = conformForSalePage({
       sections: [
         { type: 'hero', enabled: true, props: { heading: '', overlay: 500, align: 'sideways', ribbon: { show: false } } },
@@ -61,7 +63,7 @@ describe('conformForSalePage', () => {
     assert.equal(hero.overlay, 90)
     assert.equal(hero.align, FOR_SALE_HERO_DEFAULT.align)
     assert.equal(hero.ribbon.show, false)
-    assert.equal(out.sections.find((s) => s.type === 'intro')?.props, undefined)
+    assert.ok(!types(out).includes('intro' as never))
     // The bar is never empty; a bad colour falls back.
     assert.equal(out.topBar.text, FOR_SALE_TOP_BAR_DEFAULT.text)
     assert.equal(out.topBar.background, FOR_SALE_TOP_BAR_DEFAULT.background)
@@ -208,5 +210,22 @@ describe('conformForSalePage', () => {
     assert.equal(forSalePropsOf(out, 'video').youtubeId, 'waZEXjqYRxM')
     const bad = conformForSalePage({ sections: [{ type: 'video', enabled: true, props: { youtubeId: 'not a video' } }] })
     assert.equal(forSalePropsOf(bad, 'video').youtubeId, '_eezA15UXHM')
+  })
+
+  it('the FAQ: today’s six by default; a question missing either half is dropped; an empty list stays empty', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'faq')
+    assert.equal(d.items.length, 6)
+    assert.equal(d.items[0].question, 'What is a shipping container?')
+    const out = conformFaq({ items: [{ question: '  Q1 ', answer: 'A1\r\n\r\nA2' }, { question: 'Q2', answer: '' }, { question: '', answer: 'x' }, 'junk'] })
+    assert.deepEqual(out.items, [{ question: 'Q1', answer: 'A1\n\nA2' }])
+    assert.deepEqual(conformFaq({ items: [] }).items, [])
+    assert.deepEqual(conformFaq(null), d)
+  })
+
+  it('the FAQ’s answers: a blank line starts a paragraph; the location pages keep today’s six', () => {
+    const [faq] = forSaleFaqs([{ question: 'Q', answer: 'One\nline.\n\nTwo.' }])
+    assert.deepEqual(faq.answer, [{ p: ['One line.'] }, { p: ['Two.'] }])
+    assert.equal(FOR_SALE_FAQS.length, 6)
+    assert.deepEqual(FOR_SALE_FAQS[1].answer, [{ p: [forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'faq').items[1].answer] }])
   })
 })

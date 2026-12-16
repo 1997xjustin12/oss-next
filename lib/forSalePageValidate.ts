@@ -1,8 +1,8 @@
-import { FOR_SALE_STATES_DEFAULT, FOR_SALE_ACCESSORIES_DEFAULT, FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_FAQ_DEFAULT, FOR_SALE_STATES_DEFAULT, FOR_SALE_ACCESSORIES_DEFAULT, FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
 import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, conformTrustedBy, conformVideo, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps, ForSaleAccessoriesProps, ForSaleStatesProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps, ForSaleAccessoriesProps, ForSaleStatesProps, ForSaleFaqProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -198,6 +198,19 @@ export function conformStates(raw: unknown, base: ForSaleStatesProps = FOR_SALE_
   }
 }
 
+/** The FAQ: up to 30 questions, each with a question and an answer (one missing either is dropped). */
+export function conformFaq(raw: unknown, base: ForSaleFaqProps = FOR_SALE_FAQ_DEFAULT): ForSaleFaqProps {
+  const r = obj(raw)
+  if (!r || !Array.isArray(r.items)) return structuredClone(base)
+  const items = r.items.flatMap((item) => {
+    const i = obj(item)
+    const question = typeof i?.question === 'string' ? i.question.replace(/\s+/g, ' ').trim().slice(0, 200) : ''
+    const answer = typeof i?.answer === 'string' ? i.answer.replace(/\r\n/g, '\n').trim().slice(0, 3000) : ''
+    return question && answer ? [{ question, answer }] : []
+  })
+  return { items: items.slice(0, 30) }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
@@ -214,6 +227,7 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   states: conformStates,
   trustedBy: conformTrustedBy,
   video: conformVideo,
+  faq: conformFaq,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

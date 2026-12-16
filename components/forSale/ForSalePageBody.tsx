@@ -1,6 +1,5 @@
 import { Fragment, Suspense, type ReactNode } from 'react'
 import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
-import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { RtoVideo } from '@/components/rentToOwn/RtoVideo'
@@ -8,26 +7,19 @@ import { HomeReviews } from '@/components/shared/HomeReviews'
 import { StatesSection } from '@/components/shared/StatesSection'
 import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
-import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
-import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
-import { LandingThreeSteps } from '@/components/shared/LandingThreeSteps'
 import { DEFAULT_LOCATION } from '@/lib/constants'
-import { FOR_SALE_FAQS, FOR_SALE_FEATURED_SPECS } from '@/lib/data/forSaleContent'
+import { forSaleFaqs } from '@/lib/data/forSaleContent'
 import { ForSaleConfigurator } from './ForSaleConfigurator'
-import { ForSaleGuarantee } from './ForSaleGuarantee'
-import { ForSaleIntro } from './ForSaleIntro'
-import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
 import { ForSaleHowToBuy } from './ForSaleHowToBuy'
 import { ForSaleAccessories } from './ForSaleAccessories'
 import { ForSaleCards } from './ForSaleCards'
 import { ForSaleQuote } from './ForSaleQuote'
 import { ForSaleSizes } from './ForSaleSizes'
-import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { SizeOffer } from '@/lib/sizeCompare'
-import type { ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps, ForSaleStatesProps } from '@/types/forSalePage'
+import type { ForSaleFaqProps, ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps, ForSaleStatesProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 type Props = {
@@ -96,33 +88,20 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
       }
       case 'video':
         return <RtoVideo video={section.props as RtoVideoProps} headingId="for-sale-video" />
-      case 'intro':
-        return <ForSaleIntro />
-      case 'featured':
-        return <LocationFeaturedContainers specs={FOR_SALE_FEATURED_SPECS} className="pb-12 sm:pb-16" />
-      case 'instantPricing':
-        return <LandingInstantPricing bg="red" ptype="buy" />
       case 'howToBuy':
         return <ForSaleHowToBuy section={section.props as ForSaleHowToBuyProps} />
-      case 'steps':
-        return <LandingThreeSteps ptype="buy" />
-      case 'socialProof':
-        return <LandingSocialProof reviews={reviews} />
-      case 'why':
-        return <ForSaleWhy />
       case 'types':
         return <ForSaleCards section={section.props as ForSaleCardsProps} headingId="for-sale-types" />
-      case 'options':
-        return <ForSaleOptions />
-      case 'guarantee':
-        return <ForSaleGuarantee />
-      case 'faq':
+      case 'faq': {
+        const faqs = forSaleFaqs((section.props as ForSaleFaqProps).items)
+        if (faqs.length === 0) return null
         return (
           // As the rental and rent-to-own pages' FAQ: no heading (the video above introduces it), so less space on top.
           <div className="bg-white px-[5%] pb-12 pt-6 sm:pb-16 sm:pt-8 dark:bg-neutral-950">
-            <LandingFaqSection faqs={FOR_SALE_FAQS} heading={null} bare />
+            <LandingFaqSection faqs={faqs} heading={null} bare />
           </div>
         )
+      }
     }
   }
 
