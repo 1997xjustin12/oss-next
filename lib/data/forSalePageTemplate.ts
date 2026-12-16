@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -19,6 +19,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   specials: 'Onsite specials (photo banner and black band)',
   howToBuy: 'How to buy in 4 steps',
   quote: 'Quote form (free container quote)',
+  sizes: 'Size table (live depot prices)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -145,6 +146,56 @@ export const FOR_SALE_QUOTE_DEFAULT: ForSaleQuoteProps = {
   textColor: '#FFFFFF',
 }
 
+/** §4.8, from the 2026 design. The prices are live (the visitor's depot, else the default depot). */
+export const FOR_SALE_SIZES_DEFAULT: ForSaleSizesProps = {
+  heading: 'Find The Right Container [[Size For You]]',
+  headingColor: '#333333',
+  accentColor: '#BD112A',
+  labels: {
+    feature: 'Feature',
+    price: { label: 'Starting Price', note: '({location} Depot)' },
+    exterior: { label: 'Exterior Size', note: '(Footprint)' },
+    interior: { label: 'Interior Space', note: '(Usable Room)' },
+    uses: { label: 'Best Used For (Common Applications)', note: '' },
+  },
+  standard20: {
+    label: '20ft Standard',
+    exterior: `20' long × 8' wide × 8'6" tall`,
+    interior: `19'4" long × 7'9" wide × 7'10" tall`,
+    uses: [
+      '[[Residential & personal storage:]] Fits in a standard driveway for yard tools, mowers, ATVs, and seasonal gear',
+      '[[Home renovations & moves:]] Holds furniture, appliances, and boxed belongings',
+      '[[Retail & seasonal overflow:]] Keeps extra store stock, fixtures, or local business inventory secure on-site',
+      '[[Small job sites:]] Locks up hand tools, compact equipment, and daily contractor supplies',
+    ],
+  },
+  standard40: {
+    label: '40ft Standard',
+    exterior: `40' long × 8' wide × 8'6" tall`,
+    interior: `39'5" long × 7'9" wide × 7'10" tall`,
+    uses: [
+      '[[Residential & vehicle storage:]] Stores cars, tractors, farm equipment, and large personal property collections',
+      '[[Full-home moves & remodels:]] Holds the entire contents of a large household in one secure container',
+      '[[Commercial & warehouse overflow:]] Fits up to 20 standard pallets on the floor for bulk business inventory',
+      '[[Large construction sites:]] Stores lumber, piping, scaffolding, and heavy crew equipment',
+    ],
+  },
+  highCube40: {
+    label: '40ft High Cube',
+    exterior: `40' long × 8' wide × 9'6" tall`,
+    interior: `39'5" long × 7'9" wide × 8'10" tall`,
+    uses: [
+      '[[Residential & vehicle storage:]] Stores cars, tractors, farm equipment, and large personal property collections',
+      '[[Full-home moves & remodels:]] Holds the entire contents of a large household in one secure container',
+      '[[Commercial & warehouse overflow:]] Fits up to 20 standard pallets on the floor for bulk business inventory',
+      '[[Large construction sites:]] Stores lumber, piping, scaffolding, and heavy crew equipment',
+    ],
+  },
+  footnote: 'Sample pricing shown for {location} depot; actual rates may vary by location and availability.',
+  readMore: { label: 'Not Sure Which Container Size to Choose?', href: '/the-typical-size-of-shipping-containers-an-overview/' },
+  shadeColor: '#F5F5F5',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -153,6 +204,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   specials: FOR_SALE_SPECIALS_DEFAULT,
   howToBuy: FOR_SALE_HOW_TO_BUY_DEFAULT,
   quote: FOR_SALE_QUOTE_DEFAULT,
+  sizes: FOR_SALE_SIZES_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

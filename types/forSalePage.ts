@@ -20,6 +20,7 @@ export type ForSaleSectionType =
   | 'configurator'
   | 'specials'
   | 'quote'
+  | 'sizes'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -48,6 +49,45 @@ export type ForSaleSectionProps = {
   howToBuy: ForSaleHowToBuyProps
   /** §4.7 "Get A Free Container Quote": a heading, then the rental page's dark form panel. */
   quote: ForSaleQuoteProps
+  /** §4.8 "Find The Right Container Size For You": the three sizes side by side, with live prices. */
+  sizes: ForSaleSizesProps
+}
+
+/** A row heading, and the small line under it. */
+export type ForSaleSizesLabel = { label: string; note: string }
+
+/** One size's column. Its starting price is live: the depot's lowest purchase price in that size. */
+export type ForSaleSizesColumn = {
+  label: string
+  exterior: string
+  interior: string
+  /** `[[…]]` marks each line's bold start. */
+  uses: string[]
+}
+
+/** §4.8 The size table. The columns are fixed to the three sizes (their prices come from the depot). */
+export type ForSaleSizesProps = {
+  /** `[[…]]` marks the accent words. */
+  heading: string
+  headingColor: string
+  accentColor: string
+  labels: {
+    feature: string
+    /** `{location}` in the note becomes the depot the prices are from. */
+    price: ForSaleSizesLabel
+    exterior: ForSaleSizesLabel
+    interior: ForSaleSizesLabel
+    uses: ForSaleSizesLabel
+  }
+  standard20: ForSaleSizesColumn
+  standard40: ForSaleSizesColumn
+  highCube40: ForSaleSizesColumn
+  /** Under the table; `{location}` becomes the depot. Empty: none. */
+  footnote: string
+  /** Under the table, at the right. Empty label: none. */
+  readMore: RtoLink
+  /** The header row's and the row headings' background (light mode). */
+  shadeColor: string
 }
 
 /** §4.7 The heading above the panel, and the panel's words (RtoApplicationPanel). The form itself is not edited here. */

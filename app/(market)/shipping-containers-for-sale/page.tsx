@@ -8,7 +8,7 @@ import { landingFaqText } from '@/lib/data/containerLandingContent'
 import { FOR_SALE_FAQS } from '@/lib/data/forSaleContent'
 import { breadcrumbNode, faqNode, graph, siteNodes, webPageNode } from '@/lib/schema'
 import { resolvePageMetadata } from '@/lib/seo'
-import { getConfiguratorProducts } from '@/services/configurator.service'
+import { getConfiguratorProducts, getSizeCompareOffer } from '@/services/configurator.service'
 import { getForSalePage } from '@/services/forSalePage.service'
 import { getReviews } from '@/services/review.service'
 
@@ -32,11 +32,13 @@ export function generateMetadata() {
  * featured row, the review slider and the video are the client code.
  */
 export default async function ForSalePage() {
-  const [template, reviews, initialProducts] = await Promise.all([
+  const [template, reviews, initialProducts, sizeOffer] = await Promise.all([
     getForSalePage(),
     getReviews(),
     // Purchase products only. A failed search renders the configurator empty; it fetches in the browser.
     getConfiguratorProducts(DEFAULT_LOCATION, 'buy').catch(() => null),
+    // The size table before a ZIP: the default depot's buy prices (null on a failed search).
+    getSizeCompareOffer(),
   ])
 
   const faqShown = template.sections.some((s) => s.type === 'faq' && s.enabled)
@@ -54,7 +56,7 @@ export default async function ForSalePage() {
     <div className="page-fill bg-white dark:bg-neutral-950">
       <JsonLd data={jsonLd} />
       <PageHeadScripts path={ROUTES.FOR_SALE} />
-      <ForSalePageBody template={template} reviews={reviews} initialProducts={initialProducts} topBar="layout" />
+      <ForSalePageBody template={template} reviews={reviews} initialProducts={initialProducts} sizeOffer={sizeOffer} topBar="layout" />
     </div>
   )
 }

@@ -68,6 +68,45 @@ const QUOTE_HINTS: FieldHints = {
   textColor: { label: 'Panel text colour', kind: 'color' },
 }
 
+const SIZE_COLUMN_HINTS = (key: string, name: string): FieldHints => ({
+  [key]: { label: `${name} column` },
+  [`${key}.label`]: { label: 'Column heading' },
+  [`${key}.exterior`]: { label: 'Exterior size' },
+  [`${key}.interior`]: { label: 'Interior space' },
+  [`${key}.uses`]: { label: 'Best used for', itemLabel: 'Line', newItem: '', help: 'Up to eight. Mark the bold start of a line with [[ ]].' },
+})
+
+const LABEL_HINTS = (key: string, name: string, note = 'Small line under it. Empty: none.'): FieldHints => ({
+  [`labels.${key}`]: { label: name },
+  [`labels.${key}.label`]: { label: 'Heading' },
+  [`labels.${key}.note`]: { label: 'Note', help: note },
+})
+
+/** §4.8 The size table. The prices are live and not edited here. */
+const SIZES_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words and the link under the table.' },
+  labels: { label: 'Row headings' },
+  'labels.feature': { label: 'Top-left cell' },
+  ...LABEL_HINTS(
+    'price',
+    'Prices row',
+    '{location} becomes the depot the prices are from. The prices are live: each size’s lowest purchase price at the visitor’s depot (from their ZIP), else the default depot. Not edited here.',
+  ),
+  ...LABEL_HINTS('exterior', 'Exterior size row'),
+  ...LABEL_HINTS('interior', 'Interior space row'),
+  ...LABEL_HINTS('uses', 'Best-used-for row'),
+  ...SIZE_COLUMN_HINTS('standard20', '20 ft Standard'),
+  ...SIZE_COLUMN_HINTS('standard40', '40 ft Standard'),
+  ...SIZE_COLUMN_HINTS('highCube40', '40 ft High Cube'),
+  footnote: { label: 'Small print', help: '{location} becomes the depot the prices are from. Empty: none.' },
+  readMore: { label: 'Link under the table' },
+  'readMore.label': { label: 'Text', help: 'An arrow follows it. Empty: no link.' },
+  'readMore.href': { label: 'Link', help: 'A page on this site (/…).' },
+  shadeColor: { label: 'Shading', kind: 'color', help: 'The header row and the row headings’ background.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -80,6 +119,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   specials: { hints: SPECIALS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.specials },
   howToBuy: { hints: HOW_TO_BUY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.howToBuy },
   quote: { hints: QUOTE_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.quote },
+  sizes: { hints: SIZES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.sizes },
 }
 
 const CONFIG: SectionPageConfig = {
