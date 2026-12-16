@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 12), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states'])
+    assert.deepEqual(types(out).slice(0, 14), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states', 'trustedBy', 'video'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 21)
+    assert.equal(out.sections.length, 23)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 21)
+    assert.equal(out.sections.length, 23)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -198,5 +198,15 @@ describe('conformForSalePage', () => {
     const out = conformStates({ eyebrow: '', heading: '', text: '' })
     assert.deepEqual(out, { eyebrow: '', heading: d.heading, text: '' })
     assert.deepEqual(conformStates(42), d)
+  })
+
+  it('the logo band and the video: the design’s words and the buying FAQ video; a pasted link becomes its id; a bad one falls back', () => {
+    assert.equal(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'trustedBy').heading, '[[Trusted By]] Organizations Like')
+    const v = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'video')
+    assert.equal(v.youtubeId, '_eezA15UXHM')
+    const out = conformForSalePage({ sections: [{ type: 'video', enabled: true, props: { youtubeId: 'https://www.youtube.com/watch?v=waZEXjqYRxM' } }] })
+    assert.equal(forSalePropsOf(out, 'video').youtubeId, 'waZEXjqYRxM')
+    const bad = conformForSalePage({ sections: [{ type: 'video', enabled: true, props: { youtubeId: 'not a video' } }] })
+    assert.equal(forSalePropsOf(bad, 'video').youtubeId, '_eezA15UXHM')
   })
 })

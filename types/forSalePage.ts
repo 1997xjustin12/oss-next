@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoApplicationProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoApplicationProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -25,6 +25,8 @@ export type ForSaleSectionType =
   | 'accessories'
   | 'reviews'
   | 'states'
+  | 'trustedBy'
+  | 'video'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -65,6 +67,10 @@ export type ForSaleSectionProps = {
   reviews: RtoReviewsProps
   /** §4.13 The homepage's "Delivering Across All 50 States" band: its words; the state chips and their links are the site's own. */
   states: ForSaleStatesProps
+  /** §4.14 The rental page's logo band, heading on the left: its words; the logos are the homepage's. */
+  trustedBy: RtoTrustedByProps
+  /** §4.15 The rental page's video: a heading and one YouTube video. */
+  video: RtoVideoProps
 }
 
 /** §4.13 The states band's words. */

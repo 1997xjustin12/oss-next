@@ -1,5 +1,5 @@
 import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleStatesProps, ForSaleTopBarProps } from '@/types/forSalePage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template as the code ships it: what the page shows
@@ -25,6 +25,8 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   accessories: 'Popular accessories (pick 4 products)',
   reviews: 'Reviews (Google carousel)',
   states: 'States we deliver to (dark band)',
+  trustedBy: 'Trusted by (logos)',
+  video: 'Video (buying FAQs)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -295,6 +297,19 @@ export const FOR_SALE_STATES_DEFAULT: ForSaleStatesProps = {
   text: 'With {depots} depots nationwide, we deliver to residences, construction sites, farms, and businesses everywhere.',
 }
 
+/** §4.14: the rental page's heading (the design's "Organization" made plural). The logos are the site's own. */
+export const FOR_SALE_TRUSTED_BY_DEFAULT: RtoTrustedByProps = {
+  heading: '[[Trusted By]] Organizations Like',
+  intro: '',
+}
+
+/** §4.15, from the 2026 design: "Your Top 5 FAQs Answered" (5:29), the video the GBP pages play beside their FAQ. */
+export const FOR_SALE_VIDEO_DEFAULT: RtoVideoProps = {
+  heading: 'Your Top 5 FAQs Answered: Buying a Shipping Container Made Easy',
+  youtubeId: '_eezA15UXHM',
+  title: 'Your Top 5 FAQs Answered: Buying a Shipping Container Made Easy | On-Site Storage Solutions',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -309,6 +324,8 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   accessories: FOR_SALE_ACCESSORIES_DEFAULT,
   reviews: FOR_SALE_REVIEWS_DEFAULT,
   states: FOR_SALE_STATES_DEFAULT,
+  trustedBy: FOR_SALE_TRUSTED_BY_DEFAULT,
+  video: FOR_SALE_VIDEO_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
