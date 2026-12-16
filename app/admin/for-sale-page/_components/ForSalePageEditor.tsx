@@ -169,6 +169,17 @@ const STATES_HINTS: FieldHints = {
   text: { label: 'Text under the heading', multiline: true, help: '{depots} shows the depot count (today 50+), kept up to date from the location list. Empty: none. The state buttons and where they lead are the site’s own (the homepage’s) and are not edited here.' },
 }
 
+const TRUSTED_BY_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]]. The logos are the site’s own (the homepage’s) and are not edited here.' },
+  intro: { label: 'Line under the heading', multiline: true, help: 'Empty: no line.' },
+}
+
+const VIDEO_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]].' },
+  youtubeId: { label: 'Video', help: 'The YouTube id, or paste the YouTube link. The buying FAQ video is _eezA15UXHM. To show no video, hide the section.' },
+  title: { label: 'Video title', help: 'Read out by screen readers and shown on the player.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -186,6 +197,8 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   types: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.types },
   reviews: { hints: REVIEWS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.reviews },
   states: { hints: STATES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.states },
+  trustedBy: { hints: TRUSTED_BY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.trustedBy },
+  video: { hints: VIDEO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.video },
 }
 
 const CONFIG: SectionPageConfig = {

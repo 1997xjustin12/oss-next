@@ -3,8 +3,10 @@ import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
 import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
+import { RtoVideo } from '@/components/rentToOwn/RtoVideo'
 import { HomeReviews } from '@/components/shared/HomeReviews'
 import { StatesSection } from '@/components/shared/StatesSection'
+import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
@@ -26,7 +28,7 @@ import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { SizeOffer } from '@/lib/sizeCompare'
 import type { ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps, ForSaleStatesProps } from '@/types/forSalePage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 type Props = {
   template: ForSalePageTemplate
@@ -87,6 +89,13 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
         const states = section.props as ForSaleStatesProps
         return <StatesSection heading={states.heading} eyebrow={states.eyebrow} text={states.text} />
       }
+      case 'trustedBy': {
+        const trusted = section.props as RtoTrustedByProps
+        // The rental page's band, in colour; the heading on the left, as in the design.
+        return <TrustedBySection heading={trusted.heading} intro={trusted.intro} colour headingId="for-sale-trusted-by" />
+      }
+      case 'video':
+        return <RtoVideo video={section.props as RtoVideoProps} headingId="for-sale-video" />
       case 'intro':
         return <ForSaleIntro />
       case 'featured':
