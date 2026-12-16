@@ -1,5 +1,6 @@
 import { RENTAL_CARDS_DEFAULT, RENTAL_CLOSING_DEFAULT, RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
 import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, conformTrustedBy, conformVideo, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { conformSectionList } from '@/lib/sectionTemplate'
 import { RENTAL_CARD_SPECS, RENTAL_POINT_ICONS } from '@/types/rentalPage'
 import type { RentalCard, RentalCardSpec, RentalCardsProps, RentalClosingProps, RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
@@ -210,48 +211,25 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   closing: conformClosing,
 }
 
-const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)
-
 /**
  * The template: the top bar, and the known sections in the saved order, each
- * once. A section the record lacks (one added to the code since) goes in after
- * the section it follows in the code's order, shown. `base` is what fields
- * fall back to (the stored record when saving, else the default).
+ * once (lib/sectionTemplate.ts). A section the record lacks (one added to the
+ * code since) goes in after the section it follows in the code's order,
+ * shown. `base` is what fields fall back to (the stored record when saving,
+ * else the default).
  */
 export function conformRentalPage(raw: unknown, base: RentalPageTemplate = RENTAL_PAGE_DEFAULT): RentalPageTemplate {
   const r = obj(raw)
-  const list = Array.isArray(r?.sections) ? r.sections : []
-  const baseOf = (type: RentalSectionType) =>
-    base.sections.find((s) => s.type === type) ?? RENTAL_PAGE_DEFAULT.sections.find((s) => s.type === type)!
-  const seen = new Set<RentalSectionType>()
-  const sections: RentalSectionInstance[] = []
-
-  const build = (type: RentalSectionType, item: Raw | null): RentalSectionInstance => {
-    const fallback = baseOf(type)
-    const section: RentalSectionInstance = { id: type, type, enabled: typeof item?.enabled === 'boolean' ? item.enabled : fallback.enabled }
-    if (hasRentalSettings(type)) {
+  const sections = conformSectionList<RentalSectionType, RentalSectionInstance['props']>(r?.sections, {
+    order: RENTAL_SECTION_ORDER,
+    baseOf: (type) => base.sections.find((s) => s.type === type) ?? RENTAL_PAGE_DEFAULT.sections.find((s) => s.type === type)!,
+    conform: (type, rawProps, fallback) => {
+      if (!hasRentalSettings(type)) return undefined
       const conform = CONFORM[type] as (raw: unknown, base: unknown) => RentalSectionInstance['props']
-      section.props = conform(item ? item.props : undefined, fallback.props ?? RENTAL_SECTION_DEFAULTS[type])
-    }
-    return section
-  }
-
-  for (const entry of list) {
-    const item = obj(entry)
-    if (!item || !isType(item.type) || seen.has(item.type)) continue
-    seen.add(item.type)
-    sections.push(build(item.type, item))
-  }
-  RENTAL_SECTION_ORDER.forEach((type, i) => {
-    if (seen.has(type)) return
-    const section = build(type, list.length ? null : (obj(baseOf(type)) as Raw))
-    // After the nearest section before it in the code's order (first if none).
-    const before = RENTAL_SECTION_ORDER.slice(0, i).reverse()
-    const at = before.reduce((found, prev) => (found >= 0 ? found : sections.findIndex((s) => s.type === prev)), -1)
-    sections.splice(at + 1, 0, section)
-    seen.add(type)
+      return conform(rawProps, fallback ?? RENTAL_SECTION_DEFAULTS[type])
+    },
   })
-  return { topBar: conformTopBar(r?.topBar, base.topBar), sections }
+  return { topBar: conformTopBar(r?.topBar, base.topBar), sections: sections as RentalSectionInstance[] }
 }
 
 /** A section's settings in a template (always present after conformRentalPage). */
