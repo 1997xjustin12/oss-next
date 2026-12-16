@@ -163,6 +163,12 @@ export type RentalClosingProps = {
   cta: RtoLink
   /** A cut-out (transparent PNG or WebP) works best. Null: none. */
   image: RtoImage | null
+  /**
+   * The photo's height in px, from 1024 px wide and from 768 px (phones show
+   * no photo). Its width follows the photo. The band is shorter than the
+   * photo, so the difference is how far the photo stands above the band.
+   */
+  imageHeight: { desktop: number; tablet: number }
   background: string
   headingColor: string
   buttonColor: string

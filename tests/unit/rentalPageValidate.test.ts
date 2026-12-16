@@ -185,5 +185,9 @@ describe('form panel', () => {
     assert.equal(out.background, '#F2F2F2')
     const pic = conformClosing({ image: { src: '/images/team.png', alt: '', width: 500, height: 640 } })
     assert.deepEqual(pic.image, { src: '/images/team.png', alt: '', width: 500, height: 640 })
+    // Photo heights: whole px within range; out of range is clamped, junk falls back.
+    assert.deepEqual(closing.imageHeight, { desktop: 180, tablet: 170 })
+    assert.deepEqual(conformClosing({ imageHeight: { desktop: 999, tablet: '140.6' } }).imageHeight, { desktop: 320, tablet: 141 })
+    assert.deepEqual(conformClosing({ imageHeight: { desktop: 'tall', tablet: 10 } }).imageHeight, { desktop: 180, tablet: 100 })
   })
 })

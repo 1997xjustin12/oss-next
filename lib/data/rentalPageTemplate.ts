@@ -273,6 +273,7 @@ export const RENTAL_CLOSING_DEFAULT: RentalClosingProps = {
   heading: 'Ready to lock in your low monthly payment?',
   cta: { label: 'See my monthly payment', href: '#rental-configurator' },
   image: null,
+  imageHeight: { desktop: 180, tablet: 170 },
   background: '#F2F2F2',
   headingColor: '#111111',
   buttonColor: '#BD112A',

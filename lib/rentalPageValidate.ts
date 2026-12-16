@@ -163,6 +163,15 @@ export function conformCards(raw: unknown, base: RentalCardsProps = RENTAL_CARDS
   }
 }
 
+/** The closing banner's photo heights, px: desktop and tablet (the band is 140 px tall). */
+export const CLOSING_IMAGE_HEIGHT = { desktop: { min: 120, max: 320 }, tablet: { min: 100, max: 260 } } as const
+
+/** A whole number of px within [min, max]; anything else, the fallback. */
+function pxOr(v: unknown, fallback: number, { min, max }: { min: number; max: number }): number {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback
+}
+
 export function conformClosing(raw: unknown, base: RentalClosingProps = RENTAL_CLOSING_DEFAULT): RentalClosingProps {
   const r = obj(raw)
   if (!r) return structuredClone(base)
@@ -173,6 +182,10 @@ export function conformClosing(raw: unknown, base: RentalClosingProps = RENTAL_C
     cta: { label: textOr(cta?.label, base.cta.label, 40, false), href: conformLink(cta, base.cta).href },
     // null: removed on purpose; missing: the base's; a bad link: none.
     image: r.image === null ? null : r.image === undefined ? structuredClone(base.image) : conformImage(r.image),
+    imageHeight: {
+      desktop: pxOr(obj(r.imageHeight)?.desktop, base.imageHeight.desktop, CLOSING_IMAGE_HEIGHT.desktop),
+      tablet: pxOr(obj(r.imageHeight)?.tablet, base.imageHeight.tablet, CLOSING_IMAGE_HEIGHT.tablet),
+    },
     background: hexOr(r.background, base.background),
     headingColor: hexOr(r.headingColor, base.headingColor),
     buttonColor: hexOr(r.buttonColor, base.buttonColor),
