@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformConditions, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,7 +15,7 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 8), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions'])
+    assert.deepEqual(types(out).slice(0, 9), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types'])
     assert.ok(out.sections.every((s) => s.enabled))
     assert.equal(out.sections.length, 18)
   })
@@ -148,7 +148,7 @@ describe('conformForSalePage', () => {
     const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'conditions')
     assert.deepEqual(d.cards.map((c) => c.title), ['New (One-Trip)', 'Used', 'Refurbished'])
     assert.ok(d.cards.every((c) => c.href === '' && c.image === null))
-    const out = conformConditions({
+    const out = conformCards({
       cards: [
         { title: 'New', href: '/new-containers/', image: { src: '/images/new.webp', alt: 'New', width: 1200, height: 800 } },
         { title: 'Used', href: 'javascript:alert(1)' },
@@ -159,6 +159,16 @@ describe('conformForSalePage', () => {
     assert.equal(out.cards[0].href, '/new-containers/')
     assert.deepEqual(out.cards[0].image, { src: '/images/new.webp', alt: 'New', width: 1200, height: 800 })
     assert.equal(out.cards[1].href, '')
-    assert.deepEqual(conformConditions({ cards: [] }).cards, d.cards)
+    assert.deepEqual(conformCards({ cards: [] }).cards, d.cards)
+  })
+
+  it('the types cards: the old page’s three links and photos, grey cards on white; a stored record without a card colour gets the base’s', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'types')
+    assert.deepEqual(d.cards.map((c) => c.href), ['/dry-van-shipping-container/', '/reefer-refrigerated-container/', '/specialty-shipping-containers/'])
+    assert.ok(d.cards.every((c) => c.image))
+    assert.equal(d.cardColor, '#F4F4F4')
+    assert.equal(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'conditions').cardColor, '#FFFFFF')
+    const out = conformForSalePage({ sections: [{ type: 'types', enabled: true, props: { heading: 'Types', cards: d.cards } }] })
+    assert.equal(forSalePropsOf(out, 'types').cardColor, '#F4F4F4')
   })
 })

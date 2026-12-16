@@ -53,22 +53,26 @@ export type ForSaleSectionProps = {
   /** §4.8 "Find The Right Container Size For You": the three sizes side by side, with live prices. */
   sizes: ForSaleSizesProps
   /** §4.9 "Compare Container Conditions": a card per condition, each optionally a link. */
-  conditions: ForSaleConditionsProps
+  conditions: ForSaleCardsProps
+  /** §4.10 "Explore Container Types": the same cards, grey on white. */
+  types: ForSaleCardsProps
 }
 
-/** One condition card. Empty `href`: not a link. No image: a grey box. */
-export type ForSaleConditionCard = { image: RtoImage | null; title: string; body: string; href: string }
+/** One card (§4.9, §4.10). Empty `href`: not a link. No image: a grey box. */
+export type ForSaleCard = { image: RtoImage | null; title: string; body: string; href: string }
 
-/** §4.9 The heading, the grey band of cards, and a link under them. */
-export type ForSaleConditionsProps = {
+/** §4.9, §4.10 The heading, a band of cards, and a link under them. */
+export type ForSaleCardsProps = {
   /** `[[…]]` marks the accent words. */
   heading: string
   headingColor: string
   accentColor: string
   /** The band behind the cards (light mode). */
   background: string
+  /** The cards' own background (light mode). */
+  cardColor: string
   /** One to four. */
-  cards: ForSaleConditionCard[]
+  cards: ForSaleCard[]
   /** Under the cards. Empty label: none. */
   readMore: RtoLink
 }

@@ -2,7 +2,7 @@ import { FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE
 import { conformTopBar } from '@/lib/rentalPageValidate'
 import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleConditionCard, ForSaleConditionsProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -132,7 +132,7 @@ export function conformSizes(raw: unknown, base: ForSaleSizesProps = FOR_SALE_SI
   }
 }
 
-function conformConditionCard(raw: unknown, base: ForSaleConditionCard | undefined): ForSaleConditionCard {
+function conformCard(raw: unknown, base: ForSaleCard | undefined): ForSaleCard {
   const r = obj(raw)
   const href = typeof r?.href === 'string' ? r.href.trim() : ''
   return {
@@ -145,19 +145,20 @@ function conformConditionCard(raw: unknown, base: ForSaleConditionCard | undefin
   }
 }
 
-/** The condition cards: one to four, each with a title; none left: the base's. */
-export function conformConditions(raw: unknown, base: ForSaleConditionsProps = FOR_SALE_CONDITIONS_DEFAULT): ForSaleConditionsProps {
+/** The card sections (conditions, types): one to four cards, each with a title; none left: the base's. */
+export function conformCards(raw: unknown, base: ForSaleCardsProps = FOR_SALE_CONDITIONS_DEFAULT): ForSaleCardsProps {
   const r = obj(raw)
   if (!r) return structuredClone(base)
   const readMore = obj(r.readMore)
   const cards = Array.isArray(r.cards)
-    ? r.cards.map((card, i) => conformConditionCard(card, base.cards[i])).filter((card) => card.title).slice(0, 4)
+    ? r.cards.map((card, i) => conformCard(card, base.cards[i])).filter((card) => card.title).slice(0, 4)
     : []
   return {
     heading: textOr(r.heading, base.heading, 120),
     headingColor: hexOr(r.headingColor, base.headingColor),
     accentColor: hexOr(r.accentColor, base.accentColor),
     background: hexOr(r.background, base.background),
+    cardColor: hexOr(r.cardColor, base.cardColor),
     cards: cards.length ? cards : structuredClone(base.cards),
     // An empty label hides the link; its target is kept for when it comes back.
     readMore: { label: textOr(readMore?.label, base.readMore.label, 80, false), href: conformLink(readMore, base.readMore).href },
@@ -173,7 +174,8 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   howToBuy: conformHowToBuy,
   quote: conformQuote,
   sizes: conformSizes,
-  conditions: conformConditions,
+  conditions: conformCards,
+  types: conformCards,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

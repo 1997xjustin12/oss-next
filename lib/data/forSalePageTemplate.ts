@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSaleConditionsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -21,13 +21,13 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   quote: 'Quote form (free container quote)',
   sizes: 'Size table (live depot prices)',
   conditions: 'Compare conditions (cards)',
+  types: 'Explore container types (cards)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
   steps: 'Three steps',
   socialProof: 'Reviews and logos',
   why: 'Why buy from On-Site Storage (+ video)',
-  types: 'Shipping container types',
   options: 'Rental and financing options',
   guarantee: 'Money-back guarantee',
   faq: 'FAQ',
@@ -201,11 +201,12 @@ export const FOR_SALE_SIZES_DEFAULT: ForSaleSizesProps = {
  * §4.9, from the 2026 design. No photos and no card links until they are set
  * in the admin (the design's links weren't given).
  */
-export const FOR_SALE_CONDITIONS_DEFAULT: ForSaleConditionsProps = {
+export const FOR_SALE_CONDITIONS_DEFAULT: ForSaleCardsProps = {
   heading: 'Compare Container [[Conditions]]',
   headingColor: '#333333',
   accentColor: '#BD112A',
   background: '#F4F4F4',
+  cardColor: '#FFFFFF',
   cards: [
     {
       image: null,
@@ -229,6 +230,40 @@ export const FOR_SALE_CONDITIONS_DEFAULT: ForSaleConditionsProps = {
   readMore: { label: 'Should I Buy a New or Used Container?', href: '/new-and-used-shipping-containers-for-sale-pros-and-cons/' },
 }
 
+/**
+ * §4.10, from the 2026 design: grey cards on white. The photos and links are
+ * the old page's "Shipping Container Types" cards' (all three pages load);
+ * the Dry Van text's doubled "Dry Van Containers" at its start removed.
+ */
+export const FOR_SALE_TYPES_DEFAULT: ForSaleCardsProps = {
+  heading: 'Explore Container [[Types]]',
+  headingColor: '#333333',
+  accentColor: '#BD112A',
+  background: '#FFFFFF',
+  cardColor: '#F4F4F4',
+  cards: [
+    {
+      image: { src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/08/08113924/dry-van-image-66b4ae52c18db.webp', alt: 'Dry van shipping container', width: 530, height: 609 },
+      title: 'Dry Van Containers',
+      body: 'The most common shipping containers you see on ships, in ports, or being carried by trucks are known as dry van shipping containers. They come in different lengths and heights and they may have different door options such as double doors at one end, double doors at both ends, and open side containers with doors on the side.',
+      href: '/dry-van-shipping-container/',
+    },
+    {
+      image: { src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/10/07053012/Reefer.webp', alt: 'Refrigerated shipping container', width: 367, height: 426 },
+      title: 'Refrigerated (Reefer) Containers',
+      body: 'Refrigerated ISO shipping containers, also known as Reefers, are insulated shipping containers that are used to transport temperature-sensitive cargo. The refrigeration equipment is part of the bulkhead wall and comes with controls allowing you to manage the interior temperature.',
+      href: '/reefer-refrigerated-container/',
+    },
+    {
+      image: { src: 'https://onsite-cdn.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2024/10/07053303/Special.webp', alt: 'Specialty shipping containers', width: 367, height: 426 },
+      title: 'Specialty Containers',
+      body: 'Specialty shipping containers are adapted to haul and store oversized machinery, liquids, and irregular cargo that won’t fit inside standard dry containers. From flat rack, open-side, and open-top designs to shipping container chassis and more, these special-purpose builds make loading and moving unusual cargo straightforward.',
+      href: '/specialty-shipping-containers/',
+    },
+  ],
+  readMore: { label: 'Learn More About Container Types', href: '/shipping-container-types/' },
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -239,6 +274,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   quote: FOR_SALE_QUOTE_DEFAULT,
   sizes: FOR_SALE_SIZES_DEFAULT,
   conditions: FOR_SALE_CONDITIONS_DEFAULT,
+  types: FOR_SALE_TYPES_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
