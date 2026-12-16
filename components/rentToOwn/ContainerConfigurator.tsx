@@ -10,11 +10,14 @@ import { DEFAULT_LOCATION } from '@/lib/constants'
 import { formatMoney } from '@/lib/formatters'
 import { CONTACT_NUMBER, telHref } from '@/lib/helpers'
 import {
+  cheapestMatch,
   productsByLastGroup,
+  productsByOption,
   resolveSelection,
   startingPrice,
   type ConfiguratorGroup,
   type ConfiguratorPaymentType,
+  type ConfiguratorProduct,
   type ConfiguratorSelection,
 } from '@/lib/configurator'
 import { ConfiguratorOptionGroup, type OptionStyle } from './ConfiguratorOptionGroup'
@@ -23,10 +26,16 @@ import type { ShippingContainerHit } from '@/types/product'
 
 export type ConfiguratorSetup = {
   paymentType: ConfiguratorPaymentType
-  /** Spec groups, then the term group last. */
+  /**
+   * Spec groups, then the term group (key `term`) last for rental and
+   * rent-to-own. A purchase has no term group: one product per spec.
+   */
   groups: readonly ConfiguratorGroup[]
   defaults: Readonly<ConfiguratorSelection>
-  leadTerm: string
+  /** With a term group: the term "Starts at" quotes. */
+  leadTerm?: string
+  /** Without a term group: the group whose options show a price each (the size). */
+  priceGroup?: string
   fallbackRating: number
   maxQuantity: number
 }
@@ -42,17 +51,21 @@ type Props = {
 const ORDER_LABEL: Record<ConfiguratorPaymentType, string> = { rto: 'Rent-to-Own', rental: 'Rental', buy: 'Purchase' }
 
 /**
- * The container configurator: the visitor's depot, a spec and a term → one
- * product, priced, and into the cart. Carried over from the WordPress plugin's
- * block on the rent-to-own page; built from props so rentals or purchases can
- * use it later.
+ * The container configurator: the visitor's depot, a spec and (rental,
+ * rent-to-own) a term → one product, priced, and into the cart. Carried over
+ * from the WordPress plugin's block on the rent-to-own page; the rental and
+ * for-sale pages use it from their own setups.
  *
  * Spec: docs/reference/shipping-container-configurator-to-cart-component.md
  */
 export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }: Props) {
-  const { groups, defaults, leadTerm, maxQuantity, paymentType } = setup
-  const specGroups = groups.slice(0, -1)
-  const termGroup = groups[groups.length - 1]
+  const { groups, defaults, leadTerm = '', maxQuantity, paymentType } = setup
+  // A term group is the last one, keyed `term`; a purchase has none.
+  const termGroup = groups[groups.length - 1]?.key === 'term' ? groups[groups.length - 1] : null
+  const specGroups = termGroup ? groups.slice(0, -1) : groups
+  // The group whose options carry a price under them.
+  const priceKey = termGroup?.key ?? setup.priceGroup ?? null
+  const monthly = termGroup !== null
 
   const { location, products, loading, failed, retry } = useConfiguratorProducts(paymentType, initial)
   const { addContainerToCart } = useAddContainerToCart()
@@ -63,12 +76,18 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
   const zipRef = useRef<HTMLInputElement>(null)
 
   const { selection, available } = useMemo(() => resolveSelection(products, groups, wanted), [products, groups, wanted])
-  const byTerm = useMemo(
-    () => (selection ? productsByLastGroup(products, groups, selection) : new Map()),
-    [products, groups, selection],
-  )
-  const selected = selection ? (byTerm.get(selection[termGroup.key]) ?? null) : null
-  const leadPrice = startingPrice(byTerm, leadTerm)
+  // The product behind each priced option: each term, or (purchase) each size.
+  const byOption = useMemo(() => {
+    if (!selection || !priceKey) return new Map<string, ConfiguratorProduct>()
+    return monthly ? productsByLastGroup(products, groups, selection) : productsByOption(products, groups, selection, priceKey)
+  }, [products, groups, selection, priceKey, monthly])
+  const selected = !selection
+    ? null
+    : termGroup
+      ? (byOption.get(selection[termGroup.key]) ?? null)
+      : cheapestMatch(products, selection, groups.map((g) => g.key))
+  const leadPrice = monthly ? startingPrice(byOption, leadTerm) : (selected?.price ?? null)
+  const perMonth = monthly ? '/mo' : ''
 
   const ready = !loading && !failed && selected !== null
   // The generic listings have no depot behind them; the cart refuses them.
@@ -117,7 +136,8 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
       sku: selected.sku || undefined,
       size: size ?? selected.sizeLabel,
       condition: selected.conditionLabel,
-      orderType: `${ORDER_LABEL[paymentType]} · ${selection[termGroup.key]} Months`,
+      // As the product page writes it, so checkout reads the line the same way.
+      orderType: termGroup ? `${ORDER_LABEL[paymentType]} · ${selection[termGroup.key]} Months` : ORDER_LABEL[paymentType],
       image: selected.images[0],
       isContainer: true,
       location: selected.location,
@@ -147,7 +167,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
       <div className="min-w-0 rounded-[3px] border border-neutral-200 bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.12)] sm:p-5 dark:border-neutral-700 dark:bg-neutral-900">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <p className="text-lg font-bold text-theme-primary dark:text-red-400">
-            Starts at <span className={loading ? 'opacity-60' : ''}>{leadPrice !== null ? `${formatMoney(leadPrice)}/mo` : '—'}</span>
+            Starts at <span className={loading ? 'opacity-60' : ''}>{leadPrice !== null ? `${formatMoney(leadPrice)}${perMonth}` : '—'}</span>
           </p>
           <a
             href={GOOGLE_REVIEWS_URL}
@@ -193,16 +213,17 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
 
         <div className="mt-3 space-y-3">
           {groups.map((group) => {
-            const isTerm = group.key === termGroup.key
+            const isTerm = group.key === termGroup?.key
+            const priced = group.key === priceKey
             return (
               <ConfiguratorOptionGroup
                 key={group.key}
                 name={`rto-${group.key}`}
                 legend={group.label}
                 options={
-                  isTerm
+                  priced
                     ? group.options.map((option) => {
-                        const product = byTerm.get(option.value)
+                        const product = byOption.get(option.value)
                         return { ...option, detail: product ? formatMoney(product.price) : '—' }
                       })
                     : group.options
@@ -236,7 +257,7 @@ export function ContainerConfigurator({ setup, initial, optionStyle = 'figma' }:
             )}
             <span aria-live="polite" className="text-base font-bold text-theme-dark dark:text-white">
               {total !== null ? formatMoney(total) : '—'}
-              {total !== null && <span className="sr-only"> per month</span>}
+              {total !== null && monthly && <span className="sr-only"> per month</span>}
             </span>
           </div>
           <div className="mt-2.5 flex gap-3 sm:gap-8">

@@ -1,6 +1,6 @@
 import { FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
-import { conformChecks, conformHero } from '@/lib/rtoPageValidate'
+import { conformChecks, conformConfigurator, conformHero } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
 import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleTopBarProps } from '@/types/forSalePage'
 
@@ -19,6 +19,7 @@ const obj = (v: unknown): Raw | null => (v && typeof v === 'object' && !Array.is
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
+  configurator: conformConfigurator,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

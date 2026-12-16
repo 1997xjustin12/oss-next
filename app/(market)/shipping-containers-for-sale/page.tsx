@@ -3,10 +3,12 @@ import { JsonLd } from '@/components/shared/JsonLd'
 import { PageHeadScripts } from '@/components/shared/PageHeadScripts'
 import { PAGE_SEO_DEFAULTS } from '@/config/pageSeoDefaults'
 import { ROUTES } from '@/config/routes'
+import { DEFAULT_LOCATION } from '@/lib/constants'
 import { landingFaqText } from '@/lib/data/containerLandingContent'
 import { FOR_SALE_FAQS } from '@/lib/data/forSaleContent'
 import { breadcrumbNode, faqNode, graph, siteNodes, webPageNode } from '@/lib/schema'
 import { resolvePageMetadata } from '@/lib/seo'
+import { getConfiguratorProducts } from '@/services/configurator.service'
 import { getForSalePage } from '@/services/forSalePage.service'
 import { getReviews } from '@/services/review.service'
 
@@ -25,11 +27,17 @@ export function generateMetadata() {
  * words of the sections not yet redesigned stay in lib/data/forSaleContent.ts,
  * the parts shared with other pages in containerLandingContent.ts.
  *
- * Static: the template and the reviews are cached reads; the ZIP boxes, the
+ * Static: the template, the reviews and the configurator's national purchase
+ * prices are cached reads; the ZIP boxes, the
  * featured row, the review slider and the video are the client code.
  */
 export default async function ForSalePage() {
-  const [template, reviews] = await Promise.all([getForSalePage(), getReviews()])
+  const [template, reviews, initialProducts] = await Promise.all([
+    getForSalePage(),
+    getReviews(),
+    // Purchase products only. A failed search renders the configurator empty; it fetches in the browser.
+    getConfiguratorProducts(DEFAULT_LOCATION, 'buy').catch(() => null),
+  ])
 
   const faqShown = template.sections.some((s) => s.type === 'faq' && s.enabled)
   const jsonLd = graph([
@@ -46,7 +54,7 @@ export default async function ForSalePage() {
     <div className="page-fill bg-white dark:bg-neutral-950">
       <JsonLd data={jsonLd} />
       <PageHeadScripts path={ROUTES.FOR_SALE} />
-      <ForSalePageBody template={template} reviews={reviews} topBar="layout" />
+      <ForSalePageBody template={template} reviews={reviews} initialProducts={initialProducts} topBar="layout" />
     </div>
   )
 }
