@@ -15,6 +15,7 @@ import { ForSaleIntro } from './ForSaleIntro'
 import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
 import { ForSaleHowToBuy } from './ForSaleHowToBuy'
+import { ForSaleConditions } from './ForSaleConditions'
 import { ForSaleQuote } from './ForSaleQuote'
 import { ForSaleSizes } from './ForSaleSizes'
 import { ForSaleTypes } from './ForSaleTypes'
@@ -22,7 +23,7 @@ import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { SizeOffer } from '@/lib/sizeCompare'
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleConditionsProps, ForSaleSpecialsProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -67,6 +68,8 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
         return <ForSaleQuote section={section.props as ForSaleQuoteProps} />
       case 'sizes':
         return <ForSaleSizes section={section.props as ForSaleSizesProps} initial={sizeOffer} />
+      case 'conditions':
+        return <ForSaleConditions section={section.props as ForSaleConditionsProps} />
       case 'intro':
         return <ForSaleIntro />
       case 'featured':

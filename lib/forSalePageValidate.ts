@@ -1,8 +1,8 @@
-import { FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
-import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleConditionCard, ForSaleConditionsProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -132,6 +132,38 @@ export function conformSizes(raw: unknown, base: ForSaleSizesProps = FOR_SALE_SI
   }
 }
 
+function conformConditionCard(raw: unknown, base: ForSaleConditionCard | undefined): ForSaleConditionCard {
+  const r = obj(raw)
+  const href = typeof r?.href === 'string' ? r.href.trim() : ''
+  return {
+    // null: no photo; a bad link: none.
+    image: r?.image == null ? null : conformImage(r.image),
+    title: textOr(r?.title, '', 60, false),
+    body: textOr(r?.body, '', 400, false),
+    // Empty: the card is not a link. A link that isn't safe falls back to the base's (or none).
+    href: href === '' ? '' : isSafeHref(href) ? href : (base?.href ?? ''),
+  }
+}
+
+/** The condition cards: one to four, each with a title; none left: the base's. */
+export function conformConditions(raw: unknown, base: ForSaleConditionsProps = FOR_SALE_CONDITIONS_DEFAULT): ForSaleConditionsProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const readMore = obj(r.readMore)
+  const cards = Array.isArray(r.cards)
+    ? r.cards.map((card, i) => conformConditionCard(card, base.cards[i])).filter((card) => card.title).slice(0, 4)
+    : []
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    background: hexOr(r.background, base.background),
+    cards: cards.length ? cards : structuredClone(base.cards),
+    // An empty label hides the link; its target is kept for when it comes back.
+    readMore: { label: textOr(readMore?.label, base.readMore.label, 80, false), href: conformLink(readMore, base.readMore).href },
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
@@ -141,6 +173,7 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   howToBuy: conformHowToBuy,
   quote: conformQuote,
   sizes: conformSizes,
+  conditions: conformConditions,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

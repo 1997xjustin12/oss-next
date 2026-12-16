@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSaleConditionsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -20,6 +20,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   howToBuy: 'How to buy in 4 steps',
   quote: 'Quote form (free container quote)',
   sizes: 'Size table (live depot prices)',
+  conditions: 'Compare conditions (cards)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -196,6 +197,38 @@ export const FOR_SALE_SIZES_DEFAULT: ForSaleSizesProps = {
   shadeColor: '#F5F5F5',
 }
 
+/**
+ * §4.9, from the 2026 design. No photos and no card links until they are set
+ * in the admin (the design's links weren't given).
+ */
+export const FOR_SALE_CONDITIONS_DEFAULT: ForSaleConditionsProps = {
+  heading: 'Compare Container [[Conditions]]',
+  headingColor: '#333333',
+  accentColor: '#BD112A',
+  background: '#F4F4F4',
+  cards: [
+    {
+      image: null,
+      title: 'New (One-Trip)',
+      body: 'Manufactured in Asia and shipped with cargo just once to keep prices low. Expect clean, like-new condition with only minor dents or scrapes from ocean transit, backed by a 5-year manufacturer’s paint warranty.',
+      href: '',
+    },
+    {
+      image: null,
+      title: 'Used',
+      body: 'Retired after 5 to 15 years of ocean service and graded for structural soundness. Shows surface rust, dents, and original shipping line markings—our most popular, budget-friendly choice for secure storage or cargo transport.',
+      href: '',
+    },
+    {
+      image: null,
+      title: 'Refurbished',
+      body: 'Used Wind and Water Tight containers that are prepped, primed, and repainted to extend their lifespan. Available in Typical (exterior), Full (interior and exterior), or Factory (complete overhaul with new gaskets) finishes.',
+      href: '',
+    },
+  ],
+  readMore: { label: 'Should I Buy a New or Used Container?', href: '/new-and-used-shipping-containers-for-sale-pros-and-cons/' },
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -205,6 +238,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   howToBuy: FOR_SALE_HOW_TO_BUY_DEFAULT,
   quote: FOR_SALE_QUOTE_DEFAULT,
   sizes: FOR_SALE_SIZES_DEFAULT,
+  conditions: FOR_SALE_CONDITIONS_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
