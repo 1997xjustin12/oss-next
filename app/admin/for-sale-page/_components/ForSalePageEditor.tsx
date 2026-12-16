@@ -56,6 +56,18 @@ const HOW_TO_BUY_HINTS: FieldHints = {
   buttonTextColor: { label: 'Button text colour', kind: 'color' },
 }
 
+/** §4.7 The heading above the form panel, and the words beside the form. */
+const QUOTE_HINTS: FieldHints = {
+  title: { label: 'Heading above the panel', help: 'Mark accent words with [[ ]].' },
+  titleColor: { label: 'Heading colour', kind: 'color' },
+  accentColor: { label: 'Accent colour', kind: 'color' },
+  heading: { label: 'Heading beside the form', help: 'The form itself is a placeholder until its Zoho form is set: its fields are not edited here.' },
+  body: { label: 'Text', multiline: true },
+  points: { label: 'Points', itemLabel: 'Point', newItem: '', help: 'Up to six bullet points.' },
+  background: { label: 'Panel colour', kind: 'color' },
+  textColor: { label: 'Panel text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -67,6 +79,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   },
   specials: { hints: SPECIALS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.specials },
   howToBuy: { hints: HOW_TO_BUY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.howToBuy },
+  quote: { hints: QUOTE_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.quote },
 }
 
 const CONFIG: SectionPageConfig = {

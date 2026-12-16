@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoApplicationProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -19,6 +19,7 @@ export type ForSaleSectionType =
   | 'checks'
   | 'configurator'
   | 'specials'
+  | 'quote'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -45,7 +46,12 @@ export type ForSaleSectionProps = {
   specials: ForSaleSpecialsProps
   /** §4.6 The rental page's numbered steps, with a button under them. */
   howToBuy: ForSaleHowToBuyProps
+  /** §4.7 "Get A Free Container Quote": a heading, then the rental page's dark form panel. */
+  quote: ForSaleQuoteProps
 }
+
+/** §4.7 The heading above the panel, and the panel's words (RtoApplicationPanel). The form itself is not edited here. */
+export type ForSaleQuoteProps = RtoApplicationProps & { title: string; titleColor: string; accentColor: string }
 
 /** §4.6 The steps (RtoSteps) and a button under them. Empty button label: no button. */
 export type ForSaleHowToBuyProps = RtoStepsProps & { cta: RtoLink; buttonColor: string; buttonTextColor: string }

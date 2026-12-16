@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformForSalePage, conformHowToBuy, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformForSalePage, conformHowToBuy, conformQuote, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 5), ['hero', 'checks', 'configurator', 'specials', 'howToBuy'])
+    assert.deepEqual(types(out).slice(0, 6), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 15)
+    assert.equal(out.sections.length, 16)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 15)
+    assert.equal(out.sections.length, 16)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -115,5 +115,17 @@ describe('conformForSalePage', () => {
     assert.equal(out.cta.label, '')
     assert.equal(out.cta.href, d.cta.href)
     assert.equal(out.buttonColor, d.buttonColor)
+  })
+
+  it('the quote section: the design’s words; bad fields fall back', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'quote')
+    assert.equal(d.title, 'Get A Free [[Container]] Quote')
+    assert.equal(d.heading, 'Your container, at the right price.')
+    assert.equal(d.points.length, 5)
+    const out = conformQuote({ title: '', titleColor: 'red', heading: 'Price it', points: ['One'] })
+    assert.equal(out.title, d.title)
+    assert.equal(out.titleColor, d.titleColor)
+    assert.equal(out.heading, 'Price it')
+    assert.deepEqual(out.points, ['One'])
   })
 })

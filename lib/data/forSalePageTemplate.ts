@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -18,6 +18,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   configurator: 'Configurator (pick a container to buy)',
   specials: 'Onsite specials (photo banner and black band)',
   howToBuy: 'How to buy in 4 steps',
+  quote: 'Quote form (free container quote)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -123,6 +124,27 @@ export const FOR_SALE_HOW_TO_BUY_DEFAULT: ForSaleHowToBuyProps = {
   buttonTextColor: '#FFFFFF',
 }
 
+/**
+ * §4.7, from the 2026 design. The form is a placeholder until its Zoho form
+ * is given (components/forSale/ForSaleQuoteFormPlaceholder.tsx).
+ */
+export const FOR_SALE_QUOTE_DEFAULT: ForSaleQuoteProps = {
+  title: 'Get A Free [[Container]] Quote',
+  titleColor: '#333333',
+  accentColor: '#BD112A',
+  heading: 'Your container, at the right price.',
+  body: 'Pick your container size and tell us where it’s going. We reply the same day with an accurate, no-obligation price and delivery timeline from the nearest depot.',
+  points: [
+    'No obligation. Free pricing always.',
+    'Same-day response from our team.',
+    'New and used containers in every grade.',
+    '20ft, 40ft and 40ft High Cube sizes.',
+    'The price you are quoted is the price you pay.',
+  ],
+  background: '#2B2B2B',
+  textColor: '#FFFFFF',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -130,6 +152,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   configurator: FOR_SALE_CONFIGURATOR_DEFAULT,
   specials: FOR_SALE_SPECIALS_DEFAULT,
   howToBuy: FOR_SALE_HOW_TO_BUY_DEFAULT,
+  quote: FOR_SALE_QUOTE_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

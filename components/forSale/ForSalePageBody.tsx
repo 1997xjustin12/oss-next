@@ -15,11 +15,12 @@ import { ForSaleIntro } from './ForSaleIntro'
 import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
 import { ForSaleHowToBuy } from './ForSaleHowToBuy'
+import { ForSaleQuote } from './ForSaleQuote'
 import { ForSaleTypes } from './ForSaleTypes'
 import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleSectionInstance, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSpecialsProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -58,6 +59,8 @@ export function ForSalePageBody({ template, reviews, initialProducts, topBar }: 
         return <ForSaleConfigurator optionStyle={(section.props as RtoConfiguratorProps).optionStyle} initial={initial} />
       case 'specials':
         return <ForSaleSpecials section={section.props as ForSaleSpecialsProps} />
+      case 'quote':
+        return <ForSaleQuote section={section.props as ForSaleQuoteProps} />
       case 'intro':
         return <ForSaleIntro />
       case 'featured':
