@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { RENTAL_CHECKS_DEFAULT, RENTAL_HERO_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_ORDER, RENTAL_TOP_BAR_DEFAULT } = await import('@/lib/data/rentalPageTemplate')
-const { conformOffer, conformRentalPage, conformRentalSteps, conformTopBar, rentalPropsOf, sameTopBar, MAX_TOP_BAR_TEXT } = await import('@/lib/rentalPageValidate')
+const { conformClosing, conformOffer, conformRentalPage, conformRentalSteps, conformTopBar, rentalPropsOf, sameTopBar, MAX_TOP_BAR_TEXT } = await import('@/lib/rentalPageValidate')
 const { RENTAL_OFFER_DEFAULT, RENTAL_STEPS_DEFAULT } = await import('@/lib/data/rentalPageTemplate')
 const { conformSteps } = await import('@/lib/rtoPageValidate')
 const { RTO_STEPS_DEFAULT } = await import('@/lib/data/rtoPageTemplate')
@@ -24,9 +24,9 @@ describe('conformRentalPage', () => {
     assert.equal(RENTAL_HERO_DEFAULT.heading, '[[Best Prices]] On Shipping Containers For Rent')
     assert.equal(RENTAL_HERO_DEFAULT.ribbon.text, 'For as low as $95.00/mo')
     assert.equal(RENTAL_CHECKS_DEFAULT.items.length, 4)
-    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 13), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video', 'faq'])
+    assert.deepEqual(types(RENTAL_PAGE_DEFAULT).slice(0, 14), ['hero', 'checks', 'configurator', 'offer', 'steps', 'form', 'compare', 'selfStorage', 'reviews', 'featured', 'trustedBy', 'video', 'faq', 'closing'])
     // The 2026 design's sections only, all shown (the old page's were removed 2026-12-15).
-    assert.equal(RENTAL_PAGE_DEFAULT.sections.length, 13)
+    assert.equal(RENTAL_PAGE_DEFAULT.sections.length, 14)
     assert.ok(RENTAL_PAGE_DEFAULT.sections.every((s) => s.enabled))
     assert.equal(rentalPropsOf(RENTAL_PAGE_DEFAULT, 'form').points.length, 5)
     assert.equal(RENTAL_OFFER_DEFAULT.heading, 'YOUR FIRST MONTH IS ON US!')
@@ -163,5 +163,27 @@ describe('form panel', () => {
     assert.equal(form.heading, 'Rent the space you need, delivered to your home/site.')
     assert.deepEqual(form.points, [])
     assert.equal(form.background, '#2B2B2B')
+  })
+
+  it('closing banner: the design’s defaults; an empty button label hides it, a bad link or photo falls back', () => {
+    const closing = rentalPropsOf(RENTAL_PAGE_DEFAULT, 'closing')
+    assert.equal(closing.heading, 'Ready to lock in your low monthly payment?')
+    assert.deepEqual(closing.cta, { label: 'See my monthly payment', href: '#rental-configurator' })
+    assert.equal(closing.image, null)
+    // A record saved before the banner existed: it goes in after the FAQ, shown.
+    const old = conformRentalPage({ sections: [{ type: 'faq', enabled: true }, { type: 'hero', enabled: true }] })
+    assert.equal(types(old)[types(old).indexOf('faq') + 1], 'closing')
+    const out = conformClosing({
+      heading: '',
+      cta: { label: '', href: 'javascript:alert(1)' },
+      image: { src: 'https://evil.example/x.png', alt: 'x' },
+      background: 'grey',
+    })
+    assert.equal(out.heading, closing.heading)
+    assert.deepEqual(out.cta, { label: '', href: '#rental-configurator' })
+    assert.equal(out.image, null)
+    assert.equal(out.background, '#F2F2F2')
+    const pic = conformClosing({ image: { src: '/images/team.png', alt: '', width: 500, height: 640 } })
+    assert.deepEqual(pic.image, { src: '/images/team.png', alt: '', width: 500, height: 640 })
   })
 })

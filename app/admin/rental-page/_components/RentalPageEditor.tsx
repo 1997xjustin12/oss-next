@@ -144,6 +144,26 @@ const VIDEO_HINTS: FieldHints = {
   title: { label: 'Video title', help: 'Read out by screen readers and shown on the player.' },
 }
 
+const CLOSING_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark accent words (in the button colour) with [[ ]].' },
+  cta: { label: 'Button' },
+  'cta.label': { label: 'Button text', help: 'Empty: no button.' },
+  'cta.href': { label: 'Button link', help: '#rental-configurator (the configurator at the top), #rental-form-panel (the quote form), tel:+18889779085, or a page on this site (/…).' },
+  image: {
+    label: 'Photo',
+    nullable: true,
+    newItem: { src: '', alt: '', width: 600, height: 600 },
+    help: 'Pinned to the banner’s bottom-left corner and standing up out of it, as in the design. A cut-out (transparent PNG or WebP) looks best. From 768 px wide; phones show the heading and button only.',
+  },
+  'image.alt': { label: 'Description', help: 'Empty if the photo is only decoration (it is skipped by screen readers).' },
+  'image.width': { kind: 'hidden' },
+  'image.height': { kind: 'hidden' },
+  background: { label: 'Banner colour', kind: 'color' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+}
+
 const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHints; seed: unknown }>> = {
   hero: { hints: HERO_HINTS, seed: RENTAL_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: RENTAL_SECTION_DEFAULTS.checks },
@@ -157,6 +177,7 @@ const EDITABLE: Partial<Record<RentalSectionInstance['type'], { hints: FieldHint
   featured: { hints: CARDS_HINTS, seed: RENTAL_SECTION_DEFAULTS.featured },
   trustedBy: { hints: TRUSTED_BY_HINTS, seed: RENTAL_SECTION_DEFAULTS.trustedBy },
   video: { hints: VIDEO_HINTS, seed: RENTAL_SECTION_DEFAULTS.video },
+  closing: { hints: CLOSING_HINTS, seed: RENTAL_SECTION_DEFAULTS.closing },
 }
 
 /** The drawer id of the top bar (not a section: it is not in the page's order). */
