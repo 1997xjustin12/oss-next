@@ -15,7 +15,7 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 14), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states', 'trustedBy', 'video'])
+    assert.deepEqual(types(out).slice(0, 15), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states', 'trustedBy', 'video', 'faq'])
     assert.ok(out.sections.every((s) => s.enabled))
     assert.equal(out.sections.length, 23)
   })
