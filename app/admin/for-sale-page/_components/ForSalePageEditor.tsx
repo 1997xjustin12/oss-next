@@ -107,6 +107,35 @@ const SIZES_HINTS: FieldHints = {
   shadeColor: { label: 'Shading', kind: 'color', help: 'The header row and the row headings’ background.' },
 }
 
+/** §4.9 The condition cards. */
+const CONDITIONS_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words and the link under the cards.' },
+  background: { label: 'Band colour', kind: 'color', help: 'Behind the white cards.' },
+  cards: {
+    label: 'Cards',
+    itemLabel: 'Card',
+    newItem: { image: null, title: '', body: '', href: '' },
+    help: 'One to four, side by side (stacked on a phone). A card without a title is dropped.',
+  },
+  'cards.*.image': {
+    label: 'Photo',
+    nullable: true,
+    newItem: { src: '', alt: '', width: 1200, height: 800 },
+    help: 'Cropped to 3:2 at the top of the card. Upload in Admin → Media, then pick. None: a grey box.',
+  },
+  'cards.*.image.alt': { label: 'Description', help: 'What the photo shows (read out by screen readers).' },
+  'cards.*.image.width': { kind: 'hidden' },
+  'cards.*.image.height': { kind: 'hidden' },
+  'cards.*.title': { label: 'Title' },
+  'cards.*.body': { label: 'Text', multiline: true },
+  'cards.*.href': { label: 'Link', help: 'Where the card goes when clicked: a page on this site (/…). Empty: the card is not a link.' },
+  readMore: { label: 'Link under the cards' },
+  'readMore.label': { label: 'Text', help: 'An arrow follows it. Empty: no link.' },
+  'readMore.href': { label: 'Link', help: 'A page on this site (/…).' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -120,6 +149,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   howToBuy: { hints: HOW_TO_BUY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.howToBuy },
   quote: { hints: QUOTE_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.quote },
   sizes: { hints: SIZES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.sizes },
+  conditions: { hints: CONDITIONS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.conditions },
 }
 
 const CONFIG: SectionPageConfig = {
