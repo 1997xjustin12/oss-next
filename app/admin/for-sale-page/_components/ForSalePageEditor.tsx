@@ -107,12 +107,13 @@ const SIZES_HINTS: FieldHints = {
   shadeColor: { label: 'Shading', kind: 'color', help: 'The header row and the row headings’ background.' },
 }
 
-/** §4.9 The condition cards. */
-const CONDITIONS_HINTS: FieldHints = {
+/** §4.9, §4.10 The card sections (conditions, types). */
+const CARDS_HINTS: FieldHints = {
   heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
   headingColor: { label: 'Heading colour', kind: 'color' },
   accentColor: { label: 'Accent colour', kind: 'color', help: 'The heading’s marked words and the link under the cards.' },
-  background: { label: 'Band colour', kind: 'color', help: 'Behind the white cards.' },
+  background: { label: 'Band colour', kind: 'color', help: 'Behind the cards.' },
+  cardColor: { label: 'Card colour', kind: 'color' },
   cards: {
     label: 'Cards',
     itemLabel: 'Card',
@@ -149,7 +150,8 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   howToBuy: { hints: HOW_TO_BUY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.howToBuy },
   quote: { hints: QUOTE_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.quote },
   sizes: { hints: SIZES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.sizes },
-  conditions: { hints: CONDITIONS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.conditions },
+  conditions: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.conditions },
+  types: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.types },
 }
 
 const CONFIG: SectionPageConfig = {
