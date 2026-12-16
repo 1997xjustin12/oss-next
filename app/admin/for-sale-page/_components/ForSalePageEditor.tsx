@@ -159,6 +159,10 @@ const accessoriesHints = (options: readonly { value: string; label: string }[]):
   buttonTextColor: { label: 'Button text colour', kind: 'color' },
 })
 
+const REVIEWS_HINTS: FieldHints = {
+  heading: { label: 'Heading', help: 'Red words: mark them with [[ ]]. The reviews, the rating line and the Google badge are the site’s own (the rental page’s carousel) and are not edited here.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -174,6 +178,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   sizes: { hints: SIZES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.sizes },
   conditions: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.conditions },
   types: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.types },
+  reviews: { hints: REVIEWS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.reviews },
 }
 
 const CONFIG: SectionPageConfig = {

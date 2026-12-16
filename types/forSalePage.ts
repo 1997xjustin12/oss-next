@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoApplicationProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoApplicationProps, RtoImage, RtoLink, RtoReviewsProps, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -23,6 +23,7 @@ export type ForSaleSectionType =
   | 'sizes'
   | 'conditions'
   | 'accessories'
+  | 'reviews'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -59,6 +60,8 @@ export type ForSaleSectionProps = {
   types: ForSaleCardsProps
   /** §4.11 "Popular Accessories Customers Also Buy": up to four accessories picked from the catalogue. */
   accessories: ForSaleAccessoriesProps
+  /** §4.12 The rental page's reviews carousel (only the `[[…]]` words red): the heading only; the reviews and the rating are the site's own. */
+  reviews: RtoReviewsProps
 }
 
 /** §4.11 The accessory row. The products' titles, photos and prices are the catalogue's. */
