@@ -1,8 +1,8 @@
-import { FOR_SALE_ACCESSORIES_DEFAULT, FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_STATES_DEFAULT, FOR_SALE_ACCESSORIES_DEFAULT, FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
 import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps, ForSaleAccessoriesProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps, ForSaleAccessoriesProps, ForSaleStatesProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -187,6 +187,17 @@ export function conformAccessories(raw: unknown, base: ForSaleAccessoriesProps =
   }
 }
 
+/** The states band's words; the eyebrow and the line may be emptied, the heading may not. */
+export function conformStates(raw: unknown, base: ForSaleStatesProps = FOR_SALE_STATES_DEFAULT): ForSaleStatesProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    eyebrow: textOr(r.eyebrow, base.eyebrow, 40, false),
+    heading: textOr(r.heading, base.heading, 120),
+    text: textOr(r.text, base.text, 300, false),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
@@ -200,6 +211,7 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   types: conformCards,
   accessories: conformAccessories,
   reviews: conformReviews,
+  states: conformStates,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

@@ -163,6 +163,12 @@ const REVIEWS_HINTS: FieldHints = {
   heading: { label: 'Heading', help: 'Red words: mark them with [[ ]]. The reviews, the rating line and the Google badge are the site’s own (the rental page’s carousel) and are not edited here.' },
 }
 
+const STATES_HINTS: FieldHints = {
+  eyebrow: { label: 'Small red word above the heading', help: 'Empty: none.' },
+  heading: { label: 'Heading' },
+  text: { label: 'Text under the heading', multiline: true, help: '{depots} shows the depot count (today 50+), kept up to date from the location list. Empty: none. The state buttons and where they lead are the site’s own (the homepage’s) and are not edited here.' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -179,6 +185,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   conditions: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.conditions },
   types: { hints: CARDS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.types },
   reviews: { hints: REVIEWS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.reviews },
+  states: { hints: STATES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.states },
 }
 
 const CONFIG: SectionPageConfig = {

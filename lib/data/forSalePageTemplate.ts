@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleStatesProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
 
 /**
@@ -24,6 +24,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   types: 'Explore container types (cards)',
   accessories: 'Popular accessories (pick 4 products)',
   reviews: 'Reviews (Google carousel)',
+  states: 'States we deliver to (dark band)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -287,6 +288,13 @@ export const FOR_SALE_REVIEWS_DEFAULT: RtoReviewsProps = {
   heading: 'Your Trusted Choice for Shipping Containers with [[1,000+ Happy Customers]]',
 }
 
+/** §4.13, from the 2026 design: the homepage's band and words. */
+export const FOR_SALE_STATES_DEFAULT: ForSaleStatesProps = {
+  eyebrow: 'Coverage',
+  heading: 'Delivering Across All 50 States',
+  text: 'With {depots} depots nationwide, we deliver to residences, construction sites, farms, and businesses everywhere.',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -300,6 +308,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   types: FOR_SALE_TYPES_DEFAULT,
   accessories: FOR_SALE_ACCESSORIES_DEFAULT,
   reviews: FOR_SALE_REVIEWS_DEFAULT,
+  states: FOR_SALE_STATES_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

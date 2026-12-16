@@ -4,6 +4,7 @@ import { LocationFeaturedContainers } from '@/components/product/LocationFeature
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
 import { RtoHero } from '@/components/rentToOwn/RtoHero'
 import { HomeReviews } from '@/components/shared/HomeReviews'
+import { StatesSection } from '@/components/shared/StatesSection'
 import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
@@ -24,7 +25,7 @@ import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { SizeOffer } from '@/lib/sizeCompare'
-import type { ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps, ForSaleStatesProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
 
 type Props = {
@@ -81,6 +82,11 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
       case 'reviews':
         // The rental page's carousel: only the marked words red.
         return <HomeReviews heading={(section.props as RtoReviewsProps).heading} reviews={reviews} scale="section" accentOnly />
+      case 'states': {
+        // The homepage's band, with this page's words.
+        const states = section.props as ForSaleStatesProps
+        return <StatesSection heading={states.heading} eyebrow={states.eyebrow} text={states.text} />
+      }
       case 'intro':
         return <ForSaleIntro />
       case 'featured':

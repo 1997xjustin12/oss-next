@@ -49,8 +49,14 @@ const STATE_LINKS = STATES.map(({ name, code, hub }) => {
   return { name, url: location?.url ?? ROUTES.WHERE_TO_BUY };
 });
 
-/** The count comes from the location list, so the line never claims more than it lists. */
-const SUBTEXT = `With ${SERVICE_LOCATION_LABEL} depots nationwide, we deliver to residences, construction sites, farms, and businesses everywhere.`;
+/**
+ * The line under the heading. `{depots}` becomes the location count ("50+" today),
+ * which comes from the location list, so the line never claims more than it lists.
+ */
+export const STATES_TEXT_DEFAULT =
+  "With {depots} depots nationwide, we deliver to residences, construction sites, farms, and businesses everywhere.";
+
+export const STATES_EYEBROW_DEFAULT = "Coverage";
 
 const CHIP =
   "flex min-h-10 w-full items-center justify-center rounded-[3px] border border-white/15 bg-white/[.05] px-3 py-2 text-center text-[13px] font-medium text-white/80 transition-colors duration-150 hover:border-theme-primary hover:bg-theme-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-9 sm:w-auto sm:px-3.5 sm:py-1.5 dark:border-white/12 dark:bg-white/[.04]";
@@ -60,30 +66,43 @@ const CHIP =
  * both colour schemes, with the states as chips, wrapping and centred from
  * `sm`, two equal columns on a phone. Each opens that state's location page;
  * "+ All 50 States" the where-to-buy page with every depot. Also shown on the
- * product page.
+ * product page, and (with its words set in the admin) on the for-sale page.
  */
 export function StatesSection({
   heading = HOME_HEADING_DEFAULTS["states.h2"],
+  eyebrow = STATES_EYEBROW_DEFAULT,
+  text = STATES_TEXT_DEFAULT,
 }: {
   heading?: string;
+  /** The small red word above the heading. Empty: none. */
+  eyebrow?: string;
+  /** The line under the heading; `{depots}` is the location count. Empty: none. */
+  text?: string;
 }) {
+  const line = text.replaceAll("{depots}", SERVICE_LOCATION_LABEL);
   return (
     <section
       className="bg-[#1c1c1c] px-[5%] py-12 text-center sm:py-14 dark:bg-neutral-950"
       aria-labelledby="states-title"
     >
-      <p className="mb-2 text-[11.5px] font-bold tracking-[.12em] text-red-500 uppercase dark:text-red-400">
-        Coverage
-      </p>
+      {eyebrow && (
+        <p className="mb-2 text-[11.5px] font-bold tracking-[.12em] text-red-500 uppercase dark:text-red-400">
+          {eyebrow}
+        </p>
+      )}
       <h2
         id="states-title"
         className="text-[30px] leading-[1.08] font-black tracking-[-0.02em] text-balance text-white sm:text-[40px]"
       >
         {heading}
       </h2>
-      <p className="mx-auto mt-3 mb-7 max-w-[34rem] text-[15px] leading-[1.6] text-white/55">
-        {SUBTEXT}
-      </p>
+      {line ? (
+        <p className="mx-auto mt-3 mb-7 max-w-[34rem] text-[15px] leading-[1.6] text-white/55">
+          {line}
+        </p>
+      ) : (
+        <div className="mb-7" />
+      )}
       <ul
         className="mx-auto grid max-w-md grid-cols-2 gap-2 sm:flex sm:max-w-6xl sm:flex-wrap sm:justify-center"
         aria-label="States we deliver to"
