@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink, RtoStepsProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -43,7 +43,12 @@ export type ForSaleSectionProps = {
   configurator: RtoConfiguratorProps
   /** §4.5 The "Onsite Specials" banner: a photo with the words on a white glow, and a black band under it. */
   specials: ForSaleSpecialsProps
+  /** §4.6 The rental page's numbered steps, with a button under them. */
+  howToBuy: ForSaleHowToBuyProps
 }
+
+/** §4.6 The steps (RtoSteps) and a button under them. Empty button label: no button. */
+export type ForSaleHowToBuyProps = RtoStepsProps & { cta: RtoLink; buttonColor: string; buttonTextColor: string }
 
 /** §4.5 Part one: the photo banner. Part two: the band under it. Colours are hex (`#RRGGBB`). */
 export type ForSaleSpecialsProps = {

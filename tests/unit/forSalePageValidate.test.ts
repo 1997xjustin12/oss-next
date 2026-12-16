@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformForSalePage, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformForSalePage, conformHowToBuy, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,7 +15,7 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 4), ['hero', 'checks', 'configurator', 'specials'])
+    assert.deepEqual(types(out).slice(0, 5), ['hero', 'checks', 'configurator', 'specials', 'howToBuy'])
     assert.ok(out.sections.every((s) => s.enabled))
     assert.equal(out.sections.length, 15)
   })
@@ -102,5 +102,18 @@ describe('conformForSalePage', () => {
     assert.equal(out.band.note, '')
     const kept = conformSpecials({ image: { src: '/images/x.webp', alt: 'Containers', width: 1600, height: 800 } })
     assert.deepEqual(kept.image, { src: '/images/x.webp', alt: 'Containers', width: 1600, height: 800 })
+  })
+
+  it('how to buy: the four steps, the accent words, the button; bad fields fall back; an empty label hides the button', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'howToBuy')
+    assert.equal(d.heading, 'How To Buy Shipping Containers In [[4 Easy Steps]]')
+    assert.deepEqual(d.steps.map((s) => s.title), ['Browse Our Inventory', 'Request a Quote', 'Consultation', 'Delivery'])
+    assert.equal(d.highlightFirst, false)
+    assert.equal(d.cta.href, '/complete-shipping-container-delivery-guide/')
+    const out = conformHowToBuy({ steps: [{ title: 'Only one' }], cta: { label: '', href: 'javascript:x' }, buttonColor: 'red' })
+    assert.equal(out.steps.length, 4)
+    assert.equal(out.cta.label, '')
+    assert.equal(out.cta.href, d.cta.href)
+    assert.equal(out.buttonColor, d.buttonColor)
   })
 })

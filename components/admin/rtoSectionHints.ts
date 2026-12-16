@@ -66,7 +66,7 @@ export const CONFIGURATOR_HINTS: FieldHints = {
 
 export const STEPS_HINTS: FieldHints = {
   eyebrow: { label: 'Small line above the heading', help: 'Shown in capitals. Empty: none.' },
-  heading: { label: 'Heading' },
+  heading: { label: 'Heading', help: 'Mark accent words with [[ ]] (they take the accent colour).' },
   steps: { label: 'Steps', itemLabel: 'Step', newItem: { title: '', body: '' }, help: 'Two to six, numbered in order.' },
   'steps.*.body': { label: 'Text', multiline: true },
   accentColor: { label: 'Accent colour', kind: 'color', help: 'The small line, the step titles, the line joining the circles, and the first circle when it is highlighted.' },

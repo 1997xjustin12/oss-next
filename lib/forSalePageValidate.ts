@@ -1,8 +1,8 @@
-import { FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
-import { conformChecks, conformConfigurator, conformHero, conformImage, conformLink, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -57,12 +57,27 @@ export function conformSpecials(raw: unknown, base: ForSaleSpecialsProps = FOR_S
   }
 }
 
+/** The steps (the RTO and rental pages' check), and the button under them. */
+export function conformHowToBuy(raw: unknown, base: ForSaleHowToBuyProps = FOR_SALE_HOW_TO_BUY_DEFAULT): ForSaleHowToBuyProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const cta = obj(r.cta)
+  return {
+    ...conformSteps(r, base),
+    // An empty label hides the button; its link is kept for when it comes back.
+    cta: { label: textOr(cta?.label, base.cta.label, 80, false), href: conformLink(cta, base.cta).href },
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
   configurator: conformConfigurator,
   specials: conformSpecials,
+  howToBuy: conformHowToBuy,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

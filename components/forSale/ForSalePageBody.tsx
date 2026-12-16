@@ -14,12 +14,12 @@ import { ForSaleGuarantee } from './ForSaleGuarantee'
 import { ForSaleIntro } from './ForSaleIntro'
 import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
-import { ForSaleSteps } from './ForSaleSteps'
+import { ForSaleHowToBuy } from './ForSaleHowToBuy'
 import { ForSaleTypes } from './ForSaleTypes'
 import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleSectionInstance, ForSaleSpecialsProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -65,7 +65,7 @@ export function ForSalePageBody({ template, reviews, initialProducts, topBar }: 
       case 'instantPricing':
         return <LandingInstantPricing bg="red" ptype="buy" />
       case 'howToBuy':
-        return <ForSaleSteps />
+        return <ForSaleHowToBuy section={section.props as ForSaleHowToBuyProps} />
       case 'steps':
         return <LandingThreeSteps ptype="buy" />
       case 'socialProof':
