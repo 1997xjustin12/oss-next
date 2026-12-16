@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import { discardForSalePageAction, publishForSalePageAction, saveForSalePageDraftAction } from '@/actions/forSalePage'
 import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, STEPS_HINTS, TOP_BAR_HINTS } from '@/components/admin/rtoSectionHints'
 import { SectionPageEditor, type EditableSection, type SectionPageConfig } from '@/components/admin/SectionPageEditor'
@@ -137,6 +138,27 @@ const CARDS_HINTS: FieldHints = {
   'readMore.href': { label: 'Link', help: 'A page on this site (/…).' },
 }
 
+/** §4.11 The accessory row; the product list's options are every accessory, from the server. */
+const accessoriesHints = (options: readonly { value: string; label: string }[]): FieldHints => ({
+  heading: { label: 'Heading', help: 'Mark the accent words with [[ ]].' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  accentColor: { label: 'Accent colour', kind: 'color' },
+  background: { label: 'Background', kind: 'color' },
+  products: {
+    label: 'Products',
+    itemLabel: 'Product',
+    newItem: '',
+    help: 'Up to four, in order, from the catalogue’s accessories. Their photos, titles and prices are the catalogue’s (a price change shows without publishing). None picked: the first four the Added to Cart dialog offers.',
+  },
+  'products.*': { label: 'Accessory', kind: 'select', options: [{ value: '', label: '— Pick an accessory —' }, ...options] },
+  productButtonLabel: { label: 'Card button text', help: 'Each card links to its product page. Empty: no button drawn.' },
+  cta: { label: 'Button under the cards' },
+  'cta.label': { label: 'Text', help: 'An arrow follows it. Empty: no button.' },
+  'cta.href': { label: 'Link', help: 'A page on this site (/…).' },
+  buttonColor: { label: 'Button colour', kind: 'color', help: 'The buttons, and a card’s border when pointed at.' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+})
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -171,14 +193,23 @@ type Props = {
   hasDraft: boolean
   status: { draft?: string; published?: string }
   previewHref: string
+  /** Every accessory, for the accessory row's product picker. */
+  accessoryOptions: { value: string; label: string }[]
 }
 
 /** Admin → For-Sale Page: the top bar, section order and visibility, and the redesigned sections' content and colours (SectionPageEditor, shared with Admin → Rental Page). */
-export function ForSalePageEditor({ initialValue, published, ...props }: Props) {
+export function ForSalePageEditor({ initialValue, published, accessoryOptions, ...props }: Props) {
+  const config = useMemo<SectionPageConfig>(
+    () => ({
+      ...CONFIG,
+      editable: { ...EDITABLE, accessories: { hints: accessoriesHints(accessoryOptions), seed: FOR_SALE_SECTION_DEFAULTS.accessories } },
+    }),
+    [accessoryOptions],
+  )
   return (
     <SectionPageEditor
       {...props}
-      config={CONFIG}
+      config={config}
       initialValue={initialValue}
       published={published}
       scope="the for-sale page"

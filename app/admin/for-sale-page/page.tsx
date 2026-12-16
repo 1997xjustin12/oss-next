@@ -7,6 +7,7 @@ import { ROUTES } from '@/config/routes'
 import { STORE_KEY } from '@/config/store'
 import { editorStatus } from '@/lib/adminStatus'
 import { withTrailingSlash } from '@/lib/trailingSlash'
+import { getAccessoryOptions } from '@/services/accessoryCatalog.service'
 import { readForSalePageState } from '@/services/forSalePage.service'
 import { ForSalePageEditor } from './_components/ForSalePageEditor'
 
@@ -43,7 +44,7 @@ export default function ForSalePageAdmin() {
 }
 
 async function Editor() {
-  const state = await readForSalePageState()
+  const [state, accessoryOptions] = await Promise.all([readForSalePageState(), getAccessoryOptions()])
   return (
     <ForSalePageEditor
       initialValue={state.value}
@@ -51,6 +52,7 @@ async function Editor() {
       hasDraft={state.hasDraft}
       status={editorStatus(state)}
       previewHref={ADMIN_ROUTES.FOR_SALE_PAGE_PREVIEW}
+      accessoryOptions={accessoryOptions}
     />
   )
 }
