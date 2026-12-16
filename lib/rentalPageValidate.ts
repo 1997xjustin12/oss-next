@@ -1,7 +1,7 @@
-import { RENTAL_CARDS_DEFAULT, RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
+import { RENTAL_CARDS_DEFAULT, RENTAL_CLOSING_DEFAULT, RENTAL_COMPARE_DEFAULT, RENTAL_OFFER_DEFAULT, RENTAL_SELF_STORAGE_DEFAULT, RENTAL_PAGE_DEFAULT, RENTAL_SECTION_DEFAULTS, RENTAL_SECTION_ORDER, RENTAL_STEPS_DEFAULT, RENTAL_TOP_BAR_DEFAULT, hasRentalSettings } from '@/lib/data/rentalPageTemplate'
 import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, conformTrustedBy, conformVideo, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { RENTAL_CARD_SPECS, RENTAL_POINT_ICONS } from '@/types/rentalPage'
-import type { RentalCard, RentalCardSpec, RentalCardsProps, RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalCard, RentalCardSpec, RentalCardsProps, RentalClosingProps, RentalCompareColumn, RentalCompareProps, RentalOfferProps, RentalPageTemplate, RentalPointIcon, RentalSectionInstance, RentalSectionProps, RentalSectionType, RentalSelfStoragePoint, RentalSelfStorageProps, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 
 /**
  * Checks the rental page's template (types/rentalPage.ts) field by field, on
@@ -163,6 +163,36 @@ export function conformCards(raw: unknown, base: RentalCardsProps = RENTAL_CARDS
   }
 }
 
+/** The closing banner's photo heights, px: desktop and tablet (the band is 140 px tall). */
+export const CLOSING_IMAGE_HEIGHT = { desktop: { min: 120, max: 320 }, tablet: { min: 100, max: 260 } } as const
+
+/** A whole number of px within [min, max]; anything else, the fallback. */
+function pxOr(v: unknown, fallback: number, { min, max }: { min: number; max: number }): number {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback
+}
+
+export function conformClosing(raw: unknown, base: RentalClosingProps = RENTAL_CLOSING_DEFAULT): RentalClosingProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const cta = obj(r.cta)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    // An empty label hides the button; its link is kept for when it comes back.
+    cta: { label: textOr(cta?.label, base.cta.label, 40, false), href: conformLink(cta, base.cta).href },
+    // null: removed on purpose; missing: the base's; a bad link: none.
+    image: r.image === null ? null : r.image === undefined ? structuredClone(base.image) : conformImage(r.image),
+    imageHeight: {
+      desktop: pxOr(obj(r.imageHeight)?.desktop, base.imageHeight.desktop, CLOSING_IMAGE_HEIGHT.desktop),
+      tablet: pxOr(obj(r.imageHeight)?.tablet, base.imageHeight.tablet, CLOSING_IMAGE_HEIGHT.tablet),
+    },
+    background: hexOr(r.background, base.background),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSectionProps[K]) => RentalSectionProps[K] } = {
   hero: conformHero,
@@ -177,6 +207,7 @@ const CONFORM: { [K in keyof RentalSectionProps]: (raw: unknown, base: RentalSec
   featured: conformCards,
   trustedBy: conformTrustedBy,
   video: conformVideo,
+  closing: conformClosing,
 }
 
 const isType = (v: unknown): v is RentalSectionType => (RENTAL_SECTION_ORDER as readonly unknown[]).includes(v)

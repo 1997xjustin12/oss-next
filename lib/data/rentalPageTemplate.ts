@@ -1,4 +1,4 @@
-import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
+import type { RentalCardsProps, RentalClosingProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionProps, RentalSectionType, RentalStepsProps, RentalTopBarProps } from '@/types/rentalPage'
 import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
@@ -26,6 +26,7 @@ export const RENTAL_SECTION_LABELS: Record<RentalSectionType, string> = {
   trustedBy: 'Trusted by (logos)',
   video: 'Video (rental FAQs)',
   faq: 'FAQ (no heading)',
+  closing: 'Closing banner (heading, button, photo)',
 }
 
 export const RENTAL_SECTION_ORDER = Object.keys(RENTAL_SECTION_LABELS) as RentalSectionType[]
@@ -263,6 +264,22 @@ export const RENTAL_VIDEO_DEFAULT: RtoVideoProps = {
   title: 'Top 5 Shipping Container Rental Questions',
 }
 
+/**
+ * §4.15, from the 2026 design. The button goes to the configurator at the top
+ * of the page. No photo until one is picked in Media (the design's two
+ * workers in hard hats are a cut-out photo).
+ */
+export const RENTAL_CLOSING_DEFAULT: RentalClosingProps = {
+  heading: 'Ready to lock in your low monthly payment?',
+  cta: { label: 'See my monthly payment', href: '#rental-configurator' },
+  image: null,
+  imageHeight: { desktop: 180, tablet: 170 },
+  background: '#F2F2F2',
+  headingColor: '#111111',
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+}
+
 export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalSectionProps[K] } = {
   hero: RENTAL_HERO_DEFAULT,
   checks: RENTAL_CHECKS_DEFAULT,
@@ -276,6 +293,7 @@ export const RENTAL_SECTION_DEFAULTS: { [K in keyof RentalSectionProps]: RentalS
   featured: RENTAL_CARDS_DEFAULT,
   trustedBy: RENTAL_TRUSTED_BY_DEFAULT,
   video: RENTAL_VIDEO_DEFAULT,
+  closing: RENTAL_CLOSING_DEFAULT,
 }
 
 export const hasRentalSettings = (type: RentalSectionType): type is keyof RentalSectionProps => type in RENTAL_SECTION_DEFAULTS
