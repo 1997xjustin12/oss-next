@@ -147,3 +147,28 @@ export function startingPrice(
   for (const product of byTerm.values()) if (lowest === null || product.price < lowest) lowest = product.price
   return lowest
 }
+
+/**
+ * The product each option of group `key` leads to: the selection with that
+ * option picked, run through the cascade, then the cheapest match on every
+ * group. So the price under an option is exactly what clicking it shows. Used
+ * where there is no term group (purchase), to price each size.
+ */
+export function productsByOption(
+  products: readonly ConfiguratorProduct[],
+  groups: readonly ConfiguratorGroup[],
+  selection: ConfiguratorSelection,
+  key: string,
+): Map<string, ConfiguratorProduct> {
+  const group = groups.find((g) => g.key === key)
+  const keys = groups.map((g) => g.key)
+  const byValue = new Map<string, ConfiguratorProduct>()
+  if (!group) return byValue
+  for (const option of group.options) {
+    const resolved = resolveSelection(products, groups, { ...selection, [key]: option.value }).selection
+    if (!resolved || resolved[key] !== option.value) continue
+    const product = cheapestMatch(products, resolved, keys)
+    if (product) byValue.set(option.value, product)
+  }
+  return byValue
+}

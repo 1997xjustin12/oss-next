@@ -22,7 +22,7 @@ import { YouMayAlsoNeed } from "./YouMayAlsoNeed";
 import { MobileSpecialistBanner } from "./MobileSpecialistBanner";
 import { ContainerResources } from "./ContainerResources";
 import { QuoteForm } from "@/components/shared/QuoteForm";
-import { StatesSection } from "@/app/(market)/(home)/_components/StatesSection";
+import { StatesSection } from "@/components/shared/StatesSection";
 import { CustomerReviewsSection } from "./CustomerReviewsSection";
 type IdealForItem = {
   id: string;
