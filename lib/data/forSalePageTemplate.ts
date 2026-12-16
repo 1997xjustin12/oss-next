@@ -1,4 +1,4 @@
-import type { ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -17,10 +17,10 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   checks: 'Check-mark strip',
   configurator: 'Configurator (pick a container to buy)',
   specials: 'Onsite specials (photo banner and black band)',
+  howToBuy: 'How to buy in 4 steps',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
-  howToBuy: 'How to buy in 4 steps',
   steps: 'Three steps',
   socialProof: 'Reviews and logos',
   why: 'Why buy from On-Site Storage (+ video)',
@@ -99,12 +99,37 @@ export const FOR_SALE_SPECIALS_DEFAULT: ForSaleSpecialsProps = {
   },
 }
 
+/**
+ * §4.6, from the 2026 design: the old page's four steps (step one's "find
+ * perfect match" now "find the perfect match"), as the rental page's steps,
+ * and a button to the delivery guide.
+ */
+export const FOR_SALE_HOW_TO_BUY_DEFAULT: ForSaleHowToBuyProps = {
+  eyebrow: 'Simple process',
+  heading: 'How To Buy Shipping Containers In [[4 Easy Steps]]',
+  steps: [
+    { title: 'Browse Our Inventory', body: 'Explore our online catalog, where you can filter containers by size, condition, and features to find the perfect match.' },
+    { title: 'Request a Quote', body: 'Use our simple online form to inquire about pricing. Provide details about the container you’re interested in, and we’ll get back to you with a competitive quote.' },
+    { title: 'Consultation', body: 'Our knowledgeable sales team is available to discuss your needs and help you finalize your purchase. We offer guidance on the best options for your specific use case.' },
+    { title: 'Delivery', body: 'We provide reliable delivery services across the nation. Our logistics team ensures your container is delivered safely and on time to your specified location.' },
+  ],
+  accentColor: '#BD112A',
+  circleColor: '#444444',
+  highlightFirst: false,
+  headingColor: '#333333',
+  textColor: '#444444',
+  cta: { label: 'How Does Container Delivery And Site Placement Work?', href: '/complete-shipping-container-delivery-guide/' },
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
   checks: FOR_SALE_CHECKS_DEFAULT,
   configurator: FOR_SALE_CONFIGURATOR_DEFAULT,
   specials: FOR_SALE_SPECIALS_DEFAULT,
+  howToBuy: FOR_SALE_HOW_TO_BUY_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

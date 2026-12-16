@@ -1,7 +1,7 @@
 'use client'
 
 import { discardForSalePageAction, publishForSalePageAction, saveForSalePageDraftAction } from '@/actions/forSalePage'
-import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, TOP_BAR_HINTS } from '@/components/admin/rtoSectionHints'
+import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, STEPS_HINTS, TOP_BAR_HINTS } from '@/components/admin/rtoSectionHints'
 import { SectionPageEditor, type EditableSection, type SectionPageConfig } from '@/components/admin/SectionPageEditor'
 import { FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SECTION_LABELS, FOR_SALE_TOP_BAR_DEFAULT } from '@/lib/data/forSalePageTemplate'
 import type { FieldHints } from '@/components/admin/ValueEditor'
@@ -46,6 +46,16 @@ const SPECIALS_HINTS: FieldHints = {
   'band.textColor': { label: 'Text colour', kind: 'color' },
 }
 
+/** §4.6 The rental page's steps, and the button under them. */
+const HOW_TO_BUY_HINTS: FieldHints = {
+  ...STEPS_HINTS,
+  cta: { label: 'Button under the steps' },
+  'cta.label': { label: 'Button text', help: 'Up to 80 characters; an arrow follows it. Empty: no button.' },
+  'cta.href': { label: 'Button link', help: 'A page on this site (/…), #for-sale-configurator (the configurator), or tel:+18889779085.' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+}
+
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
@@ -56,6 +66,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
     seed: FOR_SALE_SECTION_DEFAULTS.configurator,
   },
   specials: { hints: SPECIALS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.specials },
+  howToBuy: { hints: HOW_TO_BUY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.howToBuy },
 }
 
 const CONFIG: SectionPageConfig = {
