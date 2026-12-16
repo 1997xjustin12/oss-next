@@ -12,6 +12,7 @@ import { TrustedBySection } from '@/components/shared/TrustedBySection'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { RENTAL_FAQS } from '@/lib/data/rentalContent'
 import { RentalCards } from './RentalCards'
+import { RentalClosing } from './RentalClosing'
 import { RentalCompare } from './RentalCompare'
 import { RentalSelfStorage } from './RentalSelfStorage'
 import { RentalConfigurator } from './RentalConfigurator'
@@ -20,7 +21,7 @@ import { RentalOffer } from './RentalOffer'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { CompareOffer } from '@/lib/rentalCompare'
-import type { RentalCardsProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
+import type { RentalCardsProps, RentalClosingProps, RentalCompareProps, RentalSelfStorageProps, RentalOfferProps, RentalPageTemplate, RentalSectionInstance, RentalStepsProps } from '@/types/rentalPage'
 import type { RtoApplicationProps, RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 type Props = {
@@ -115,6 +116,8 @@ export function RentalPageBody({ template, reviews, initialProducts, lowestOffer
             <LandingFaqSection faqs={RENTAL_FAQS} heading={null} bare />
           </div>
         )
+      case 'closing':
+        return <RentalClosing section={section.props as RentalClosingProps} />
     }
   }
 

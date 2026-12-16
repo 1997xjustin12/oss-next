@@ -28,6 +28,7 @@ export type RentalSectionType =
   | 'trustedBy'
   | 'video'
   | 'faq'
+  | 'closing'
 
 /**
  * The announcement bar above the site header, on this page only (the layout
@@ -150,6 +151,24 @@ export type RentalCardsProps = {
   buttonLabel: string
 }
 
+/**
+ * §4.15 The closing banner after the FAQ: a heading and a button, centred on a
+ * light band, with a cut-out photo pinned to the band's bottom-left corner
+ * (standing up out of it). Colours are hex.
+ */
+export type RentalClosingProps = {
+  /** `[[…]]` marks the accent words (in the button colour). */
+  heading: string
+  /** Empty label: no button. */
+  cta: RtoLink
+  /** A cut-out (transparent PNG or WebP) works best. Null: none. */
+  image: RtoImage | null
+  background: string
+  headingColor: string
+  buttonColor: string
+  buttonTextColor: string
+}
+
 export type RentalSectionProps = {
   hero: RtoHeroProps
   checks: RtoChecksProps
@@ -168,6 +187,7 @@ export type RentalSectionProps = {
   trustedBy: RtoTrustedByProps
   /** §4.13 The rent-to-own page's video section: a heading and one YouTube video. */
   video: RtoVideoProps
+  closing: RentalClosingProps
 }
 
 export type RentalSectionInstance = {
