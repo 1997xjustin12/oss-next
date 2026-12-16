@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -22,6 +22,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   sizes: 'Size table (live depot prices)',
   conditions: 'Compare conditions (cards)',
   types: 'Explore container types (cards)',
+  accessories: 'Popular accessories (pick 4 products)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -264,6 +265,22 @@ export const FOR_SALE_TYPES_DEFAULT: ForSaleCardsProps = {
   readMore: { label: 'Learn More About Container Types', href: '/shipping-container-types/' },
 }
 
+/**
+ * §4.11, from the 2026 design. No products picked: the row shows the first
+ * four the Added to Cart dialog offers until four are picked in the admin.
+ */
+export const FOR_SALE_ACCESSORIES_DEFAULT: ForSaleAccessoriesProps = {
+  heading: 'Popular Accessories [[Customers Also Buy]]',
+  headingColor: '#333333',
+  accentColor: '#BD112A',
+  background: '#F4F4F4',
+  products: [],
+  productButtonLabel: 'View Product',
+  cta: { label: 'View All Accessories', href: '/shipping-container-accessory-products/' },
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -275,6 +292,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   sizes: FOR_SALE_SIZES_DEFAULT,
   conditions: FOR_SALE_CONDITIONS_DEFAULT,
   types: FOR_SALE_TYPES_DEFAULT,
+  accessories: FOR_SALE_ACCESSORIES_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

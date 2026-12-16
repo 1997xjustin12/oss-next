@@ -22,6 +22,7 @@ export type ForSaleSectionType =
   | 'quote'
   | 'sizes'
   | 'conditions'
+  | 'accessories'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -56,6 +57,25 @@ export type ForSaleSectionProps = {
   conditions: ForSaleCardsProps
   /** §4.10 "Explore Container Types": the same cards, grey on white. */
   types: ForSaleCardsProps
+  /** §4.11 "Popular Accessories Customers Also Buy": up to four accessories picked from the catalogue. */
+  accessories: ForSaleAccessoriesProps
+}
+
+/** §4.11 The accessory row. The products' titles, photos and prices are the catalogue's. */
+export type ForSaleAccessoriesProps = {
+  /** `[[…]]` marks the accent words. */
+  heading: string
+  headingColor: string
+  accentColor: string
+  background: string
+  /** Up to four catalogue product ids, in order. None: the Added to Cart dialog's first four. */
+  products: string[]
+  /** Each card's button. Empty: none. */
+  productButtonLabel: string
+  /** Under the cards. Empty label: none. */
+  cta: RtoLink
+  buttonColor: string
+  buttonTextColor: string
 }
 
 /** One card (§4.9, §4.10). Empty `href`: not a link. No image: a grey box. */

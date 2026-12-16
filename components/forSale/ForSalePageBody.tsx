@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, Suspense, type ReactNode } from 'react'
 import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
 import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
 import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
@@ -15,6 +15,7 @@ import { ForSaleIntro } from './ForSaleIntro'
 import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
 import { ForSaleHowToBuy } from './ForSaleHowToBuy'
+import { ForSaleAccessories } from './ForSaleAccessories'
 import { ForSaleCards } from './ForSaleCards'
 import { ForSaleQuote } from './ForSaleQuote'
 import { ForSaleSizes } from './ForSaleSizes'
@@ -22,7 +23,7 @@ import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { SizeOffer } from '@/lib/sizeCompare'
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { ForSaleAccessoriesProps, ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleCardsProps, ForSaleSpecialsProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -69,6 +70,13 @@ export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer,
         return <ForSaleSizes section={section.props as ForSaleSizesProps} initial={sizeOffer} />
       case 'conditions':
         return <ForSaleCards section={section.props as ForSaleCardsProps} headingId="for-sale-conditions" />
+      case 'accessories':
+        return (
+          // Its products are a cached read; the fallback keeps the space while it streams.
+          <Suspense fallback={<div aria-hidden className="h-[560px] bg-[#F4F4F4] sm:h-[600px] lg:h-[540px] dark:bg-neutral-900" />}>
+            <ForSaleAccessories section={section.props as ForSaleAccessoriesProps} />
+          </Suspense>
+        )
       case 'intro':
         return <ForSaleIntro />
       case 'featured':

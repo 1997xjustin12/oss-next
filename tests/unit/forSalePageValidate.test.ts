@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformAccessories, conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 9), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types'])
+    assert.deepEqual(types(out).slice(0, 10), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 18)
+    assert.equal(out.sections.length, 19)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 18)
+    assert.equal(out.sections.length, 19)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -170,5 +170,16 @@ describe('conformForSalePage', () => {
     assert.equal(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'conditions').cardColor, '#FFFFFF')
     const out = conformForSalePage({ sections: [{ type: 'types', enabled: true, props: { heading: 'Types', cards: d.cards } }] })
     assert.equal(forSalePropsOf(out, 'types').cardColor, '#F4F4F4')
+  })
+
+  it('the accessory row: no products by default; ids kept in order, each once, at most four; anything else dropped', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'accessories')
+    assert.deepEqual(d.products, [])
+    assert.equal(d.cta.href, '/shipping-container-accessory-products/')
+    const out = conformAccessories({ products: ['12', 12, ' 34 ', 'abc', '', '56', '78', '90'], productButtonLabel: '', cta: { label: 'All', href: 'javascript:x' } })
+    assert.deepEqual(out.products, ['12', '34', '56', '78'])
+    assert.equal(out.productButtonLabel, '')
+    assert.equal(out.cta.label, 'All')
+    assert.equal(out.cta.href, d.cta.href)
   })
 })
