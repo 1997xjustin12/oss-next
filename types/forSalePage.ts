@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoImage, RtoLink } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -18,6 +18,7 @@ export type ForSaleSectionType =
   | 'hero'
   | 'checks'
   | 'configurator'
+  | 'specials'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -40,6 +41,35 @@ export type ForSaleSectionProps = {
   checks: RtoChecksProps
   /** §4.4 The rent-to-own page's configurator, on the depot's purchase products: the option buttons' look. */
   configurator: RtoConfiguratorProps
+  /** §4.5 The "Onsite Specials" banner: a photo with the words on a white glow, and a black band under it. */
+  specials: ForSaleSpecialsProps
+}
+
+/** §4.5 Part one: the photo banner. Part two: the band under it. Colours are hex (`#RRGGBB`). */
+export type ForSaleSpecialsProps = {
+  /** The background photo (Admin → Media). None: the fallback colour. */
+  image: RtoImage | null
+  fallbackColor: string
+  /** Which side the words sit on; the photo's subject shows on the other. */
+  textSide: 'left' | 'right'
+  /** The soft round glow behind the words, and how strong it is (0–100 %). */
+  glowColor: string
+  glowStrength: number
+  /** The label box above the heading, with a star each side. */
+  badge: { show: boolean; text: string; background: string; color: string; starColor: string }
+  /** `[[…]]` marks the accent words (italic, in the accent colour). Shown in capitals. */
+  heading: string
+  headingColor: string
+  accentColor: string
+  /** Under the heading. Empty: none. */
+  text: string
+  textColor: string
+  /** Empty label: no button. */
+  cta: RtoLink
+  buttonColor: string
+  buttonTextColor: string
+  /** Part two: the plain band under the photo. */
+  band: { show: boolean; heading: string; note: string; background: string; textColor: string }
 }
 
 export type ForSaleSectionInstance = {

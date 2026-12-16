@@ -1,4 +1,4 @@
-import type { ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
@@ -16,6 +16,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   hero: 'Hero',
   checks: 'Check-mark strip',
   configurator: 'Configurator (pick a container to buy)',
+  specials: 'Onsite specials (photo banner and black band)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -70,11 +71,40 @@ export const FOR_SALE_CHECKS_DEFAULT: RtoChecksProps = {
  */
 export const FOR_SALE_CONFIGURATOR_DEFAULT: RtoConfiguratorProps = { optionStyle: 'figma' }
 
+/**
+ * §4.5, from the 2026 design. No photo until one is picked in Media: the
+ * fallback colour shows. The button calls the sales line.
+ */
+export const FOR_SALE_SPECIALS_DEFAULT: ForSaleSpecialsProps = {
+  image: null,
+  fallbackColor: '#9CC3E6',
+  textSide: 'right',
+  glowColor: '#FFFFFF',
+  glowStrength: 90,
+  badge: { show: true, text: 'Onsite Specials', background: '#BD112A', color: '#FFFFFF', starColor: '#F4BE3C' },
+  heading: 'Cheaper Prices [[Than What We Advertise!]]',
+  headingColor: '#111111',
+  accentColor: '#BD112A',
+  text: 'Get unadvertised discount rates on select 20ft & 40ft containers.',
+  textColor: '#333333',
+  cta: { label: 'Call (888) 977-9085', href: 'tel:+18889779085' },
+  buttonColor: '#BD112A',
+  buttonTextColor: '#FFFFFF',
+  band: {
+    show: true,
+    heading: 'Call Before Promo Stock Runs Out. Speak with Our Team for Our Best Local Prices!',
+    note: '*Limited inventory. Offer valid while promo stock lasts.',
+    background: '#000000',
+    textColor: '#FFFFFF',
+  },
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
   checks: FOR_SALE_CHECKS_DEFAULT,
   configurator: FOR_SALE_CONFIGURATOR_DEFAULT,
+  specials: FOR_SALE_SPECIALS_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS

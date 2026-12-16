@@ -1,8 +1,8 @@
-import { FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
-import { conformChecks, conformConfigurator, conformHero } from '@/lib/rtoPageValidate'
+import { conformChecks, conformConfigurator, conformHero, conformImage, conformLink, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -15,11 +15,54 @@ import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, 
 type Raw = Record<string, unknown>
 const obj = (v: unknown): Raw | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Raw) : null)
 
+const boolOr = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback)
+
+export function conformSpecials(raw: unknown, base: ForSaleSpecialsProps = FOR_SALE_SPECIALS_DEFAULT): ForSaleSpecialsProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const badge = obj(r.badge)
+  const band = obj(r.band)
+  const cta = obj(r.cta)
+  const glow = Number(r.glowStrength)
+  return {
+    // null: removed on purpose; missing: the base's; a bad link: none.
+    image: r.image === null ? null : r.image === undefined ? structuredClone(base.image) : conformImage(r.image),
+    fallbackColor: hexOr(r.fallbackColor, base.fallbackColor),
+    textSide: r.textSide === 'left' || r.textSide === 'right' ? r.textSide : base.textSide,
+    glowColor: hexOr(r.glowColor, base.glowColor),
+    glowStrength: Number.isFinite(glow) ? Math.min(100, Math.max(0, Math.round(glow))) : base.glowStrength,
+    badge: {
+      show: boolOr(badge?.show, base.badge.show),
+      text: textOr(badge?.text, base.badge.text, 40),
+      background: hexOr(badge?.background, base.badge.background),
+      color: hexOr(badge?.color, base.badge.color),
+      starColor: hexOr(badge?.starColor, base.badge.starColor),
+    },
+    heading: textOr(r.heading, base.heading, 120),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    text: textOr(r.text, base.text, 200, false),
+    textColor: hexOr(r.textColor, base.textColor),
+    // An empty label hides the button; its link is kept for when it comes back.
+    cta: { label: textOr(cta?.label, base.cta.label, 40, false), href: conformLink(cta, base.cta).href },
+    buttonColor: hexOr(r.buttonColor, base.buttonColor),
+    buttonTextColor: hexOr(r.buttonTextColor, base.buttonTextColor),
+    band: {
+      show: boolOr(band?.show, base.band.show),
+      heading: textOr(band?.heading, base.band.heading, 160),
+      note: textOr(band?.note, base.band.note, 160, false),
+      background: hexOr(band?.background, base.band.background),
+      textColor: hexOr(band?.textColor, base.band.textColor),
+    },
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
   checks: conformChecks,
   configurator: conformConfigurator,
+  specials: conformSpecials,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {
