@@ -1,0 +1,71 @@
+// The for-sale page's template check (lib/forSalePageValidate.ts): a stored
+// record that is old, partial or hand-edited still renders, each bad field
+// falling back, sections known and once each, in the saved order; the top bar
+// is never empty.
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+
+const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
+const { conformForSalePage, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+
+const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
+
+describe('conformForSalePage', () => {
+  it('no record: the code’s template, every section shown, in the design’s order', () => {
+    const out = conformForSalePage(undefined)
+    assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
+    assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
+    assert.deepEqual(types(out).slice(0, 2), ['hero', 'checks'])
+    assert.ok(out.sections.every((s) => s.enabled))
+    assert.equal(out.sections.length, 13)
+  })
+
+  it('the design’s defaults: the top bar, the hero and the strip', () => {
+    assert.equal(FOR_SALE_TOP_BAR_DEFAULT.text, 'Own A Shipping Container For As Low As $999')
+    const hero = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'hero')
+    assert.equal(hero.heading, 'Shipping Containers [[For Sale]]')
+    assert.equal(hero.ribbon.text, 'For as low as $999')
+    assert.match(hero.subheading, /needs, enter your ZIP code/)
+    assert.deepEqual(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'checks').items, ['Transparent pricing.', 'Huge selection.', 'Fast local delivery.', 'No hidden fees.'])
+  })
+
+  it('keeps the saved order and visibility; a missing section goes in after the one before it, shown', () => {
+    const out = conformForSalePage({
+      sections: [
+        { type: 'faq', enabled: false },
+        { type: 'hero', enabled: true },
+        { type: 'checks', enabled: true },
+      ],
+    })
+    assert.equal(types(out)[0], 'faq')
+    assert.equal(out.sections[0].enabled, false)
+    // `intro` follows `checks` in the code's order, so it goes in after it.
+    assert.equal(types(out)[types(out).indexOf('checks') + 1], 'intro')
+    assert.equal(out.sections.length, 13)
+  })
+
+  it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
+    const out = conformForSalePage({
+      sections: [
+        { type: 'hero', enabled: true, props: { heading: '', overlay: 500, align: 'sideways', ribbon: { show: false } } },
+        { type: 'hero', enabled: false },
+        { type: 'nope', enabled: true },
+        { type: 'intro', enabled: true, props: { x: 1 } },
+      ],
+      topBar: { text: '', background: 'yellow', textColor: '#000000' },
+    })
+    assert.equal(types(out).filter((t) => t === 'hero').length, 1)
+    assert.ok(!types(out).includes('nope' as never))
+    const hero = forSalePropsOf(out, 'hero')
+    assert.equal(hero.heading, FOR_SALE_HERO_DEFAULT.heading)
+    assert.equal(hero.overlay, 90)
+    assert.equal(hero.align, FOR_SALE_HERO_DEFAULT.align)
+    assert.equal(hero.ribbon.show, false)
+    assert.equal(out.sections.find((s) => s.type === 'intro')?.props, undefined)
+    // The bar is never empty; a bad colour falls back.
+    assert.equal(out.topBar.text, FOR_SALE_TOP_BAR_DEFAULT.text)
+    assert.equal(out.topBar.background, FOR_SALE_TOP_BAR_DEFAULT.background)
+    assert.equal(out.topBar.textColor, '#000000')
+    assert.deepEqual(forSalePropsOf(out, 'checks'), FOR_SALE_CHECKS_DEFAULT)
+  })
+})

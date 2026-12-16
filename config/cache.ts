@@ -14,6 +14,8 @@ export const CACHE_TAGS = {
   RTO_PAGE:   'rto-page', // /shipping-container-rent-to-own-financing: its template (Admin → Rent-To-Own Page)
   RENTAL_PAGE: 'rental-page', // /shipping-container-rental: its template (Admin → Rental Page)
   RENTAL_TOP_BAR: 'rental-top-bar', // The rental page's top bar, read by the site layout (so on every page)
+  FOR_SALE_PAGE: 'for-sale-page', // /shipping-containers-for-sale: its template (Admin → For-Sale Page)
+  FOR_SALE_TOP_BAR: 'for-sale-top-bar', // The for-sale page's top bar, read by the site layout (so on every page)
   BLOG:       'blog',     // Blog posts from the Django blogs API
   ORDERS:     'orders',
   USERS:      'users',
@@ -128,6 +130,20 @@ export const PURGEABLE_CACHE_TAGS: readonly CacheTagInfo[] = [
     label: 'Rental Page top bar',
     description:
       'The yellow bar above the menu on the rental page. The site layout reads it, so this refreshes every page in the background. Publishing in Admin → Rental Page already does it when the bar changed.',
+    lifetime: 'days',
+  },
+  {
+    tag: CACHE_TAGS.FOR_SALE_PAGE,
+    label: 'For-Sale Page',
+    description:
+      'The for-sale page’s sections, their order, content and colours (Admin → For-Sale Page). Publishing there already refreshes it; the prices and reviews on the page have their own caches.',
+    lifetime: 'days',
+  },
+  {
+    tag: CACHE_TAGS.FOR_SALE_TOP_BAR,
+    label: 'For-Sale Page top bar',
+    description:
+      'The yellow bar above the menu on the for-sale page. The site layout reads it, so this refreshes every page in the background. Publishing in Admin → For-Sale Page already does it when the bar changed.',
     lifetime: 'days',
   },
   {

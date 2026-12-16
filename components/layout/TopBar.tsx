@@ -1,14 +1,16 @@
 import { HoverPrefetchLink as Link } from "@/components/shared/HoverPrefetchLink";
 import { ROUTES } from "@/config/routes";
 import { RTO_TOP_BAR } from "@/lib/data/rentToOwnTopBar";
+import { getForSaleTopBar } from "@/services/forSalePage.service";
 import { getRentalTopBar } from "@/services/rentalPage.service";
 import type { RentalTopBarProps } from "@/types/rentalPage";
 
 /**
  * The bar above the site header. Most pages get the black one (stock notes and
- * My Account); the rent-to-own and rental pages have their own yellow
+ * My Account); the rent-to-own, rental and for-sale pages have their own yellow
  * announcement bars (2026 redesign: docs/reference/rent-to-own-financing-page.md
- * §4.1, docs/reference/shipping-container-rental-page.md §4.1).
+ * §4.1, docs/reference/shipping-container-rental-page.md §4.1,
+ * docs/reference/shipping-containers-for-sale-page.md §4.1).
  *
  * The layout renders it once for every page and the page cannot reach above
  * <main>, so every bar is here and CSS picks one (the `body:has(...)` classes
@@ -18,12 +20,13 @@ import type { RentalTopBarProps } from "@/types/rentalPage";
  * in. This way every bar is in the prebuilt HTML, with no request, no swap and
  * no layout shift.
  *
- * The rental bar's words and colours come from Admin → Rental Page
- * (getRentalTopBar: cached, its own tag, so editing the rest of that page
- * doesn't refresh every page on the site).
+ * The rental and for-sale bars' words and colours come from Admin → Rental
+ * Page and Admin → For-Sale Page (getRentalTopBar, getForSaleTopBar: cached,
+ * each with its own tag, so editing the rest of those pages doesn't refresh
+ * every page on the site).
  */
 export async function TopBar() {
-  const rental = await getRentalTopBar();
+  const [rental, forSale] = await Promise.all([getRentalTopBar(), getForSaleTopBar()]);
   return (
     <>
       <div className="[body:has([data-top-bar])_&]:hidden">
@@ -35,16 +38,19 @@ export async function TopBar() {
       <div className="hidden [body:has([data-top-bar=rental])_&]:block">
         <AnnouncementBar {...rental} />
       </div>
+      <div className="hidden [body:has([data-top-bar=for-sale])_&]:block">
+        <AnnouncementBar {...forSale} />
+      </div>
     </>
   );
 }
 
 /**
  * Rendered anywhere in a page, it gives that page its own bar (the page and its
- * admin preview). `none` hides every bar: the rental preview draws its draft
- * bar itself.
+ * admin preview). `none` hides every bar: the rental and for-sale previews
+ * draw their draft bar themselves.
  */
-export function TopBarMarker({ bar }: { bar: "rto" | "rental" | "none" }) {
+export function TopBarMarker({ bar }: { bar: "rto" | "rental" | "for-sale" | "none" }) {
   return <span data-top-bar={bar} hidden />;
 }
 

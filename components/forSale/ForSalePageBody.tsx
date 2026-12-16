@@ -1,0 +1,90 @@
+import { Fragment, type ReactNode } from 'react'
+import { AnnouncementBar, TopBarMarker } from '@/components/layout/TopBar'
+import { LocationFeaturedContainers } from '@/components/product/LocationFeaturedContainers'
+import { RtoChecks } from '@/components/rentToOwn/RtoChecks'
+import { RtoHero } from '@/components/rentToOwn/RtoHero'
+import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
+import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
+import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
+import { LandingThreeSteps } from '@/components/shared/LandingThreeSteps'
+import { FOR_SALE_FAQS, FOR_SALE_FEATURED_SPECS } from '@/lib/data/forSaleContent'
+import { ForSaleGuarantee } from './ForSaleGuarantee'
+import { ForSaleIntro } from './ForSaleIntro'
+import { ForSaleOptions } from './ForSaleOptions'
+import { ForSaleSteps } from './ForSaleSteps'
+import { ForSaleTypes } from './ForSaleTypes'
+import { ForSaleWhy } from './ForSaleWhy'
+import type { Review } from '@/config/reviews'
+import type { ForSalePageTemplate, ForSaleSectionInstance } from '@/types/forSalePage'
+import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+
+type Props = {
+  template: ForSalePageTemplate
+  reviews: Review[]
+  /**
+   * The top bar: the real page leaves it to the site layout (`layout`, which
+   * reads the published bar); the admin preview draws the draft's itself
+   * (`inline`), under the menu, since a page can't reach above it.
+   */
+  topBar: 'layout' | 'inline'
+}
+
+/**
+ * The for-sale page's sections in the order Admin → For-Sale Page sets,
+ * hidden ones left out. Shared by the page and its admin preview, so the
+ * preview is the page. docs/reference/shipping-containers-for-sale-page.md.
+ *
+ * The hero and the check-mark strip are the rent-to-own page's components
+ * with this page's settings (as on the rental page); the sections not
+ * redesigned yet are today's.
+ */
+export function ForSalePageBody({ template, reviews, topBar }: Props) {
+  const render = (section: ForSaleSectionInstance): ReactNode => {
+    switch (section.type) {
+      case 'hero':
+        return <RtoHero hero={section.props as RtoHeroProps} />
+      case 'checks':
+        return <RtoChecks checks={section.props as RtoChecksProps} />
+      case 'intro':
+        return <ForSaleIntro />
+      case 'featured':
+        return <LocationFeaturedContainers specs={FOR_SALE_FEATURED_SPECS} className="pb-12 sm:pb-16" />
+      case 'instantPricing':
+        return <LandingInstantPricing bg="red" ptype="buy" />
+      case 'howToBuy':
+        return <ForSaleSteps />
+      case 'steps':
+        return <LandingThreeSteps ptype="buy" />
+      case 'socialProof':
+        return <LandingSocialProof reviews={reviews} />
+      case 'why':
+        return <ForSaleWhy />
+      case 'types':
+        return <ForSaleTypes />
+      case 'options':
+        return <ForSaleOptions />
+      case 'guarantee':
+        return <ForSaleGuarantee />
+      case 'faq':
+        return <LandingFaqSection faqs={FOR_SALE_FAQS} />
+    }
+  }
+
+  return (
+    <>
+      {topBar === 'layout' ? (
+        <TopBarMarker bar="for-sale" />
+      ) : (
+        <>
+          <TopBarMarker bar="none" />
+          <AnnouncementBar {...template.topBar} />
+        </>
+      )}
+      {template.sections
+        .filter((s) => s.enabled)
+        .map((s) => (
+          <Fragment key={s.id}>{render(s)}</Fragment>
+        ))}
+    </>
+  )
+}

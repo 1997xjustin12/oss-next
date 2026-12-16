@@ -1,0 +1,82 @@
+import type { ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+
+/**
+ * The for-sale page's template as the code ships it: what the page shows
+ * until Admin → For-Sale Page publishes changes, what "Reset" goes back to,
+ * and what renders while Redis can't be read.
+ * docs/reference/shipping-containers-for-sale-page.md §3.2, §4.
+ *
+ * No imports beyond types: the top bar's default is read by the site layout,
+ * so whatever this file imports ships with every page.
+ */
+
+/** The sections in the page's order, and what the admin calls them. */
+export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
+  hero: 'Hero',
+  checks: 'Check-mark strip',
+  intro: 'Intro (buy at the best price)',
+  featured: 'Featured containers (your depot’s prices)',
+  instantPricing: 'Instant pricing ZIP box (red)',
+  howToBuy: 'How to buy in 4 steps',
+  steps: 'Three steps',
+  socialProof: 'Reviews and logos',
+  why: 'Why buy from On-Site Storage (+ video)',
+  types: 'Shipping container types',
+  options: 'Rental and financing options',
+  guarantee: 'Money-back guarantee',
+  faq: 'FAQ',
+}
+
+export const FOR_SALE_SECTION_ORDER = Object.keys(FOR_SALE_SECTION_LABELS) as ForSaleSectionType[]
+
+/** §4.1, from the 2026 design: the rental and rent-to-own pages' yellow, the buy offer. */
+export const FOR_SALE_TOP_BAR_DEFAULT: ForSaleTopBarProps = {
+  text: 'Own A Shipping Container For As Low As $999',
+  background: '#F4BE3C',
+  textColor: '#1A1A1A',
+}
+
+/**
+ * §4.2, from the 2026 design (its missing space after "needs," added). No
+ * photos until they are picked in Media: the grey shows.
+ */
+export const FOR_SALE_HERO_DEFAULT: RtoHeroProps = {
+  images: [],
+  fallbackColor: '#6B7280',
+  overlay: 55,
+  ribbon: { show: true, text: 'For as low as $999', background: '#F4BE3C', color: '#1A1A1A' },
+  heading: 'Shipping Containers [[For Sale]]',
+  subheading:
+    'Buying a shipping container is simple: choose the size and condition that fit your needs, enter your ZIP code for local pricing, and order online or talk to our container experts. With one transparent upfront payment, we dispatch directly from 50+ depots across the U.S. and Canada for fast local delivery, giving you permanent, secure storage on your property.',
+  headingColor: '#FFFFFF',
+  textColor: '#FFFFFF',
+  highlightColor: '#F4BE3C',
+  align: 'center',
+}
+
+/** §4.3, from the 2026 design. */
+export const FOR_SALE_CHECKS_DEFAULT: RtoChecksProps = {
+  items: ['Transparent pricing.', 'Huge selection.', 'Fast local delivery.', 'No hidden fees.'],
+  background: '#333333',
+  textColor: '#FFFFFF',
+  iconColor: '#F4BE3C',
+}
+
+/** The settings each editable section starts with (and "Reset" goes back to). */
+export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
+  hero: FOR_SALE_HERO_DEFAULT,
+  checks: FOR_SALE_CHECKS_DEFAULT,
+}
+
+export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
+
+export const FOR_SALE_PAGE_DEFAULT: ForSalePageTemplate = {
+  topBar: FOR_SALE_TOP_BAR_DEFAULT,
+  sections: FOR_SALE_SECTION_ORDER.map((type) => ({
+    id: type,
+    type,
+    enabled: true,
+    ...(hasForSaleSettings(type) ? { props: FOR_SALE_SECTION_DEFAULTS[type] } : {}),
+  })),
+}

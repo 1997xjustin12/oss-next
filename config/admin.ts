@@ -83,6 +83,10 @@ export const ADMIN_ROUTES = {
   RENTAL_PAGE: '/admin/rental-page',
   /** Its draft preview: the real page layout, so outside /admin (gated via ADMIN_PATHS). */
   RENTAL_PAGE_PREVIEW: '/admin-preview/rental',
+  /** The for-sale page's content, look, section order and top bar (2026 redesign). */
+  FOR_SALE_PAGE: '/admin/for-sale-page',
+  /** Its draft preview: the real page layout, so outside /admin (gated via ADMIN_PATHS). */
+  FOR_SALE_PAGE_PREVIEW: '/admin-preview/for-sale',
 } as const;
 
 export type AdminNavIcon =
@@ -129,6 +133,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
       { href: ADMIN_ROUTES.ALL_CITY, label: 'All City Pages', icon: 'Building2', hint: '/all-city/ pages, depots & template' },
       { href: ADMIN_ROUTES.RTO_PAGE, label: 'Rent-To-Own Page', icon: 'LayoutPanelTop', hint: 'Rent-to-own page: sections, content & colours' },
       { href: ADMIN_ROUTES.RENTAL_PAGE, label: 'Rental Page', icon: 'LayoutPanelTop', hint: 'Rental page: top bar, sections, content & colours' },
+      { href: ADMIN_ROUTES.FOR_SALE_PAGE, label: 'For-Sale Page', icon: 'LayoutPanelTop', hint: 'For-sale page: top bar, sections, content & colours' },
     ],
   },
   {

@@ -1,10 +1,18 @@
 import type { FieldHints } from '@/components/admin/ValueEditor'
 
 /**
- * The admin fields of the sections the rent-to-own and rental pages share (the
- * hero and the check-mark strip: same component, same settings). Used by
- * Admin → Rent-To-Own Page and Admin → Rental Page.
+ * The admin fields of the sections the rent-to-own, rental and for-sale pages
+ * share (the hero and the check-mark strip: same component, same settings; the
+ * rental and for-sale pages' top bar). Used by Admin → Rent-To-Own Page,
+ * Admin → Rental Page and Admin → For-Sale Page.
  */
+
+/** The yellow announcement bar above the menu (the rental and for-sale pages). */
+export const TOP_BAR_HINTS: FieldHints = {
+  text: { label: 'Text', help: 'Up to 120 characters, centred (on a phone, left-aligned and allowed to wrap). “My Account” sits at its right.' },
+  background: { label: 'Bar colour', kind: 'color' },
+  textColor: { label: 'Text colour', kind: 'color', help: 'Also “My Account”. Keep it readable on the bar colour (4.5:1).' },
+}
 
 const ALIGN_OPTIONS = [
   { value: 'left', label: 'Left' },
