@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 10), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories'])
+    assert.deepEqual(types(out).slice(0, 11), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 19)
+    assert.equal(out.sections.length, 20)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 19)
+    assert.equal(out.sections.length, 20)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -181,5 +181,13 @@ describe('conformForSalePage', () => {
     assert.equal(out.productButtonLabel, '')
     assert.equal(out.cta.label, 'All')
     assert.equal(out.cta.href, d.cta.href)
+  })
+
+  it('the reviews: the design’s heading; an empty one falls back; a saved one is kept', () => {
+    assert.equal(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'reviews').heading, 'Your Trusted Choice for Shipping Containers with [[1,000+ Happy Customers]]')
+    const out = conformForSalePage({ sections: [{ type: 'reviews', enabled: true, props: { heading: '' } }, { type: 'faq', enabled: true, props: { heading: 'x' } }] })
+    assert.equal(forSalePropsOf(out, 'reviews').heading, forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'reviews').heading)
+    const kept = conformForSalePage({ sections: [{ type: 'reviews', enabled: true, props: { heading: 'Loved by [[builders]]' } }] })
+    assert.equal(forSalePropsOf(kept, 'reviews').heading, 'Loved by [[builders]]')
   })
 })

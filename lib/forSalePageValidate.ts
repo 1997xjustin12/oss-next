@@ -1,6 +1,6 @@
 import { FOR_SALE_ACCESSORIES_DEFAULT, FOR_SALE_CONDITIONS_DEFAULT, FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
-import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
+import { isSafeHref, conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformReviews, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
 import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps, ForSaleCard, ForSaleCardsProps, ForSaleAccessoriesProps } from '@/types/forSalePage'
 
@@ -199,6 +199,7 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   conditions: conformCards,
   types: conformCards,
   accessories: conformAccessories,
+  reviews: conformReviews,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

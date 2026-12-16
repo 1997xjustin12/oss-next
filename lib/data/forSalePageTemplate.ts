@@ -1,5 +1,5 @@
 import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps } from '@/types/forSalePage'
-import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template as the code ships it: what the page shows
@@ -23,6 +23,7 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   conditions: 'Compare conditions (cards)',
   types: 'Explore container types (cards)',
   accessories: 'Popular accessories (pick 4 products)',
+  reviews: 'Reviews (Google carousel)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -281,6 +282,11 @@ export const FOR_SALE_ACCESSORIES_DEFAULT: ForSaleAccessoriesProps = {
   buttonTextColor: '#FFFFFF',
 }
 
+/** §4.12, from the 2026 design: the rental page's heading. */
+export const FOR_SALE_REVIEWS_DEFAULT: RtoReviewsProps = {
+  heading: 'Your Trusted Choice for Shipping Containers with [[1,000+ Happy Customers]]',
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -293,6 +299,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   conditions: FOR_SALE_CONDITIONS_DEFAULT,
   types: FOR_SALE_TYPES_DEFAULT,
   accessories: FOR_SALE_ACCESSORIES_DEFAULT,
+  reviews: FOR_SALE_REVIEWS_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
