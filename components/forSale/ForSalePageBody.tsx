@@ -16,11 +16,13 @@ import { ForSaleOptions } from './ForSaleOptions'
 import { ForSaleSpecials } from './ForSaleSpecials'
 import { ForSaleHowToBuy } from './ForSaleHowToBuy'
 import { ForSaleQuote } from './ForSaleQuote'
+import { ForSaleSizes } from './ForSaleSizes'
 import { ForSaleTypes } from './ForSaleTypes'
 import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
 import type { ConfiguratorProduct } from '@/lib/configurator'
-import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSpecialsProps } from '@/types/forSalePage'
+import type { SizeOffer } from '@/lib/sizeCompare'
+import type { ForSaleHowToBuyProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSectionInstance, ForSaleSizesProps, ForSaleSpecialsProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
@@ -28,6 +30,8 @@ type Props = {
   reviews: Review[]
   /** The configurator's first purchase products (null: it fetches them in the browser). */
   initialProducts: ConfiguratorProduct[] | null
+  /** The size table's prices before a ZIP: the default depot's (null: it waits for the visitor's). */
+  sizeOffer: SizeOffer | null
   /**
    * The top bar: the real page leaves it to the site layout (`layout`, which
    * reads the published bar); the admin preview draws the draft's itself
@@ -45,7 +49,7 @@ type Props = {
  * with this page's settings (as on the rental page); the sections not
  * redesigned yet are today's.
  */
-export function ForSalePageBody({ template, reviews, initialProducts, topBar }: Props) {
+export function ForSalePageBody({ template, reviews, initialProducts, sizeOffer, topBar }: Props) {
   // The generic listing's purchase products: the configurator's prices before a ZIP.
   const initial = initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }
 
@@ -61,6 +65,8 @@ export function ForSalePageBody({ template, reviews, initialProducts, topBar }: 
         return <ForSaleSpecials section={section.props as ForSaleSpecialsProps} />
       case 'quote':
         return <ForSaleQuote section={section.props as ForSaleQuoteProps} />
+      case 'sizes':
+        return <ForSaleSizes section={section.props as ForSaleSizesProps} initial={sizeOffer} />
       case 'intro':
         return <ForSaleIntro />
       case 'featured':

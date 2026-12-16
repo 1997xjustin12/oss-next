@@ -9,6 +9,8 @@ import { getContainerVideo } from '@/lib/containerVideo'
 import { getCustomFieldValue, isInStockHit } from '@/lib/pricing'
 import { normaliseRating } from '@/lib/ratings'
 import { comparePrices, lowestOffer, type CompareOffer } from '@/lib/rentalCompare'
+import { sizePrices, type SizeOffer } from '@/lib/sizeCompare'
+import { FOR_SALE_CONFIGURATOR } from '@/lib/data/forSaleContent'
 import { ALL_RESULTS_CAP, customFieldsSearchWithin, getShippingContainersByLocation } from '@/services/search.service'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 import type { PdpMediaOverrides } from '@/types/pdpMedia'
@@ -143,4 +145,21 @@ export async function getLowestCompareOffer(): Promise<CompareOffer | null> {
     cacheLife(SHELL_OUTAGE_CACHE_LIFE)
     return null
   }
+}
+
+/**
+ * The for-sale page's size table before the visitor gives a ZIP: one real
+ * depot's starting purchase price per size (lib/sizeCompare.ts). The depot is
+ * the rental table's "lowest location offer" (getLowestCompareOffer, cached),
+ * so both pages name the same depot; the prices are its own buy listings
+ * (getConfiguratorProducts, cached). Searching every depot's buy listings
+ * instead is over 2,300 hits, more than one search returns. Null when either
+ * read fails: the table then waits for the visitor's depot.
+ */
+export async function getSizeCompareOffer(): Promise<SizeOffer | null> {
+  const offer = await getLowestCompareOffer()
+  if (!offer) return null
+  const products = await getConfiguratorProducts(offer.location, 'buy').catch(() => null)
+  if (!products) return null
+  return { location: offer.location, prices: sizePrices(products, FOR_SALE_CONFIGURATOR.groups) }
 }

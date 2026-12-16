@@ -1,8 +1,8 @@
-import { FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
+import { FOR_SALE_HOW_TO_BUY_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_QUOTE_DEFAULT, FOR_SALE_SIZES_DEFAULT, FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SPECIALS_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT, hasForSaleSettings } from '@/lib/data/forSalePageTemplate'
 import { conformTopBar } from '@/lib/rentalPageValidate'
 import { conformApplication, conformChecks, conformConfigurator, conformHero, conformImage, conformLink, conformSteps, hexOr, textOr } from '@/lib/rtoPageValidate'
 import { conformSectionList } from '@/lib/sectionTemplate'
-import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps } from '@/types/forSalePage'
+import type { ForSalePageTemplate, ForSaleSectionInstance, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleTopBarProps, ForSaleHowToBuyProps, ForSaleQuoteProps, ForSaleSizesColumn, ForSaleSizesLabel, ForSaleSizesProps } from '@/types/forSalePage'
 
 /**
  * Checks the for-sale page's template (types/forSalePage.ts) field by field,
@@ -83,6 +83,55 @@ export function conformQuote(raw: unknown, base: ForSaleQuoteProps = FOR_SALE_QU
   }
 }
 
+/** Lines of text: trimmed, empty ones dropped, at most `max`; none left: the base's. */
+function lines(v: unknown, base: string[], max: number, maxLength: number): string[] {
+  const out = Array.isArray(v) ? v.map((line) => textOr(line, '', maxLength, false)).filter(Boolean).slice(0, max) : []
+  return out.length ? out : structuredClone(base)
+}
+
+function conformSizesLabel(raw: unknown, base: ForSaleSizesLabel): ForSaleSizesLabel {
+  const r = obj(raw)
+  return { label: textOr(r?.label, base.label, 60), note: textOr(r?.note, base.note, 60, false) }
+}
+
+function conformSizesColumn(raw: unknown, base: ForSaleSizesColumn): ForSaleSizesColumn {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  return {
+    label: textOr(r.label, base.label, 30),
+    exterior: textOr(r.exterior, base.exterior, 80, false),
+    interior: textOr(r.interior, base.interior, 80, false),
+    uses: lines(r.uses, base.uses, 8, 200),
+  }
+}
+
+/** The size table's words and colours (the prices are live, not stored). */
+export function conformSizes(raw: unknown, base: ForSaleSizesProps = FOR_SALE_SIZES_DEFAULT): ForSaleSizesProps {
+  const r = obj(raw)
+  if (!r) return structuredClone(base)
+  const labels = obj(r.labels)
+  const readMore = obj(r.readMore)
+  return {
+    heading: textOr(r.heading, base.heading, 120),
+    headingColor: hexOr(r.headingColor, base.headingColor),
+    accentColor: hexOr(r.accentColor, base.accentColor),
+    labels: {
+      feature: textOr(labels?.feature, base.labels.feature, 40, false),
+      price: conformSizesLabel(labels?.price, base.labels.price),
+      exterior: conformSizesLabel(labels?.exterior, base.labels.exterior),
+      interior: conformSizesLabel(labels?.interior, base.labels.interior),
+      uses: conformSizesLabel(labels?.uses, base.labels.uses),
+    },
+    standard20: conformSizesColumn(r.standard20, base.standard20),
+    standard40: conformSizesColumn(r.standard40, base.standard40),
+    highCube40: conformSizesColumn(r.highCube40, base.highCube40),
+    footnote: textOr(r.footnote, base.footnote, 200, false),
+    // An empty label hides the link; its target is kept for when it comes back.
+    readMore: { label: textOr(readMore?.label, base.readMore.label, 80, false), href: conformLink(readMore, base.readMore).href },
+    shadeColor: hexOr(r.shadeColor, base.shadeColor),
+  }
+}
+
 /** Each editable section's check, by type. */
 const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleSectionProps[K]) => ForSaleSectionProps[K] } = {
   hero: conformHero,
@@ -91,6 +140,7 @@ const CONFORM: { [K in keyof ForSaleSectionProps]: (raw: unknown, base: ForSaleS
   specials: conformSpecials,
   howToBuy: conformHowToBuy,
   quote: conformQuote,
+  sizes: conformSizes,
 }
 
 export function conformForSaleTopBar(raw: unknown, base: ForSaleTopBarProps = FOR_SALE_TOP_BAR_DEFAULT): ForSaleTopBarProps {

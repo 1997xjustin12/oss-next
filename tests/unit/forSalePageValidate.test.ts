@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformForSalePage, conformHowToBuy, conformQuote, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 6), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote'])
+    assert.deepEqual(types(out).slice(0, 7), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 16)
+    assert.equal(out.sections.length, 17)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 16)
+    assert.equal(out.sections.length, 17)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -127,5 +127,20 @@ describe('conformForSalePage', () => {
     assert.equal(out.titleColor, d.titleColor)
     assert.equal(out.heading, 'Price it')
     assert.deepEqual(out.points, ['One'])
+  })
+
+  it('the size table: the design’s words; bad fields fall back; an empty link label hides it', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'sizes')
+    assert.equal(d.heading, 'Find The Right Container [[Size For You]]')
+    assert.equal(d.labels.price.note, '({location} Depot)')
+    assert.equal(d.highCube40.exterior, `40' long × 8' wide × 9'6" tall`)
+    assert.equal(d.standard20.uses.length, 4)
+    const out = conformSizes({ heading: '', standard40: { label: '', uses: [] }, readMore: { label: '', href: 'javascript:x' }, shadeColor: 'grey' })
+    assert.equal(out.heading, d.heading)
+    assert.equal(out.standard40.label, d.standard40.label)
+    assert.deepEqual(out.standard40.uses, d.standard40.uses)
+    assert.equal(out.readMore.label, '')
+    assert.equal(out.readMore.href, d.readMore.href)
+    assert.equal(out.shadeColor, d.shadeColor)
   })
 })
