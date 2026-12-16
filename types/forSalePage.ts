@@ -24,6 +24,7 @@ export type ForSaleSectionType =
   | 'conditions'
   | 'accessories'
   | 'reviews'
+  | 'states'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -62,6 +63,17 @@ export type ForSaleSectionProps = {
   accessories: ForSaleAccessoriesProps
   /** §4.12 The rental page's reviews carousel (only the `[[…]]` words red): the heading only; the reviews and the rating are the site's own. */
   reviews: RtoReviewsProps
+  /** §4.13 The homepage's "Delivering Across All 50 States" band: its words; the state chips and their links are the site's own. */
+  states: ForSaleStatesProps
+}
+
+/** §4.13 The states band's words. */
+export type ForSaleStatesProps = {
+  /** The small red word above the heading. Empty: none. */
+  eyebrow: string
+  heading: string
+  /** `{depots}` is the location count ("50+" today). Empty: none. */
+  text: string
 }
 
 /** §4.11 The accessory row. The products' titles, photos and prices are the catalogue's. */

@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformAccessories, conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformStates, conformAccessories, conformCards, conformForSalePage, conformHowToBuy, conformQuote, conformSizes, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 11), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews'])
+    assert.deepEqual(types(out).slice(0, 12), ['hero', 'checks', 'configurator', 'specials', 'howToBuy', 'quote', 'sizes', 'conditions', 'types', 'accessories', 'reviews', 'states'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 20)
+    assert.equal(out.sections.length, 21)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 20)
+    assert.equal(out.sections.length, 21)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -189,5 +189,14 @@ describe('conformForSalePage', () => {
     assert.equal(forSalePropsOf(out, 'reviews').heading, forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'reviews').heading)
     const kept = conformForSalePage({ sections: [{ type: 'reviews', enabled: true, props: { heading: 'Loved by [[builders]]' } }] })
     assert.equal(forSalePropsOf(kept, 'reviews').heading, 'Loved by [[builders]]')
+  })
+
+  it('the states band: the homepage’s words; the eyebrow and the line may be emptied, the heading falls back', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'states')
+    assert.equal(d.heading, 'Delivering Across All 50 States')
+    assert.match(d.text, /\{depots\}/)
+    const out = conformStates({ eyebrow: '', heading: '', text: '' })
+    assert.deepEqual(out, { eyebrow: '', heading: d.heading, text: '' })
+    assert.deepEqual(conformStates(42), d)
   })
 })
