@@ -28,16 +28,8 @@ export type ForSaleSectionType =
   | 'trustedBy'
   | 'video'
   | 'faq'
-  | 'intro'
-  | 'featured'
-  | 'instantPricing'
   | 'howToBuy'
-  | 'steps'
-  | 'socialProof'
-  | 'why'
   | 'types'
-  | 'options'
-  | 'guarantee'
 
 /** The announcement bar above the site header, on this page only: the rental page's bar, with this page's words. */
 export type ForSaleTopBarProps = RentalTopBarProps
@@ -71,6 +63,16 @@ export type ForSaleSectionProps = {
   trustedBy: RtoTrustedByProps
   /** §4.15 The rental page's video: a heading and one YouTube video. */
   video: RtoVideoProps
+  /** §4.16 The FAQ drawers, no heading: the questions and answers. */
+  faq: ForSaleFaqProps
+}
+
+/** §4.16 One question; a blank line in the answer starts a new paragraph. */
+export type ForSaleFaqItem = { question: string; answer: string }
+
+export type ForSaleFaqProps = {
+  /** In order. None: no FAQ (and no FAQPage data). */
+  items: ForSaleFaqItem[]
 }
 
 /** §4.13 The states band's words. */

@@ -180,7 +180,13 @@ const VIDEO_HINTS: FieldHints = {
   title: { label: 'Video title', help: 'Read out by screen readers and shown on the player.' },
 }
 
-/** Sections with settings here; the rest are moved and hidden only, until their redesign. */
+const FAQ_HINTS: FieldHints = {
+  items: { label: 'Questions', itemLabel: 'Question', newItem: { question: '', answer: '' }, help: 'In order. A question without an answer is not shown. Google reads these too (the page’s FAQ data follows this list).' },
+  'items.*.question': { label: 'Question' },
+  'items.*.answer': { label: 'Answer', multiline: true, help: 'A blank line starts a new paragraph.' },
+}
+
+/** Every section's settings. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   hero: { hints: HERO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.hero },
   checks: { hints: CHECKS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.checks },
@@ -199,6 +205,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
   states: { hints: STATES_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.states },
   trustedBy: { hints: TRUSTED_BY_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.trustedBy },
   video: { hints: VIDEO_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.video },
+  faq: { hints: FAQ_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.faq },
 }
 
 const CONFIG: SectionPageConfig = {

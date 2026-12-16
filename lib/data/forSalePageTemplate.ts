@@ -1,4 +1,4 @@
-import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleStatesProps, ForSaleTopBarProps } from '@/types/forSalePage'
+import type { ForSaleHowToBuyProps, ForSaleAccessoriesProps, ForSaleCardsProps, ForSaleFaqProps, ForSalePageTemplate, ForSaleQuoteProps, ForSaleSizesProps, ForSaleSectionProps, ForSaleSectionType, ForSaleSpecialsProps, ForSaleStatesProps, ForSaleTopBarProps } from '@/types/forSalePage'
 import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps, RtoReviewsProps, RtoTrustedByProps, RtoVideoProps } from '@/types/rtoPage'
 
 /**
@@ -28,14 +28,6 @@ export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   trustedBy: 'Trusted by (logos)',
   video: 'Video (buying FAQs)',
   faq: 'FAQ (no heading)',
-  intro: 'Intro (buy at the best price)',
-  featured: 'Featured containers (your depot’s prices)',
-  instantPricing: 'Instant pricing ZIP box (red)',
-  steps: 'Three steps',
-  socialProof: 'Reviews and logos',
-  why: 'Why buy from On-Site Storage (+ video)',
-  options: 'Rental and financing options',
-  guarantee: 'Money-back guarantee',
 }
 
 export const FOR_SALE_SECTION_ORDER = Object.keys(FOR_SALE_SECTION_LABELS) as ForSaleSectionType[]
@@ -310,6 +302,47 @@ export const FOR_SALE_VIDEO_DEFAULT: RtoVideoProps = {
   title: 'Your Top 5 FAQs Answered: Buying a Shipping Container Made Easy | On-Site Storage Solutions',
 }
 
+/**
+ * §4.16: today's six, word for word from the WordPress page (its typo
+ * "Shipping are primarily made from" kept for the content owner). Also the
+ * location pages' FAQ (FOR_SALE_FAQS, lib/data/forSaleContent.ts), which does
+ * not change with the admin.
+ */
+export const FOR_SALE_FAQ_DEFAULT: ForSaleFaqProps = {
+  items: [
+    {
+      question: 'What is a shipping container?',
+      answer:
+        'A shipping container is a standardized metal box used to transport goods internationally. It comes in various sizes, typically 20 or 40 feet long, and is designed to be easily loaded onto ships, trucks, and trains. Containers revolutionized global trade by simplifying handling and logistics, ensuring goods’ safety and enabling efficient intermodal transportation.',
+    },
+    {
+      question: 'What is cost of shipping container?',
+      answer:
+        'On average, used shipping containers can range from $1,200 to $8,000, while new or one-trip containers can cost between $2,850 and $7,800. Prices may also be influenced by additional features and specific requirements.',
+    },
+    {
+      question: 'What is a conex box?',
+      answer:
+        'Conex box also known as a shipping container, is a metal container designed to transport goods overseas. These boxes are made of steel and come in various sizes, with the most common being 20 or 40 feet in length.',
+    },
+    {
+      question: 'What material are shipping containers made from?',
+      answer:
+        'Shipping are primarily made from a special type of steel called corten steel or weathering steel. Corten steel is known for its durability and resistance to corrosion, making it suitable for withstanding harsh weather conditions during shipping and storage',
+    },
+    {
+      question: 'What is the size of a shipping container?',
+      answer:
+        'Shipping containers are available in various sizes, with the most common being 20 feet and 40 feet long. The width and height of a standard container are around 8 feet and 8 feet 6 inches, respectively. High cube containers have an added foot of height, measuring approximately 9 feet 6 inches tall.',
+    },
+    {
+      question: 'What is the floor of a shipping container made of?',
+      answer:
+        'The floor of a shipping container is commonly a 1-1/8 inch thick marine plywood. This particular type of plywood is specially designed to withstand the harsh conditions of marine environments, ensuring durability and strength. However, it is worth noting that certain containers may feature alternative flooring materials like bamboo, vinyl, or even steel.',
+    },
+  ],
+}
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
@@ -326,6 +359,7 @@ export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForS
   states: FOR_SALE_STATES_DEFAULT,
   trustedBy: FOR_SALE_TRUSTED_BY_DEFAULT,
   video: FOR_SALE_VIDEO_DEFAULT,
+  faq: FOR_SALE_FAQ_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
