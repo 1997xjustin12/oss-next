@@ -4,7 +4,47 @@ import { discardForSalePageAction, publishForSalePageAction, saveForSalePageDraf
 import { CHECKS_HINTS, CONFIGURATOR_HINTS, HERO_HINTS, TOP_BAR_HINTS } from '@/components/admin/rtoSectionHints'
 import { SectionPageEditor, type EditableSection, type SectionPageConfig } from '@/components/admin/SectionPageEditor'
 import { FOR_SALE_SECTION_DEFAULTS, FOR_SALE_SECTION_LABELS, FOR_SALE_TOP_BAR_DEFAULT } from '@/lib/data/forSalePageTemplate'
+import type { FieldHints } from '@/components/admin/ValueEditor'
 import type { ForSalePageTemplate, ForSaleSectionType } from '@/types/forSalePage'
+
+/** §4.5 The "Onsite Specials" banner and the band under it. */
+const SPECIALS_HINTS: FieldHints = {
+  image: {
+    label: 'Background photo',
+    nullable: true,
+    newItem: { src: '', alt: '', width: 1600, height: 800 },
+    help: 'Fills the banner behind the words (cropped to fit). Put the containers on the side away from the words. On a phone it shows above them. Upload in Admin → Media, then pick. None: the fallback colour.',
+  },
+  'image.alt': { label: 'Description', help: 'Empty if the photo is only decoration (it is skipped by screen readers).' },
+  'image.width': { kind: 'hidden' },
+  'image.height': { kind: 'hidden' },
+  fallbackColor: { label: 'Fallback colour', kind: 'color', help: 'Shows while the photo loads, and alone when there is none.' },
+  textSide: { label: 'Words on the', kind: 'select', options: [{ value: 'right', label: 'Right (as in the design)' }, { value: 'left', label: 'Left' }] },
+  glowColor: { label: 'Glow colour', kind: 'color', help: 'The soft round light behind the words, so they read over the photo.' },
+  glowStrength: { label: 'Glow strength (0–100 %)', help: '0: no glow. 90: as in the design.' },
+  badge: { label: 'Label box' },
+  'badge.show': { label: 'Show the label box' },
+  'badge.text': { label: 'Text', help: 'Up to 40 characters, shown in capitals.' },
+  'badge.background': { label: 'Box colour', kind: 'color' },
+  'badge.color': { label: 'Text colour', kind: 'color' },
+  'badge.starColor': { label: 'Star colour', kind: 'color' },
+  heading: { label: 'Heading', help: 'Shown in capitals. Mark accent words with [[ ]] (italic, in the accent colour).' },
+  headingColor: { label: 'Heading colour', kind: 'color' },
+  accentColor: { label: 'Accent colour', kind: 'color' },
+  text: { label: 'Text under the heading', help: 'Empty: none.' },
+  textColor: { label: 'Text colour', kind: 'color' },
+  cta: { label: 'Button' },
+  'cta.label': { label: 'Button text', help: 'Empty: no button.' },
+  'cta.href': { label: 'Button link', help: 'tel:+18889779085 (calls), #for-sale-configurator (the configurator), or a page on this site (/…).' },
+  buttonColor: { label: 'Button colour', kind: 'color' },
+  buttonTextColor: { label: 'Button text colour', kind: 'color' },
+  band: { label: 'Band under the photo' },
+  'band.show': { label: 'Show the band' },
+  'band.heading': { label: 'Bold line' },
+  'band.note': { label: 'Small print', help: 'Empty: none.' },
+  'band.background': { label: 'Band colour', kind: 'color' },
+  'band.textColor': { label: 'Text colour', kind: 'color' },
+}
 
 /** Sections with settings here; the rest are moved and hidden only, until their redesign. */
 const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
@@ -15,6 +55,7 @@ const EDITABLE: Partial<Record<ForSaleSectionType, EditableSection>> = {
     hints: { optionStyle: { ...CONFIGURATOR_HINTS.optionStyle, help: 'How the size, condition and grade choices look. The options, prices and cart are the site’s own and are not edited here.' } },
     seed: FOR_SALE_SECTION_DEFAULTS.configurator,
   },
+  specials: { hints: SPECIALS_HINTS, seed: FOR_SALE_SECTION_DEFAULTS.specials },
 }
 
 const CONFIG: SectionPageConfig = {

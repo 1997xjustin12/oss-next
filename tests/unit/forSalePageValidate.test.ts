@@ -6,7 +6,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
 const { FOR_SALE_CHECKS_DEFAULT, FOR_SALE_HERO_DEFAULT, FOR_SALE_PAGE_DEFAULT, FOR_SALE_SECTION_ORDER, FOR_SALE_TOP_BAR_DEFAULT } = await import('@/lib/data/forSalePageTemplate')
-const { conformForSalePage, forSalePropsOf } = await import('@/lib/forSalePageValidate')
+const { conformForSalePage, conformSpecials, forSalePropsOf } = await import('@/lib/forSalePageValidate')
 
 const types = (t: { sections: { type: string }[] }) => t.sections.map((s) => s.type)
 
@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 3), ['hero', 'checks', 'configurator'])
+    assert.deepEqual(types(out).slice(0, 4), ['hero', 'checks', 'configurator', 'specials'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 14)
+    assert.equal(out.sections.length, 15)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -41,7 +41,7 @@ describe('conformForSalePage', () => {
     assert.equal(out.sections[0].enabled, false)
     // `configurator` follows `checks` in the code's order, so it goes in after it.
     assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
-    assert.equal(out.sections.length, 14)
+    assert.equal(out.sections.length, 15)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -75,5 +75,32 @@ describe('conformForSalePage', () => {
     assert.equal(forSalePropsOf(pdp, 'configurator').optionStyle, 'pdp')
     const bad = conformForSalePage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'neon' } }] })
     assert.equal(forSalePropsOf(bad, 'configurator').optionStyle, 'figma')
+  })
+
+  it('the specials banner: the design’s words; bad fields fall back; a removed photo stays removed; an empty button label hides it', () => {
+    const d = forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'specials')
+    assert.equal(d.badge.text, 'Onsite Specials')
+    assert.equal(d.heading, 'Cheaper Prices [[Than What We Advertise!]]')
+    assert.equal(d.cta.href, 'tel:+18889779085')
+    assert.equal(d.image, null)
+    const out = conformSpecials({
+      image: { src: 'javascript:alert(1)' },
+      textSide: 'middle',
+      glowStrength: 400,
+      heading: '',
+      cta: { label: '', href: 'javascript:x' },
+      band: { show: false, background: 'black', note: '' },
+    })
+    assert.equal(out.image, null)
+    assert.equal(out.textSide, 'right')
+    assert.equal(out.glowStrength, 100)
+    assert.equal(out.heading, d.heading)
+    assert.equal(out.cta.label, '')
+    assert.equal(out.cta.href, d.cta.href)
+    assert.equal(out.band.show, false)
+    assert.equal(out.band.background, d.band.background)
+    assert.equal(out.band.note, '')
+    const kept = conformSpecials({ image: { src: '/images/x.webp', alt: 'Containers', width: 1600, height: 800 } })
+    assert.deepEqual(kept.image, { src: '/images/x.webp', alt: 'Containers', width: 1600, height: 800 })
   })
 })
