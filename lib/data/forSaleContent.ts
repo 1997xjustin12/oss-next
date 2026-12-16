@@ -2,7 +2,9 @@ import { CONTACT_NUMBER, telHref } from '@/lib/helpers'
 import { ROUTES } from '@/config/routes'
 import { CDN, p, type LandingFaq } from './containerLandingContent'
 import type { ProductVideo } from '@/config/productVideos'
+import { RTO_CONFIGURATOR } from './rentToOwnContent'
 import type { DepotFeaturedKey } from '@/services/search.service'
+import type { ConfiguratorGroup } from '@/lib/configurator'
 
 /**
  * /shipping-containers-for-sale, word for word from WordPress (visible
@@ -34,6 +36,23 @@ export const FOR_SALE_HERO = {
 } as const
 
 /** WordPress's row: three used WWT containers to buy. */
+/**
+ * The configurator (2026 redesign, docs/reference/shipping-containers-for-sale-page.md
+ * §4.4): the rent-to-own page's, on the depot's **purchase** products only
+ * (getConfiguratorProducts filters on `payment_type` = buy). Same size,
+ * condition and grade boxes, no term: one price per container, shown under
+ * each size as in the design.
+ */
+export const FOR_SALE_CONFIGURATOR = {
+  paymentType: 'buy',
+  groups: RTO_CONFIGURATOR.groups.filter((group) => group.key !== 'term') satisfies readonly ConfiguratorGroup[],
+  defaults: { size: '20s', condition: 'used', grade: 'wwt' },
+  /** The group with a price under each option. */
+  priceGroup: 'size',
+  fallbackRating: RTO_CONFIGURATOR.fallbackRating,
+  maxQuantity: RTO_CONFIGURATOR.maxQuantity,
+} as const
+
 export const FOR_SALE_FEATURED_SPECS: readonly DepotFeaturedKey[] = ['used_20s_wwt', 'used_40s_wwt', 'used_40h_wwt']
 
 export const FOR_SALE_INTRO = {

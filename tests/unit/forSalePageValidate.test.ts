@@ -15,9 +15,9 @@ describe('conformForSalePage', () => {
     const out = conformForSalePage(undefined)
     assert.deepEqual(out, FOR_SALE_PAGE_DEFAULT)
     assert.deepEqual(types(out), [...FOR_SALE_SECTION_ORDER])
-    assert.deepEqual(types(out).slice(0, 2), ['hero', 'checks'])
+    assert.deepEqual(types(out).slice(0, 3), ['hero', 'checks', 'configurator'])
     assert.ok(out.sections.every((s) => s.enabled))
-    assert.equal(out.sections.length, 13)
+    assert.equal(out.sections.length, 14)
   })
 
   it('the design’s defaults: the top bar, the hero and the strip', () => {
@@ -39,9 +39,9 @@ describe('conformForSalePage', () => {
     })
     assert.equal(types(out)[0], 'faq')
     assert.equal(out.sections[0].enabled, false)
-    // `intro` follows `checks` in the code's order, so it goes in after it.
-    assert.equal(types(out)[types(out).indexOf('checks') + 1], 'intro')
-    assert.equal(out.sections.length, 13)
+    // `configurator` follows `checks` in the code's order, so it goes in after it.
+    assert.equal(types(out)[types(out).indexOf('checks') + 1], 'configurator')
+    assert.equal(out.sections.length, 14)
   })
 
   it('drops unknown and repeated sections; bad settings fall back field by field; old sections carry no settings', () => {
@@ -67,5 +67,13 @@ describe('conformForSalePage', () => {
     assert.equal(out.topBar.background, FOR_SALE_TOP_BAR_DEFAULT.background)
     assert.equal(out.topBar.textColor, '#000000')
     assert.deepEqual(forSalePropsOf(out, 'checks'), FOR_SALE_CHECKS_DEFAULT)
+  })
+
+  it('the configurator: the design’s option buttons unless the admin picks the product page’s; anything else falls back', () => {
+    assert.equal(forSalePropsOf(FOR_SALE_PAGE_DEFAULT, 'configurator').optionStyle, 'figma')
+    const pdp = conformForSalePage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'pdp' } }] })
+    assert.equal(forSalePropsOf(pdp, 'configurator').optionStyle, 'pdp')
+    const bad = conformForSalePage({ sections: [{ type: 'configurator', enabled: true, props: { optionStyle: 'neon' } }] })
+    assert.equal(forSalePropsOf(bad, 'configurator').optionStyle, 'figma')
   })
 })

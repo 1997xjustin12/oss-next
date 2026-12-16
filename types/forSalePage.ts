@@ -1,5 +1,5 @@
 import type { RentalTopBarProps } from '@/types/rentalPage'
-import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template (Admin → For-Sale Page): the yellow bar above
@@ -8,7 +8,8 @@ import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
  * docs/reference/shipping-containers-for-sale-page.md §3.2.
  *
  * Built like the rental page's (types/rentalPage.ts), and the redesigned
- * sections that look the same use its components and settings (hero, checks).
+ * sections that look the same use its components and settings (hero, checks,
+ * configurator).
  * Every section type appears once. A section without settings (`props`
  * absent: today's sections, not redesigned yet) can be moved and hidden only.
  */
@@ -16,6 +17,7 @@ import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
 export type ForSaleSectionType =
   | 'hero'
   | 'checks'
+  | 'configurator'
   | 'intro'
   | 'featured'
   | 'instantPricing'
@@ -36,6 +38,8 @@ export type ForSaleSectionProps = {
   hero: RtoHeroProps
   /** §4.3 The rent-to-own page's check-mark strip. */
   checks: RtoChecksProps
+  /** §4.4 The rent-to-own page's configurator, on the depot's purchase products: the option buttons' look. */
+  configurator: RtoConfiguratorProps
 }
 
 export type ForSaleSectionInstance = {

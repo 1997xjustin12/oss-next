@@ -2,7 +2,7 @@
 // setup the page uses.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { productsByLastGroup, resolveSelection, startingPrice, type ConfiguratorProduct } from '@/lib/configurator'
+import { productsByLastGroup, productsByOption, resolveSelection, startingPrice, type ConfiguratorProduct } from '@/lib/configurator'
 import { RTO_CONFIGURATOR } from '@/lib/data/rentToOwnContent'
 
 const { groups, defaults, leadTerm } = RTO_CONFIGURATOR
@@ -86,5 +86,35 @@ describe('term prices and "Pricing Starts at"', () => {
     const noLead = STOCK.filter((p) => !(p.specs.condition === 'new' && p.specs.term === '48'))
     const byTerm = productsByLastGroup(noLead, groups, { size: '20s', condition: 'new', grade: 'iicl', term: '12' })
     assert.equal(startingPrice(byTerm, leadTerm), 345.24)
+  })
+})
+
+describe('purchase: a price under each size', () => {
+  // No term group: one product per spec, priced in full.
+  const buyGroups = groups.filter((g) => g.key !== 'term')
+  const BUY = [
+    product('20s', 'used', 'wwt', '', 999),
+    product('20s', 'used', 'iicl', '', 1299),
+    product('20s', 'new', 'iicl', '', 3299),
+    product('40s', 'used', 'wwt', '', 1549),
+    product('40h', 'used', 'wwt', '', 1499),
+    product('40h', 'new', 'iicl', '', 5999),
+  ]
+
+  it('prices each size with the rest of the selection held', () => {
+    const bySize = productsByOption(BUY, buyGroups, { size: '20s', condition: 'used', grade: 'wwt' }, 'size')
+    assert.deepEqual([...bySize].map(([v, p]) => [v, p.price]), [['20s', 999], ['40s', 1549], ['40h', 1499]])
+  })
+
+  it('shows what clicking leads to when the cascade moves the other choices', () => {
+    const bySize = productsByOption(BUY, buyGroups, { size: '20s', condition: 'new', grade: 'iicl' }, 'size')
+    // 40s has no New: clicking it falls back to Used / WWT, so that is the price shown.
+    assert.deepEqual([...bySize].map(([v, p]) => [v, p.price]), [['20s', 3299], ['40s', 1549], ['40h', 5999]])
+  })
+
+  it('leaves out a size the depot does not stock', () => {
+    const stock = BUY.filter((p) => p.specs.size !== '40s')
+    const bySize = productsByOption(stock, buyGroups, { size: '20s', condition: 'used', grade: 'wwt' }, 'size')
+    assert.deepEqual([...bySize.keys()], ['20s', '40h'])
   })
 })

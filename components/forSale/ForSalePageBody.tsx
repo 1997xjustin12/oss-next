@@ -7,7 +7,9 @@ import { LandingFaqSection } from '@/components/shared/LandingFaqSection'
 import { LandingInstantPricing } from '@/components/shared/LandingInstantPricing'
 import { LandingSocialProof } from '@/components/shared/LandingSocialProof'
 import { LandingThreeSteps } from '@/components/shared/LandingThreeSteps'
+import { DEFAULT_LOCATION } from '@/lib/constants'
 import { FOR_SALE_FAQS, FOR_SALE_FEATURED_SPECS } from '@/lib/data/forSaleContent'
+import { ForSaleConfigurator } from './ForSaleConfigurator'
 import { ForSaleGuarantee } from './ForSaleGuarantee'
 import { ForSaleIntro } from './ForSaleIntro'
 import { ForSaleOptions } from './ForSaleOptions'
@@ -15,12 +17,15 @@ import { ForSaleSteps } from './ForSaleSteps'
 import { ForSaleTypes } from './ForSaleTypes'
 import { ForSaleWhy } from './ForSaleWhy'
 import type { Review } from '@/config/reviews'
+import type { ConfiguratorProduct } from '@/lib/configurator'
 import type { ForSalePageTemplate, ForSaleSectionInstance } from '@/types/forSalePage'
-import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 type Props = {
   template: ForSalePageTemplate
   reviews: Review[]
+  /** The configurator's first purchase products (null: it fetches them in the browser). */
+  initialProducts: ConfiguratorProduct[] | null
   /**
    * The top bar: the real page leaves it to the site layout (`layout`, which
    * reads the published bar); the admin preview draws the draft's itself
@@ -34,17 +39,22 @@ type Props = {
  * hidden ones left out. Shared by the page and its admin preview, so the
  * preview is the page. docs/reference/shipping-containers-for-sale-page.md.
  *
- * The hero and the check-mark strip are the rent-to-own page's components
+ * The hero, the check-mark strip and the configurator are the rent-to-own page's components
  * with this page's settings (as on the rental page); the sections not
  * redesigned yet are today's.
  */
-export function ForSalePageBody({ template, reviews, topBar }: Props) {
+export function ForSalePageBody({ template, reviews, initialProducts, topBar }: Props) {
+  // The generic listing's purchase products: the configurator's prices before a ZIP.
+  const initial = initialProducts && { location: DEFAULT_LOCATION, products: initialProducts }
+
   const render = (section: ForSaleSectionInstance): ReactNode => {
     switch (section.type) {
       case 'hero':
         return <RtoHero hero={section.props as RtoHeroProps} />
       case 'checks':
         return <RtoChecks checks={section.props as RtoChecksProps} />
+      case 'configurator':
+        return <ForSaleConfigurator optionStyle={(section.props as RtoConfiguratorProps).optionStyle} initial={initial} />
       case 'intro':
         return <ForSaleIntro />
       case 'featured':

@@ -1,5 +1,5 @@
 import type { ForSalePageTemplate, ForSaleSectionProps, ForSaleSectionType, ForSaleTopBarProps } from '@/types/forSalePage'
-import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
+import type { RtoChecksProps, RtoConfiguratorProps, RtoHeroProps } from '@/types/rtoPage'
 
 /**
  * The for-sale page's template as the code ships it: what the page shows
@@ -15,6 +15,7 @@ import type { RtoChecksProps, RtoHeroProps } from '@/types/rtoPage'
 export const FOR_SALE_SECTION_LABELS: Record<ForSaleSectionType, string> = {
   hero: 'Hero',
   checks: 'Check-mark strip',
+  configurator: 'Configurator (pick a container to buy)',
   intro: 'Intro (buy at the best price)',
   featured: 'Featured containers (your depot’s prices)',
   instantPricing: 'Instant pricing ZIP box (red)',
@@ -63,10 +64,17 @@ export const FOR_SALE_CHECKS_DEFAULT: RtoChecksProps = {
   iconColor: '#F4BE3C',
 }
 
+/**
+ * §4.4: the option buttons look like the 2026 design's ("figma") until the
+ * admin picks the product page's ("pdp").
+ */
+export const FOR_SALE_CONFIGURATOR_DEFAULT: RtoConfiguratorProps = { optionStyle: 'figma' }
+
 /** The settings each editable section starts with (and "Reset" goes back to). */
 export const FOR_SALE_SECTION_DEFAULTS: { [K in keyof ForSaleSectionProps]: ForSaleSectionProps[K] } = {
   hero: FOR_SALE_HERO_DEFAULT,
   checks: FOR_SALE_CHECKS_DEFAULT,
+  configurator: FOR_SALE_CONFIGURATOR_DEFAULT,
 }
 
 export const hasForSaleSettings = (type: ForSaleSectionType): type is keyof ForSaleSectionProps => type in FOR_SALE_SECTION_DEFAULTS
