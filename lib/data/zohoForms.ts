@@ -209,7 +209,8 @@ export const ZOHO_RENTAL_FORM = {
 
 /**
  * The for-sale page's quote form ("New Buy Page"), from Zoho's embed in
- * docs/reference/shipping-containers-for-sale-page-form.md (2026-12-17): Full
+ * docs/reference/shipping-containers-for-sale-page-form.md (form 4105011000319708025,
+ * updated 2026-12-17): Full
  * Name (sent as Zoho's Last Name) and Delivery Zip Code required, phone, email
  * and container size optional, and Zoho's image captcha. returnURL is "null"
  * in the embed, as on the rent-to-own form: where Zoho sends the visitor is set in Zoho.
@@ -217,9 +218,9 @@ export const ZOHO_RENTAL_FORM = {
 export const ZOHO_BUY_FORM = {
   action: 'https://crm.zoho.com/crm/WebToContactForm',
   hidden: {
-    xnQsjsdp: '098d9ed2747be76cc44332ede3daa3352999dd94f5dd0c94b845d6a24427c7b3',
+    xnQsjsdp: '7b8af483f3faf9bb5fc9256236a2b0b4b3a7cae1545ac59ffd8d3e3163c77acf',
     zc_gad: '',
-    xmIwtLD: '662b08a5e368c0fc944e4a95382f293f8a1d127e5675c2c78f89c9ae8c41f5a743528fb77693dc09dfcb692fb12bc7b0',
+    xmIwtLD: 'aa7603e7efd536b0a0c29e952eb3700585e273b2fc95d01b33e075441a1fc0b3a5a0f1d484d52413caaa75773f2f2e9c',
     actionType: 'Q29udGFjdHM=',
     returnURL: 'null',
     /** Honeypot: must stay empty. */
@@ -247,7 +248,7 @@ export const ZOHO_BUY_FORM = {
   ],
   captcha: {
     imageUrl:
-      'https://crm.zoho.com/crm/CaptchaServlet?formId=662b08a5e368c0fc944e4a95382f293f8a1d127e5675c2c78f89c9ae8c41f5a743528fb77693dc09dfcb692fb12bc7b0&grpid=098d9ed2747be76cc44332ede3daa3352999dd94f5dd0c94b845d6a24427c7b3',
+      'https://crm.zoho.com/crm/CaptchaServlet?formId=aa7603e7efd536b0a0c29e952eb3700585e273b2fc95d01b33e075441a1fc0b3a5a0f1d484d52413caaa75773f2f2e9c&grpid=7b8af483f3faf9bb5fc9256236a2b0b4b3a7cae1545ac59ffd8d3e3163c77acf',
     field: 'enterdigest',
   },
 } as const satisfies ZohoWebForm
