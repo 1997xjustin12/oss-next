@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { RtoApplicationPanel } from '@/components/rentToOwn/RtoApplicationPanel'
 import { AccentText } from '@/components/shared/AccentText'
-import { ForSaleQuoteFormPlaceholder } from './ForSaleQuoteFormPlaceholder'
+import { ForSaleQuoteForm } from './ForSaleQuoteForm'
 import type { ForSaleQuoteProps } from '@/types/forSalePage'
 
 type Props = { section: ForSaleQuoteProps }
@@ -11,7 +11,7 @@ type Props = { section: ForSaleQuoteProps }
  * docs/reference/shipping-containers-for-sale-page.md §4.7): a centred
  * heading, then the rental page's dark panel (RtoApplicationPanel) with the
  * form on the left and the words on the right (words first on a phone).
- * The form is a placeholder until its Zoho form is given (§4.0.2).
+ * The form is Zoho's "New Buy Page" form (ForSaleQuoteForm).
  */
 export function ForSaleQuote({ section }: Props) {
   const { title, titleColor, accentColor, ...panel } = section
@@ -28,7 +28,7 @@ export function ForSaleQuote({ section }: Props) {
         <AccentText text={title} accentClassName="text-(--q-accent) dark:text-red-400" />
       </h2>
       <RtoApplicationPanel {...panel} headingId="for-sale-quote-panel" large>
-        <ForSaleQuoteFormPlaceholder />
+        <ForSaleQuoteForm labelledBy="for-sale-quote-title" />
       </RtoApplicationPanel>
     </section>
   )

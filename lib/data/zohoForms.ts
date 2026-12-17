@@ -206,3 +206,48 @@ export const ZOHO_RENTAL_FORM = {
     field: 'enterdigest',
   },
 } as const satisfies ZohoWebForm
+
+/**
+ * The for-sale page's quote form ("New Buy Page"), from Zoho's embed in
+ * docs/reference/shipping-containers-for-sale-page-form.md (2026-12-17): Full
+ * Name (sent as Zoho's Last Name) and Delivery Zip Code required, phone, email
+ * and container size optional, and Zoho's image captcha. returnURL is "null"
+ * in the embed, as on the rent-to-own form: where Zoho sends the visitor is set in Zoho.
+ */
+export const ZOHO_BUY_FORM = {
+  action: 'https://crm.zoho.com/crm/WebToContactForm',
+  hidden: {
+    xnQsjsdp: '098d9ed2747be76cc44332ede3daa3352999dd94f5dd0c94b845d6a24427c7b3',
+    zc_gad: '',
+    xmIwtLD: '662b08a5e368c0fc944e4a95382f293f8a1d127e5675c2c78f89c9ae8c41f5a743528fb77693dc09dfcb692fb12bc7b0',
+    actionType: 'Q29udGFjdHM=',
+    returnURL: 'null',
+    /** Honeypot: must stay empty. */
+    aG9uZXlwb3Q: '',
+  },
+  fields: [
+    { name: 'Last Name', label: 'Full Name', required: true, maxLength: 80 },
+    { name: 'Phone', label: 'Phone Number', required: false, maxLength: 50 },
+    { name: 'Email', label: 'Email', required: false, maxLength: 100, type: 'email' },
+    { name: 'CONTACTCF7', label: 'Delivery Zip Code', required: true, maxLength: 255 },
+    {
+      name: 'CONTACTCF23',
+      label: 'Container Size',
+      required: false,
+      options: [
+        '20ft Container',
+        '40ft Container',
+        '40ft High Cube Container',
+        '45ft Container',
+        '20ft Refrigerated Container',
+        '40ft Refrigerated Container',
+        'Other Size or Type',
+      ],
+    },
+  ],
+  captcha: {
+    imageUrl:
+      'https://crm.zoho.com/crm/CaptchaServlet?formId=662b08a5e368c0fc944e4a95382f293f8a1d127e5675c2c78f89c9ae8c41f5a743528fb77693dc09dfcb692fb12bc7b0&grpid=098d9ed2747be76cc44332ede3daa3352999dd94f5dd0c94b845d6a24427c7b3',
+    field: 'enterdigest',
+  },
+} as const satisfies ZohoWebForm

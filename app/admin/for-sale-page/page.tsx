@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { connection } from 'next/server'
 import { ExternalLink } from 'lucide-react'
 import { ADMIN_ROUTES } from '@/config/admin'
 import { ROUTES } from '@/config/routes'
@@ -44,6 +45,9 @@ export default function ForSalePageAdmin() {
 }
 
 async function Editor() {
+  // At request time only: the accessory picker's options are a catalogue search,
+  // and a slow search during `next build` would fail the whole build (16–17 Dec 2026).
+  await connection()
   const [state, accessoryOptions] = await Promise.all([readForSalePageState(), getAccessoryOptions()])
   return (
     <ForSalePageEditor
