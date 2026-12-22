@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { WP_REDIRECTS } from "./config/wpHiddenPages";
-import { withTrailingSlash } from "./lib/trailingSlash";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -127,14 +125,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/:file([a-z_-]+-sitemap\\d*\\.xml)", destination: "/sitemap.xml", permanent: true },
-      // Renamed pages WordPress redirects (config/wpHiddenPages.ts), straight
-      // to the slashed address so there is no second hop. A source matches
-      // with or without its trailing slash.
-      ...WP_REDIRECTS.map(({ source, destination }) => ({
-        source,
-        destination: withTrailingSlash(destination),
-        permanent: true,
-      })),
+      // Old page addresses are not here: they are the list in Admin → Redirects
+      // (proxy.ts, lib/redirectRules.ts), which starts from the old WordPress
+      // redirects in config/wpHiddenPages.ts. A rule here would run before the
+      // proxy, so the admin could never change it.
     ];
   },
 };

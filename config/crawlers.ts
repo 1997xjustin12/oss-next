@@ -2,9 +2,13 @@
 //
 // robots.txt is a policy document, not a config file — the interesting part of
 // every line is the reason behind it, and that reason is what disappears first
-// when the rules live as bare strings in app/robots.ts. Each entry here carries
+// when the rules live as bare strings in a route file. Each entry here carries
 // its purpose so the next person to edit this list can tell an intentional
 // block from a copy-pasted one.
+//
+// Served at /robots.txt (app/robots.txt/route.ts, lib/robots.ts). Admin →
+// Robots.txt can switch any crawler here and add others; it stores only what
+// differs from this list, so a change here still reaches the live file.
 //
 // Policy set 2026-08-10: allow crawlers that cite and link back, disallow
 // crawlers that only collect training data. Revisit quarterly — see
