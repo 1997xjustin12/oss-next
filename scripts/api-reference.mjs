@@ -174,6 +174,7 @@ const SECTIONS = [
       ['POST', '/api/revalidate-plp', 'Bust the listing cache only. Same header. No in-app caller — it is a webhook.'],
       ['GET/POST', '/api/maintenance', 'Read or flip the maintenance wall. Same header. No redeploy — it sets a Redis flag the proxy reads.'],
       ['GET/HEAD', '/api/health', 'Health check for the load balancer and Docker: 200 {"status":"ok", time, uptimeSeconds, commit} with no network calls. ?checks also pings Redis and Elasticsearch (503 "degraded" when one is down; one round per container per 10 s). Not walled by maintenance. No secret.'],
+      ['GET/HEAD', '/api/proxy-health', 'The same liveness answer as /api/health, but through the proxy (redirect lookup, maintenance flag), so a hung proxy fails it. The Docker HEALTHCHECK reads this. Not walled by maintenance. No secret.'],
       ['GET', '/api/search-health','Connectivity check: counts documents in the index and reports which keys are set, as booleans. No values. No in-app caller — it is for operators.'],
     ],
     after: [

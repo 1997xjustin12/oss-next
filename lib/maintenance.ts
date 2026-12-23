@@ -1,3 +1,4 @@
+import { cachedRead } from '@/lib/cachedRead'
 import { getRedisClient } from '@/lib/redis'
 
 /**
@@ -21,37 +22,37 @@ const REDIS_KEY = 'oss-next:maintenance'
 const ENV_FORCED_ON = /^(1|true|on)$/i.test(process.env.MAINTENANCE_MODE ?? '')
 
 // The proxy runs this on matched requests, so the Redis read is cached in
-// module scope with a short TTL: at most one read per minute per proxy instance,
-// not one per request. Turning the wall on/off takes effect within the TTL.
+// module scope with a short TTL (lib/cachedRead.ts): at most one read per
+// minute per proxy instance, answered from the last value while it runs, and
+// never waited on past a short deadline. Turning the wall on/off takes effect
+// within the TTL.
 const TTL_MS = 60_000
-let cache: { on: boolean; at: number } | null = null
 
 /** Redis value that counts as "on". */
 function truthy(v: unknown): boolean {
   return v === 1 || v === true || v === 'on' || v === '1' || v === 'true'
 }
 
+const flag = cachedRead<boolean>({
+  label: 'maintenance',
+  ttlMs: TTL_MS,
+  fallback: false,
+  read: async () => truthy(await getRedisClient().get(REDIS_KEY)),
+  // Fail open: an unreachable or slow flag must not take the site down.
+  failed: () => false,
+})
+
 /**
  * Whether the maintenance wall is currently up. Reads a value passed to the
  * proxy via `now` so tests/callers can't be tripped by a wall clock, but
  * defaults to Date.now() in normal use.
  */
-export async function isMaintenanceMode(now: number = Date.now()): Promise<boolean> {
+export async function isMaintenanceMode(
+  now: number = Date.now(),
+  waitUntil?: (promise: Promise<unknown>) => void,
+): Promise<boolean> {
   if (ENV_FORCED_ON) return true
-
-  if (cache && now - cache.at < TTL_MS) return cache.on
-
-  let on = false
-  try {
-    on = truthy(await getRedisClient().get(REDIS_KEY))
-  } catch (err) {
-    // Fail open: an unreachable flag must not take the site down.
-    console.error('[maintenance] flag read failed, treating as OFF:', err)
-    on = false
-  }
-
-  cache = { on, at: now }
-  return on
+  return flag.get(now, waitUntil)
 }
 
 /** Flip the runtime flag. Called by the token-protected toggle route. */
@@ -59,9 +60,9 @@ export async function setMaintenanceMode(on: boolean): Promise<void> {
   const redis = getRedisClient()
   if (on) await redis.set(REDIS_KEY, 'on')
   else await redis.del(REDIS_KEY)
-  // Drop the local cache so this instance reflects the change immediately;
+  // Drop the local copy so this instance reflects the change immediately;
   // other instances pick it up within the TTL.
-  cache = null
+  flag.forget()
 }
 
 /** For the toggle route's response — does not consult the env kill-switch. */

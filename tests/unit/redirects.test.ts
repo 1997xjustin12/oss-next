@@ -219,6 +219,11 @@ describe('the proxy’s lookup', () => {
 
     stored = { data: [rule('/brand-new-old', '/new/'), rule('/sneaky', '//evil.example/')], updatedAt: '', updatedBy: 'x' }
     assert.equal(await redirectFor('/brand-new-old', 30_000), null, 'still the cached list')
+    // Stale: answered from the last list at once, while the refresh runs in the background.
+    const refreshing: Promise<unknown>[] = []
+    assert.equal(await redirectFor('/brand-new-old', 61_000, (p) => refreshing.push(p)), null, 'the last list while it refreshes')
+    assert.equal(refreshing.length, 1)
+    await Promise.all(refreshing)
     assert.equal((await redirectFor('/brand-new-old', 62_000))?.to, '/new/')
     assert.equal(await redirectFor('/where-to-buy-shipping-containers/indianapolis-id', 62_000), null, 'the published list replaces the default')
     assert.equal(await redirectFor('/sneaky', 62_000), null, 'a hand-written unsafe row is dropped')
@@ -227,12 +232,33 @@ describe('the proxy’s lookup', () => {
 
   it('keeps the last list when Redis fails, and reads again after a publish', async () => {
     stored = new Error('down')
-    assert.equal((await redirectFor('/brand-new-old', 200_000))?.to, '/new/')
+    const refreshing: Promise<unknown>[] = []
+    assert.equal((await redirectFor('/brand-new-old', 200_000, (p) => refreshing.push(p)))?.to, '/new/')
+    await Promise.all(refreshing)
+    assert.equal((await redirectFor('/brand-new-old', 200_001))?.to, '/new/', 'the failed read kept the last list')
     stored = { data: [rule('/after-publish', '/x/')] }
     forgetRedirects()
     const before = reads
-    assert.equal((await redirectFor('/after-publish', 200_001))?.to, '/x/')
+    assert.equal((await redirectFor('/after-publish', 200_002))?.to, '/x/')
     assert.equal(reads, before + 1)
+  })
+
+  it('never holds a request on a read that does not settle (2026-12-23 outage)', async () => {
+    const pending: Promise<unknown>[] = []
+    const original = console.error
+    console.error = () => {}
+    try {
+      stored = new Promise(() => {})
+      const started = Date.now()
+      assert.equal((await redirectFor('/after-publish', 400_000, (p) => pending.push(p)))?.to, '/x/')
+      assert.equal(await redirectFor('/where-to-buy-shipping-containers/indianapolis-id', 400_001), null)
+      assert.ok(Date.now() - started < 50, 'answered from the last list, not after the read')
+      await Promise.all(pending)
+      assert.equal((await redirectFor('/after-publish', 400_002))?.to, '/x/', 'the stalled read ended at its deadline and kept the list')
+    } finally {
+      console.error = original
+      stored = null
+    }
   })
 
   it('reads the key it is published under', () => {

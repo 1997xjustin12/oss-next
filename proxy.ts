@@ -279,6 +279,9 @@ function handleMaintenance(request: NextRequest): NextResponse | null {
   // otherwise turning the wall ON locks you out of turning it back OFF.
   if (path === '/api/maintenance' || path === '/maintenance-control') return null
 
+  // The Docker health check: the wall is the app working, not a dead container.
+  if (path === ROUTES.PROXY_HEALTH) return null
+
   // API clients expect JSON, not an HTML page — answer them with a 503 JSON
   // body rather than rewriting the route to the maintenance markup.
   if (pathname.startsWith('/api/')) {
@@ -352,7 +355,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // The admin's redirects (Admin → Redirects) come first among the redirects,
   // so the admin can move any page they cover, and before the slash redirect,
   // so an old address costs one hop, not two.
-  const toAdminTarget = await handleAdminRedirect(request)
+  const toAdminTarget = await handleAdminRedirect(request, event)
   if (toAdminTarget) {
     await logAgent(request, toAdminTarget.status)
     return toAdminTarget
@@ -376,7 +379,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // An old city URL goes straight to its /all-city/ page (already slashed),
   // not first to its own slashed form and then on: one hop, not two.
   if (needsTrailingSlash(request.nextUrl.pathname)) {
-    const toAllCityFirst = await handleAllCityOldUrl(request)
+    const toAllCityFirst = await handleAllCityOldUrl(request, event)
     if (toAllCityFirst) {
       await logAgent(request, 301)
       return toAllCityFirst
@@ -388,7 +391,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const toSlashed = handleTrailingSlash(request)
   if (toSlashed) return toSlashed
 
-  if (await isMaintenanceMode()) {
+  if (await isMaintenanceMode(Date.now(), (p) => event.waitUntil(p))) {
     const maintenance = handleMaintenance(request)
     if (maintenance) return maintenance
     // bypass holder — fall through to normal handling below
@@ -399,7 +402,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
   // Before the WordPress 404 check: an old URL keeps redirecting even after
   // its WordPress page is gone from the backend.
-  const toAllCity = await handleAllCityOldUrl(request)
+  const toAllCity = await handleAllCityOldUrl(request, event)
   if (toAllCity) {
     await logAgent(request, 301)
     return toAllCity
@@ -480,11 +483,11 @@ function redactSecretPath(pathname: string): string {
  * keeps a bare 301 indefinitely), so a wrong row can be taken back. A 302 is
  * not cached at all.
  */
-async function handleAdminRedirect(request: NextRequest): Promise<NextResponse | null> {
+async function handleAdminRedirect(request: NextRequest, event: NextFetchEvent): Promise<NextResponse | null> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null
   const { pathname } = request.nextUrl
   if (pathname.endsWith(MD_SUFFIX)) return null
-  const rule = await redirectFor(pathname)
+  const rule = await redirectFor(pathname, Date.now(), (p) => event.waitUntil(p))
   if (!rule) return null
   const location = redirectLocation(rule, new URL(request.url))
   if (!location) return null
@@ -501,10 +504,10 @@ async function handleAdminRedirect(request: NextRequest): Promise<NextResponse |
  * email tags). Native routes never reach the lookup: the list cannot hold
  * them, and they need no Redis read.
  */
-async function handleAllCityOldUrl(request: NextRequest): Promise<NextResponse | null> {
+async function handleAllCityOldUrl(request: NextRequest, event: NextFetchEvent): Promise<NextResponse | null> {
   const { pathname, search } = request.nextUrl
   if (isNativePath(pathname) || pathname.endsWith(MD_SUFFIX)) return null
-  const slug = await allCityOldUrlTarget(pathname)
+  const slug = await allCityOldUrlTarget(pathname, Date.now(), (p) => event.waitUntil(p))
   if (!slug) return null
   const response = NextResponse.redirect(new URL(`${ROUTES.ALL_CITY(slug)}${search}`, request.url), 301)
   // An hour, browser and CDN: the list can change in the admin.
@@ -552,6 +555,8 @@ function handleOrderStatusWhileLoggedIn(request: NextRequest): NextResponse | nu
 // listed below; cart, checkout, auth, agent, MCP and maintenance APIs keep it.
 // /api/health skips it too: it must stay cheap, and it must answer 200 during
 // maintenance, or the load balancer would pull every container off the wall.
+// /api/proxy-health does not skip it, on purpose: it is the Docker health
+// check, so a proxy that hangs shows as an unhealthy container.
 // Values must be literals — the matcher is read at build time.
 export const config = {
   matcher: [

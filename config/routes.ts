@@ -51,6 +51,8 @@ export const ROUTES = {
   /** Health check (app/api/health/route.ts). Add `?checks` for Redis and Elasticsearch. */
   HEALTH: '/api/health',
   HEALTH_CHECKS: '/api/health?checks',
+  /** The same answer through the proxy, for the Docker health check (app/api/proxy-health/route.ts). */
+  PROXY_HEALTH: '/api/proxy-health',
   /** Where Zoho sends a visitor after that form (TAX_EXEMPTION_FORM.hidden.returnURL). */
   TAX_EXEMPTION_THANK_YOU: '/sales-tax-exemption-request-thank-you',
   // The four builders below return the public form, with its trailing slash
