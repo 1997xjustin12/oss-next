@@ -1,11 +1,8 @@
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
+import { redirectFor } from '@/lib/redirectRules'
+import { isExternalTarget } from '@/lib/redirects'
 import { withoutTrailingSlash } from '@/lib/trailingSlash'
 import { ROUTES } from '@/config/routes'
-import { WP_REDIRECTS } from '@/config/wpHiddenPages'
-
-const WP_REDIRECT_MAP = new Map(
-  WP_REDIRECTS.map(({ source, destination }) => [withoutTrailingSlash(source), withoutTrailingSlash(destination)]),
-)
 
 /**
  * Where a page lives now, without its trailing slash: `path` itself, or the
@@ -15,13 +12,14 @@ const WP_REDIRECT_MAP = new Map(
  * renamed WordPress pages and city pages moved under /all-city/ — and anything
  * that lists them (llms.txt, the sitemap JSON) costs every reader a redirect:
  * 5 of 163 llms.txt links on 2026-12-14. Read through the same two lists the
- * redirects themselves use: WP_REDIRECTS (next.config.ts) and the all-city old
- * URLs (proxy.ts, editable in Admin → All City Pages).
+ * redirects themselves use, in the proxy's order: Admin → Redirects
+ * (lib/redirectRules.ts) and the all-city old URLs (Admin → All City Pages).
+ * An address sent to another site stays as it is.
  */
 export async function currentPath(path: string): Promise<string> {
   const from = withoutTrailingSlash(`/${path.replace(/^\/+/, '')}`)
-  const wp = WP_REDIRECT_MAP.get(from)
-  if (wp) return wp
+  const rule = await redirectFor(from)
+  if (rule) return isExternalTarget(rule.to) ? from : withoutTrailingSlash(rule.to.replace(/[?#].*$/, ''))
   const allCity = await allCityOldUrlTarget(from)
   return allCity ? withoutTrailingSlash(ROUTES.ALL_CITY(allCity)) : from
 }

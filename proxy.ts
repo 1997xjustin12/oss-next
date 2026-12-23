@@ -11,6 +11,8 @@ import { recordAgentHit } from '@/lib/agentLog'
 import { BLOG_LIST_PAGE_PATH, getUnknownChildTarget, isNativePath } from '@/config/routes'
 import { ORDER_STATUS_DEMO_ID } from '@/lib/data/orderStatusDemo'
 import { allCityOldUrlTarget } from '@/lib/allCityOldUrlRedirects'
+import { redirectFor } from '@/lib/redirectRules'
+import { redirectLocation } from '@/lib/redirects'
 import { needsTrailingSlash, withoutTrailingSlash } from '@/lib/trailingSlash'
 import { oldBlogsListTarget } from '@/lib/blogIndex'
 
@@ -347,6 +349,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // The prebuilt home variants exist only behind the rewrite of `/`.
   if (isHomeVariantPath(request.nextUrl.pathname)) return notFoundRewrite(request)
 
+  // The admin's redirects (Admin → Redirects) come first among the redirects,
+  // so the admin can move any page they cover, and before the slash redirect,
+  // so an old address costs one hop, not two.
+  const toAdminTarget = await handleAdminRedirect(request)
+  if (toAdminTarget) {
+    await logAgent(request, toAdminTarget.status)
+    return toAdminTarget
+  }
+
   // The old /blogs list: one hop to the merged list, before the slash redirect
   // would add a second.
   const toBlogList = handleOldBlogsList(request)
@@ -455,6 +466,31 @@ async function logAgent(request: NextRequest, status: number): Promise<void> {
  */
 function redactSecretPath(pathname: string): string {
   return pathname.startsWith(`${ROUTES.ORDER_STATUS}/`) ? `${ROUTES.ORDER_STATUS}/[order_uuid]` : pathname
+}
+
+/**
+ * An old address on the list edited in Admin → Redirects answers its redirect
+ * (301 or 302) to the page or site it names, the query string kept (ad and
+ * email tags). Only a page load (GET or HEAD): a form post to an old address
+ * is left alone rather than turned into a GET. The list is read through
+ * lib/redirectRules.ts, one Redis read a minute per instance, and every row
+ * was checked (lib/redirects.ts) before it got there.
+ *
+ * A 301 is cached for an hour in browsers and the CDN, not forever (a browser
+ * keeps a bare 301 indefinitely), so a wrong row can be taken back. A 302 is
+ * not cached at all.
+ */
+async function handleAdminRedirect(request: NextRequest): Promise<NextResponse | null> {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null
+  const { pathname } = request.nextUrl
+  if (pathname.endsWith(MD_SUFFIX)) return null
+  const rule = await redirectFor(pathname)
+  if (!rule) return null
+  const location = redirectLocation(rule, new URL(request.url))
+  if (!location) return null
+  const response = NextResponse.redirect(location, rule.status)
+  response.headers.set('Cache-Control', rule.status === 301 ? 'public, max-age=3600, s-maxage=3600' : 'no-store')
+  return response
 }
 
 /**

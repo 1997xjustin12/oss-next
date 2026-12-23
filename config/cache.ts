@@ -29,6 +29,8 @@ export const CACHE_TAGS = {
   QUOTES:     'quotes',   // Admin list of quote requests (leads)
   DELIVERED:  'delivered', // Recently Delivered Containers, from the backend (/api/delivered-containers/)
   PDP_MEDIA:  'pdp-media', // Shipping-container media overrides per spec stem (Admin → Container Media)
+  REDIRECTS:  'redirects', // The published redirect list (Admin → Redirects), as the sitemap reads it; the proxy keeps its own one-minute copy
+  ROBOTS:     'robots',   // robots.txt settings (Admin → Robots.txt)
 } as const;
 
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];

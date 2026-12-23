@@ -140,8 +140,13 @@ export const WP_ROBOTS_HIDDEN_PATHS: readonly string[] = [
 
 /**
  * Old URLs WordPress 301s, redirected the same way here, so links and rankings
- * that point at them keep working after the move. Applied in next.config.ts
- * `redirects()`; every destination checked to answer 200 here.
+ * that point at them keep working after the move. Every destination checked
+ * to answer 200 here.
+ *
+ * Since 2026-12-23 these are the starting list of Admin → Redirects
+ * (lib/data/redirectsDefault.ts), served by the proxy. Once a list is
+ * published there it replaces this one, so a change after that is made in the
+ * admin, not here.
  *
  * The first group are renamed pages the backend still has under the old URL
  * too, so without these the same content was served at both addresses.

@@ -5,7 +5,9 @@ import { getAllBlogSlugs } from '@/services/blog.service'
 import { GBP_ROUTE_SEGMENTS, ROUTES, isNativePath } from '@/config/routes'
 import { LOCATION_PAGE_SLUGS } from '@/lib/data/locationPageSlugs'
 import { requireGbpPage } from '@/lib/gbp'
-import { WP_NOINDEX_PATHS, WP_REDIRECTS, WP_ROBOTS_HIDDEN_PATHS } from '@/config/wpHiddenPages'
+import { WP_NOINDEX_PATHS, WP_ROBOTS_HIDDEN_PATHS } from '@/config/wpHiddenPages'
+import { normalizeRedirectSource } from '@/lib/redirects'
+import { getPublishedRedirects } from '@/services/redirects.service'
 import { withTrailingSlash } from '@/lib/trailingSlash'
 
 const origin = BASE_URL.replace(/\/$/, '')
@@ -17,13 +19,14 @@ const origin = BASE_URL.replace(/\/$/, '')
 
 // Static in-scope routes + every real product's PDP, per docs/audits/AUDIT_REQUIREMENTS.md.
 // Everything else (my-account, cart, checkout, and all WordPress-proxied
-// pages) is intentionally excluded — see app/robots.ts for the matching
-// disallow rules.
+// pages) is intentionally excluded — see app/robots.txt/route.ts (lib/robots.ts)
+// for the matching disallow rules.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, pages, blogPosts] = await Promise.all([
+  const [products, pages, blogPosts, redirects] = await Promise.all([
     fetchProductSitemap(),
     fetchPageSitemap(),
     getAllBlogSlugs(),
+    getPublishedRedirects(),
   ])
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -85,8 +88,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  // Pages kept out of search (noindex, or redirected elsewhere).
-  const hidden = new Set([...WP_NOINDEX_PATHS, ...WP_ROBOTS_HIDDEN_PATHS, ...WP_REDIRECTS.map(({ source }) => source)])
+  // Pages kept out of search: noindex, or redirected elsewhere (Admin → Redirects).
+  const hidden = new Set([...WP_NOINDEX_PATHS, ...WP_ROBOTS_HIDDEN_PATHS])
+  const redirected = new Set(redirects.map(({ from }) => from))
+  const isRedirected = (path: string) => {
+    const key = normalizeRedirectSource(path)
+    return !!key && redirected.has(key)
+  }
 
   const pageRoutes: MetadataRoute.Sitemap = pages
     .filter(({ path }) => path && !isNativePath(path) && !hidden.has(path.replace(/\/+$/, '')))
@@ -105,11 +113,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   // Every address in its public form, trailing slash included (lib/trailingSlash.ts),
-  // so Google is never handed one that redirects.
-  return [...staticRoutes, ...productRoutes, ...pageRoutes, ...blogRoutes].map((entry) => ({
-    ...entry,
-    url: publicUrl(entry.url),
-  }))
+  // so Google is never handed one that redirects; an address on the redirect
+  // list (any kind of page: Admin → Redirects can move native ones too) is left out.
+  return [...staticRoutes, ...productRoutes, ...pageRoutes, ...blogRoutes]
+    .filter((entry) => !entry.url.startsWith(origin) || !isRedirected(entry.url.slice(origin.length) || '/'))
+    .map((entry) => ({
+      ...entry,
+      url: publicUrl(entry.url),
+    }))
 }
 
 /** `https://…/faqs` → `https://…/faqs/`; the homepage, files and query strings handled. */

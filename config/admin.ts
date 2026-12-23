@@ -14,6 +14,10 @@ export const ADMIN_ROUTES = {
   PAGE_CONFIGURATOR: '/admin/page-configurator',
   PAGE_CONFIGURATOR_EDIT: (id: string) => `/admin/page-configurator/${id}`,
   CONTENT_EDITOR: '/admin/content-editor',
+  /** Old addresses and where they go now (lib/redirects.ts), answered by the proxy. */
+  REDIRECTS: '/admin/redirects',
+  /** Which crawlers may fetch what (lib/robots.ts), served at /robots.txt. */
+  ROBOTS: '/admin/robots',
   CONTENT_EDITOR_EDIT: (id: string) => `/admin/content-editor/${id}`,
   AGENT_TRAFFIC: '/admin/agent-traffic',
   HOME_AB: '/admin/home-ab',
@@ -92,7 +96,8 @@ export const ADMIN_ROUTES = {
 export type AdminNavIcon =
   | 'FileCog' | 'Type' | 'Bot' | 'Flame' | 'Warehouse' | 'Inbox' | 'DatabaseZap' | 'MessagesSquare'
   | 'LayoutPanelTop' | 'BellRing' | 'MapPinned' | 'ShoppingBag' | 'ListOrdered' | 'Headset' | 'FileDown'
-  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog' | 'LocateFixed';
+  | 'Store' | 'Building2' | 'Images' | 'Clapperboard' | 'HeartPulse' | 'UserCog' | 'LocateFixed'
+  | 'Route' | 'ScrollText';
 
 export type AdminNavItem = {
   href: string;
@@ -123,6 +128,8 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
       { href: ADMIN_ROUTES.PAGE_CONFIGURATOR, label: 'Page Configurator', icon: 'FileCog', hint: 'Meta tags & scripts' },
       { href: ADMIN_ROUTES.CONTENT_EDITOR, label: 'Content Editor', icon: 'Type', hint: 'On-page headings' },
       { href: ADMIN_ROUTES.MEDIA, label: 'Media', icon: 'Images', hint: 'Images & files on the backend' },
+      { href: ADMIN_ROUTES.REDIRECTS, label: 'Redirects', icon: 'Route', hint: 'Old addresses & where they go' },
+      { href: ADMIN_ROUTES.ROBOTS, label: 'Robots.txt', icon: 'ScrollText', hint: 'Which crawlers may fetch what' },
     ],
   },
   {

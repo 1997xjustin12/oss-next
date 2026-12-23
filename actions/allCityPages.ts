@@ -3,11 +3,13 @@
 import { updateTag } from 'next/cache'
 import { notFound } from 'next/navigation'
 import { CACHE_TAGS } from '@/config/cache'
+import { ROUTES } from '@/config/routes'
 import { currentAdminUser } from '@/lib/adminGuard'
 import { ALL_CITY_BULK_LIMIT, applyAllCityBulkChange, matchesAllCityFilter, toAllCityDepotForm, toAllCityPageForm, type AllCityBulkChange, type AllCityFilter } from '@/lib/allCityAdmin'
 import { getSeedPage } from '@/lib/allCitySeed'
 import { checkAllCityOldUrls, type OldUrlRowInput } from '@/lib/allCityOldUrls'
 import { forgetAllCityOldUrls } from '@/lib/allCityOldUrlRedirects'
+import { normalizeRedirectSource } from '@/lib/redirects'
 import { ALL_CITY_DEPOTS } from '@/lib/data/allCityDepots'
 import { SLUG_PATTERN, conformAllCityDepot, conformAllCityPage, conformAllCityTemplate } from '@/lib/allCityValidate'
 import {
@@ -26,6 +28,7 @@ import {
   saveAllCityDraft,
   saveAllCityPageDrafts,
 } from '@/services/allCity.service'
+import { readRedirectsState } from '@/services/redirects.service'
 import type { AdminActionResult } from '@/components/admin/EditorShell'
 import type { AllCityDepot, AllCityPage, AllCityState, AllCityVariant } from '@/types/allCity'
 
@@ -216,10 +219,16 @@ export async function saveAllCityOldUrlsDraftAction(input: OldUrlRowInput[]): Pr
   const { rows, errors } = checkAllCityOldUrls(input)
   const targets = [...new Set(rows.map((row) => row.to))]
   const pages = await readAllCityWorkingCopies(targets)
+  // Admin → Redirects (draft or live) checks against this list the same way
+  // (actions/redirects.ts), so neither can make a loop or hide the other.
+  const redirects = await readRedirectsState()
+  const redirected = new Set([...redirects.published, ...redirects.value].map((rule) => rule.from))
   rows.forEach((row) => {
     const page = pages.get(row.to)
     if (!page) errors.push(`${row.from}: /all-city/${row.to} does not exist.`)
     else if (page.hidden || page.redirectTo) errors.push(`${row.from}: /all-city/${row.to} is ${page.hidden ? 'hidden' : 'itself redirected'}; point it at a live page.`)
+    else if (redirected.has(row.from)) errors.push(`${row.from} is already on the list in Admin → Redirects; keep it in one list.`)
+    else if (redirected.has(normalizeRedirectSource(ROUTES.ALL_CITY(row.to)) ?? '')) errors.push(`${row.from}: /all-city/${row.to} is itself redirected in Admin → Redirects; point it at a live page.`)
   })
   if (errors.length) {
     const shown = errors.slice(0, 8).join(' ')
