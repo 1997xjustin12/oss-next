@@ -84,13 +84,19 @@ describe('the proxy lookup', () => {
 
     stored = { data: [{ from: '/brand-new-old-url', to: 'storage-kennesaw' }], updatedAt: '', updatedBy: '' }
     assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 30_000), null, 'still the cached list')
+    const refreshing: Promise<unknown>[] = []
+    assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 61_000, (p) => refreshing.push(p)), null, 'the last list while it refreshes')
+    await Promise.all(refreshing)
     assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 62_000), 'storage-kennesaw')
     assert.equal(await allCityOldUrlTarget('/storage-kennesaw', 62_000), null, 'the published list replaces the default')
   })
 
   it('keeps the last list when Redis fails', async () => {
     stored = new Error('down')
-    assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 200_000), 'storage-kennesaw')
+    const refreshing: Promise<unknown>[] = []
+    assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 200_000, (p) => refreshing.push(p)), 'storage-kennesaw')
+    await Promise.all(refreshing)
+    assert.equal(await allCityOldUrlTarget('/brand-new-old-url', 200_001), 'storage-kennesaw', 'the failed read kept the last list')
     stored = null
   })
 })

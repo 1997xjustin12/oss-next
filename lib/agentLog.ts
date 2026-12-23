@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { CACHE_TAGS } from '@/config/cache'
 import { getRedisClient } from '@/lib/redis'
+import { PROXY_READ_DEADLINE_MS, withDeadline } from '@/lib/cachedRead'
 import { STORE_KEY } from '@/config/store'
 import { identifyCrawler, type Crawler } from '@/config/crawlers'
 
@@ -75,8 +76,10 @@ export async function recordAgentHit(
   try {
     // One pipelined request, not six: this runs on every crawler hit, and
     // Upstash charges per request. EXPIRE NX sets each key's TTL once, on the
-    // day's first hit, instead of resending it every time.
-    await getRedisClient()
+    // day's first hit, instead of resending it every time. The proxy awaits
+    // this, so it gets the same hard deadline as the proxy's reads
+    // (lib/cachedRead.ts): a stalled write must not hold the crawler's request.
+    const write = getRedisClient()
       .pipeline()
       .hincrby(k.agents, crawler.userAgent, 1)
       .hincrby(k.paths, `${crawler.userAgent}${SEP}${cleanPath}`, 1)
@@ -85,6 +88,7 @@ export async function recordAgentHit(
       .expire(k.paths, RETENTION_SECONDS, 'NX')
       .expire(k.statuses, RETENTION_SECONDS, 'NX')
       .exec()
+    await withDeadline(write, PROXY_READ_DEADLINE_MS, 'agent hit write')
   } catch {
     // Redis unreachable, unconfigured, or rate-limited. A missing analytics
     // datapoint is not worth failing a request over.
