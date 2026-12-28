@@ -1,9 +1,11 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
-import { CheckCircle2, LayoutPanelTop, Rows3 } from 'lucide-react';
-import { setProductPanelVersionAction } from '@/actions/productPanel';
+import { AlertTriangle, CheckCircle2, LayoutPanelTop, Rows3, Star } from 'lucide-react';
+import { setProductPanelVersionAction, setSchemaRatingFallbackAction } from '@/actions/productPanel';
+import { GOOGLE_REVIEW_STATS } from '@/config/reviews';
 import { readProductPanelV2Flag } from '@/lib/productPanel';
+import { readSchemaRatingFallbackFlag } from '@/lib/schemaRatingFallback';
 
 /**
  * Admin → Product Panel. Which version of the product page's info panel renders.
@@ -25,7 +27,7 @@ import { readProductPanelV2Flag } from '@/lib/productPanel';
 export const metadata: Metadata = { title: 'Product Panel' };
 
 type Props = {
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; rating?: string }>;
 };
 
 const CARD =
@@ -56,7 +58,8 @@ export default function ProductPanelSettingsPage({ searchParams }: Props) {
           Product Panel
         </h1>
         <p className="mt-1 text-sm text-theme-muted dark:text-neutral-400">
-          Which rows the Selected Container Summary shows on every container product page.
+          Which rows the Selected Container Summary shows on every container product page, and
+          whether container pages carry the Google rating in their structured data.
         </p>
       </header>
 
@@ -70,6 +73,14 @@ export default function ProductPanelSettingsPage({ searchParams }: Props) {
         }
       >
         <VersionChoice searchParams={searchParams} />
+      </Suspense>
+
+      <Suspense
+        fallback={
+          <div className="mt-6 h-64 animate-pulse rounded-lg bg-theme-subtle dark:bg-neutral-900" />
+        }
+      >
+        <SchemaRatingChoice searchParams={searchParams} />
       </Suspense>
 
       <footer className="mt-8 rounded-lg border border-dashed border-theme-border p-4 text-xs leading-relaxed text-theme-muted dark:border-neutral-700 dark:text-neutral-500">
@@ -163,5 +174,83 @@ async function VersionChoice({ searchParams }: Props) {
         </ul>
       </section>
     </>
+  );
+}
+
+/**
+ * Schema Rating: whether a container with no reviews of its own carries the
+ * company's Google rating as its structured-data aggregateRating
+ * (lib/schemaRatingFallback.ts). On by default, at the client's request; the
+ * warning below is the reason it is a switch.
+ */
+async function SchemaRatingChoice({ searchParams }: Props) {
+  await connection();
+  const [{ rating: saved }, on] = await Promise.all([searchParams, readSchemaRatingFallbackFlag()]);
+  const { rating, count } = GOOGLE_REVIEW_STATS;
+
+  return (
+    <section className={`${CARD} mt-6`}>
+      {saved && (
+        <p
+          role="status"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-sm font-semibold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+          Saved. Product pages {saved === 'on' ? 'now carry' : 'no longer carry'} the Google rating in
+          their structured data.
+        </p>
+      )}
+
+      <h2 className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-theme-dark dark:text-neutral-100">
+        <Star className="h-4 w-4 text-theme-primary" aria-hidden />
+        Schema Rating
+        {on !== null && (
+          <span
+            className={[
+              'rounded-full px-2 py-0.5 text-[11px] font-bold',
+              on
+                ? 'bg-theme-primary text-white'
+                : 'bg-theme-subtle text-theme-muted dark:bg-neutral-800 dark:text-neutral-400',
+            ].join(' ')}
+          >
+            {on ? 'On' : 'Off'}
+          </span>
+        )}
+      </h2>
+      <p className="mt-2 text-xs leading-relaxed text-theme-muted dark:text-neutral-400">
+        A container with no reviews of its own gives search engines the company&rsquo;s Google
+        rating ({rating} from {count} reviews) as its product rating, the same figure its page shows
+        beside the title. This clears Search Console&rsquo;s &ldquo;Missing field
+        aggregateRating&rdquo; warning. A product with reviews of its own always uses its own
+        rating. Accessories are not affected.
+      </p>
+
+      <p className="mt-3 flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <span>
+          <strong className="font-semibold">Google&rsquo;s guidelines don&rsquo;t allow this.</strong>{' '}
+          Product ratings are meant to be about the product. Google may ignore it, or issue a
+          &ldquo;spammy structured data&rdquo; manual action that removes product rich results. If
+          Search Console ever reports one, turn this off and request a review.
+        </span>
+      </p>
+
+      {on === null ? (
+        <p className="mt-4 text-sm text-theme-muted dark:text-neutral-400">
+          The setting can&rsquo;t be read right now (Redis unreachable). Product pages leave the
+          rating out until it can.
+        </p>
+      ) : (
+        <form action={setSchemaRatingFallbackAction} className="mt-4">
+          <input type="hidden" name="fallback" value={on ? 'off' : 'on'} />
+          <button
+            type="submit"
+            className="inline-flex items-center gap-1.5 rounded-md bg-theme-primary px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-theme-primary-dark focus:outline-none focus:ring-2 focus:ring-theme-primary/40"
+          >
+            {on ? 'Turn Off' : 'Turn On'}
+          </button>
+        </form>
+      )}
+    </section>
   );
 }

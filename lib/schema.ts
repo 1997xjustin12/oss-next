@@ -211,6 +211,12 @@ export function productNode(
   now: Date = new Date(),
   /** Admin → Container Media (the walkaround still). `{}` for none. */
   pdpMedia: PdpMediaOverrides = {},
+  /**
+   * The company's Google rating, for a container with no reviews of its own
+   * (Admin → Product Panel → Schema Rating, on by default; null when off).
+   * See `ratingFallbackNode` for why this is a switch.
+   */
+  ratingFallback: SchemaRatingFallback | null = null,
 ): SchemaNode {
   const sku = product.variants?.[0]?.sku
   const isContainer = isContainerHit(product)
@@ -335,15 +341,53 @@ export function productNode(
     // AggregateRating requires finally exists. Emitted only when there is at
     // least one real review — a 0-count aggregate is invalid structured data
     // and Google treats inflated/empty ratings as a manual-action risk.
-    ...(rating.count > 0 && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: rating.value,
-        reviewCount: rating.count,
-        bestRating: 5,
-        worstRating: 1,
-      },
-    }),
+    ...(rating.count > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: rating.value,
+            reviewCount: rating.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : isContainer && ratingFallback && { aggregateRating: ratingFallbackNode(ratingFallback) }),
+  }
+}
+
+/** The company's Google rating, as the product schema's fallback carries it. */
+export type SchemaRatingFallback = { value: number; count: number }
+
+/**
+ * The fallback `aggregateRating` for a container with no reviews of its own:
+ * the company's Google rating, the same figure the product page shows beside
+ * the title when the product has none (ProductInfoPanel), so the markup never
+ * claims a rating the page does not show.
+ *
+ * Added 2026-12-28 at the client's request, to clear Search Console's
+ * "Missing field aggregateRating" warning: the products came over from
+ * WooCommerce without their reviews, so none has a rating of its own.
+ *
+ * **Against Google's review-snippet guidelines, knowingly.** A Product rating
+ * is meant to be about that product and collected on this site; this is the
+ * business's rating from Google Maps, repeated on every container. Google may
+ * ignore it or issue a "spammy structured data" manual action, which removes
+ * product rich results until it is fixed and a reconsideration is filed. That
+ * is why it sits behind a switch (lib/schemaRatingFallback.ts): turn it off the
+ * day Search Console shows a manual action, and once real product reviews are
+ * indexed (the `ratings` field), those take precedence on their own.
+ *
+ * Accessories are left out: their page does not show the Google rating.
+ * `ratingCount`, not `reviewCount`: these are Google ratings, not reviews
+ * published on this page.
+ */
+export function ratingFallbackNode(fallback: SchemaRatingFallback): SchemaNode {
+  return {
+    '@type': 'AggregateRating',
+    ratingValue: fallback.value,
+    ratingCount: fallback.count,
+    bestRating: 5,
+    worstRating: 1,
   }
 }
 
