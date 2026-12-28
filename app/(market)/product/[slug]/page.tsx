@@ -8,13 +8,14 @@ import { formatMoney } from '@/lib/formatters'
 import { DEFAULT_LOCATION } from '@/lib/constants'
 import { getContainerVideo } from '@/lib/containerVideo'
 import { getContainerContent } from '@/lib/data/pdpShippingContainers'
-import { breadcrumbNode, faqNode, graph, productNode, siteNodes } from '@/lib/schema'
+import { breadcrumbNode, faqNode, graph, productNode, siteNodes, type SchemaRatingFallback } from '@/lib/schema'
 import { focusKeyphrase, productSeoDescription, productSeoTitle } from '@/lib/productSeo'
 import { productDescriptionHtml } from '@/lib/productDescription'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { ROUTES } from '@/config/routes'
 import { ProductDetail } from './_components/ProductDetail'
 import { isProductPanelV2 } from '@/lib/productPanel'
+import { getSchemaRatingFallback } from '@/lib/schemaRatingFallback'
 import { getPdpMediaOverrides } from '@/services/pdpMedia.service'
 import type { PdpMediaOverrides } from '@/types/pdpMedia'
 import { PdpSkeleton } from './_components/PdpSkeleton'
@@ -167,7 +168,13 @@ function ogImages(product: ProductHit, pdpMedia: PdpMediaOverrides): NonNullable
  * treats FAQ markup with no visible counterpart as a policy violation, so that
  * isn't just tidiness.
  */
-function buildJsonLd(product: ProductHit, slug: string, now: Date, pdpMedia: PdpMediaOverrides) {
+function buildJsonLd(
+  product: ProductHit,
+  slug: string,
+  now: Date,
+  pdpMedia: PdpMediaOverrides,
+  ratingFallback: SchemaRatingFallback | null,
+) {
   const location = getCustomFieldValue(product, 'location')
   const realLocation = location && location !== DEFAULT_LOCATION ? location : undefined
   const description = buildProductDescription(product, realLocation ?? '')
@@ -177,7 +184,7 @@ function buildJsonLd(product: ProductHit, slug: string, now: Date, pdpMedia: Pdp
 
   return graph([
     ...siteNodes(),
-    productNode(product, slug, description, now, pdpMedia),
+    productNode(product, slug, description, now, pdpMedia, ratingFallback),
     breadcrumbNode([
       { name: 'Home', path: ROUTES.HOME },
       { name: 'Shipping Containers', path: ROUTES.PLP },
@@ -204,13 +211,19 @@ async function ProductContent({ params }: Props) {
   const { slug } = await params
   // In parallel: the switch is a cached Redis read, and nothing about the
   // product depends on it, so it must not add its latency to the product's.
-  const [result, panelV2, today, pdpMedia] = await Promise.all([getProductByHandle(slug), isProductPanelV2(), getToday(), getPdpMediaOverrides()])
+  const [result, panelV2, today, pdpMedia, ratingFallback] = await Promise.all([
+    getProductByHandle(slug),
+    isProductPanelV2(),
+    getToday(),
+    getPdpMediaOverrides(),
+    getSchemaRatingFallback(),
+  ])
   if (!result) notFound()
   const { product, related_products } = result
 
   return (
     <>
-      <JsonLd data={buildJsonLd(product, slug, new Date(today), pdpMedia)} />
+      <JsonLd data={buildJsonLd(product, slug, new Date(today), pdpMedia, ratingFallback)} />
       {/* No separate no-JS copy of the specs and FAQ any more. Both are in the
           server HTML already: the tab section renders every panel (hiding the
           inactive ones) and the FAQ keeps collapsed answers in the DOM. The old

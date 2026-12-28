@@ -153,7 +153,7 @@ export const ADMIN_NAV: readonly AdminNavGroup[] = [
     label: 'Shop',
     items: [
       { href: ADMIN_ROUTES.PDP_MEDIA, label: 'Container Media', icon: 'Clapperboard', hint: 'Container photos, video images & spec sheets' },
-      { href: ADMIN_ROUTES.PRODUCT_PANEL, label: 'Product Panel', icon: 'LayoutPanelTop', hint: 'Which summary rows show' },
+      { href: ADMIN_ROUTES.PRODUCT_PANEL, label: 'Product Panel', icon: 'LayoutPanelTop', hint: 'Summary rows, schema rating' },
       { href: ADMIN_ROUTES.LISTING_ORDER, label: 'Listing Order', icon: 'ListOrdered', hint: 'Default container sort' },
       { href: ADMIN_ROUTES.CART_NOTICE, label: 'Cart Notice', icon: 'BellRing', hint: 'Modal or toast on add' },
       { href: ADMIN_ROUTES.CHECKOUT, label: 'Checkout', icon: 'ShoppingBag', hint: 'Payment page after ordering, per domain' },

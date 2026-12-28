@@ -6,6 +6,7 @@ import { ADMIN_ROUTES } from '@/config/admin';
 import { CACHE_TAGS } from '@/config/cache';
 import { hasAdminAccess } from '@/lib/adminGuard';
 import { setProductPanelV2 } from '@/lib/productPanel';
+import { setSchemaRatingFallback } from '@/lib/schemaRatingFallback';
 
 /**
  * The admin Product Panel screen's version switch.
@@ -30,4 +31,20 @@ export async function setProductPanelVersionAction(formData: FormData): Promise<
   updateTag(CACHE_TAGS.SETTINGS);
 
   redirect(`${ADMIN_ROUTES.PRODUCT_PANEL}?saved=${v2 ? 'v2' : 'default'}`);
+}
+
+/**
+ * The Schema Rating switch on the same screen: whether containers with no
+ * reviews of their own carry the Google rating in their structured data
+ * (lib/schemaRatingFallback.ts). Same access check and literal comparison as
+ * above.
+ */
+export async function setSchemaRatingFallbackAction(formData: FormData): Promise<void> {
+  if (!(await hasAdminAccess())) notFound();
+
+  const on = String(formData.get('fallback') ?? '') === 'on';
+  await setSchemaRatingFallback(on);
+  updateTag(CACHE_TAGS.SETTINGS);
+
+  redirect(`${ADMIN_ROUTES.PRODUCT_PANEL}?rating=${on ? 'on' : 'off'}`);
 }
