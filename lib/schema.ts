@@ -392,48 +392,22 @@ export function ratingFallbackNode(fallback: SchemaRatingFallback): SchemaNode {
 }
 
 /**
- * Compact Product node for use inside an ItemList — enough for an agent to
- * compare and rank options without fetching every PDP, not so much that the
- * listing page's payload balloons.
- */
-export function productListItemNode(product: ProductHit): SchemaNode {
-  const handle = product.handle
-  const priceBasis = getPriceBasis(product)
-  return {
-    '@type': 'Product',
-    '@id': SCHEMA_ID.product(handle),
-    name: product.title,
-    url: absoluteUrl(ROUTES.PRODUCT(handle)),
-    ...(product.images?.[0]?.src && { image: product.images[0].src }),
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      price: product.sale_price,
-      availability: 'https://schema.org/InStock',
-      url: absoluteUrl(ROUTES.PRODUCT(handle)),
-      seller: ref(SCHEMA_ID.organization),
-      // Same monthly-vs-one-time hazard as productNode(). A listing is where it
-      // does the most damage: a consumer ranking by price would otherwise put
-      // every rental above every purchase.
-      ...(priceBasis.period === 'monthly' && {
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: product.sale_price,
-          priceCurrency: 'USD',
-          unitCode: 'MON',
-          billingIncrement: 1,
-          ...(priceBasis.termMonths && { billingDuration: priceBasis.termMonths }),
-          description: priceBasis.label,
-        },
-      }),
-    },
-  }
-}
-
-/**
- * ItemList for a listing page. `numberOfItems` is the size of *this list*, not
- * the total result count — claiming 10,264 items in a list holding 20 is a
- * mismatch a validator will flag.
+ * ItemList for a listing page, in Google's "summary page" form: each entry is
+ * a ListItem pointing at the product's own page, with no Product inside.
+ *
+ * It used to nest a compact Product (name, image, offer) in each entry. Google
+ * reads those as product snippets and merchant listings for the listing page
+ * itself, then flags every one of them: no rating, no review, no description,
+ * shipping or return policy. Validating the 2026-12-28 rating fix failed on
+ * /sale-shipping-containers/ (and every ?location= version of it) and on
+ * /shipping-container-accessory-products/ for exactly that reason. Google's
+ * guidelines say product markup is for a single product, not a list, so the
+ * full Product, price and rating stay on the PDP (productNode()), and the
+ * listing only says which products it shows and in what order.
+ *
+ * `numberOfItems` is the size of *this list*, not the total result count —
+ * claiming 10,264 items in a list holding 20 is a mismatch a validator will
+ * flag.
  */
 export function itemListNode(products: ProductHit[], name: string): SchemaNode | null {
   if (products.length === 0) return null
@@ -445,7 +419,8 @@ export function itemListNode(products: ProductHit[], name: string): SchemaNode |
     itemListElement: products.map((product, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: productListItemNode(product),
+      name: product.title,
+      url: absoluteUrl(ROUTES.PRODUCT(product.handle)),
     })),
   }
 }
